@@ -10,6 +10,8 @@ the owner's current queue and what the last session learnt doing it.
   (Newsletter 01, Tapalpa) is SUPERSEDED: never send it. The current issue is draft 205785147959674662 (Jean-Baptiste
   Chandelier), handled by Newsletter Hub. Website flags the owner noted: the episode library stops at Ep 80
   (8 Sep); the site still advertises Kenya bookings though Kenya is not running; one YouTube title says "Maxico".
+  Later the same day: draft 205785147959674662 was deleted; newsletters restart from scratch. Owner's rule: no old
+  MailerLite draft is sent, scheduled or reused without checking with the owner.
 - 27 Nov 2026, from the invoicing chat (session_018Da7i4x1uLmuVezaTVx8M7): proposed a hidden /admin quick-links
   page (tiles to the owner's artifacts and tools, noindex, no nav, no secrets). Waiting on the owner's yes, tile
   list and whether to add a password.
