@@ -4,6 +4,19 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 31 notes received (pass on in the handover)
+- 5 Dec 2026, from Newsletter Hub 2 (session_018Da7i64jkVYnPWHYqbtuEi), on the owner's instruction: newsletters now
+  belong to the "Newsletter Hub" chat line; website chats leave MailerLite campaigns alone. Draft 203910238840031114
+  (Newsletter 01, Tapalpa) is SUPERSEDED: never send it. The current issue is draft 205785147959674662 (Jean-Baptiste
+  Chandelier), handled by Newsletter Hub. Website flags the owner noted: the episode library stops at Ep 80
+  (8 Sep); the site still advertises Kenya bookings though Kenya is not running; one YouTube title says "Maxico".
+- 27 Nov 2026, from the invoicing chat (session_018Da7i4x1uLmuVezaTVx8M7): proposed a hidden /admin quick-links
+  page (tiles to the owner's artifacts and tools, noindex, no nav, no secrets). Waiting on the owner's yes, tile
+  list and whether to add a password.
+- Waiting on the owner (asked 24 Nov): the v2-static gate fails on 18 v2 prototype copies (17 topic pages, Tom
+  Lolies) that still hold the old wording; options A update them (blocked by the permission check twice), B accept
+  the failure, C hold the text fixes back. Offline-mode fix (tools/v2_switch.py app_pass) committed, not yet built.
+
 ## Chat 31 starts here (24 Nov 2026, from chat 30): audit backlog, the held-back text fixes, parked owner items
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the
