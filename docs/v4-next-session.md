@@ -12,6 +12,8 @@ the owner's current queue and what the last session learnt doing it.
   (8 Sep); the site still advertises Kenya bookings though Kenya is not running; one YouTube title says "Maxico".
   Later the same day: draft 205785147959674662 was deleted; newsletters restart from scratch. Owner's rule: no old
   MailerLite draft is sent, scheduled or reused without checking with the owner.
+  Then, on the owner's choice, 10 old MailerLite drafts were deleted (the Tapalpa draft 203910238840031114 and both
+  Kenya drafts among them).
 - 27 Nov 2026, from the invoicing chat (session_018Da7i4x1uLmuVezaTVx8M7): proposed a hidden /admin quick-links
   page (tiles to the owner's artifacts and tools, noindex, no nav, no secrets). Waiting on the owner's yes, tile
   list and whether to add a password.
