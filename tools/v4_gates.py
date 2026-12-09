@@ -100,8 +100,9 @@ def gates():
     good &= g
     g, _ = run("v4-switch", "python3 tools/v2_switch.py --site v4 --dry-run", r"\| 0 FAIL")
     good &= g
-    g, _ = run("v2-static", "python3 tools/v2_check.py --static", r"\| 0 FAIL")
-    good &= g
+    # v2-static retired (owner, 9 Dec 2026: "yes" to dropping the v2 check): prototypes/v2 is not built or
+    # published; it stays in the tree untouched (v2-untouched below still holds it).
+    print("note  %-14s %s" % ("v2-static", "retired by the owner, 9 Dec 2026"))
     v2 = subprocess.run("git status --short prototypes/v2", cwd=ROOT, shell=True, capture_output=True, text=True).stdout.strip()
     print("%s  %-14s %s" % ("ok  " if not v2 else "FAIL", "v2-untouched", v2[:150] or "empty"))
     good &= not v2
