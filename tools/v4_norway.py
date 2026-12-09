@@ -9,8 +9,7 @@ booking bar, the dst-* and kdates/kfaq classes) around this page's own body. Run
 
 Every fact is the owner's (June, the seven places) or plain geography (which region each place is in). The dates,
 length, price, pilot rating, group size, the route between the places and what the price covers are the owner's to
-supply and show as [to supply]. The hero is a still from the owner's own film Art Of Flight in Norwegian Skies
-(the library's still). Idempotent: a second run writes the same bytes.
+supply and show as [to supply]. The hero is the owner's Lofoten photo (img/norway/lofoten, 9 Dec 2026). Idempotent: a second run writes the same bytes.
 """
 import html
 import json
@@ -23,7 +22,7 @@ OUT = os.path.join(V4, "destinations", "norway.html")
 KENYA = os.path.join(V4, "destinations", "kenya.html")
 URL = "https://paraglidingatlas.com/destinations/norway.html"
 TBD = '<i class="v2-tbd">[to supply]</i>'
-HERO = "../img/library/stills/w/art-of-flight-in-norwegian-skies.webp"
+HERO = "../img/norway/lofoten"      # the owner's photo (9 Dec 2026), 728 x 546
 FILM = "../episodes/art-of-flight-in-norwegian-skies.html"
 
 TITLE = "Norway: A June Paragliding Tour, Oslo to Lofoten | Paragliding Atlas"
@@ -107,8 +106,11 @@ BODY = '''<header class="khero nw-hero">
   <div class="khero-stage">
     <div class="khero-par">
       <div class="khero-slide is-on">
-        <img style="object-position:50% 50%" src="HERO" width="960" height="720"
-          draggable="false" fetchpriority="high" alt="A still from the film Art Of Flight in Norwegian Skies">
+        <picture>
+          <source srcset="HERO.webp" type="image/webp">
+          <img style="object-position:50% 45%" src="HERO.jpg" width="728" height="546"
+            draggable="false" fetchpriority="high" alt="Sharp peaks, fjords and a fishing village in the Lofoten islands at sunset">
+        </picture>
       </div>
     </div>
   </div>
@@ -122,7 +124,6 @@ BODY = '''<header class="khero nw-hero">
       <a href="https://calendar.app.google/HaJMYuiomt5Db9eh8" target="_blank" rel="noopener" class="btn-lines" data-hover>Book a Call</a>
     </div>
   </div>
-  <p class="nw-credit">From the film <a href="FILM">Art Of Flight in Norwegian Skies</a></p>
   <a class="khero-cue" href="#overview"><span>Scroll</span><i></i></a>
 </header>
 
@@ -260,7 +261,7 @@ def build():
         head = re.sub(r'(<meta %s content=")[^"]*(")' % name, lambda m: m.group(1) + html.escape(DESC) + m.group(2), head, count=1)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + html.escape(OG_TITLE) + m.group(2), head, count=1)
     head = re.sub(r'(<meta property="og:image" content=")[^"]*(")',
-                  r"\1https://paraglidingatlas.com/assets/v4/img/library/stills/w/art-of-flight-in-norwegian-skies.webp\2", head, count=1)
+                  r"\1https://paraglidingatlas.com/assets/v4/img/norway/lofoten.jpg\2", head, count=1)
     head = head.replace("https://paraglidingatlas.com/destinations/kenya.html", URL)
     trip = {"@context": "https://schema.org", "@type": "TouristTrip", "name": "Norway Paragliding Tour",
             "description": "A guided paragliding tour of Norway in June 2027, from Oslo to the Lofoten islands.",
