@@ -46,7 +46,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V4 = os.path.join(ROOT, "prototypes", "v4")
-TRIPS = ("destinations/india.html", "destinations/kenya.html", "destinations/panchgani.html")
+TRIPS = ("destinations/india.html", "destinations/kenya.html", "destinations/panchgani.html", "destinations/norway.html")
 
 
 def plain(s):
