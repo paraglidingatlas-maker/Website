@@ -29,6 +29,11 @@ chats, never send or draft emails, never create calendar events, never push code
    question it asked Aninder. Write it with ArtifactData set to collection "needs", doc_id = the session id, data
    {from: line name, question: one plain sentence, url, created: today YYYY-MM-DD, state: "open"} ONLY IF no doc with
    that id exists yet (never reopen one Aninder marked done or later).
+3b. The Co-pilot board (https://claude.ai/artifact/U5Z9MfCFqevDaZZYzk2ped, the crew's board): ArtifactData list collection
+   "items"; for each with status "open" (or "snoozed" with snoozeUntil today or earlier) and severity critical or high,
+   or onlyYou true, write a Cockpit "needs" doc with doc_id "copilot-" + its id, data {from: "Co-pilot: " + its area,
+   question: its title (plus its next step if set), url: "https://claude.ai/artifact/U5Z9MfCFqevDaZZYzk2ped",
+   created: today, state: "open"} ONLY IF no doc with that id exists yet. Never write to the Co-pilot board.
 4. Gmail (if available): search_threads, query "in:inbox category:primary newer_than:21d -in:chats", pageSize 30, view
    THREAD_VIEW_SUMMARY. Count threads whose most recent message is not labelled SENT and whose sender is not a
    no-reply, notifications or newsletter address; leave out threads the hub doc meta/mail (field handled, keyed by
