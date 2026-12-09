@@ -56,8 +56,11 @@ def _git(*args):
         return None
 
 _TODAY = datetime.date.today().isoformat()
-_dirty = _git("diff", "--name-only", "-I", '"dateModified"', "HEAD", "--")
-_dirty = set(_dirty.split()) if _dirty is not None else None
+# --numstat, not --name-only: git (2.43) applies -I to the patch and to --numstat but not to --name-only, so a page
+# whose only change was its dateModified line counted as changed, was dated today on the build's second run, and
+# failed the deploy's drift check (chat 31, 9 Dec 2026)
+_dirty = _git("diff", "--numstat", "-I", '"dateModified"', "HEAD", "--")
+_dirty = set(ln.split("\t", 2)[2] for ln in _dirty.splitlines() if ln.count("\t") >= 2) if _dirty is not None else None
 
 def lastmod(p):
     if _dirty is None:                      # not a git checkout: old behaviour
