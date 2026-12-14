@@ -532,7 +532,7 @@ def record():
             '    </div>\n'
             '    <div>\n'
             '      <p>Two world records for speed: 100 km and 200 km, out and return.</p>\n'
-            '      <dl class="pw-rec-w"><dt>Window</dt><dd>18 Jan to 12 Feb 2027</dd><dt>%s</dt><dd>%s</dd></dl>\n'
+            '      <dl class="pw-rec-w"><dt>Window</dt><dd>18 Jan to 12 Feb 2028</dd><dt>%s</dt><dd>%s</dd></dl>\n'
             '      <a class="btn-lines" href="record-attempt.html">Partner on the attempt</a>\n'
             '    </div>\n'
             '  </div>\n'
