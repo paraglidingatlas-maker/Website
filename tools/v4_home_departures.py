@@ -37,7 +37,7 @@ def main():
     css, sec = m.group(1), m.group(2)
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = "".join(line.strip() for line in css.splitlines())
-    sec = sec.replace('href="../../', 'href="')
+    sec = sec.replace('href="../../', 'href="').replace('src="../../', 'src="')   # the card photos (tools/v4_departures_next.py)
     if "../../" in sec:
         raise SystemExit("v4_home_departures: a sample path is left in the section")
 
