@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="kenya-9492-ground.webp" type="image/webp">
-<link rel="preload" as="image" href="kenya-9492-wing.webp" type="image/webp">
+<link rel="preload" as="image" href="india-ground.webp" type="image/webp">
+<link rel="preload" as="image" href="india-wing.webp" type="image/webp">
 <script>
 /* One arrival per visit, never with reduced motion. Without JavaScript the still shows. */
 (function (d) {
@@ -201,7 +201,7 @@ h1{font:700 clamp(2rem,3.2vw,3rem)/1.04 var(--font-display);letter-spacing:-.02e
 .rt-base{position:absolute;left:0;right:0;top:40px;height:1px;background:var(--line-hi);transform-origin:0 50%}
 .rt-ticks{position:absolute;left:0;right:0;top:36px;height:9px;transform-origin:0 50%;
   background:repeating-linear-gradient(90deg,var(--line-hi) 0 1px,transparent 1px calc(100% / 14));border-right:1px solid var(--line-hi)}
-.rt-ticks::after{content:"";position:absolute;left:calc(300% / 14);top:-5px;width:1px;height:19px;background:var(--line-hi)}
+.rt-ticks::after{content:"";position:absolute;left:calc(1000% / 14);top:-5px;width:1px;height:19px;background:var(--line-hi)}
 .rt-bar{position:absolute;top:39px;height:3px;background:color-mix(in srgb,var(--white) 62%,transparent);transition:background .4s var(--ease)}
 .rt-bar.plan{top:38px;height:5px;background:none;border:1px dashed color-mix(in srgb,var(--white) 45%,transparent)}
 .rt-track{position:absolute;left:var(--tl,0);top:39.5px;height:2px;width:var(--tw,0);background:var(--orange)}
@@ -410,19 +410,19 @@ html:not(.js) .swipe{display:none!important}
 <main>
 <header class="held" id="held">
   <div class="stage">
-    <div class="scene sw is-on pushes" data-dest="kenya">
-      <div class="layer ground" aria-hidden="true"><picture><source srcset="kenya-9492-ground.webp" type="image/webp"><img src="kenya-9492-ground.jpg" width="2000" height="1333" alt="" fetchpriority="high"></picture></div>
+    <div class="scene sw pushes" data-dest="kenya">
+      <div class="layer ground" aria-hidden="true"><picture><source srcset="kenya-9492-ground.webp" type="image/webp"><img src="kenya-9492-ground.jpg" width="2000" height="1333" alt="" loading="lazy"></picture></div>
       <div class="layer shadow" aria-hidden="true"><img src="kenya-9492-wing.webp" width="1300" height="978" alt=""></div>
       <div class="layer shade" aria-hidden="true"></div>
       <div class="layer word" aria-hidden="true"><span class="w"><i style="--i:0">K</i><i style="--i:1">E</i><i style="--i:2">N</i><i style="--i:3">Y</i><i style="--i:4">A</i><b></b></span></div>
-      <div class="layer wing"><img src="kenya-9492-wing.webp" width="1300" height="978" alt="Three paragliders, yellow, red and orange, over a valley in Kenya" fetchpriority="high"></div>
+      <div class="layer wing"><img src="kenya-9492-wing.webp" width="1300" height="978" alt="Three paragliders, yellow, red and orange, over a valley in Kenya" loading="lazy"></div>
     </div>
-    <div class="scene sw" data-dest="india">
-      <div class="layer ground" aria-hidden="true"><img src="india-ground.webp" width="1600" height="1067" alt="" loading="lazy"></div>
-      <div class="layer shadow" aria-hidden="true"><img src="india-wing.webp" width="409" height="539" alt="" loading="lazy"></div>
+    <div class="scene sw is-on" data-dest="india">
+      <div class="layer ground" aria-hidden="true"><img src="india-ground.webp" width="1600" height="1067" alt="" fetchpriority="high"></div>
+      <div class="layer shadow" aria-hidden="true"><img src="india-wing.webp" width="409" height="539" alt=""></div>
       <div class="layer shade" aria-hidden="true"></div>
       <div class="layer word" aria-hidden="true"><span class="w"><i style="--i:0">I</i><i style="--i:1">N</i><i style="--i:2">D</i><i style="--i:3">I</i><i style="--i:4">A</i><b></b></span></div>
-      <div class="layer wing"><img src="india-wing.webp" width="409" height="539" alt="A pilot under a red wing above snow-covered mountains in India" loading="lazy"></div>
+      <div class="layer wing"><img src="india-wing.webp" width="409" height="539" alt="A pilot under a red wing above snow-covered mountains in India" fetchpriority="high"></div>
     </div>
     <div class="scene sw" data-dest="kazakhstan">
       <div class="layer ground" aria-hidden="true"><img src="kazakhstan-ground.webp" width="1556" height="1156" alt="" loading="lazy"></div>
@@ -448,8 +448,8 @@ html:not(.js) .swipe{display:none!important}
     <canvas class="gl-canvas" aria-hidden="true"></canvas>
     <i class="veil" aria-hidden="true"></i>
   </div>
-  <span class="caption sw is-on" data-dest="kenya" aria-hidden="true">Kenya, from the air</span>
-  <span class="caption sw" data-dest="india" aria-hidden="true">India, above the snowline</span>
+  <span class="caption sw" data-dest="kenya" aria-hidden="true">Kenya, from the air</span>
+  <span class="caption sw is-on" data-dest="india" aria-hidden="true">India, above the snowline</span>
   <span class="caption sw" data-dest="kazakhstan" aria-hidden="true">Kazakhstan, the striped canyons</span>
   <span class="caption sw" data-dest="peru" aria-hidden="true">Peru, the desert coast</span>
   <span class="caption sw" data-dest="panchgani" aria-hidden="true">Panchgani, from the air</span>
@@ -457,10 +457,10 @@ html:not(.js) .swipe{display:none!important}
   <div class="dock">
     <div class="copy">
       <span class="kicker">Paragliding podcast, knowledge base and guided expeditions</span>
-      <h1><span class="hl sw is-on" data-dest="kenya" data-lines="Go Thermal Hunting In Primal Habitats|Over Nature&#x27;s Wildest Secrets|Fly Where Humankind First Walked|Rift Valley&#x27;s Endless Skies Await">Go Thermal Hunting In Primal Habitats</span><span class="hl sw" data-dest="india">Touch The Sky With Glory</span><span class="hl sw" data-dest="kazakhstan">Paragliding Expeditions, Run By A Pilot.</span><span class="hl sw" data-dest="peru">Paragliding Expeditions, Run By A Pilot.</span><span class="hl sw" data-dest="panchgani">Paragliding Expeditions, Run By A Pilot.</span></h1><script>(function(){var e=document.querySelector('.hl[data-dest="kenya"]'),l=e&&e.getAttribute("data-lines").split("|");if(l&&l.length)e.textContent=l[Math.floor(Math.random()*l.length)];})();</script>
+      <h1><span class="hl sw" data-dest="kenya" data-lines="Go Thermal Hunting In Primal Habitats|Over Nature&#x27;s Wildest Secrets|Fly Where Humankind First Walked|Rift Valley&#x27;s Endless Skies Await">Go Thermal Hunting In Primal Habitats</span><span class="hl sw is-on" data-dest="india">Touch The Sky With Glory</span><span class="hl sw" data-dest="kazakhstan">Paragliding Expeditions, Run By A Pilot.</span><span class="hl sw" data-dest="peru">Paragliding Expeditions, Run By A Pilot.</span><span class="hl sw" data-dest="panchgani">Paragliding Expeditions, Run By A Pilot.</span></h1><script>(function(){var e=document.querySelector('.hl[data-dest="kenya"]'),l=e&&e.getAttribute("data-lines").split("|");if(l&&l.length)e.textContent=l[Math.floor(Math.random()*l.length)];})();</script>
       <div class="actions">
         <a href="#listen" class="btn-lines">Listen to the podcast</a>
-        <p class="hint"><span class="keys" aria-hidden="true"><kbd>&larr;</kbd><kbd>&rarr;</kbd><span>fly the route</span></span><span class="hint-w">Point at the name: a second view of Kenya</span></p>
+        <p class="hint"><span class="keys" aria-hidden="true"><kbd>&larr;</kbd><kbd>&rarr;</kbd><span>fly the route</span></span><span class="hint-w">Point at the name: footage from Bir Billing</span></p>
       </div>
     </div>
 
@@ -468,10 +468,10 @@ html:not(.js) .swipe{display:none!important}
       <button class="skip" type="button" aria-label="Skip: go on to the next place"></button>
       <button class="play" type="button" aria-label="Pause: stay on this place"><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></button>
       <div class="trips">
-        <article class="trip sw" data-dest="india" data-starts="2027-04-15 2027-04-25 2027-10-21 2027-11-03">
+        <article class="trip sw is-on" data-dest="india" data-starts="2027-03-15 2027-03-25 2027-10-21 2027-11-03">
           <div class="t-name" style="--k:0"><h2>Big Mountain Flying</h2><p>India · Bir Billing, Himalaya<span class="co">32.05°N · 76.72°E</span></p></div>
           <dl>
-            <div class="f-dates" style="--k:1"><dt>Dates</dt><dd class="four">15 to 24 Apr<span class="br"></span>25 Apr to 4 May<span class="br"></span>21 to 30 Oct<span class="br"></span>3 to 12 Nov 2027<small class="next"></small></dd></div>
+            <div class="f-dates" style="--k:1"><dt>Dates</dt><dd class="four">15 to 24 Mar<span class="br"></span>25 Mar to 3 Apr<span class="br"></span>21 to 30 Oct<span class="br"></span>3 to 12 Nov 2027<small class="next"></small></dd></div>
             <div class="f-len" style="--k:2"><dt>Length</dt><dd><b>10</b><small class="u">days</small></dd></div>
             <div class="f-launch" style="--k:3"><dt>Launch</dt><dd><b>2,400 m</b><small>about, at Billing</small></dd></div>
             <div class="f-fly" style="--k:4"><dt>You fly</dt><dd>The Dhauladhar front range, to a cloudbase of 3 to 3.6 km</dd></div>
@@ -479,10 +479,10 @@ html:not(.js) .swipe{display:none!important}
           </dl>
           <div class="t-go" style="--k:6"><a class="btn-solid" href="../../destinations/india.html">See the India trip</a><small>Guaranteed to run, 6 places</small></div>
         </article>
-        <article class="trip sw is-on" data-dest="kenya" data-starts="2027-01-18 2027-02-01">
+        <article class="trip sw" data-dest="kenya" data-starts="2028-01-18 2028-02-01">
           <div class="t-name" style="--k:0"><h2>Explore The Cradle</h2><p>Kenya · Kerio Valley, Rift Valley<span class="co">0.72°N · 35.65°E</span></p></div>
           <dl>
-            <div class="f-dates" style="--k:1"><dt>Dates</dt><dd>18 to 29 Jan<span class="br"></span>1 to 12 Feb 2027<small class="next"></small></dd></div>
+            <div class="f-dates" style="--k:1"><dt>Dates</dt><dd>18 to 29 Jan<span class="br"></span>1 to 12 Feb 2028<small class="next"></small></dd></div>
             <div class="f-len" style="--k:2"><dt>Length</dt><dd><b>12</b><small class="u">days</small></dd></div>
             <div class="f-launch" style="--k:3"><dt>Launch</dt><dd><b>Kerio Valley</b></dd></div>
             <div class="f-fly" style="--k:4"><dt>You fly</dt><dd>Thermals of 4 to 6 m/s, six sites down the Rift</dd></div>
@@ -512,16 +512,16 @@ html:not(.js) .swipe{display:none!important}
           </dl>
           <div class="t-go" style="--k:6"><a class="btn-solid" href="../../enquire.html?trip=peru">Register interest</a><small>Planned, small group</small></div>
         </article>
-        <article class="trip sw" data-dest="panchgani" data-starts="2027-02-14">
+        <article class="trip sw" data-dest="panchgani" data-starts="2028-02-14">
           <div class="t-name" style="--k:0"><h2>The Land Of Five Hills</h2><p>India · Sahyadri hills<span class="co">17.92°N · 73.82°E</span></p></div>
           <dl>
-            <div class="f-dates" style="--k:1"><dt>Dates</dt><dd>14 to 21 Feb 2027<small class="next"></small></dd></div>
+            <div class="f-dates" style="--k:1"><dt>Dates</dt><dd>14 to 21 Feb 2028<small class="next"></small></dd></div>
             <div class="f-len" style="--k:2"><dt>Length</dt><dd><b>8</b><small class="u">days</small></dd></div>
             <div class="f-launch" style="--k:3"><dt>Launch</dt><dd><span class="tbd">Coming soon</span></dd></div>
             <div class="f-fly" style="--k:4"><dt>You fly</dt><dd>The plateau that hosted a pre World Cup</dd></div>
             <div class="f-from" style="--k:5"><dt>From<span class="pp">, per pilot</span></dt><dd><span class="tbd">Coming soon</span></dd></div>
           </dl>
-          <div class="t-go" style="--k:6"><a class="btn-solid" href="../../destinations/panchgani.html">See the Panchgani trip</a><small>8 days, February 2027</small></div>
+          <div class="t-go" style="--k:6"><a class="btn-solid" href="../../destinations/panchgani.html">See the Panchgani trip</a><small>8 days, February 2028</small></div>
         </article>
       </div>
       <p class="sr" aria-live="polite" id="said"></p>
@@ -529,30 +529,30 @@ html:not(.js) .swipe{display:none!important}
 
     <div class="route arrived" id="route">
       <fieldset>
-        <legend>Choose a trip on the season, October 2026 to November 2027</legend>
+        <legend>Choose a trip on the season, March 2027 to February 2028</legend>
         <div class="season">
         <i class="rt-base" aria-hidden="true"></i>
         <i class="rt-ticks" aria-hidden="true"></i>
-                <i class="rt-bar" data-dest="kenya" style="left:25.35%;width:2.76%" aria-hidden="true"></i>
-        <i class="rt-bar" data-dest="kenya" style="left:28.57%;width:3.06%" aria-hidden="true"></i>
-        <i class="rt-bar" data-dest="panchgani" style="left:31.89%;width:2.04%" aria-hidden="true"></i>
-        <i class="rt-bar" data-dest="india" style="left:46.19%;width:2.38%" aria-hidden="true"></i>
-        <i class="rt-bar" data-dest="india" style="left:48.57%;width:2.35%" aria-hidden="true"></i>
-        <i class="rt-bar plan" data-dest="kazakhstan" style="left:57.14%;width:7.14%" aria-hidden="true"></i>
-        <i class="rt-bar" data-dest="india" style="left:90.32%;width:2.3%" aria-hidden="true"></i>
-        <i class="rt-bar" data-dest="india" style="left:93.33%;width:2.38%" aria-hidden="true"></i>
-        <i class="rt-bar plan" data-dest="peru" style="left:92.86%;width:7.14%" aria-hidden="true"></i>
-        <input type="radio" name="dest" id="tp-kenya" value="kenya" autocomplete="off" checked><label class="tp" for="tp-kenya" style="--x:28.49%;--n:0"><span class="tp-n">Kenya</span><i class="tp-r"></i><span class="sr">, Kerio Valley, January and February 2027</span></label>
-        <input type="radio" name="dest" id="tp-panchgani" value="panchgani" autocomplete="off"><label class="tp lt" for="tp-panchgani" style="--x:32.91%;--n:1"><span class="tp-n">Panchgani</span><i class="tp-r"></i><span class="sr">, Sahyadri hills, February 2027</span></label>
-        <input type="radio" name="dest" id="tp-india" value="india" autocomplete="off"><label class="tp" for="tp-india" style="--x:48.56%;--n:2"><span class="tp-n">India</span><i class="tp-r"></i><span class="sr">, Bir Billing, April and May, and October and November 2027</span></label>
-        <input type="radio" name="dest" id="tp-kazakhstan" value="kazakhstan" autocomplete="off"><label class="tp lt-m" for="tp-kazakhstan" style="--x:60.71%;--n:3"><span class="tp-n">Kazakhstan</span><i class="tp-r"></i><span class="sr">, the steppe, planned for June 2027</span></label>
-        <input type="radio" name="dest" id="tp-peru" value="peru" autocomplete="off"><label class="tp end" for="tp-peru" style="--x:96.43%;--n:4"><span class="tp-n">Peru</span><i class="tp-r"></i><span class="sr">, Lima and the Andes, planned for November 2027</span></label>
+                <i class="rt-bar" data-dest="india" style="left:3.23%;width:2.3%" aria-hidden="true"></i>
+        <i class="rt-bar" data-dest="india" style="left:5.53%;width:2.33%" aria-hidden="true"></i>
+        <i class="rt-bar plan" data-dest="kazakhstan" style="left:21.43%;width:7.14%" aria-hidden="true"></i>
+        <i class="rt-bar" data-dest="india" style="left:54.61%;width:2.3%" aria-hidden="true"></i>
+        <i class="rt-bar" data-dest="india" style="left:57.62%;width:2.38%" aria-hidden="true"></i>
+        <i class="rt-bar plan" data-dest="peru" style="left:57.14%;width:7.14%" aria-hidden="true"></i>
+        <i class="rt-bar" data-dest="kenya" style="left:75.35%;width:2.76%" aria-hidden="true"></i>
+        <i class="rt-bar" data-dest="kenya" style="left:78.57%;width:2.96%" aria-hidden="true"></i>
+        <i class="rt-bar" data-dest="panchgani" style="left:81.77%;width:1.97%" aria-hidden="true"></i>
+        <input type="radio" name="dest" id="tp-india" value="india" autocomplete="off" checked><label class="tp" for="tp-india" style="--x:5.54%;--n:0"><span class="tp-n">India</span><i class="tp-r"></i><span class="sr">, Bir Billing, March and April, and October and November 2027</span></label>
+        <input type="radio" name="dest" id="tp-kazakhstan" value="kazakhstan" autocomplete="off"><label class="tp lt-m" for="tp-kazakhstan" style="--x:25%;--n:1"><span class="tp-n">Kazakhstan</span><i class="tp-r"></i><span class="sr">, the steppe, planned for June 2027</span></label>
+        <input type="radio" name="dest" id="tp-peru" value="peru" autocomplete="off"><label class="tp" for="tp-peru" style="--x:60.71%;--n:2"><span class="tp-n">Peru</span><i class="tp-r"></i><span class="sr">, Lima and the Andes, planned for November 2027</span></label>
+        <input type="radio" name="dest" id="tp-kenya" value="kenya" autocomplete="off"><label class="tp" for="tp-kenya" style="--x:78.44%;--n:3"><span class="tp-n">Kenya</span><i class="tp-r"></i><span class="sr">, Kerio Valley, January and February 2028</span></label>
+        <input type="radio" name="dest" id="tp-panchgani" value="panchgani" autocomplete="off"><label class="tp lt" for="tp-panchgani" style="--x:82.76%;--n:4"><span class="tp-n">Panchgani</span><i class="tp-r"></i><span class="sr">, Sahyadri hills, February 2028</span></label>
         </div>
         <i class="rt-track" aria-hidden="true"></i>
         <i class="glider" aria-hidden="true"><svg viewBox="0 0 22 14"><path d="M1.5 5.2C6 1.4 16 1.4 20.5 5.2" stroke-width="1.6"/><path d="M2.6 5 11 12.2 19.4 5" stroke-width=".6"/><circle cx="11" cy="12" r="1.5" fill="#f6f4f4" stroke="none"/></svg></i>
       </fieldset>
       <ol class="rt-m" aria-hidden="true" style="--n:4">
-        <li>O<span class="l">ct</span><em> 2026</em></li><li>N<span class="l">ov</span></li><li>D<span class="l">ec</span></li><li>J<span class="l">an</span><em> 2027</em></li><li>F<span class="l">eb</span></li><li>M<span class="l">ar</span></li><li>A<span class="l">pr</span></li><li>M<span class="l">ay</span></li><li>J<span class="l">un</span></li><li>J<span class="l">ul</span></li><li>A<span class="l">ug</span></li><li>S<span class="l">ep</span></li><li>O<span class="l">ct</span></li><li>N<span class="l">ov</span></li>
+        <li>M<span class="l">ar</span><em> 2027</em></li><li>A<span class="l">pr</span></li><li>M<span class="l">ay</span></li><li>J<span class="l">un</span></li><li>J<span class="l">ul</span></li><li>A<span class="l">ug</span></li><li>S<span class="l">ep</span></li><li>O<span class="l">ct</span></li><li>N<span class="l">ov</span></li><li>D<span class="l">ec</span></li><li>J<span class="l">an</span><em> 2028</em></li><li>F<span class="l">eb</span></li><li>M<span class="l">ar</span></li><li>A<span class="l">pr</span></li>
       </ol>
     </div>
     <p class="swipe" aria-hidden="true">Swipe the photo to fly the route</p>
@@ -586,39 +586,39 @@ html:not(.js) .swipe{display:none!important}
      x = where the trip sits on the season line, in % (its departures, to scale). */
   var DESTS = {
     india: { word: 'INDIA', ground: 'india-ground.webp', gs: [1600, 1067], wing: 'india-wing.webp', ws: [409, 539], pad: [0.1198, 0.0909], dim: 0.6,
-      fill: 'india-fill.webp', fs: [1280, 720], video: ['bir-960.webm', 'bir-960.mp4'], hint: 'footage from Bir Billing', x: 48.56,
-      say: 'India, Big Mountain Flying. 15 to 24 April, 25 April to 4 May, 21 to 30 October and 3 to 12 November 2027, 10 days, from £1,100.',
+      fill: 'india-fill.webp', fs: [1280, 720], video: ['bir-960.webm', 'bir-960.mp4'], hint: 'footage from Bir Billing', x: 5.54,
+      say: 'India, Big Mountain Flying. 15 to 24 March, 25 March to 3 April, 21 to 30 October and 3 to 12 November 2027, 10 days, from £1,100.',
       d: { wing: [0.57, 0.11, 0.27], focus: [0.62, 0.45] }, m: { wing: [0.46, 0.04, 0.5], focus: [0.72, 0.4] },
       push: { g: 0.05, w: 1, k: 0, far: [0.5, 0.5], drift: 0, ms: 14000, pan: [0.022, 0.03, -0.035], loop: 'forward', fade: 0.35, mist: [2, 1.35, 1.38, 1.42, 0.9] } },
     /* DSC_9492, three gliders (the owner's choice): the follow shot flies slowly into the valley */
     kenya: { word: 'KENYA', ground: 'kenya-9492-ground.webp', gs: [2000, 1333], wing: 'kenya-9492-wing.webp', ws: [1300, 978], pad: [0.06, 0.0593], dim: 0.86,
       depth: 'kenya-9492-depth.jpg', shadow: 'kenya-9492-shadow.png',
-      fill: 'kenya-fill.webp', fs: [1500, 1000], hint: 'a second view of Kenya', x: 28.49,
-      say: 'Kenya, Explore the Cradle. 18 to 29 January and 1 to 12 February 2027, 12 days, from US$2,100.',
+      fill: 'kenya-fill.webp', fs: [1500, 1000], hint: 'a second view of Kenya', x: 78.44,
+      say: 'Kenya, Explore the Cradle. 18 to 29 January and 1 to 12 February 2028, 12 days, from US$2,100.',
       d: { wing: [0.47, 0.09, 0.44], focus: [0.5, 0.6] }, m: { wing: [0.06, 0.12, 0.86], focus: [0.62, 0.5] },
       push: { g: 0.08, w: 0.93, k: 0.1, ms: 14000, far: [0.42, 0.18], drift: 0.015, loop: 'forward', fade: 0.35, mist: [1, 0.82, 0.8, 0.75, 0.78] } },
     kazakhstan: { word: 'KAZAKHSTAN', ground: 'kazakhstan-ground.webp', gs: [1556, 1156], wing: 'kazakhstan-wing.webp', ws: [1021, 664], pad: [0.0411, 0.0633], dim: 0.62,
-      self: true, hint: 'the canyons seen through it', x: 60.71,
+      self: true, hint: 'the canyons seen through it', x: 25,
       say: 'Kazakhstan, Beyond Roads, Beyond Maps. Planned for June 2027, 10 days, from €2,100.',
       d: { wing: [0.33, 0.09, 0.56], focus: [0.5, 0.45] }, m: { wing: [0.02, 0.08, 0.96], focus: [0.5, 0.45] } },
     peru: { word: 'PERU', ground: 'peru-ground.webp', gs: [1556, 1156], wing: 'peru-wing.webp', ws: [1000, 894], pad: [0.042, 0.047], dim: 0.66,
-      self: true, hint: 'the coast seen through it', x: 96.43,
+      self: true, hint: 'the coast seen through it', x: 60.71,
       say: 'Peru, Soar The Land Of The Incas. Planned for November 2027, 14 days, from €1,850.',
       d: { wing: [0.43, 0.06, 0.44], focus: [0.5, 0.6] }, m: { wing: [0.05, 0.06, 0.9], focus: [0.45, 0.5] } },
     /* box: where the glider sits in the photo, so it keeps its real (small) size;
        rim: the plateau's flat top, which the name sits across; sizeAs: the name at Kazakhstan's size */
     panchgani: { word: 'PANCHGANI', ground: 'panchgani-ground.webp', gs: [1500, 756], wing: 'panchgani-wing.webp', ws: [240, 219], pad: [0.0583, 0.0594], dim: 0.8,
-      self: true, hint: 'the plateau seen through it', x: 32.91,
+      self: true, hint: 'the plateau seen through it', x: 82.76,
       box: [0.4893, 0.4299, 0.5667, 0.5701], rim: 0.285, sizeAs: 'kazakhstan',
-      say: 'Panchgani. 14 to 21 February 2027, 8 days, price to supply.',
+      say: 'Panchgani. 14 to 21 February 2028, 8 days, price to supply.',
       d: { wing: [0.49, 0.43, 0.1], focus: [0.5, 0.5] }, m: { wing: [0.44, 0.46, 0.22], focus: [0.48, 0.5] },
       /* a slow, shallow circle to the left, flying on: the land comes 4% nearer, slides 2.5% of the width to the right
          and turns 1.6 degrees clockwise over the pass, at an even pace after a soft start. Kept this small so it reads as
          a turn without making anyone queasy: the name and the wing hold still, nothing swings back */
       push: { g: 0.04, w: 1, k: 0.04, far: [0.47, 0.4], drift: 0, ms: 14000, pan: [0.025, 0.01, 0], rot: 1.6, center: true } }
   };
-  var ORDER = ['kenya', 'panchgani', 'india', 'kazakhstan', 'peru'];   /* the order they fly, October 2026 to November 2027 */
-  var active = 'kenya', target = 'kenya';
+  var ORDER = ['india', 'kazakhstan', 'peru', 'kenya', 'panchgani'];   /* the order they fly, March 2027 to February 2028 */
+  var active = 'india', target = 'india';
   var scenes = {};
   ORDER.forEach(function (k) { scenes[k] = held.querySelector('.scene[data-dest="' + k + '"]'); });
   var veil = held.querySelector('.veil');   /* without WebGL: the cloud, drawn in CSS */
@@ -629,7 +629,7 @@ html:not(.js) .swipe{display:none!important}
   function setFine() { var f = pointing(); document.documentElement.classList.toggle('fine', f); hintW.textContent = (f ? 'Point at' : 'Tap') + ' the name: ' + DESTS[target].hint; }
   if (fine.addEventListener) fine.addEventListener('change', setFine);
   var said = document.getElementById('said');
-  radios.forEach(function (r) { r.checked = r.value === 'kenya'; });
+  radios.forEach(function (r) { r.checked = r.value === 'india'; });
   setFine();
 
   function warm(key) {
@@ -1061,7 +1061,7 @@ html:not(.js) .swipe{display:none!important}
       setTimeout(function () { de.classList.add('gl-on'); }, 420);
       idle(function () { ORDER.forEach(function (k) { warm(k); g.load(k, function () {}); }); });
     }
-    g.load('kenya', function () {
+    g.load('india', function () {
       if (!g.ok) { idle(function () { ORDER.forEach(warm); }); return; }
       setTimeout(activate, arriving ? 1550 : 0);
     });

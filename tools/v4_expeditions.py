@@ -102,9 +102,9 @@ photograph at every width.
 
 Facts, each from the site (nothing here is new):
   - the home page's #destinations section (prototypes/v4/index.html): India
-    "Bir Billing, Himalaya", four departures in 2027 (15 to 24 Apr, 25 Apr to 4 May, 21 to 30 Oct, 3 to 12 Nov), 10 days,
+    "Bir Billing, Himalaya", four departures in 2027 (15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov), 10 days,
     6 places, £1,100, "Guaranteed to run"; Kenya "Kerio Valley, Rift Valley",
-    18 to 29 Jan 2027 and 1 to 12 Feb 2027, 12 days, 8 places, US$2,100,
+    18 to 29 Jan 2028 and 1 to 12 Feb 2028, 12 days, 8 places, US$2,100,
     "Booking open"; Kazakhstan "The steppe", "Beyond Roads, Beyond Maps",
     planned June 2027, 10 days, small group, €2,100; Peru "Lima and the
     Andes", "Soar The Land Of The Incas", planned November 2027, 14 days,
@@ -333,8 +333,8 @@ PLACES = [
          lon=35.65, lat=0.72, co="0.72°N · 35.65°E", status="set",
          line=("Explore the Cradle is built for independent pilots with strong glider handling and an appetite "
                "for the unfamiliar."),
-         dates=["18 to 29 Jan 2027", "1 to 12 Feb 2027"], state="Booking open",
-         deps=[(2027, 1, 18, 29), (2027, 2, 1, 12)], season=((2026, 12), (2027, 3)), pick="Jan, Feb", lab="r",
+         dates=["18 to 29 Jan 2028", "1 to 12 Feb 2028"], state="Booking open",
+         deps=[(2028, 1, 18, 29), (2028, 2, 1, 12)], season=((2027, 12), (2028, 3)), pick="Jan, Feb", lab="r",
          facts=[("Length", "12 days"), ("Group", "8 places"), ("Price", "From US$2,100"),
                 ("Rating", "IPPI 2 or equivalent"), ("Season", "December to March"),
                 ("Thermals", "4 to 6 m/s at the midday peaks")],
@@ -348,8 +348,8 @@ PLACES = [
     dict(id="panchgani", n="02", name="Panchgani", region="Sahyadri hills", country="India",
          lon=73.82, lat=17.92, co="17.92°N · 73.82°E", status="set",
          line="The plateau that hosted a pre World Cup.",
-         dates=["14 to 21 Feb 2027"], state="Dates set",
-         deps=[(2027, 2, 14, 21)], season=None, pick="Feb",
+         dates=["14 to 21 Feb 2028"], state="Dates set",
+         deps=[(2028, 2, 14, 21)], season=None, pick="Feb",
          facts=[("Length", "8 days"), ("Group", TBD), ("Price", TBD), ("Rating", TBD),
                 ("Season", "November to March")],
          ix=("8 days", "Price " + TBD),
@@ -362,11 +362,11 @@ PLACES = [
     dict(id="india", n="03", name="India", region="Bir Billing, Himalaya", country="India",
          lon=76.72, lat=32.05, co="32.05°N · 76.72°E", status="set",
          line="Big Mountain Flying is built for autonomous pilots who want the Himalaya at its most approachable.",
-         dates=["15 to 24 Apr 2027", "25 Apr to 4 May 2027", "21 to 30 Oct 2027", "3 to 12 Nov 2027"], state="Guaranteed to run",
-         deps=[(2027, 4, 15, 24), (2027, 4, 25, 4), (2027, 10, 21, 30), (2027, 11, 3, 12)], season=None,
-         pick="Apr, May, Oct, Nov", lab=("r", (2027, 10, 31)),
+         dates=["15 to 24 Mar 2027", "25 Mar to 3 Apr 2027", "21 to 30 Oct 2027", "3 to 12 Nov 2027"], state="Guaranteed to run",
+         deps=[(2027, 3, 15, 24), (2027, 3, 25, 3), (2027, 10, 21, 30), (2027, 11, 3, 12)], season=None,
+         pick="Mar, Apr, Oct, Nov",
          facts=[("Length", "10 days"), ("Group", "6 places"), ("Price", "£1,100 per pilot"),
-                ("Rating", "IPPI 2 or equivalent"), ("Season", "April to May, October to November"),
+                ("Rating", "IPPI 2 or equivalent"), ("Season", "March to April, October to November"),
                 ("Cloudbase", "3 to 3.6 km on the front range")],
          ix=("10 days", "From £1,100"),
          book=("Hold a place", "enquire.html?trip=india"), more=("The full trip", "destinations/india.html"),
@@ -408,8 +408,9 @@ SKY = {
 LAST = dict(base=A + "destinations/india/gallery/last-light", w=1400, h=933,
             alt="A paraglider silhouetted against a burning sunset", cap="Last light")
 
-# the year: October 2026 to November 2027, fourteen months
-Y0, M0, NMONTHS = 2026, 10, 14
+# the year: March 2027 to April 2028, fourteen months (owner, 14 Dec 2026: India from 15 March 2027 first,
+# Kenya and Panchgani in 2028)
+Y0, M0, NMONTHS = 2027, 3, 14
 
 ARROW = ('<svg class="ex-arr" viewBox="0 0 16 10" aria-hidden="true" focusable="false">'
          '<path d="M0 5h14.5M10.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>')
@@ -645,7 +646,7 @@ def opening():
 
 
 def frac(y, m, day, end=False):
-    """Where a day falls on the year line, 0 at 1 October 2026 and 1 at the end of November 2027."""
+    """Where a day falls on the year line, 0 at 1 March 2027 and 1 at the end of April 2028."""
     i = (y - Y0) * 12 + (m - M0)
     n = calendar.monthrange(y, m)[1]
     return (i + (day if end else day - 1) / float(n)) / NMONTHS

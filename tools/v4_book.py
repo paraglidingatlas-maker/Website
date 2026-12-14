@@ -61,10 +61,10 @@ DEPS = [
      "when": "3 to 12 November 2026", "len": "10 days", "places": "6 places",
      "status": "Guaranteed to run", "price": "£1,100", "price_l": "per pilot", "due": "£1,100"},
     {"id": "kenya-1", "trip": "kenya", "title": "Kenya Tour 1", "place": "Kerio Valley",
-     "when": "18 to 29 January 2027", "len": "12 days", "places": "",
+     "when": "18 to 29 January 2028", "len": "12 days", "places": "",
      "status": "", "price": "Enquire for prices", "price_l": "", "due": None},
     {"id": "kenya-2", "trip": "kenya", "title": "Kenya Tour 2", "place": "Kerio Valley",
-     "when": "1 to 12 February 2027", "len": "12 days", "places": "",
+     "when": "1 to 12 February 2028", "len": "12 days", "places": "",
      "status": "", "price": "Enquire for prices", "price_l": "", "due": None},
 ]
 

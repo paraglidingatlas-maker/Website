@@ -182,7 +182,7 @@ def esc(s):
 BIG = [("Next departure", "15 Apr 2027", ""), ("Duration", "10 days", ""), ("Pilot rating", "IPPI 2", "or equivalent"),
        ("Price", "£1,100", "per pilot")]
 QUIET = [("Base", "Bir, Himachal Pradesh"), ("Launch", "Billing, about 2,400m"), ("Guiding", "1 guide to 3 pilots"),
-         ("Season", "April to May, October to November")]
+         ("Season", "March to April, October to November")]
 
 
 def facts():
