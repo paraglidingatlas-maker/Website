@@ -1,4 +1,8 @@
-# Atlas Cockpit check: set up the twice-daily phone check
+# Atlas Cockpit check: SUPERSEDED (14 Dec 2026)
+
+The owner chose "use the crew": the Co-pilot daily and weekly runs now feed the Cockpit (the board's manual,
+section 0d). Do not set up this separate check. Kept below only as a record.
+
 
 The Atlas Cockpit (private): https://claude.ai/artifact/4NvxSonzQpqTUJfh7KbKp9
 
