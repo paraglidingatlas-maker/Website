@@ -4,6 +4,20 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 31, 14 Dec 2026: what changed on the site today (pass on in the handover)
+- Tour dates (owner): India spring 15 to 24 Mar and 25 Mar to 3 Apr 2027, now the first departure; India autumn
+  unchanged; Kenya 18 to 29 Jan and 1 to 12 Feb 2028; Panchgani 14 to 21 Feb 2028 (same calendar days as 2027,
+  assumed: the owner gave no new days). tools/v4_dates_2028.py; tools/v4_trip_calm.py's India facts row too.
+- The speed record window moved with Kenya to 18 Jan to 12 Feb 2028 (owner: "Move record to 2028");
+  tools/v4_record_2028.py. The record page's sky is still drawn for 6 Feb 2027 (a quarter of a degree off; not redrawn).
+- Home departures, second form (owner chose it from mockups in docs/owner/table-mockups/, then "deploy directly,
+  we'll make changes on live site itself"): the next departure as a photo card (the opening's photos) beside every
+  departure on a season chart; pointing at a lane turns the card into that departure. tools/v4_departures_next.py
+  rewrites prototypes/v4/samples/departures/index.html, then tools/v4_home_departures.py copies it in. One card
+  per departure is in the HTML, so the translations carry it; 14 new segments went through the i18n stages.
+- The local clone was shallow: `git fetch --unshallow origin` before any build, or the root pages' dateModified and
+  the sitemap dates come out wrong and the drift rehearsal fails.
+
 ## Chat 31 notes received (pass on in the handover)
 - 5 Dec 2026, from Newsletter Hub 2 (session_018Da7i64jkVYnPWHYqbtuEi), on the owner's instruction: newsletters now
   belong to the "Newsletter Hub" chat line; website chats leave MailerLite campaigns alone. Draft 203910238840031114
