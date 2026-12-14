@@ -886,6 +886,15 @@
   "b": "照片即将发布",
   "tr": "照片即将发布"
  },
+ "2c7c66b338ab": {
+  "en": "Next one in <x1>{1}</x1> days",
+  "a": "下一次还有<x1>{1}</x1>天",
+  "date": "2026-12-14",
+  "b": "下一次在<x1>{1}</x1>天后",
+  "tr": "下一次还有<x1>{1}</x1>天",
+  "back": "The next one is in <x1>{1}</x1> days",
+  "check": "ok"
+ },
  "2dae96425990": {
   "en": "<x1>{1}</x1> to <x2>{2}</x2> {3}",
   "a": "<x1>{1}</x1>至<x2>{2}</x2> {3}",
@@ -1160,6 +1169,15 @@
   "date": "2026-11-17",
   "b": "官方赛事：<x1>{1}，{2}</x1> · <x2>最终成绩</x2>",
   "tr": "官方赛事：<x1>{1}，{2}</x1> · <x2>最终成绩</x2>"
+ },
+ "3acb50ff0af2": {
+  "en": "See the tour",
+  "a": "查看行程",
+  "date": "2026-12-14",
+  "b": "查看行程",
+  "tr": "查看行程",
+  "back": "View itinerary",
+  "check": "ok"
  },
  "3ad4edd5eba7": {
   "en": "Risk vs Reward",
@@ -1575,6 +1593,15 @@
   "back": "Media coverage",
   "check": "ok"
  },
+ "51327aef9866": {
+  "en": "Oct",
+  "a": "十月",
+  "date": "2026-12-14",
+  "b": "十月",
+  "tr": "十月",
+  "back": "October",
+  "check": "ok"
+ },
  "51dd91dc98a9": {
   "en": "Start over",
   "a": "重新开始",
@@ -1596,6 +1623,15 @@
   "b": "Cookie",
   "tr": "Cookie",
   "back": "Cookie",
+  "check": "ok"
+ },
+ "5273e736ef04": {
+  "en": "Next departure",
+  "a": "下一次出发",
+  "date": "2026-12-14",
+  "b": "下一次出发",
+  "tr": "下一次出发",
+  "back": "Next departure",
   "check": "ok"
  },
  "52a35818a37a": {
@@ -1856,6 +1892,15 @@
   "b": "火山口下的斑马",
   "tr": "火山口下的斑马",
   "back": "Zebras beneath the crater",
+  "check": "ok"
+ },
+ "5dcc97d20a97": {
+  "en": "Small group",
+  "a": "小团",
+  "date": "2026-12-14",
+  "b": "小团",
+  "tr": "小团",
+  "back": "Small group",
   "check": "ok"
  },
  "5de967789f50": {
@@ -2188,6 +2233,15 @@
   "back": "<x1>Group</x1>small group",
   "check": "ok"
  },
+ "6d90df3be4d0": {
+  "en": "Jun",
+  "a": "六月",
+  "date": "2026-12-14",
+  "b": "六月",
+  "tr": "六月",
+  "back": "June",
+  "check": "ok"
+ },
  "6dd07555a840": {
   "en": "<x1>{1}</x1>Ideal tour match for your skill and dreams (Kenya, {2}, India, Kazakhstan or Peru)",
   "a": "<x1>{1}</x1>与你的技术和梦想最匹配的行程（肯尼亚、{2}、印度、哈萨克斯坦或秘鲁）",
@@ -2366,6 +2420,15 @@
   "back": "Your event",
   "check": "ok"
  },
+ "75629af51d7c": {
+  "en": "Aug",
+  "a": "八月",
+  "date": "2026-12-14",
+  "b": "八月",
+  "tr": "八月",
+  "back": "August",
+  "check": "ok"
+ },
  "75cf8cea2df4": {
   "en": "Mistakes visiting pilots make",
   "a": "外来飞行员常犯的错误",
@@ -2462,6 +2525,16 @@
   "date": "2026-11-17",
   "b": "{1}公里的开场任务，起初高度很低，最后顶风长距离滑翔收尾。",
   "tr": "一个{1} km的开局任务，起步很低，最后迎风长距离滑翔到终点。"
+ },
+ "7740430886af": {
+  "en": "The season opens in <x1>{1}</x1> days",
+  "a": "距赛季开始还有<x1>{1}</x1>天",
+  "date": "2026-12-14",
+  "b": "飞行季将在<x1>{1}</x1>天后开启",
+  "tr": "距飞行季开始还有<x1>{1}</x1>天",
+  "tr_note": "A with 飞行季 (flying season) for 赛季, as B had it: 赛季 reads as a competition season",
+  "back": "The season starts in <x1>{1}</x1> days",
+  "check": "ok"
  },
  "77de5e0361bf": {
   "en": "Why fly with us",
@@ -2648,6 +2721,15 @@
   "tr": "{1} {2}日历",
   "tr_note": "b: the link is a downloadable wall calendar (monthly photo pages); 日历 is that object, 赛历 only means a race schedule.",
   "back": "{1} {2} calendar",
+  "check": "ok"
+ },
+ "813f722c3ce1": {
+  "en": "Starts in <x1>{1}</x1> days",
+  "a": "<x1>{1}</x1>天后出发",
+  "date": "2026-12-14",
+  "b": "<x1>{1}</x1>天后开始",
+  "tr": "<x1>{1}</x1>天后出发",
+  "back": "Departs in <x1>{1}</x1> days",
   "check": "ok"
  },
  "820e5c196403": {
@@ -3712,6 +3794,15 @@
   "back": "{1} chapters",
   "check": "ok"
  },
+ "b737558468d7": {
+  "en": "Jul",
+  "a": "七月",
+  "date": "2026-12-14",
+  "b": "七月",
+  "tr": "七月",
+  "back": "July",
+  "check": "ok"
+ },
  "b7bee045feb2": {
   "en": "The balance you have to strike",
   "a": "你必须把握的平衡",
@@ -3787,9 +3878,11 @@
  "bb9bfefd5391": {
   "en": "Nov",
   "a": "十一月",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "十一月",
-  "tr": "十一月"
+  "tr": "十一月",
+  "back": "November",
+  "check": "ok"
  },
  "bbaeb294a58b": {
   "en": "A short season, and a changing climate",
@@ -3901,6 +3994,15 @@
   "back": ", steppe, planned for {1}",
   "check": "ok"
  },
+ "befde54a108c": {
+  "en": "Apr",
+  "a": "四月",
+  "date": "2026-12-14",
+  "b": "四月",
+  "tr": "四月",
+  "back": "April",
+  "check": "ok"
+ },
  "c11df50abfb9": {
   "en": "Guaranteed to run, {1} places",
   "a": "确定成行，{1}个名额",
@@ -3963,9 +4065,11 @@
  "c4ba0822462e": {
   "en": "Mar",
   "a": "三月",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "三月",
-  "tr": "三月"
+  "tr": "三月",
+  "back": "March",
+  "check": "ok"
  },
  "c518fb067439": {
   "en": "Listen",
@@ -4175,9 +4279,20 @@
  "ca5546254a77": {
   "en": "{1} days",
   "a": "{1}天",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "{1}天",
-  "tr": "{1}天"
+  "tr": "{1}天",
+  "back": "{1} days",
+  "check": "ok"
+ },
+ "cad1252c1c19": {
+  "en": "{1} places",
+  "a": "{1}个名额",
+  "date": "2026-12-14",
+  "b": "{1}个名额",
+  "tr": "{1}个名额",
+  "back": "{1} spots",
+  "check": "ok"
  },
  "cb9f9f47293f": {
   "en": "Fitness and wing experience required",
@@ -4556,9 +4671,11 @@
  "dc8415ccfe52": {
   "en": "Feb",
   "a": "二月",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "二月",
-  "tr": "二月"
+  "tr": "二月",
+  "back": "February",
+  "check": "ok"
  },
  "dca1bc8e03da": {
   "en": "Pre {1} Kenya, Nikolay Yotov",
@@ -4972,9 +5089,11 @@
  "efed3690ea22": {
   "en": "Jan",
   "a": "一月",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "一月",
-  "tr": "一月"
+  "tr": "一月",
+  "back": "January",
+  "check": "ok"
  },
  "efefa00fad45": {
   "en": "footage from Bir Billing",
@@ -5133,6 +5252,15 @@
   "back": "Also available to listen to on the following platforms",
   "check": "ok"
  },
+ "f582e20e72a9": {
+  "en": "Coming up",
+  "a": "即将出发",
+  "date": "2026-12-14",
+  "b": "即将开始",
+  "tr": "即将出发",
+  "back": "Departing soon",
+  "check": "ok"
+ },
  "f5b7906f2ef7": {
   "en": "Swipe the photo to fly the route",
   "a": "滑动照片，沿航线飞行",
@@ -5254,6 +5382,15 @@
   "b": "标题、嘉宾或话题",
   "tr": "标题、嘉宾或主题",
   "back": "Title, guest or topic",
+  "check": "ok"
+ },
+ "fdd289e370bd": {
+  "en": "Sep",
+  "a": "九月",
+  "date": "2026-12-14",
+  "b": "九月",
+  "tr": "九月",
+  "back": "September",
   "check": "ok"
  },
  "fdd28f3767dd": {

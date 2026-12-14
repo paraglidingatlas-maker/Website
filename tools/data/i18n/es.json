@@ -895,6 +895,15 @@
   "b": "Fotos próximamente",
   "tr": "Fotos próximamente"
  },
+ "2c7c66b338ab": {
+  "en": "Next one in <x1>{1}</x1> days",
+  "a": "La próxima en <x1>{1}</x1> días",
+  "date": "2026-12-14",
+  "b": "Próxima en <x1>{1}</x1> días",
+  "tr": "La próxima en <x1>{1}</x1> días",
+  "back": "The next one in <x1>{1}</x1> days",
+  "check": "ok"
+ },
  "2dae96425990": {
   "en": "<x1>{1}</x1> to <x2>{2}</x2> {3}",
   "a": "Del <x1>{1}</x1> al <x2>{2}</x2> {3}",
@@ -1154,6 +1163,15 @@
   "date": "2026-11-17",
   "b": "Evento oficial: <x1>{1}, {2}</x1> · <x2>Resultados finales</x2>",
   "tr": "Evento oficial: <x1>{1}, {2}</x1> · <x2>Resultados finales</x2>"
+ },
+ "3acb50ff0af2": {
+  "en": "See the tour",
+  "a": "Ver el viaje",
+  "date": "2026-12-14",
+  "b": "Ver el tour",
+  "tr": "Ver el viaje",
+  "back": "See the trip",
+  "check": "ok"
  },
  "3ad4edd5eba7": {
   "en": "Risk vs Reward",
@@ -1563,6 +1581,15 @@
   "back": "Media coverage",
   "check": "ok"
  },
+ "51327aef9866": {
+  "en": "Oct",
+  "a": "oct.",
+  "date": "2026-12-14",
+  "b": "oct.",
+  "tr": "oct.",
+  "back": "Oct.",
+  "check": "ok"
+ },
  "51dd91dc98a9": {
   "en": "Start over",
   "a": "Empezar de nuevo",
@@ -1584,6 +1611,15 @@
   "b": "Cookies",
   "tr": "Cookies",
   "back": "Cookies",
+  "check": "ok"
+ },
+ "5273e736ef04": {
+  "en": "Next departure",
+  "a": "Próxima salida",
+  "date": "2026-12-14",
+  "b": "Próxima salida",
+  "tr": "Próxima salida",
+  "back": "Next departure",
   "check": "ok"
  },
  "52a35818a37a": {
@@ -1844,6 +1880,15 @@
   "b": "Cebras bajo el cráter",
   "tr": "Cebras bajo el cráter",
   "back": "Zebras under the crater",
+  "check": "ok"
+ },
+ "5dcc97d20a97": {
+  "en": "Small group",
+  "a": "Grupo reducido",
+  "date": "2026-12-14",
+  "b": "Grupo reducido",
+  "tr": "Grupo reducido",
+  "back": "Small group",
   "check": "ok"
  },
  "5de967789f50": {
@@ -2173,6 +2218,15 @@
   "back": "<x1>Group</x1>Small group",
   "check": "ok"
  },
+ "6d90df3be4d0": {
+  "en": "Jun",
+  "a": "jun.",
+  "date": "2026-12-14",
+  "b": "jun.",
+  "tr": "jun.",
+  "back": "Jun.",
+  "check": "ok"
+ },
  "6dd07555a840": {
   "en": "<x1>{1}</x1>Ideal tour match for your skill and dreams (Kenya, {2}, India, Kazakhstan or Peru)",
   "a": "<x1>{1}</x1>El viaje ideal para tu nivel y tus sueños (Kenia, {2}, India, Kazajistán o Perú)",
@@ -2370,6 +2424,15 @@
   "back": "Your event",
   "check": "ok"
  },
+ "75629af51d7c": {
+  "en": "Aug",
+  "a": "ago.",
+  "date": "2026-12-14",
+  "b": "ago.",
+  "tr": "ago.",
+  "back": "Aug.",
+  "check": "ok"
+ },
  "75cf8cea2df4": {
   "en": "Mistakes visiting pilots make",
   "a": "Errores de los pilotos visitantes",
@@ -2467,6 +2530,15 @@
   "date": "2026-11-17",
   "b": "Una manga inicial de {1} km que empezó con poca altura y terminó con un largo planeo contra el viento.",
   "tr": "Una primera manga de {1} km que empezó bajo y terminó con un largo planeo contra el viento."
+ },
+ "7740430886af": {
+  "en": "The season opens in <x1>{1}</x1> days",
+  "a": "La temporada empieza en <x1>{1}</x1> días",
+  "date": "2026-12-14",
+  "b": "La temporada abre en <x1>{1}</x1> días",
+  "tr": "La temporada empieza en <x1>{1}</x1> días",
+  "back": "The season starts in <x1>{1}</x1> days",
+  "check": "ok"
  },
  "77de5e0361bf": {
   "en": "Why fly with us",
@@ -2651,6 +2723,15 @@
   "b": "Calendario {1} {2}",
   "tr": "Calendario {1} {2}",
   "back": "Calendar {1} {2}",
+  "check": "ok"
+ },
+ "813f722c3ce1": {
+  "en": "Starts in <x1>{1}</x1> days",
+  "a": "Empieza en <x1>{1}</x1> días",
+  "date": "2026-12-14",
+  "b": "Empieza en <x1>{1}</x1> días",
+  "tr": "Empieza en <x1>{1}</x1> días",
+  "back": "Starts in <x1>{1}</x1> days",
   "check": "ok"
  },
  "820e5c196403": {
@@ -3722,6 +3803,15 @@
   "back": "{1} chapters",
   "check": "ok"
  },
+ "b737558468d7": {
+  "en": "Jul",
+  "a": "jul.",
+  "date": "2026-12-14",
+  "b": "jul.",
+  "tr": "jul.",
+  "back": "Jul.",
+  "check": "ok"
+ },
  "b7bee045feb2": {
   "en": "The balance you have to strike",
   "a": "El equilibrio que hay que encontrar",
@@ -3797,9 +3887,11 @@
  "bb9bfefd5391": {
   "en": "Nov",
   "a": "nov.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "nov.",
-  "tr": "nov."
+  "tr": "nov.",
+  "back": "Nov.",
+  "check": "ok"
  },
  "bbaeb294a58b": {
   "en": "A short season, and a changing climate",
@@ -3910,6 +4002,15 @@
   "back": ", the steppe, planned for {1}",
   "check": "ok"
  },
+ "befde54a108c": {
+  "en": "Apr",
+  "a": "abr.",
+  "date": "2026-12-14",
+  "b": "abr.",
+  "tr": "abr.",
+  "back": "Apr.",
+  "check": "ok"
+ },
  "c11df50abfb9": {
   "en": "Guaranteed to run, {1} places",
   "a": "Salida garantizada, {1} plazas",
@@ -3973,9 +4074,11 @@
  "c4ba0822462e": {
   "en": "Mar",
   "a": "mar.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "mar.",
-  "tr": "mar."
+  "tr": "mar.",
+  "back": "Mar.",
+  "check": "ok"
  },
  "c518fb067439": {
   "en": "Listen",
@@ -4180,9 +4283,20 @@
  "ca5546254a77": {
   "en": "{1} days",
   "a": "{1} días",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "{1} días",
-  "tr": "{1} días"
+  "tr": "{1} días",
+  "back": "{1} days",
+  "check": "ok"
+ },
+ "cad1252c1c19": {
+  "en": "{1} places",
+  "a": "{1} plazas",
+  "date": "2026-12-14",
+  "b": "{1} plazas",
+  "tr": "{1} plazas",
+  "back": "{1} spots",
+  "check": "ok"
  },
  "cb9f9f47293f": {
   "en": "Fitness and wing experience required",
@@ -4563,9 +4677,11 @@
  "dc8415ccfe52": {
   "en": "Feb",
   "a": "feb.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "feb.",
-  "tr": "feb."
+  "tr": "feb.",
+  "back": "Feb.",
+  "check": "ok"
  },
  "dca1bc8e03da": {
   "en": "Pre {1} Kenya, Nikolay Yotov",
@@ -4986,9 +5102,11 @@
  "efed3690ea22": {
   "en": "Jan",
   "a": "ene.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "ene.",
-  "tr": "ene."
+  "tr": "ene.",
+  "back": "Jan.",
+  "check": "ok"
  },
  "efefa00fad45": {
   "en": "footage from Bir Billing",
@@ -5145,6 +5263,15 @@
   "back": "Also on",
   "check": "ok"
  },
+ "f582e20e72a9": {
+  "en": "Coming up",
+  "a": "Próximamente",
+  "date": "2026-12-14",
+  "b": "Próximamente",
+  "tr": "Próximamente",
+  "back": "Coming soon",
+  "check": "ok"
+ },
  "f5b7906f2ef7": {
   "en": "Swipe the photo to fly the route",
   "a": "Desliza la foto para volar la ruta",
@@ -5265,6 +5392,15 @@
   "b": "Título, invitado o tema",
   "tr": "Título, invitado o tema",
   "back": "Title, guest or topic",
+  "check": "ok"
+ },
+ "fdd289e370bd": {
+  "en": "Sep",
+  "a": "sep.",
+  "date": "2026-12-14",
+  "b": "sep.",
+  "tr": "sep.",
+  "back": "Sep.",
   "check": "ok"
  },
  "fdd28f3767dd": {
