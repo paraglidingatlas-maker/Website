@@ -239,7 +239,7 @@ def opening(s):
     s = need(s, '<article class="trip sw" data-dest="india"', '<article class="trip sw is-on" data-dest="india"', w)
     s = need(s, '<article class="trip sw is-on" data-dest="kenya"', '<article class="trip sw" data-dest="kenya"', w)
     s = need(s, '<span class="hint-w">Point at the name: a second view of Kenya</span>',
-             '<span class="hint-w">Point at the name: footage from Bir Billing</span>', w)
+             '<span class="hint-w"></span>', w)   # the script writes it on load (setFine); empty keeps the translations whole
     # the route: bars, names (in date order), months, the year tick
     s = route(s, w)
     s = need(s, "left:calc(300% / 14)", "left:calc(1000% / 14)", w)

@@ -2833,6 +2833,15 @@
   "back": "Language",
   "check": "ok"
  },
+ "89f159b070ba": {
+  "en": ", {1}, March and April, and October and {2}",
+  "a": ", {1}, März und April sowie Oktober und {2}",
+  "date": "2026-12-14",
+  "b": ", {1}, März und April sowie Oktober und {2}",
+  "tr": ", {1}, März und April sowie Oktober und {2}",
+  "back": ", {1}, March and April as well as October and {2}",
+  "check": "ok"
+ },
  "8a528519bdab": {
   "en": "Overall",
   "b": "Gesamtwertung",
@@ -3064,9 +3073,11 @@
  "997f59bc99b2": {
   "en": "Dec",
   "b": "Dez.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "a": "Dez.",
-  "tr": "Dez."
+  "tr": "Dez.",
+  "back": "Dec.",
+  "check": "ok"
  },
  "99d628a2e8ba": {
   "en": "Watch on {1}",
@@ -4095,6 +4106,15 @@
   "back": "Episode {1}",
   "check": "ok"
  },
+ "c94f479833c5": {
+  "en": "May",
+  "a": "Mai",
+  "date": "2026-12-14",
+  "b": "Mai",
+  "tr": "Mai",
+  "back": "May",
+  "check": "ok"
+ },
  "c9a314a710f6": {
   "en": "Small groups, fixed dates. Prices are per pilot.",
   "b": "Kleine Gruppen, feste Termine. Die Preise gelten pro Pilot.",
@@ -4339,6 +4359,15 @@
   "a": "Praxisprotokolle, um die Risiko-Intuition neu zu verdrahten",
   "tr": "Praxisprotokolle, um die Risiko-Intuition neu zu verdrahten",
   "back": "Practice protocols to rewire risk intuition",
+  "check": "ok"
+ },
+ "d34c3b5584bd": {
+  "en": "Jan, Feb",
+  "a": "Jan., Feb.",
+  "date": "2026-12-14",
+  "b": "Jan., Feb.",
+  "tr": "Jan., Feb.",
+  "back": "Jan., Feb.",
   "check": "ok"
  },
  "d42713493ca8": {

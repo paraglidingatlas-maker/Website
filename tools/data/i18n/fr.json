@@ -2840,6 +2840,15 @@
   "back": "Language",
   "check": "ok"
  },
+ "89f159b070ba": {
+  "en": ", {1}, March and April, and October and {2}",
+  "a": ", {1}, mars et avril, et octobre et {2}",
+  "date": "2026-12-14",
+  "b": ", {1}, mars et avril, et octobre et {2}",
+  "tr": ", {1}, mars et avril, et octobre et {2}",
+  "back": ", {1}, March and April, and October and {2}",
+  "check": "ok"
+ },
  "8a528519bdab": {
   "en": "Overall",
   "a": "Général",
@@ -3071,9 +3080,11 @@
  "997f59bc99b2": {
   "en": "Dec",
   "a": "déc.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "Déc.",
-  "tr": "déc."
+  "tr": "déc.",
+  "back": "Dec.",
+  "check": "ok"
  },
  "99d628a2e8ba": {
   "en": "Watch on {1}",
@@ -4092,6 +4103,15 @@
   "back": "Episode {1}",
   "check": "ok"
  },
+ "c94f479833c5": {
+  "en": "May",
+  "a": "mai",
+  "date": "2026-12-14",
+  "b": "mai",
+  "tr": "mai",
+  "back": "May",
+  "check": "ok"
+ },
  "c9a314a710f6": {
   "en": "Small groups, fixed dates. Prices are per pilot.",
   "a": "Petits groupes, dates fixes. Les prix s'entendent par pilote.",
@@ -4336,6 +4356,15 @@
   "b": "Protocoles de terrain pour reprogrammer l’intuition du risque",
   "tr": "Protocoles de terrain pour reprogrammer l’intuition du risque",
   "back": "Field protocols to reprogram risk intuition",
+  "check": "ok"
+ },
+ "d34c3b5584bd": {
+  "en": "Jan, Feb",
+  "a": "janv., févr.",
+  "date": "2026-12-14",
+  "b": "janv., févr.",
+  "tr": "janv., févr.",
+  "back": "Jan., Feb.",
   "check": "ok"
  },
  "d42713493ca8": {

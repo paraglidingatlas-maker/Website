@@ -2863,6 +2863,15 @@
   "back": "Language",
   "check": "ok"
  },
+ "89f159b070ba": {
+  "en": ", {1}, March and April, and October and {2}",
+  "a": "，{1}，三月和四月，以及十月和{2}",
+  "date": "2026-12-14",
+  "b": "，{1}，三月和四月，以及十月和{2}",
+  "tr": "，{1}，三月和四月，以及十月和{2}",
+  "back": ", {1}, March and April, and October and {2}",
+  "check": "ok"
+ },
  "8a528519bdab": {
   "en": "Overall",
   "a": "总成绩",
@@ -3096,9 +3105,11 @@
  "997f59bc99b2": {
   "en": "Dec",
   "a": "十二月",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "十二月",
-  "tr": "十二月"
+  "tr": "十二月",
+  "back": "December",
+  "check": "ok"
  },
  "99d628a2e8ba": {
   "en": "Watch on {1}",
@@ -4134,6 +4145,15 @@
   "back": "Episode {1}",
   "check": "ok"
  },
+ "c94f479833c5": {
+  "en": "May",
+  "a": "五月",
+  "date": "2026-12-14",
+  "b": "五月",
+  "tr": "五月",
+  "back": "May",
+  "check": "ok"
+ },
  "c9a314a710f6": {
   "en": "Small groups, fixed dates. Prices are per pilot.",
   "a": "小团出行，日期固定。价格按每位飞行员计。",
@@ -4379,6 +4399,15 @@
   "b": "重塑风险直觉的实地方法",
   "tr": "重塑风险直觉的实地方法",
   "back": "A field method for reshaping risk intuition",
+  "check": "ok"
+ },
+ "d34c3b5584bd": {
+  "en": "Jan, Feb",
+  "a": "一月、二月",
+  "date": "2026-12-14",
+  "b": "一月、二月",
+  "tr": "一月、二月",
+  "back": "January, February",
   "check": "ok"
  },
  "d42713493ca8": {
