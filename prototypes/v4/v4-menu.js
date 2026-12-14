@@ -55,7 +55,7 @@ return '<a class="' + (a.classList.contains("v4-cal") ? "v4-live v4-cal" : "v4-l
 })(d.querySelector(".v4-nav .v4-live")) +
 '<ul class="v4-menu-go">' + go + '</ul>' +
 (d.querySelector(".v4-nav .v4-wr") ? '<a class="v4-wr v4-menu-wr" href="' + BASE + 'record-attempt.html">' +
-d.querySelector(".v4-nav .v4-wr svg").outerHTML + 'Speed Record <small>Kerio Valley, Kenya &middot; 18 Jan to 12 Feb 2027</small></a>' : "") +
+d.querySelector(".v4-nav .v4-wr svg").outerHTML + 'Speed Record <small>Kerio Valley, Kenya &middot; 18 Jan to 12 Feb 2028</small></a>' : "") +
 '<div class="v4-menu-foot"><a class="btn-solid" href="' + BASE + 'enquire.html"><span>Enquire Now</span></a>' +
 '<a class="btn-lines" href="' + BASE + 'sitemap.html">Sitemap</a></div>' +
 '</div>';
