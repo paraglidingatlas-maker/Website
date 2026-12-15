@@ -935,7 +935,7 @@ if (k.animate) k.animate({ opacity: [0, 1], transform: ["translateY(8px)", "none
 var w = window, d = document, top0 = null;
 try { if (w.top !== w && w.top.location.origin === location.origin) top0 = w.top; } catch (e) {}
 if (top0) {
-var hook = function () { if (top0.V4_DOCK) { w.V4_DOCK = top0.V4_DOCK; top0.V4_DOCK.frame(w); } };
+var hook = function () { if (top0.V4_DOCK) { w.V4_DOCK = top0.V4_DOCK; top0.V4_DOCK.frame(w); top0.V4_DOCK.adoptWindow(w); } };
 if (top0.V4_DOCK) hook(); else top0.addEventListener("v4dockready", hook);
 return;
 }
@@ -967,8 +967,9 @@ artwork: cur.art ? [{ src: cur.art, sizes: "1200x630" }] : [] });
 } catch (e) {}
 }
 function position() {
-if (!ms || !ms.setPositionState || !isFinite(audio.duration) || !audio.duration) return;
-try { ms.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.duration, audio.currentTime || 0) }); } catch (e) {}
+var a = (typeof active !== "undefined" && active) || audio;
+if (!ms || !ms.setPositionState || !isFinite(a.duration) || !a.duration) return;
+try { ms.setPositionState({ duration: a.duration, playbackRate: a.playbackRate || 1, position: Math.min(a.duration, a.currentTime || 0) }); } catch (e) {}
 }
 function play() { if (!cur) return; var p = audio.play(); if (p && p.catch) p.catch(function () { paint(); }); }
 function pause() { audio.pause(); }
@@ -978,20 +979,84 @@ var dur = isFinite(audio.duration) ? audio.duration : Infinity;
 try { audio.currentTime = Math.max(0, Math.min(dur - 0.5, (audio.currentTime || 0) + s)); } catch (e) {}
 position(); paint();
 }
-if (ms) {
-var act = function (a, f) { try { ms.setActionHandler(a, f); } catch (e) {} };
-act("play", play);
-act("pause", pause);
-act("stop", function () { stop(); });
-act("seekbackward", function (e) { by(-((e && e.seekOffset) || 15)); });
-act("seekforward", function (e) { by((e && e.seekOffset) || 15); });
-act("seekto", function (e) {
+var active = audio;
+function other() { return active && active !== audio; }
+function aPlay() { if (other()) { var p = active.play(); if (p && p.catch) p.catch(function () {}); } else play(); }
+function aPause() { if (other()) active.pause(); else pause(); }
+function aBy(x) {
+if (!other()) { by(x); return; }
+var dur = isFinite(active.duration) ? active.duration : Infinity;
+try { active.currentTime = Math.max(0, Math.min(dur - 0.5, (active.currentTime || 0) + x)); } catch (e) {}
+position();
+}
+function aTo(e) {
 if (!e || typeof e.seekTime !== "number") return;
-if (e.fastSeek && audio.fastSeek) audio.fastSeek(e.seekTime); else audio.currentTime = e.seekTime;
+if (e.fastSeek && active.fastSeek) active.fastSeek(e.seekTime); else active.currentTime = e.seekTime;
 position(); paint();
-});
+}
+function handlers(session) {
+if (!session) return;
+var act = function (a, f) { try { session.setActionHandler(a, f); } catch (e) {} };
+act("play", aPlay);
+act("pause", aPause);
+act("stop", function () { if (other()) active.pause(); else stop(); });
+act("seekbackward", function (e) { aBy(-((e && e.seekOffset) || 15)); });
+act("seekforward", function (e) { aBy((e && e.seekOffset) || 15); });
+act("seekto", aTo);
 act("previoustrack", null); act("nexttrack", null);
 }
+handlers(ms);
+function named(el, win) {
+var dd = win.document, src = el.currentSrc || el.src || "", t = el._v4title || "";
+if (!t) { var box = el.closest ? el.closest("[data-title]") : null; if (box) t = box.getAttribute("data-title"); }
+if (!t && src) {
+var hit = [].filter.call(dd.querySelectorAll("[data-audio]"), function (x) { try { return new URL(x.getAttribute("data-audio"), dd.baseURI).href === src; } catch (e) { return false; } })[0];
+if (hit) { var h = hit.querySelector("h2, h3, .ep-title, a[href*='episodes/'], b, strong"); t = hit.getAttribute("data-title") || (h && h.textContent) || ""; }
+}
+if (!t) { var row = dd.querySelector(".ep-row.playing .ep-title, .ep-row.playing h3"); if (row) t = row.textContent; }
+if (!t) { var h1 = dd.querySelector(".ep2-h1, h1"); t = h1 ? h1.textContent : dd.title; }
+var og = dd.querySelector('meta[property="og:image"]');
+return { title: (t || "Paragliding Atlas Podcast").replace(/\s+/g, " ").trim(), art: og ? og.content : "" };
+}
+function take(el, win, session) {
+if (el === audio) { if (other() && !active.paused) active.pause(); active = audio; meta(); }
+else {
+if (!audio.paused) audio.pause();
+if (other() && active !== el && !active.paused) active.pause();
+active = el;
+if (!el._v4seen) {
+el._v4seen = 1;
+["timeupdate", "play", "pause", "ratechange", "durationchange"].forEach(function (ev) {
+el.addEventListener(ev, function () {
+if (active !== el) return;
+var now = Date.now();
+if (ev !== "timeupdate" || now - lastPos > 4000) { lastPos = now; position(); }
+if (ms) try { ms.playbackState = el.paused ? "paused" : "playing"; } catch (e) {}
+});
+});
+}
+var n = named(el, win || w);
+[ms, session].forEach(function (m) {
+if (!m || !w.MediaMetadata) return;
+try { m.metadata = new (win || w).MediaMetadata({ title: n.title, artist: "Paragliding Atlas Podcast", album: "Paragliding Atlas", artwork: n.art ? [{ src: n.art, sizes: "1200x630" }] : [] }); } catch (e) {}
+});
+}
+handlers(ms); if (session && session !== ms) handlers(session);
+}
+function adoptWindow(win) {
+try {
+var P = win.HTMLMediaElement && win.HTMLMediaElement.prototype, session = "mediaSession" in win.navigator ? win.navigator.mediaSession : null;
+if (!P || P._v4dock) return;
+var op = P.play;
+P.play = function () {
+if (this.tagName === "AUDIO" || this === audio) take(this, win, win === w ? null : session);
+return op.apply(this, arguments);
+};
+P._v4dock = 1;
+if (session && win !== w) handlers(session);
+} catch (e) {}
+}
+adoptWindow(w);
 function load(src, info, at) {
 src = abs(src);
 info = info || {};
@@ -1184,7 +1249,7 @@ if (!s || !s.src) return;
 load(s.src, { title: s.title, page: s.page, art: s.art }, s.t || 0);
 if (s.playing && Date.now() - s.at < 15000) play();
 }
-w.V4_DOCK = { audio: audio, load: load, is: is, play: play, pause: pause, by: by, stop: stop, frame: frame, go: go };
+w.V4_DOCK = { audio: audio, load: load, is: is, play: play, pause: pause, by: by, stop: stop, frame: frame, go: go, adoptWindow: adoptWindow };
 function ready() { build(); resume(); try { w.dispatchEvent(new Event("v4dockready")); } catch (e) {} }
 if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", ready); else ready();
 })();
