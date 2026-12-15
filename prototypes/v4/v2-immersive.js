@@ -930,3 +930,261 @@ if (k.animate) k.animate({ opacity: [0, 1], transform: ["translateY(8px)", "none
 }
 });
 })();
+(function () {
+"use strict";
+var w = window, d = document, top0 = null;
+try { if (w.top !== w && w.top.location.origin === location.origin) top0 = w.top; } catch (e) {}
+if (top0) {
+var hook = function () { if (top0.V4_DOCK) { w.V4_DOCK = top0.V4_DOCK; top0.V4_DOCK.frame(w); } };
+if (top0.V4_DOCK) hook(); else top0.addEventListener("v4dockready", hook);
+return;
+}
+var KEY = "v4-dock", ms = "mediaSession" in navigator ? navigator.mediaSession : null;
+var audio = new Audio(); audio.preload = "metadata";
+var cur = null;            // { src, title, page, art }
+var bar = null, shell = null, home = location.href, homeTitle = d.title, lastSave = 0, lastPos = 0;
+function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+function clock(s) {
+s = Math.max(0, Math.floor(s || 0));
+var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x;
+}
+function store(force) {
+var now = Date.now();
+if (!force && now - lastSave < 2000) return;
+lastSave = now;
+try {
+if (!cur) { sessionStorage.removeItem(KEY); return; }
+sessionStorage.setItem(KEY, JSON.stringify({ src: cur.src, title: cur.title, page: cur.page, art: cur.art,
+t: audio.currentTime || cur.t || 0, playing: !audio.paused && !audio.ended, at: now }));
+} catch (e) {}
+}
+function meta() {
+if (!ms || !cur || !w.MediaMetadata) return;
+try {
+ms.metadata = new MediaMetadata({ title: cur.title, artist: "Paragliding Atlas Podcast", album: "Paragliding Atlas",
+artwork: cur.art ? [{ src: cur.art, sizes: "1200x630" }] : [] });
+} catch (e) {}
+}
+function position() {
+if (!ms || !ms.setPositionState || !isFinite(audio.duration) || !audio.duration) return;
+try { ms.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.duration, audio.currentTime || 0) }); } catch (e) {}
+}
+function play() { if (!cur) return; var p = audio.play(); if (p && p.catch) p.catch(function () { paint(); }); }
+function pause() { audio.pause(); }
+function by(s) {
+if (!cur) return;
+var dur = isFinite(audio.duration) ? audio.duration : Infinity;
+try { audio.currentTime = Math.max(0, Math.min(dur - 0.5, (audio.currentTime || 0) + s)); } catch (e) {}
+position(); paint();
+}
+if (ms) {
+var act = function (a, f) { try { ms.setActionHandler(a, f); } catch (e) {} };
+act("play", play);
+act("pause", pause);
+act("stop", function () { stop(); });
+act("seekbackward", function (e) { by(-((e && e.seekOffset) || 15)); });
+act("seekforward", function (e) { by((e && e.seekOffset) || 15); });
+act("seekto", function (e) {
+if (!e || typeof e.seekTime !== "number") return;
+if (e.fastSeek && audio.fastSeek) audio.fastSeek(e.seekTime); else audio.currentTime = e.seekTime;
+position(); paint();
+});
+act("previoustrack", null); act("nexttrack", null);
+}
+function load(src, info, at) {
+src = abs(src);
+info = info || {};
+if (!cur || cur.src !== src) {
+cur = { src: src, title: info.title || d.title, page: abs(info.page || location.href).split("#")[0], art: info.art ? abs(info.art) : "" };
+audio.src = src;
+if (at) {
+var go = function () { try { audio.currentTime = at; } catch (e) {} audio.removeEventListener("loadedmetadata", go); };
+if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go);
+}
+} else {
+if (info.title) cur.title = info.title;
+if (info.art) cur.art = abs(info.art);
+if (typeof at === "number" && Math.abs((audio.currentTime || 0) - at) > 1) try { audio.currentTime = at; } catch (e) {}
+}
+meta(); show(); store(true);
+return audio;
+}
+function is(src) { return !!cur && cur.src === abs(src); }
+function stop() {
+audio.pause();
+cur = null;
+try { audio.removeAttribute("src"); audio.load(); } catch (e) {}
+if (ms) { try { ms.metadata = null; ms.playbackState = "none"; } catch (e) {} }
+store(true);
+if (bar) bar.hidden = true;
+d.documentElement.classList.remove("v4-dock-on");
+if (shell) { var u = here(); location.replace(u); }   // leave the frame: its page, as a page of its own
+}
+var I = {
+back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 4.2 5.2 9.5l5.1-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="currentColor" font-family="inherit">15</text></svg>',
+fwd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 0 6.6 4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19.4 4.2 18.8 9.5l-5.1-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="currentColor" font-family="inherit">15</text></svg>',
+pp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l12 7-12 7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor"/></svg>',
+x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'
+};
+function build() {
+if (bar) return;
+bar = d.createElement("div");
+bar.className = "v4-dock";
+bar.hidden = true;
+bar.setAttribute("role", "region");
+bar.setAttribute("aria-label", "Now playing");
+bar.innerHTML =
+'<i class="v4-dk-p" aria-hidden="true"></i>' +
+'<a class="v4-dk-open" href="#"><span class="v4-dk-art" aria-hidden="true"></span><span class="v4-dk-tx"><span class="v4-dk-t"></span><span class="v4-dk-time"></span></span></a>' +
+'<button type="button" class="v4-dk-b" aria-label="Back 15 seconds">' + I.back + '</button>' +
+'<button type="button" class="v4-dk-pp" aria-label="Play">' + I.pp + '</button>' +
+'<button type="button" class="v4-dk-f" aria-label="Forward 15 seconds">' + I.fwd + '</button>' +
+'<button type="button" class="v4-dk-x" aria-label="Close the player">' + I.x + '</button>';
+d.body.appendChild(bar);
+bar.querySelector(".v4-dk-b").addEventListener("click", function () { by(-15); });
+bar.querySelector(".v4-dk-f").addEventListener("click", function () { by(15); });
+bar.querySelector(".v4-dk-pp").addEventListener("click", function () { if (audio.paused) play(); else pause(); });
+bar.querySelector(".v4-dk-x").addEventListener("click", stop);
+bar.querySelector(".v4-dk-open").addEventListener("click", function (e) {
+e.preventDefault();
+if (!cur) return;
+var to = cur.page + "#listen";
+if (shell) { go(to); return; }
+if (abs(location.href).split("#")[0] === cur.page && w.V4_LISTEN) { w.V4_LISTEN.open(); return; }
+if (abs(location.href).split("#")[0] === cur.page) { var lb = d.querySelector(".v4-ls-open"); if (lb) lb.click(); return; }
+if (!audio.paused) { go(to); return; }
+store(true); location.href = to;
+});
+}
+function show() {
+build();
+if (!cur) return;
+bar.hidden = false;
+d.documentElement.classList.add("v4-dock-on");
+bar.querySelector(".v4-dk-t").textContent = cur.title;
+bar.querySelector(".v4-dk-open").href = cur.page + "#listen";
+bar.querySelector(".v4-dk-open").setAttribute("aria-label", "Open listening mode: " + cur.title);
+var art = bar.querySelector(".v4-dk-art");
+art.style.backgroundImage = cur.art ? 'url("' + cur.art.replace(/"/g, "%22") + '")' : "";
+paint();
+}
+function paint() {
+if (!bar || !cur) return;
+var on = !audio.paused && !audio.ended;
+bar.classList.toggle("is-playing", on);
+bar.querySelector(".v4-dk-pp").setAttribute("aria-label", on ? "Pause" : "Play");
+var dur = isFinite(audio.duration) ? audio.duration : 0;
+bar.querySelector(".v4-dk-time").textContent = clock(audio.currentTime) + (dur ? " / " + clock(dur) : "");
+bar.style.setProperty("--p", dur ? Math.min(1, (audio.currentTime || 0) / dur).toFixed(4) : "0");
+if (ms) { try { ms.playbackState = on ? "playing" : "paused"; } catch (e) {} }
+}
+["play", "pause", "ended", "seeked", "loadedmetadata", "durationchange"].forEach(function (ev) {
+audio.addEventListener(ev, function () { paint(); position(); store(true); });
+});
+audio.addEventListener("timeupdate", function () {
+paint(); store();
+var now = Date.now(); if (now - lastPos > 4000) { lastPos = now; position(); }
+});
+w.addEventListener("pagehide", function () { store(true); });
+function here() {
+if (!shell) return location.href;
+try { return shell.contentWindow.location.href; } catch (e) { return location.href; }
+}
+function go(url) {
+if (!shell) {
+if (w.V4_LISTEN && d.documentElement.classList.contains("v4-ls-on")) try { w.V4_LISTEN.close(); } catch (e) {}
+home = location.href; homeTitle = d.title;
+shell = d.createElement("iframe");
+shell.className = "v4-shell";
+shell.title = "Paragliding Atlas";
+shell.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; clipboard-write; web-share");
+shell.setAttribute("allowfullscreen", "");
+shell.addEventListener("load", synced);
+shell.src = url;
+d.body.appendChild(shell);
+d.documentElement.classList.add("v4-shelled");
+try { history.pushState({ v4shell: 1 }, "", url); } catch (e) {}
+} else {
+try { shell.contentWindow.location.href = url; } catch (e) { shell.src = url; }
+}
+}
+function synced() {
+var f = shell.contentWindow, u;
+try { u = f.location.href; } catch (e) { return; }
+if (u === "about:blank") return;
+try { if (u !== location.href) history.replaceState({ v4shell: 1 }, "", u); } catch (e) {}
+try { d.title = f.document.title; } catch (e) {}
+try { f.focus(); } catch (e) {}
+}
+w.addEventListener("popstate", function () {
+if (!shell) return;
+if (location.href.split("#")[0] === home.split("#")[0]) {
+shell.remove(); shell = null;
+d.documentElement.classList.remove("v4-shelled");
+d.title = homeTitle;
+return;
+}
+try { if (shell.contentWindow.location.href !== location.href) shell.contentWindow.location.replace(location.href); } catch (e) {}
+});
+function leaves(a, e) {
+if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+if ((a.target && a.target !== "_self" && a.target !== "_top") || a.hasAttribute("download")) return null;
+var u; try { u = new URL(a.href, location.href); } catch (x) { return null; }
+if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return null;
+if (/\.(pdf|ics|mp3|m4a|zip|jpe?g|png|webp|svg|xml|txt|json)$/i.test(u.pathname)) return null;
+var me = new URL(location.href);
+if (u.pathname === me.pathname && u.search === me.search && u.hash) return null;   // a place on this page
+return u.href;
+}
+d.addEventListener("click", function (e) {
+if (shell || !cur || audio.paused) { adopt(e); if (shell || !cur || audio.paused) return; }
+var a = e.target.closest && e.target.closest("a[href]");
+var u = leaves(a, e); if (!u) return;
+e.preventDefault();
+go(u);
+}, true);
+d.addEventListener("submit", function (e) {
+var f = e.target;
+if (shell || !cur || audio.paused || !f || (f.method || "get").toLowerCase() !== "get" || (f.target && f.target !== "_self")) return;
+var u; try { u = new URL(f.action || location.href, location.href); } catch (x) { return; }
+if (u.origin !== location.origin) return;
+e.preventDefault();
+u.search = new URLSearchParams(new FormData(f)).toString();
+go(u.href);
+}, true);
+function adopt(e) {
+var a = e.target.closest && e.target.closest("a[href]");
+if (!leaves(a, e)) return;
+var el = [].filter.call(d.querySelectorAll("audio"), function (x) { return !x.paused && !x.ended && x.currentSrc; })[0];
+if (!el) return;
+var box = el.closest("[data-title]"), h1 = d.querySelector(".ep2-h1, h1");
+var og = d.querySelector('meta[property="og:image"]');
+var t = el.currentTime;
+load(el.currentSrc, { title: (box && box.getAttribute("data-title")) || el.getAttribute("aria-label") || (h1 ? h1.textContent.trim() : d.title),
+page: (box && box.getAttribute("data-page")) || location.href, art: og ? og.content : "" }, t);
+el.pause();
+play();
+}
+function frame(fw) {
+var fd = fw.document;
+fd.addEventListener("click", function (e) {
+var a = e.target.closest && e.target.closest("a[href]");
+if (!a || e.defaultPrevented) return;
+var u; try { u = new URL(a.href, fw.location.href); } catch (x) { return; }
+if (/^https?:$/.test(u.protocol) && u.origin !== location.origin && (!a.target || a.target === "_self" || a.target === "_top")) {
+a.target = "_blank"; a.rel = "noopener";
+}
+}, true);
+fd.addEventListener("play", function (e) { if (e.target !== audio) pause(); }, true);
+}
+function resume() {
+var s; try { s = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { s = null; }
+if (!s || !s.src) return;
+load(s.src, { title: s.title, page: s.page, art: s.art }, s.t || 0);
+if (s.playing && Date.now() - s.at < 15000) play();
+}
+w.V4_DOCK = { audio: audio, load: load, is: is, play: play, pause: pause, by: by, stop: stop, frame: frame, go: go };
+function ready() { build(); resume(); try { w.dispatchEvent(new Event("v4dockready")); } catch (e) {} }
+if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", ready); else ready();
+})();
