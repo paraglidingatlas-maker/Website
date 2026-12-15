@@ -15,6 +15,13 @@ the owner's current queue and what the last session learnt doing it.
   departure on a season chart; pointing at a lane turns the card into that departure. tools/v4_departures_next.py
   rewrites prototypes/v4/samples/departures/index.html, then tools/v4_home_departures.py copies it in. One card
   per departure is in the HTML, so the translations carry it; 14 new segments went through the i18n stages.
+- 15 Dec, the player that stays (owner: play on "like spotify" through the home screen, other windows and the rest
+  of the site; 15-second skips in the phone's drop-down): src/v2-immersive.js section 18 (window.V4_DOCK, one
+  Audio element in the top window, Media Session handlers, a now-playing bar, and while it plays a same-origin
+  link opens in a frame over the page that holds the player, the address bar following it); src/v4-listen.js plays
+  through it, and closing listening mode no longer pauses. A reload restores the bar from sessionStorage.
+  Not covered: the one YouTube-only episode (can-we-steer-a-round-reserve-parachute-urs-haari-answers) still stops
+  when the phone locks, since an embedded video cannot play in the background.
 - The local clone was shallow: `git fetch --unshallow origin` before any build, or the root pages' dateModified and
   the sitemap dates come out wrong and the drift rehearsal fails.
 

@@ -3013,22 +3013,6 @@ body:has(.v2-origin) .cta-band .cta-card{background-image:url("img/dust-soft.web
 /* and below 1000px the row was still some 20px too wide since the language menu joined it (it scrolled sideways):
    the parts of the header sit closer there (chat 29, 23 Nov 2026) */
 @media (min-width:941px) and (max-width:999px){.page-wrap>nav{column-gap:.6rem}.page-wrap>nav .nav-links.v4-nav{gap:.45rem}}
-/* app:start */
-/* ===== The app (tools/v4_pwa.py) ===== */
-.pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
-  font:600 var(--fs-small)/1 var(--font-body);padding:.6rem .9rem;min-height:44px;cursor:pointer;margin-right:.6rem;}
-.pwa-install:hover,.pwa-install:focus-visible{border-color:var(--orange);color:var(--orange);}
-.pwa-sheet{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:1000;
-  max-width:28rem;margin:0 auto;padding:1.1rem 1.2rem 1.2rem;background:var(--card);border:1px solid var(--live);
-  display:grid;gap:.6rem;color:var(--gray-light);font-size:var(--fs-body-s);}
-.pwa-sheet[hidden]{display:none;}
-.pwa-sheet b{color:var(--white);}
-.pwa-sheet button{justify-self:start;background:var(--orange);color:var(--ink);border:0;font-weight:700;
-  padding:.65rem 1.1rem;min-height:44px;cursor:pointer;}
-/* Opened from the home screen: no browser bar above the header. */
-.is-app .page-wrap > nav{padding-top:max(1.5rem,env(safe-area-inset-top));}
-/* app:end */
-
 /* THE PLAYER THAT STAYS (v2-immersive.js 18; owner, 15 Dec 2026): a bar at the foot while an episode is loaded,
    and the frame the site goes on in while it plays. */
 .v4-dock{--dk-h:64px;position:fixed;left:0;right:0;bottom:0;z-index:240;display:flex;align-items:center;gap:4px;
@@ -3067,3 +3051,18 @@ html.v4-shelled body>*:not(.v4-dock):not(.v4-shell){display:none!important}
   .v4-dock .v4-dk-pp{width:44px;height:44px}
 }
 @media print{.v4-dock{display:none}}
+/* app:start */
+/* ===== The app (tools/v4_pwa.py) ===== */
+.pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
+  font:600 var(--fs-small)/1 var(--font-body);padding:.6rem .9rem;min-height:44px;cursor:pointer;margin-right:.6rem;}
+.pwa-install:hover,.pwa-install:focus-visible{border-color:var(--orange);color:var(--orange);}
+.pwa-sheet{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:1000;
+  max-width:28rem;margin:0 auto;padding:1.1rem 1.2rem 1.2rem;background:var(--card);border:1px solid var(--live);
+  display:grid;gap:.6rem;color:var(--gray-light);font-size:var(--fs-body-s);}
+.pwa-sheet[hidden]{display:none;}
+.pwa-sheet b{color:var(--white);}
+.pwa-sheet button{justify-self:start;background:var(--orange);color:var(--ink);border:0;font-weight:700;
+  padding:.65rem 1.1rem;min-height:44px;cursor:pointer;}
+/* Opened from the home screen: no browser bar above the header. */
+.is-app .page-wrap > nav{padding-top:max(1.5rem,env(safe-area-inset-top));}
+/* app:end */
