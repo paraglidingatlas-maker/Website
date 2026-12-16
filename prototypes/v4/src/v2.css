@@ -3088,11 +3088,13 @@ html body .ep-search-bar::after{border-bottom-right-radius:6px}
 /* ORANGE BAR PICKS (owner, 16 Dec 2026, from chat 31's sheet bars-my-picks.png): the bar keeps its width as a transparent
    border so nothing moves. Episode summary and the chapter playing: a bar that fades downwards. Pull-quotes: a large
    soft quote mark in place of the bar. Home departures: a soft wash on the lane, no bar. */
-html .cd-summary,html .cd-v2 .cd-rail .cd-chap.active{border-left-color:transparent;
+html .cd-v2 .cd-summary,html .cd-v2 .cd-rail .cd-chap.active{border-left-color:transparent;
   background-image:linear-gradient(180deg,var(--orange),color-mix(in srgb,var(--orange) 0%,transparent) 95%);
-  background-size:2px 100%;background-repeat:no-repeat;background-position:left top;background-origin:border-box;}
-html .cd-quote{position:relative;border-left-color:transparent;padding-left:2.8rem;}
-html .cd-quote::before{content:"\201C";position:absolute;left:0;top:-.05em;font-family:var(--font-display);font-weight:700;
+  background-repeat:no-repeat;background-position:left top;background-origin:border-box;}
+html .cd-v2 .cd-summary{background-size:3px 100%;}
+html .cd-v2 .cd-rail .cd-chap.active{background-size:2px 100%;}
+html .cd-v2 .cd-quote{position:relative;border-left-color:transparent;padding-left:3rem;}
+html .cd-v2 .cd-quote::before{content:"\201C";position:absolute;left:0;top:-.08em;font-family:var(--font-display);font-weight:700;
   font-size:3.4rem;line-height:1;color:var(--orange);opacity:.7;pointer-events:none;}
 html .nx-rows .sl-row>a:hover,html .nx-rows .sl-row.is-on>a{box-shadow:none;border-radius:6px;
   background:color-mix(in srgb,var(--orange) 9%,transparent);}
