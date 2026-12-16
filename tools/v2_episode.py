@@ -42,7 +42,7 @@ SAMPLES = ["urs-haari-the-real-truth-about-reserve-parachutes-a", "anatomy-of-a-
 
 # The next departures, as the dates table on the v2 homepage has them.
 FLY = [
-    ("India", "15 to 24 Mar 2027", "10 days", "&pound;1,100", "../destinations/india.html"),
+    ("India", "15 to 24 Mar 2027", "10 days", "&euro;1,300", "../destinations/india.html"),
     ("Kenya", "18 to 29 Jan 2028", "12 days", "US$2,100", "../destinations/kenya.html"),
 ]
 

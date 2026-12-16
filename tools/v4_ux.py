@@ -54,7 +54,7 @@ def plain(s):
 
 
 def trip_price(src):
-    """The departures' own price line: (label, amount), e.g. ("Per pilot", "£1,100"), ("Starting from", "US$2,100")."""
+    """The departures' own price line: (label, amount), e.g. ("Per pilot", "€1,300"), ("Starting from", "US$2,100")."""
     m = re.search(r'<p class="kdates-price"><span>([^<]*)</span><b[^>]*>([^<]*)</b></p>', src)
     if not m:
         raise SystemExit("v4_ux: no departure price")

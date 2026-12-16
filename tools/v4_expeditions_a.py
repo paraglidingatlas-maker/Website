@@ -35,7 +35,7 @@ Facts, each from the site (nothing here is new):
   - the home page's #destinations section (prototypes/v4/index.html): the
     departures (15 to 24 Apr, 25 Apr to 4 May, 21 to 30 Oct, 3 to 12 Nov 2027; 18 to 29 Jan 2027, 1 to 12
     Feb 2027), lengths (10 days, 12 days), group sizes (6 places, 8 places,
-    planned "Small group"), prices with currency (India £1,100, Kenya
+    planned "Small group"), prices with currency (India €1,300, Kenya
     US$2,100, Kazakhstan €2,100, Peru €1,850), status ("Guaranteed to run",
     "Booking open", "Register interest"), places ("Bir Billing, Himalaya",
     "Kerio Valley, Rift Valley", "The steppe", "Lima and the Andes"), the
@@ -135,7 +135,7 @@ TRIPS = [
         "when": ["15 to 24 Apr 2027", "25 Apr to 4 May 2027", "21 to 30 Oct 2027", "3 to 12 Nov 2027"],
         "pick": "Apr, May, Oct, Nov 2027",
         "deps": [(2027, 4, 15, 24), (2027, 4, 25, 4), (2027, 10, 21, 30), (2027, 11, 3, 12)],
-        "length": "10 days", "group": "6 places", "from": "&pound;1,100",
+        "length": "10 days", "group": "6 places", "from": "&euro;1,300",
         "status": "Guaranteed to run",
         "air": [("Season", "April to May, October to November"), ("Cloudbase", "3 to 3.6 km on the front range"),
                 ("Rating", "IPPI 2 or equivalent")],

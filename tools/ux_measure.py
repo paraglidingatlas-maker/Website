@@ -39,7 +39,7 @@ DESK = dict(viewport={"width": 1440, "height": 900})
 WIDE = dict(viewport={"width": 1920, "height": 1080})
 
 TRIPS = {"india": "destinations/india.html", "kenya": "destinations/kenya.html"}
-PRICE = {"india": "£1,100", "kenya": "US$2,100"}
+PRICE = {"india": "€1,300", "kenya": "US$2,100"}
 EPISODE = "episodes/sky-gods-flying-8000ers-antoine-girard.html"
 TEMPLATES = ["index.html", "podcast.html", "library.html", "about.html", "mission.html", "partners.html",
              "enquire.html", "sitemap.html", "tags.html", "tags/safety.html", "knowledge-base.html",
@@ -186,7 +186,7 @@ def item4(b):
       const cta = document.querySelector('.page-wrap > nav .nav-cta');
       const msg = document.getElementById('message');
       return {h1: h1 && h1.textContent.replace(/\\s+/g, ' ').trim(), field: f ? Math.round(f.getBoundingClientRect().top + scrollY) : null,
-        fieldId: f && f.id, dates: scr.includes('21 to 30 October 2026'), price: scr.includes('£1,100'), trip: /India|Bir/.test(scr),
+        fieldId: f && f.id, dates: scr.includes('21 to 30 October 2026'), price: scr.includes('€1,300'), trip: /India|Bir/.test(scr),
         msgRequired: !!(msg && msg.required), headerEnquire: !!(cta && cta.getClientRects().length && getComputedStyle(cta).visibility !== 'hidden')}; }""")
     B.done(pg)
     ok = r["field"] is not None and r["field"] < 844 and r["dates"] and r["price"] and r["trip"] and not r["msgRequired"] and not r["headerEnquire"]

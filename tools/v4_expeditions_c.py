@@ -52,7 +52,7 @@ trips show only what the home page gives them.
 Facts, each from the site (nothing here is new):
   - the home page's #destinations section (prototypes/v4/index.html): India
     "Bir Billing, Himalaya", four departures in 2027 (15 to 24 Apr, 25 Apr to 4 May, 21 to 30 Oct, 3 to 12 Nov), 10 days,
-    6 places, £1,100, "Guaranteed to run"; Kenya "Kerio Valley, Rift Valley",
+    6 places, €1,300, "Guaranteed to run"; Kenya "Kerio Valley, Rift Valley",
     18 to 29 Jan 2027 and 1 to 12 Feb 2027, 12 days, 8 places, US$2,100,
     "Booking open"; Kazakhstan "The steppe", "Beyond Roads, Beyond Maps",
     planned June 2027, 10 days, small group, €2,100; Peru "Lima and the
@@ -60,7 +60,7 @@ Facts, each from the site (nothing here is new):
     small group, €1,850; both planned trips "Register interest"
     (enquire.html?trip=kazakhstan, ?trip=peru);
   - destinations/india.html: "Ten days on the Dhauladhar, the wall of the
-    Himalaya above Bir"; £1,100 per pilot; pilot rating IPPI 2 or equivalent;
+    Himalaya above Bir"; €1,300 per pilot; pilot rating IPPI 2 or equivalent;
     season October to November; cloudbase 3 to 3.6 km on the front range;
     Bir's place, 32.0500°N 76.7200°E (the page's own coordinates, shown as
     32.05°N · 76.72°E); "Hold a place" sends an enquiry (enquire.html?trip=india);
@@ -239,7 +239,7 @@ PLACES = [
          lon=76.72, lat=32.05, co="32.05°N · 76.72°E", status="set", side="r",
          line="Ten days on the Dhauladhar, the wall of the Himalaya above Bir.",
          dates=["15 to 24 Apr 2027", "25 Apr to 4 May 2027", "21 to 30 Oct 2027", "3 to 12 Nov 2027"], state="Guaranteed to run",
-         facts=[("Length", "10 days"), ("Group", "6 places"), ("Price", "£1,100 per pilot"),
+         facts=[("Length", "10 days"), ("Group", "6 places"), ("Price", "€1,300 per pilot"),
                 ("Rating", "IPPI 2 or equivalent"), ("Season", "April to May, October to November"),
                 ("Cloudbase", "3 to 3.6 km on the front range")],
          book=("Hold a place", "enquire.html?trip=india"), more=("The full trip", "destinations/india.html"),

@@ -103,7 +103,7 @@ photograph at every width.
 Facts, each from the site (nothing here is new):
   - the home page's #destinations section (prototypes/v4/index.html): India
     "Bir Billing, Himalaya", four departures in 2027 (15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov), 10 days,
-    6 places, £1,100, "Guaranteed to run"; Kenya "Kerio Valley, Rift Valley",
+    6 places, €1,300, "Guaranteed to run"; Kenya "Kerio Valley, Rift Valley",
     18 to 29 Jan 2028 and 1 to 12 Feb 2028, 12 days, 8 places, US$2,100,
     "Booking open"; Kazakhstan "The steppe", "Beyond Roads, Beyond Maps",
     planned June 2027, 10 days, small group, €2,100; Peru "Lima and the
@@ -112,7 +112,7 @@ Facts, each from the site (nothing here is new):
     (enquire.html?trip=kazakhstan, ?trip=peru); the "From" before every
     price; "Small groups, fixed dates. Prices are per pilot.";
   - destinations/india.html: "Big Mountain Flying is built for autonomous
-    pilots who want the Himalaya at its most approachable"; £1,100 per
+    pilots who want the Himalaya at its most approachable"; €1,300 per
     pilot; pilot rating IPPI 2 or equivalent; season October to November;
     cloudbase 3 to 3.6 km on the front range; 32.0500°N 76.7200°E (shown as
     32.05°N · 76.72°E); "Hold a place" sends an enquiry (?trip=india);
@@ -365,10 +365,10 @@ PLACES = [
          dates=["15 to 24 Mar 2027", "25 Mar to 3 Apr 2027", "21 to 30 Oct 2027", "3 to 12 Nov 2027"], state="Guaranteed to run",
          deps=[(2027, 3, 15, 24), (2027, 3, 25, 3), (2027, 10, 21, 30), (2027, 11, 3, 12)], season=None,
          pick="Mar, Apr, Oct, Nov",
-         facts=[("Length", "10 days"), ("Group", "6 places"), ("Price", "£1,100 per pilot"),
+         facts=[("Length", "10 days"), ("Group", "6 places"), ("Price", "€1,300 per pilot"),
                 ("Rating", "IPPI 2 or equivalent"), ("Season", "March to April, October to November"),
                 ("Cloudbase", "3 to 3.6 km on the front range")],
-         ix=("10 days", "From £1,100"),
+         ix=("10 days", "From €1,300"),
          book=("Hold a place", "enquire.html?trip=india"), more=("The full trip", "destinations/india.html"),
          photo=dict(base=A + "destinations/india/hero/dhauladhar", w=2400, h=1600,
                     p=("img/hero/india-dhauladhar-p", 934, 1400),

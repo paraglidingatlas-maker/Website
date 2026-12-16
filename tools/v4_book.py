@@ -18,7 +18,7 @@ prototypes/v4/enquire.html, which stays as it is). Three steps on one page:
      booking-worker.js (Stripe Checkout) and comes back here with the
      reference; "Book a free 30-minute call" records the hold as deposit
      pending and opens the calendar. The amount due is shown only where the
-     site states it (India: the full £1,100, both departures being within 120
+     site states it (India: the full €1,300, both departures being within 120
      days, as the trip page says); where it does not (Kenya), it shows
      [to supply] and the deposit button is disabled with a note.
 
@@ -56,10 +56,10 @@ EMAIL = "aninder@paraglidingatlas.com"
 DEPS = [
     {"id": "india-1", "trip": "india", "title": "India Tour 1", "place": "Bir Billing",
      "when": "21 to 30 October 2026", "len": "10 days", "places": "6 places",
-     "status": "Guaranteed to run", "price": "£1,100", "price_l": "per pilot", "due": "£1,100"},
+     "status": "Guaranteed to run", "price": "€1,300", "price_l": "per pilot", "due": "€1,300"},
     {"id": "india-2", "trip": "india", "title": "India Tour 2", "place": "Bir Billing",
      "when": "3 to 12 November 2026", "len": "10 days", "places": "6 places",
-     "status": "Guaranteed to run", "price": "£1,100", "price_l": "per pilot", "due": "£1,100"},
+     "status": "Guaranteed to run", "price": "€1,300", "price_l": "per pilot", "due": "€1,300"},
     {"id": "kenya-1", "trip": "kenya", "title": "Kenya Tour 1", "place": "Kerio Valley",
      "when": "18 to 29 January 2028", "len": "12 days", "places": "",
      "status": "", "price": "Enquire for prices", "price_l": "", "due": None},
@@ -71,7 +71,7 @@ DEPS = [
 # What the site says about the sum due, by trip. India: the trip page's own
 # line under its departures table. Kenya: the page says only "Enquire for prices".
 DUE_NOTE = {
-    "india": "Both India departures are less than 120 days away, so the full £1,100 is due when you book, "
+    "india": "Both India departures are less than 120 days away, so the full €1,300 is due when you book, "
              "as the trip page and the booking terms set out. Deposits are not refunded (booking terms, section 5).",
     "kenya": "The deposit for Kenya is [to supply]. Until it is set, hold the place by booking a call and we will "
              "take it from there.",
