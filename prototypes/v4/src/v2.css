@@ -3051,6 +3051,19 @@ html.v4-shelled body>*:not(.v4-dock):not(.v4-shell){display:none!important}
   .v4-dock .v4-dk-pp{width:44px;height:44px}
 }
 @media print{.v4-dock{display:none}}
+/* ROUNDED CORNERS ON THE EPISODE PAGES (owner, 16 Dec 2026: the side boxes 8px, the episode cards 6px, keeping
+   every detail of the square ones). The side box's top line was a border-image, which a browser keeps square; it
+   is drawn here as a 1px background layer along the top instead, the same gradient, so it follows the corners.
+   The body's downward fade, the inner top highlight, the hover glow and the orange corner brackets stay; the
+   brackets take the same radius. */
+html .cd-box{border-radius:8px;border-image:none!important;
+  background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.018) 60%,rgba(255,255,255,.01) 100%);
+  background-size:100% 1px,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
+html .cd-box:is(:hover,:focus-visible,:focus-within){
+  background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.015) 100%)}
+html .cd-box::before{border-top-left-radius:8px}
+html .cd-box::after{border-bottom-right-radius:8px}
+html .ep2-card{border-radius:6px}
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
@@ -3066,17 +3079,3 @@ html.v4-shelled body>*:not(.v4-dock):not(.v4-shell){display:none!important}
 /* Opened from the home screen: no browser bar above the header. */
 .is-app .page-wrap > nav{padding-top:max(1.5rem,env(safe-area-inset-top));}
 /* app:end */
-
-/* ROUNDED CORNERS ON THE EPISODE PAGES (owner, 16 Dec 2026: the side boxes 8px, the episode cards 6px, keeping
-   every detail of the square ones). The side box's top line was a border-image, which a browser keeps square; it
-   is drawn here as a 1px background layer along the top instead, the same gradient, so it follows the corners.
-   The body's downward fade, the inner top highlight, the hover glow and the orange corner brackets stay; the
-   brackets take the same radius. */
-html .cd-box{border-radius:8px;border-image:none!important;
-  background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.018) 60%,rgba(255,255,255,.01) 100%);
-  background-size:100% 1px,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
-html .cd-box:is(:hover,:focus-visible,:focus-within){
-  background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.015) 100%)}
-html .cd-box::before{border-top-left-radius:8px}
-html .cd-box::after{border-bottom-right-radius:8px}
-html .ep2-card{border-radius:6px}
