@@ -4,6 +4,13 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 32 progress (16 Dec 2026)
+- Orange bar: the four picks are built on `claude/chat32` (src/v2.css "ORANGE BAR PICKS"; the rules sit at
+  html .cd-v2 ... because episodes/episode.css loads after v2.css). Screenshots: docs/owner/table-mockups/bars-build-*.png.
+  Options for the other places (A fading bar, B soft wash, C quote mark): bars-other-places-*.png. The owner was asked
+  "push them live?" and "which style for the rest?" and did not answer: NOT live, waiting on the owner.
+- French price format: the owner chose "€1 300" (French style, as the build writes it). Closed, nothing to change.
+
 ## Chat 32 starts here (16 Dec 2026, from chat 31)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
