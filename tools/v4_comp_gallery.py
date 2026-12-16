@@ -154,6 +154,50 @@ COMPS = {
                     posters={}, lead=("PEyO6MXngUw", "maxres1"), lead_alt="A frame from the live broadcast of the final day, Task 5",
                     tp="date", word=("broadcast", "broadcasts", "live broadcasts"), none="No broadcast",
                     none_line="No broadcast of %s in the archive."),
+    # a festival, not a comp (owner's yes, 16 Dec 2026, chat 34): the seven stand films from Coupe Icare 2026, only
+    # on YouTube. Not on the 2026 comp season line (no strip, no foot). Each stop is a brand's stand, in the order
+    # the films came out; facts only from the films' YouTube titles and descriptions (FILMS below), dates of the
+    # festival from those descriptions ("Coupe Icare, 53rd edition, 15-20 September 2026")
+    "icare": dict(page="media-coupe-icare-2026.html", folder=None, title="Coupe Icare 2026", full="Coupe Icare 2026",
+                  kicker="53rd Coupe Icare &middot; Saint-Hilaire-du-Touvet, France", season="icare", landing=True,
+                  event=("Coupe Icare", "https://www.coupe-icare.org/"),
+                  desc="Coupe Icare 2026, Saint-Hilaire-du-Touvet, France, 15 to 20 Sep 2026: seven stand films, the new "
+                       "gear from Ozone, Gin Gliders, FLARE, Advance, Woody Valley and BGD. Films by Aninder Singh, Paragliding Atlas.",
+                  read=["<b>15 to 20 Sep 2026</b>"],
+                  stops=[("Ozone", ["ZsJ5kMAr8U4", "4yAUDspQjRo"]), ("Gin Gliders", ["eVaWHITnJAg"]), ("FLARE", ["-MWS6anBzGU"]),
+                         ("Advance", ["BpqAo9MPjuI"]), ("Woody Valley", ["F-8IC3EvunE"]), ("BGD", ["JWjflaqqJgo"])],
+                  # posters: YouTube's own thumbnails; the Vapor film has none at full size, so a frame of it
+                  posters={"ZsJ5kMAr8U4": "maxres2"},
+                  lead=("4yAUDspQjRo", "maxres2"), lead_alt="In the festival tent at the Ozone stand, a frame from the Russell Ogden film",
+                  tp="len", word=("stand film", "stand films", "stand films"), multi="%d films", kind="Stand film",
+                  stop_word=("Stand", "Next stand", "Other stands"), counted="16 Dec 2026",
+                  cta=("Coverage Like This For <span class=\"v4-nw\">Your Brand</span>", "Coverage For Your Brand",
+                       "A free 30-minute call: tell me the event, the dates and the place, and what you would like to come out of it."),
+                  none="No film", none_line="No film of %s in the archive."),
+}
+
+# the films of the pages above that are not comp videos (tools/v4_media.py V holds those, for the Media page's reel):
+# id: (event, title as on YouTube, views, length, out, episode page or None). Coupe Icare's: the playlist feed
+# (youtube.com/feeds/videos.xml?playlist_id=PLcTqPkskL4t8) and the channel's Videos tab, read 16 Dec 2026
+FILMS = dict(M.V)
+FILMS.update({
+    "ZsJ5kMAr8U4": ("icare", "Ozone Vapor: The Designer Explains Their First Parakite (David Dagault Interview)", 10011, "10:12", "19 Sep 2026", None),
+    "4yAUDspQjRo": ("icare", "Ozone at Coupe Icare 2026: Russell Ogden on Black Sheep Tech & the Vapor", 5668, "8:08", "20 Sep 2026", None),
+    "eVaWHITnJAg": ("icare", "Inside the Gin Gliders Stand at Coupe Icare 2026: New Helmet, Explorer 3 & Genie Race 6", 4190, "5:55", "20 Sep 2026", None),
+    "-MWS6anBzGU": ("icare", "FLARE LINE 2 Speedflying Parakite: First Details with Tobias Biechl", 2591, "4:06", "21 Sep 2026", None),
+    "BpqAo9MPjuI": ("icare", "Advance at Coupe Icare 2026, New Tandem, Iota 2 & Full Harness Range Walkthrough", 3746, "7:54", "22 Sep 2026", None),
+    "F-8IC3EvunE": ("icare", "Woody Valley Naima First Look & ASROC (Anti Submarine Rocket) News from Coupe Icare 2026", 7754, "18:04", "23 Sep 2026", None),
+    "JWjflaqqJgo": ("icare", "BGD Tiki Bar Theme Stand at Coupe Icare 2026", 1058, "3:15", "25 Sep 2026", None),
+})
+# what each stand film shows, from its YouTube description (the owner's own words, shortened)
+LINES = {
+    "ZsJ5kMAr8U4": "Ozone designer David Dagault and team pilot Thomas Viethen on the Vapor, Ozone's first parakite: profile, canopy, and how to choose between the seven sizes.",
+    "4yAUDspQjRo": "Test pilot Russell Ogden at the Ozone stand on Black Sheep Technology, the new parakite range and his 21st Coupe Icare in a row.",
+    "eVaWHITnJAg": "Luis from Gin's Austrian team walks the stand: the Explorer 3, launched at the festival, the Genie Race 6, the Yeti Extreme and Gin's first in-house helmet.",
+    "-MWS6anBzGU": "Tobias Biechl, Brand Manager at FLARE, on what changes for speedflying pilots moving from the LINE to the LINE 2.",
+    "BpqAo9MPjuI": "Julien Donnadieu, Sales Manager at Advance, on the coming tandem and Iota launches and the full harness range.",
+    "F-8IC3EvunE": "Woody Valley team pilot Davide Sassudelli on the Naima, the pod harness that follows the XR7, shown for the first time, and the ASROC race prototype.",
+    "JWjflaqqJgo": "Alex and Stefano take me round the BGD stand: the Kiss 2, which converts into parakite mode, the WRAP reversible harness and more.",
 }
 
 
@@ -231,6 +275,8 @@ def srcset(comp, stem, ws=(800, 1600, 2400)):
 
 
 def label(task):
+    if " " in task or not task[1:].isdigit() and task not in ("P",):       # a named stop (a brand's stand)
+        return task
     if task.startswith("D") and task[1:].isdigit():      # an event day that is not a task (Piedrahita's Day 1: registration)
         return "Day " + task[1:]
     return "Task " + task[1:] if task.startswith("T") else {"P": "Practice"}.get(task, task)
@@ -311,6 +357,8 @@ def cell(comp, r, task, k, n):
 
 
 def sid(task):
+    if " " in task or not task[1:].isdigit() and task not in ("P",):
+        return re.sub(r"[^a-z0-9]+", "-", task.lower()).strip("-")
     if task.startswith("D") and task[1:].isdigit():
         return "day-" + task[1:]
     return "task-" + task[1:] if task.startswith("T") else {"P": "practice"}.get(task, task.lower())
@@ -845,7 +893,7 @@ def landing(comp, out, ds):
 def chapter(comp, v, eager):
     """one film of a films-only event, as a chapter: its frame (plays in place, 16:9 at every width), title and readout"""
     c = COMPS[comp]
-    k, t, views, ln, out, ep = M.V[v]
+    k, t, views, ln, out, ep = FILMS[v]
     live = t.startswith("Live: ")
     name = t[6:] if live else t
     q = c.get("posters", {}).get(v, "maxresdefault")
@@ -853,13 +901,14 @@ def chapter(comp, v, eager):
     acts = ('<a href="episodes/%s.html">Read the episode %s</a>' % (E(ep), ARROW) if ep else "") + \
            '<a href="%s%s" target="_blank" rel="noopener">Watch on YouTube %s</a>' % (YT, E(v), NE) + \
            '<button type="button" data-share></button>'
+    line = ('<p class="ev-ch-l">%s</p>' % E(LINES[v])) if v in LINES else ""
     return ('<article class="ev-ch"><div class="md-frame" data-vid="%(v)s"><img src="%(img)s" alt="" width="1280" height="720"%(lazy)s decoding="async">'
             '<a class="md-play" href="%(yt)s" target="_blank" rel="noopener" aria-label="Play %(t)s, %(ev)s">%(play)s</a>%(badge)s</div>'
-            '<div class="ev-ch-f"><p class="ev-ch-k">%(kind)s</p><h3 class="ev-ch-t">%(name)s</h3>'
+            '<div class="ev-ch-f"><p class="ev-ch-k">%(kind)s</p><h3 class="ev-ch-t">%(name)s</h3>%(line)s'
             '<p class="ev-ch-m"><span>%(ln)s</span><span>%(views)s views</span><span>%(when)s %(out)s</span></p>'
             '<p class="ev-ch-a">%(acts)s</p></div></article>'
             % dict(v=E(v), img=M.thumb(v, q), lazy="" if eager else ' loading="lazy"', yt=E(YT + v), t=E(t), ev=E(c["title"]),
-                   play=M.PLAY, badge=badge, kind="Live broadcast" if live else "Highlights film", name=E(name), ln=ln,
+                   play=M.PLAY, badge=badge, kind="Live broadcast" if live else c.get("kind", "Highlights film"), name=E(name), line=line, ln=ln,
                    views=M.n(views), when="Live on" if live else "Out", out=out, acts=acts))
 
 
@@ -868,16 +917,17 @@ def render_films(comp):
     c = COMPS[comp]
     stops = c["stops"]
     N = len(stops)
+    sw = c.get("stop_word", ("Task", "Next leg", "Other tasks"))
     ids = [v for _, vs in stops for v in vs]
-    top = max(ids, key=lambda v: M.V[v][2])            # the most watched film's stop opens first
+    top = max(ids, key=lambda v: FILMS[v][2])            # the most watched film's stop opens first
     start = next(i for i, (_, vs) in enumerate(stops) if top in vs)
     tps, secs = [], []
     for i, (task, vs) in enumerate(stops):
         lab, s = label(task), sid(task)
         if vs:
-            outs = [M.V[v][4].rsplit(" ", 1)[0] for v in vs]
+            outs = [FILMS[v][4].rsplit(" ", 1)[0] for v in vs]
             dd = outs[0] if len(set(outs)) == 1 else "%s, %s" % (outs[0].split()[0], outs[-1])
-            lens = M.V[vs[0]][3] if len(vs) == 1 else "%d parts" % len(vs)
+            lens = FILMS[vs[0]][3] if len(vs) == 1 else c.get("multi", "%d parts") % len(vs)
             d1, d2 = (lens, "Out " + dd) if c.get("tp") == "len" else (dd, lens)
             tps.append('<li class="gf-tp%s" data-i="%d" data-state="film"><a href="#%s"%s><i class="gf-dot" aria-hidden="true"></i><b>%s</b>'
                        '<span class="gf-tp-d">%s</span><span class="gf-tp-s">%s</span></a></li>'
@@ -897,24 +947,26 @@ def render_films(comp):
         if i > 0:
             nav.append('<a class="gf-df-p" href="#%s" data-go="%d"><i aria-hidden="true">&larr;</i> %s</a>' % (sid(stops[i - 1][0]), i - 1, label(stops[i - 1][0])))
         if i + 1 < N:
-            nav.append('<a class="gf-df-n" href="#%s" data-go="%d">Next leg: %s %s</a>' % (sid(stops[i + 1][0]), i + 1, label(stops[i + 1][0]), ARROW))
+            nav.append('<a class="gf-df-n" href="#%s" data-go="%d">%s: %s %s</a>' % (sid(stops[i + 1][0]), i + 1, sw[1], label(stops[i + 1][0]), ARROW))
         secs.append('<section class="gf-day ev-stop%s" id="%s" data-i="%d" data-state="%s" aria-labelledby="gf-h-%d"><header class="gf-dh">'
-                    '<h2 id="gf-h-%d">%s</h2>%s</header>%s<nav class="gf-df" aria-label="Other tasks">%s</nav></section>'
-                    % (" is-open" if i == start else "", s, i, st, i + 1, i + 1, lab, head, body, "".join(nav)))
-    views = sum(M.V[v][2] for v in ids)
+                    '<h2 id="gf-h-%d">%s</h2>%s</header>%s<nav class="gf-df" aria-label="%s">%s</nav></section>'
+                    % (" is-open" if i == start else "", s, i, st, i + 1, i + 1, lab, head, body, sw[2], "".join(nav)))
+    views = sum(FILMS[v][2] for v in ids)
     have = ('<a href="#%s"><b>%d</b> %s</a><span><b>%s</b> views on YouTube, %s</span>'
-            % (sid(stops[start][0]), len(ids), c["word"][2], M.n(views), M.COUNTED))
+            % (sid(stops[start][0]), len(ids), c["word"][2], M.n(views), c.get("counted", M.COUNTED)))
     lv, lq = c["lead"]
     media = '<img src="%s" width="1280" height="720" alt="%s" fetchpriority="high">' % (M.thumb(lv, lq), E(c["lead_alt"]))
     line = ('<nav class="gf-line ev-fline" aria-label="%s" style="--flown:%d;--open:%d">\n  <div class="gf-line-in">\n'
             '    <span class="gf-track" aria-hidden="true"><i class="gf-flown"></i></span>\n'
             '    <span class="gf-glc" aria-hidden="true"><span class="gf-glw"><i class="gf-glider">%s</i></span></span>\n'
             '    <ol class="gf-tps">%s</ol>\n  </div>\n</nav>\n'
-            % (E("%s, %s by task" % (c["title"], c["word"][1])), N - 1, start, GLIDER, "".join(tps)))
+            % (E("%s, %s by %s" % (c["title"], c["word"][1], sw[0].lower())), N - 1, start, GLIDER, "".join(tps)))
+    on = c["season"] in [e["key"] for e in M.season()]       # a festival (Coupe Icare) is not on the comp season line
+    cta = c.get("cta", ("Coverage Like This For <span class=\"v4-nw\">Your Event</span>", "Coverage For Your Comp",
+                        "Every task day: Daily Highlights, a video each task day with social clips and a results newsletter."))
     return ('\n%s\n<div class="gf-body">\n%s%s\n<div class="gf-days">\n%s\n</div>\n</div>\n\n%s%s'
-            % (opening(comp, have, media, film=True), season_strip(c["season"], N), line, "\n".join(secs), season_foot(c["season"]),
-               M.cta("Coverage Like This For <span class=\"v4-nw\">Your Event</span>", "Coverage For Your Comp",
-                     "Every task day: Daily Highlights, a video each task day with social clips and a results newsletter.")))
+            % (opening(comp, have, media, film=True), season_strip(c["season"], N) if on else "", line, "\n".join(secs),
+               season_foot(c["season"]) if on else "", M.cta(*cta)))
 
 
 def page_films(comp):

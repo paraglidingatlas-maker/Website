@@ -571,7 +571,8 @@ def proof():
     </div>
     %(grid)s
     <div class="e-more"><a class="btn-lines" href="media-srs-piedrahita-2026.html" data-hover>All 325 from Piedrahita, by task</a>
-      <a class="btn-lines" href="media-srs-tapalpa-2026.html" data-hover>Tapalpa 2026, each task day from 8 Nov</a></div>
+      <a class="btn-lines" href="media-srs-tapalpa-2026.html" data-hover>Tapalpa 2026, each task day from 8 Nov</a>
+      <a class="btn-lines" href="media-coupe-icare-2026.html" data-hover>Coupe Icare 2026, seven stand films</a></div>
   </div>
 </section>''' % dict(q16=src(QUOTE, 1600), qss=srcset(QUOTE), tbd=TBD, rv=n(V[REEL][2]), nv=NV, reel=reel,
                      grid=grid(STILLS, "Stills from SRS Piedrahita 2026"))
