@@ -3110,6 +3110,10 @@ html:not(.v4-calm) body .dst-swahili::before,html body .pg-quote::before,html:no
 html body .cal-status{border-left-color:transparent;background-color:color-mix(in srgb,var(--orange) 9%,transparent);border-radius:6px;
   padding:.45rem .9rem;}
 html body .a-lede{border-left-color:transparent;}
+/* Trip and kit cards (owner, 16 Dec 2026): no top-left bracket on hover, only the bottom-right one; the photo takes
+   the card's 6px top corners so no square corner sticks out. */
+html body .kit-card::before{content:none;}
+html body .kit-card .kit-card-media{border-radius:6px 6px 0 0;}
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
