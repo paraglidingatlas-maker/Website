@@ -34,6 +34,30 @@ scripts, layout) still get every check. Tell the owner the time it took after ea
 - About trip cards (.kit-card, only on about.html): no top-left orange bracket on hover, bottom-right stays; the
   photo (.kit-card-media) takes the card's 6px top corners (pushed d4811804; check it live and tell the owner).
 
+**Also live by chat 33 (16 Dec, 7c0dcb7f, live 22:49 UTC):** six new episodes the site was missing, found by
+comparing the podcast feed (anchor.fm, now allowed in the environment, as is transcript-files.spotifycdn.com) and
+the channel's YouTube feed with episode-meta.json: Inside BGD (Ep 81, Brand Stories), Tom de Dorlodot (82, Living
+the Dream), Miguel Gutierrez in Tapalpa (83, Navigators), Torsten Siegel (84, Know Your Equipment), Jean-Baptiste
+Chandelier (85, Storytellers), Sebastian Ospina (86, World Cups). Series: the owner's yes. Summaries from the show
+notes; Chandelier and Ospina have Spotify transcripts and chapters at real timestamps (src "claude", ** review);
+Torsten's chapters are the owner's own from YouTube; related = 3 newest in the same series. How to add an episode:
+entry in episode-meta.json + library-data.js (top, renumber order) + youtube_video_ids.json (insert as text, the
+file is PowerShell-formatted) + transcripts/<slug>.vtt if any + mp3-map.json (run tools/build_mp3_map.py, then keep
+the committed entries and add only the new ones, spotify links as creators.spotify.com/pod/profile/); then build,
+and DELETE the v4 tag twins that v2_check --site v4 flags (their counts changed) and run v4_build.py again.
+YouTube watch pages are blocked here (they redirect to google.com); the channel tabs and
+youtube.com/feeds/videos.xml?channel_id=... work. Apple links for the new episodes are null (Apple not reachable).
+
+**NEXT JOB (owner's yes, 16 Dec): a new Media page "Coupe Icare 2026"** for the 7 stand videos only on YouTube:
+JWjflaqqJgo BGD Tiki Bar stand; F-8IC3EvunE Woody Valley Naima & ASROC; BpqAo9MPjuI Advance (tandem, Iota 2,
+harnesses); -MWS6anBzGU FLARE LINE 2 speedflying parakite (Tobias Biechl); eVaWHITnJAg Gin Gliders stand;
+4yAUDspQjRo Ozone, Russell Ogden on Black Sheep and the Vapor; ZsJ5kMAr8U4 Ozone Vapor, David Dagault (19 to 25 Sep
+2026; playlist link in the Tom de Dorlodot show notes). The SRS pages are photo galleries (tools/v4_comp_gallery.py);
+this one is videos only, so it needs its own simple layout in the Media page's style (tools/v4_media.py: video
+cards .md-play, Share buttons per CLAUDE.md, YouTube-style play button) and a link from media.html. Facts only from
+the video titles and descriptions; anything else [to supply]. Tell chat 25 (it owns the Tapalpa media page).
+Also unchecked: the 5 SRS Bassano live streams and 48 Shorts are not on the site; the owner has not asked for them.
+
 **Waiting on the owner (unchanged from chat 32):** translations decisions (section "Translations, handed from chat
 28"; reminder fires 23 Dec); booking-worker.js charges GBP 1,100 for 2026 dates; Kenya still advertised though not
 running; the 18 v2 topic copies (A/B/C); admin quick-links page; offline-mode fix; audit backlog; wallpapers.
