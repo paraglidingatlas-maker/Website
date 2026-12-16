@@ -20,3 +20,7 @@
   for any permission"): a weekly scheduled task (Mondays 10:41 UTC, trig_01MZTAthe6ELxLDbeWfD8BdN) runs
   tools/v4_youtube_counts.py, which reads the channel's public About page (subscribers as YouTube rounds them, total
   views exact) and, if they changed, builds, checks and pushes media.html to main. No numbers typed by hand.
+- Push speed (owner, 16 Dec 2026, after a "quick" push took 11 minutes): style-only or one-line text changes take
+  the QUICK LANE: run tools/quick_lane.sh (fresh worktree, build, fast checks via v4_gates.py --quick) and push.
+  Do NOT run ./check.sh or the browser smoke test for these. Bigger changes (new pages, scripts, layout) still get
+  every check. Collect the owner's yeses and push once per round. Tell the owner the time it took after each push.
