@@ -56,8 +56,8 @@ Facts only, each from a source named on the page or already on the site:
   - times are distance over speed: 200 km at 36.22 km/h, 5 h 31 min, at 36
     km/h, 5 h 33 min; 100 km at 42.34 km/h, 2 h 22 min.
   - Kerio Valley, its place, season, thermals and flights: the Kenya page.
-    The window, 18 Jan to 12 Feb 2027, is flown alongside the two Kenya
-    expeditions (18 to 29 Jan, 1 to 12 Feb 2027).
+    The window, 18 Jan to 12 Feb 2028, is flown alongside the two Kenya
+    expeditions (18 to 29 Jan, 1 to 12 Feb 2028).
   - audience: the v4 partners page (100,000+ streams, 130+ countries, 80
     interviews, 10+ years, a newsletter about four times a month).
   - the partnership options are the owner's offer, drafted as asked; prices
@@ -190,7 +190,7 @@ OUT = os.path.join(V4, "record-attempt.html")
 TITLE = "The Speed Record Attempt"
 DESC = ("Aninder Singh's attempt on two paragliding world records for speed, over a 100 km "
         "and a 200 km out-and-return course, from Kerio Valley, Kenya, between 18 January "
-        "and 12 February 2027, and how to partner on it.")
+        "and 12 February 2028, and how to partner on it.")
 URL = "https://paraglidingatlas.com/record-attempt.html"
 OG_IMG = "https://paraglidingatlas.com/assets/destinations/kenya/gallery/kenya-hero.jpg"
 
@@ -313,6 +313,8 @@ def ext(href, text, hidden=""):
 
 # ---------- the record day's sky (see the docstring) ----------
 SKY_LON, SKY_LAT = 35.65, 0.72          # Kerio Valley, as the page gives it
+# drawn for 6 Feb 2027; the window moved to 2028 (owner, 14 Dec 2026) and a year on the same clock time's sky differs
+# by about a quarter of a degree, so it was not redrawn (tools/v4_record_2028.py)
 SKY_AT = {"dawn": datetime.datetime(2027, 2, 6, 2, 30),    # UTC: 05:30 in Kenya (UTC+3)
           "night": datetime.datetime(2027, 2, 6, 16, 0)}   # UTC: 19:00 in Kenya
 SUN_DEC, SUN_NOON = -15.6, 12.86        # that day: the sun's declination, and solar noon at Kerio Valley (EAT, hours)
@@ -1303,7 +1305,7 @@ def hero():
     <dl class="wr-hero-meta wr-fade">
       <div><dt>To beat, 200 km</dt><dd>""" + mark + """</dd><dd class="wr-s">World record, ratified by the FAI</dd></div>
       <div class="is-me"><dt>My best, about</dt><dd>""" + best + """</dd><dd class="wr-s">Over 198.86 km, not a record course</dd></div>
-      <div class="is-win"><dt>Window</dt><dd>18 Jan to 12 Feb 2027</dd></div>
+      <div class="is-win"><dt>Window</dt><dd>18 Jan to 12 Feb 2028</dd></div>
     </dl>
   </div>
   <a class="wr-cue" href="#wr-mark" aria-label="Go to the mark to beat"></a>
@@ -1456,7 +1458,7 @@ def place():
 
 
 def days():
-    # 18 Jan to 12 Feb 2027 on a grid of 26 days: Expedition One (18 to 29 Jan) and Expedition Two (1 to 12 Feb) each one
+    # 18 Jan to 12 Feb 2028 on a grid of 26 days: Expedition One (18 to 29 Jan) and Expedition Two (1 to 12 Feb) each one
     # continuous bar, the two days between a dashed hairline; the days themselves as ticks over the numbers under it
     cells = ['<i class="is-on" style="grid-column:1/13"></i>', '<i class="is-off" style="grid-column:13/15"></i>',
              '<i class="is-on" style="grid-column:15/27"></i>']
@@ -1467,7 +1469,7 @@ def days():
           <span><a class="wr-u" href="destinations/kenya.html">Expedition One</a>18 to 29 Jan</span>
           <span><a class="wr-u" href="destinations/kenya.html">Expedition Two</a>1 to 12 Feb</span>
         </div>
-        <div class="wr-days-bar" role="img" aria-label="The window, 26 days from 18 January to 12 February 2027: Expedition One, 18 to 29 January, two days between, then Expedition Two, 1 to 12 February">""" + "".join(cells) + """</div>
+        <div class="wr-days-bar" role="img" aria-label="The window, 26 days from 18 January to 12 February 2028: Expedition One, 18 to 29 January, two days between, then Expedition Two, 1 to 12 February">""" + "".join(cells) + """</div>
         <div class="wr-days-n" aria-hidden="true">""" + "".join(nums) + """</div>
         <p class="wr-days-dur"><b>During</b>Live tracking from Kerio Valley on attempt days, daily updates</p>
       </div>"""
@@ -1480,7 +1482,7 @@ def window():
     <div class="wr-in wr-win-in">
       <div class="wr-win-head">
         <p class="wr-no">04</p>
-        <h2 class="wr-h2" id="wr-win-h"><span class="wr-nw">18 Jan</span> To <span class="wr-nw">12 Feb</span> 2027</h2>
+        <h2 class="wr-h2" id="wr-win-h"><span class="wr-nw">18 Jan</span> To <span class="wr-nw">12 Feb</span> 2028</h2>
         <p class="wr-lede">Alongside my two Kenya expeditions.</p>
       </div>""" + days() + """
       <div class="wr-vp">

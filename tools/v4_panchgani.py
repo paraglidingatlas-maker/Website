@@ -35,9 +35,9 @@ TBD = '<i class="v2-tbd">[to supply]</i>'
 
 TITLE = "Panchgani: Paragliding the Sahyadri Tablelands | Paragliding Atlas"
 OG_TITLE = "Panchgani: Paragliding the Sahyadri Tablelands"
-DESC = ("An 8 day guided paragliding tour in Panchgani, India, 14 to 21 February 2027: the volcanic "
+DESC = ("An 8 day guided paragliding tour in Panchgani, India, 14 to 21 February 2028: the volcanic "
         "tablelands of the Sahyadri hills, where India held a pre World Cup.")
-WHEN = "14 to 21 February 2027"
+WHEN = "14 to 21 February 2028"
 
 # the questions, each answer from the episode (Vistasp Kharas) or the owner's facts
 FAQ = [
@@ -176,7 +176,7 @@ BODY = '''<header class="khero pg-hero">
   <div class="dst-spec-grid">
     <div class="dst-spec-item"><span class="l">Country</span><span class="v">India</span></div>
     <div class="dst-spec-item"><span class="l">Duration</span><span class="v">8 days</span></div>
-    <div class="dst-spec-item"><span class="l">Dates</span><span class="v">14 to 21 Feb 2027</span></div>
+    <div class="dst-spec-item"><span class="l">Dates</span><span class="v">14 to 21 Feb 2028</span></div>
     <div class="dst-spec-item"><span class="l">Launch</span><span class="v">TBD</span></div>
     <div class="dst-spec-item"><span class="l">Pilot rating</span><span class="v">TBD</span></div>
     <div class="dst-spec-item"><span class="l">Group</span><span class="v">TBD</span></div>
@@ -226,11 +226,11 @@ TRUST
   </div>
   <div class="kdates-band" aria-hidden="true">
     <div class="kdates-track">
-      <i class="kdates-tick" style="--p:19.87"></i><i class="kdates-tick" style="--p:40.4"></i><i class="kdates-tick" style="--p:60.93"></i><i class="kdates-tick" style="--p:79.47"></i>
-      <i class="kdates-tour" style="--a:69.54;--w:5.3;--i:0"><b>01</b></i>
+      <i class="kdates-tick" style="--p:19.74"></i><i class="kdates-tick" style="--p:40.13"></i><i class="kdates-tick" style="--p:60.53"></i><i class="kdates-tick" style="--p:79.61"></i>
+      <i class="kdates-tour" style="--a:69.08;--w:5.26;--i:0"><b>01</b></i>
     </div>
     <div class="kdates-months">
-      <span style="--p:0">Nov</span><span style="--p:19.87">Dec</span><span style="--p:40.4">Jan</span><span style="--p:60.93">Feb</span><span style="--p:79.47">Mar</span>
+      <span style="--p:0">Nov</span><span style="--p:19.74">Dec</span><span style="--p:40.13">Jan</span><span style="--p:60.53">Feb</span><span style="--p:79.61">Mar</span>
     </div>
     <p class="kdates-legend">The season, November to March. The tour sits in the middle of February.</p>
   </div>
@@ -239,12 +239,12 @@ TRUST
       <div class="kdates-card-l">
         <span class="kdates-n">01</span>
         <h3>Panchgani Tour</h3>
-        <p class="kdates-when"><time datetime="2027-02-14">14</time> to <time datetime="2027-02-21">21 February</time> 2027</p>
+        <p class="kdates-when"><time datetime="2028-02-14">14</time> to <time datetime="2028-02-21">21 February</time> 2028</p>
         <p class="kdates-meta">8 days &middot; Sahyadri hills</p>
       </div>
       <div class="kdates-card-r">
         <p class="kdates-price"><span>Starting from</span><b class="v2-tbd">[to supply]</b></p>
-        <a href="../enquire.html?trip=panchgani&amp;when=14+to+21+February+2027" class="btn-solid" data-hover><span>Hold a place</span></a>
+        <a href="../enquire.html?trip=panchgani&amp;when=14+to+21+February+2028" class="btn-solid" data-hover><span>Hold a place</span></a>
       </div>
     </article>
   </div>
@@ -353,7 +353,7 @@ def build():
             "description": "An 8 day guided paragliding tour in Panchgani, in the Sahyadri hills of India.",
             "itinerary": {"@type": "Place", "name": "Panchgani", "geo": {"@type": "GeoCoordinates", "latitude": 17.92, "longitude": 73.82}},
             "provider": {"@type": "Organization", "name": "Paragliding Atlas", "url": "https://paraglidingatlas.com/"},
-            "subTrip": [{"@type": "TouristTrip", "name": "Panchgani Tour", "startDate": "2027-02-14", "endDate": "2027-02-21"}]}
+            "subTrip": [{"@type": "TouristTrip", "name": "Panchgani Tour", "startDate": "2028-02-14", "endDate": "2028-02-21"}]}
     head = re.sub(r'<script type="application/ld\+json">\n\{"@context":"https://schema.org","@type":"TouristTrip".*?</script>',
                   lambda _: '<script type="application/ld+json">\n%s\n</script>' % json.dumps(trip, separators=(",", ":"), ensure_ascii=False),
                   head, count=1, flags=re.S)
@@ -367,7 +367,7 @@ def build():
     tail = rest[rest.index('<section class="cta-band" id="enquire">'):]
     tail = re.sub(r'<span class="n">.*?</span><span class="w">.*?</span></span></div>',
                   '<span class="n"><small>From</small> %s</span><span class="w"><span>8 days</span> &middot; '
-                  '<span>Next departure 14 Feb 2027</span></span></div>' % TBD, tail, count=1, flags=re.S)
+                  '<span>Next departure 14 Feb 2028</span></span></div>' % TBD, tail, count=1, flags=re.S)
     # the scripts this page uses: the booking bar, the FAQ heights, the folds; not the slideshow,
     # the fly-through, the packing list or the etiquette run, which have no section here
     for marker in ("/* Hero. Five photographs", "/* Overview prototype.", "/* Packing kit:", "/* Flying Etiquette:"):

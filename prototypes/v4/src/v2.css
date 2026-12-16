@@ -2934,6 +2934,12 @@ html .tm-cards{left:var(--edge-x);width:min(26rem,calc(100% - 2 * var(--edge-x))
 .v4-live-s{display:none}
 @media (max-width:1299px){.page-wrap>nav .v4-nav .v4-live-l{display:none}.page-wrap>nav .v4-nav .v4-live-s{display:inline}}
 @media (max-width:1099px){.page-wrap>nav .v4-nav a.v4-live{font-size:0;gap:0}}
+/* THE SRS 2027 CALENDAR in the same slot when nothing is live (owner, 23 Nov 2026; tools/v4_nav_live.py STAND): a
+   small calendar mark in orange in place of the dot, and nothing pulses. Its words are longer than "Live from SRS",
+   so "Calendar" alone comes in sooner. */
+.v4-cal svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--orange);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1419px){.page-wrap>nav .v4-nav .v4-cal .v4-live-l{display:none}.page-wrap>nav .v4-nav .v4-cal .v4-live-s{display:inline}}
+.v4-menu-live.v4-cal svg{width:18px;height:18px}
 .v4-menu-live{display:inline-flex;align-self:flex-start;align-items:center;gap:.6rem;margin:0 0 var(--sp-3);color:var(--white);
   font-family:var(--font-display);font-weight:600;font-size:1.05rem;text-decoration:none}
 .v4-menu-live small{display:block;font-family:var(--font-body);font-weight:400;font-size:var(--fs-small);color:var(--gray-light)}
@@ -3004,6 +3010,60 @@ body:has(.v2-origin) .cta-band .cta-card{background-image:url("img/dust-soft.web
    tightens just above the menu button's breakpoint, so Enquire Now is never cut off and nothing scrolls sideways */
 @media (max-width:1149px){.page-wrap>nav .v4-nav a.v4-wr,.page-wrap>nav .v4-nav a.v4-live{font-size:0;gap:0}}
 @media (min-width:941px) and (max-width:1023px){.page-wrap>nav .nav-links.v4-nav{gap:.6rem}}
+/* and below 1000px the row was still some 20px too wide since the language menu joined it (it scrolled sideways):
+   the parts of the header sit closer there (chat 29, 23 Nov 2026) */
+@media (min-width:941px) and (max-width:999px){.page-wrap>nav{column-gap:.6rem}.page-wrap>nav .nav-links.v4-nav{gap:.45rem}}
+/* THE PLAYER THAT STAYS (v2-immersive.js 18; owner, 15 Dec 2026): a bar at the foot while an episode is loaded,
+   and the frame the site goes on in while it plays. */
+.v4-dock{--dk-h:64px;position:fixed;left:0;right:0;bottom:0;z-index:240;display:flex;align-items:center;gap:4px;
+  height:calc(var(--dk-h) + env(safe-area-inset-bottom,0px));padding:0 max(10px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(10px,env(safe-area-inset-left,0px));
+  background:rgba(16,17,21,.94);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border-top:1px solid rgba(246,244,244,.1);color:#f6f4f4;font-family:var(--font-body);box-sizing:border-box}
+.v4-dock[hidden]{display:none}
+.v4-dock *{box-sizing:border-box}
+.v4-dk-p{position:absolute;left:0;top:-1px;height:2px;width:calc(var(--p,0) * 100%);background:var(--orange,#ff7517);pointer-events:none}
+.v4-dk-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:8px 6px;border-radius:6px}
+.v4-dk-open:hover .v4-dk-t{text-decoration:underline;text-underline-offset:3px}
+.v4-dk-open::before,.v4-dk-open::after{content:none!important}
+.v4-dk-art{flex:none;width:44px;height:44px;border-radius:4px;background:#24262c center/cover no-repeat}
+.v4-dk-tx{min-width:0;display:flex;flex-direction:column;gap:4px}
+.v4-dk-t{font:600 .9rem/1.2 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v4-dk-time{font:500 .72rem/1 var(--font-body);letter-spacing:.04em;color:rgba(246,244,244,.6);font-variant-numeric:tabular-nums}
+.v4-dock button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background .2s}
+@media (hover:hover){.v4-dock button:hover{background:rgba(246,244,244,.08)}.v4-dock .v4-dk-pp:hover{background:#fff}}
+.v4-dock button:focus-visible,.v4-dk-open:focus-visible{outline:2px solid var(--orange,#ff7517);outline-offset:2px}
+.v4-dock button svg{width:26px;height:26px}
+.v4-dock .v4-dk-pp{width:48px;height:48px;background:#f6f4f4;color:#141519}
+.v4-dock .v4-dk-pp svg{width:22px;height:22px}
+.v4-dock .i-pause,.v4-dock.is-playing .i-play{display:none}
+.v4-dock.is-playing .i-pause{display:inline}
+.v4-dock .v4-dk-x svg{width:20px;height:20px;opacity:.7}
+html.v4-dock-on body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+html.v4-ls-on .v4-dock{display:none}
+html.v4-shelled,html.v4-shelled body{height:100%;overflow:hidden}
+html.v4-shelled body>*:not(.v4-dock):not(.v4-shell){display:none!important}
+.v4-shell{position:fixed;left:0;top:0;width:100%;height:calc(100% - 64px - env(safe-area-inset-bottom,0px));border:0;z-index:239;background:var(--bg,#141519)}
+@media (max-width:560px){
+  .v4-dock{gap:0}
+  .v4-dk-art{width:38px;height:38px}
+  .v4-dk-open{gap:10px;padding:8px 4px}
+  .v4-dock button{width:40px;height:40px}
+  .v4-dock .v4-dk-pp{width:44px;height:44px}
+}
+@media print{.v4-dock{display:none}}
+/* ROUNDED CORNERS ON THE EPISODE PAGES (owner, 16 Dec 2026: the side boxes 8px, the episode cards 6px, keeping
+   every detail of the square ones). The side box's top line was a border-image, which a browser keeps square; it
+   is drawn here as a 1px background layer along the top instead, the same gradient, so it follows the corners.
+   The body's downward fade, the inner top highlight, the hover glow and the orange corner brackets stay; the
+   brackets take the same radius. */
+html .cd-box{border-radius:8px;border-image:none!important;
+  background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.018) 60%,rgba(255,255,255,.01) 100%);
+  background-size:100% 1px,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
+html .cd-box:is(:hover,:focus-visible,:focus-within){
+  background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.015) 100%)}
+html .cd-box::before{border-top-left-radius:8px}
+html .cd-box::after{border-bottom-right-radius:8px}
+html .ep2-card{border-radius:6px}
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);

@@ -2174,6 +2174,15 @@
   "a": "Fotos folgen",
   "tr": "Fotos folgen"
  },
+ "2c7c66b338ab": {
+  "en": "Next one in <x1>{1}</x1> days",
+  "a": "Die nächste in <x1>{1}</x1> Tagen",
+  "date": "2026-12-14",
+  "b": "Nächste in <x1>{1}</x1> Tagen",
+  "tr": "Die nächste in <x1>{1}</x1> Tagen",
+  "back": "The next one in <x1>{1}</x1> days",
+  "check": "ok"
+ },
  "2c85daa77f37": {
   "en": "Eleven Frames From The Rift",
   "b": "Elf Bilder vom Rift",
@@ -2777,6 +2786,15 @@
   "date": "2026-11-17",
   "a": "Offizielle Veranstaltung: <x1>{1}, {2}</x1> · <x2>Endergebnisse</x2>",
   "tr": "Offizielle Veranstaltung: <x1>{1}, {2}</x1> · <x2>Endergebnisse</x2>"
+ },
+ "3acb50ff0af2": {
+  "en": "See the tour",
+  "a": "Zur Tour",
+  "date": "2026-12-14",
+  "b": "Tour ansehen",
+  "tr": "Zur Tour",
+  "back": "To the tour",
+  "check": "ok"
  },
  "3ad4edd5eba7": {
   "en": "Risk vs Reward",
@@ -3843,9 +3861,9 @@
  },
  "51327aef9866": {
   "en": "Oct",
-  "b": "Okt.",
-  "date": "2026-11-17",
   "a": "Okt.",
+  "date": "2026-12-14",
+  "b": "Okt.",
   "tr": "Okt.",
   "back": "Oct.",
   "check": "ok"
@@ -3904,11 +3922,11 @@
  },
  "5273e736ef04": {
   "en": "Next departure",
-  "b": "Nächster Termin",
-  "date": "2026-11-17",
-  "a": "Nächster Termin",
-  "tr": "Nächster Termin",
-  "back": "Next date",
+  "a": "Nächste Abreise",
+  "date": "2026-12-14",
+  "b": "Nächste Abfahrt",
+  "tr": "Nächste Abreise",
+  "back": "Next departure",
   "check": "ok"
  },
  "52a35818a37a": {
@@ -4442,6 +4460,15 @@
   "a": "{1}°rw · {2} km von Kijabe Hill",
   "tr": "{1}°rw · {2} km von Kijabe Hill",
   "back": "{1}°rw · {2} km from Kijabe Hill",
+  "check": "ok"
+ },
+ "5dcc97d20a97": {
+  "en": "Small group",
+  "a": "Kleine Gruppe",
+  "date": "2026-12-14",
+  "b": "Kleine Gruppe",
+  "tr": "Kleine Gruppe",
+  "back": "Small group",
   "check": "ok"
  },
  "5de967789f50": {
@@ -5244,6 +5271,15 @@
   "back": "<x1>Group</x1>Small group",
   "check": "ok"
  },
+ "6d90df3be4d0": {
+  "en": "Jun",
+  "a": "Juni",
+  "date": "2026-12-14",
+  "b": "Juni",
+  "tr": "Juni",
+  "back": "June",
+  "check": "ok"
+ },
  "6da0bfffc89e": {
   "en": "Reserve, repacked and in date<x1>Essential</x1>",
   "b": "Rettungsgerät, neu gepackt und im Prüfintervall<x1>Unverzichtbar</x1>",
@@ -5630,6 +5666,15 @@
   "back": "Electricity",
   "check": "ok"
  },
+ "75629af51d7c": {
+  "en": "Aug",
+  "a": "Aug.",
+  "date": "2026-12-14",
+  "b": "Aug.",
+  "tr": "Aug.",
+  "back": "Aug.",
+  "check": "ok"
+ },
  "756a92bb0a97": {
   "en": "About The {1}",
   "b": "Über das {1}",
@@ -5759,6 +5804,15 @@
   "waive": {
    "glossary": "'glide' here is a long glide (Gleitflug), not the glide ratio (Gleitzahl) the glossary means"
   }
+ },
+ "7740430886af": {
+  "en": "The season opens in <x1>{1}</x1> days",
+  "a": "Die Saison beginnt in <x1>{1}</x1> Tagen",
+  "date": "2026-12-14",
+  "b": "Die Saison beginnt in <x1>{1}</x1> Tagen",
+  "tr": "Die Saison beginnt in <x1>{1}</x1> Tagen",
+  "back": "The season starts in <x1>{1}</x1> days",
+  "check": "ok"
  },
  "77599cd0617f": {
   "en": "{1} · The launch",
@@ -6189,6 +6243,16 @@
   "back": "Chapter {1} of {2}: Rift Valley National Park",
   "check": "ok"
  },
+ "8084e50f4e9d": {
+  "en": "{1} {2} Calendar",
+  "a": "{1}-Kalender {2}",
+  "date": "2026-11-23",
+  "b": "{1} {2} Kalender",
+  "tr": "{1}-Kalender {2}",
+  "tr_note": "a: German compound needs the hyphen (SRS-Kalender 2027); b's spaced 'SRS 2027 Kalender' is an English-style open compound.",
+  "back": "{1} calendar {2}",
+  "check": "ok"
+ },
  "80d8db7ad9bc": {
   "en": "Reset view",
   "b": "Ansicht zurücksetzen",
@@ -6206,6 +6270,15 @@
   "tr": "Der {1} aus der Höhe über {2}: der Startplatz {3} auf seinem Grat, dahinter der Schnee der hinteren Ketten, aus offenen Geländedaten dargestellt",
   "tr_note": "merged, smoother",
   "back": "The {1} from height above {2}: the launch site {3} on its ridge, behind it the snow of the back ranges, rendered from open terrain data",
+  "check": "ok"
+ },
+ "813f722c3ce1": {
+  "en": "Starts in <x1>{1}</x1> days",
+  "a": "Beginnt in <x1>{1}</x1> Tagen",
+  "date": "2026-12-14",
+  "b": "Startet in <x1>{1}</x1> Tagen",
+  "tr": "Beginnt in <x1>{1}</x1> Tagen",
+  "back": "Starts in <x1>{1}</x1> days",
   "check": "ok"
  },
  "814e308f50c9": {
@@ -6673,6 +6746,15 @@
   "a": "von {1} gepackt",
   "tr": "von {1} gepackt",
   "back": "{1} packed",
+  "check": "ok"
+ },
+ "89f159b070ba": {
+  "en": ", {1}, March and April, and October and {2}",
+  "a": ", {1}, März und April sowie Oktober und {2}",
+  "date": "2026-12-14",
+  "b": ", {1}, März und April sowie Oktober und {2}",
+  "tr": ", {1}, März und April sowie Oktober und {2}",
+  "back": ", {1}, March and April as well as October and {2}",
   "check": "ok"
  },
  "8a528519bdab": {
@@ -7380,7 +7462,7 @@
  "997f59bc99b2": {
   "en": "Dec",
   "b": "Dez.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "a": "Dez.",
   "tr": "Dez.",
   "back": "Dec.",
@@ -8464,6 +8546,15 @@
   "back": "What Kenya offers as a flying destination",
   "check": "ok"
  },
+ "adab5090ac6a": {
+  "en": "Calendar",
+  "a": "Kalender",
+  "date": "2026-11-23",
+  "b": "Kalender",
+  "tr": "Kalender",
+  "back": "Calendar",
+  "check": "ok"
+ },
  "adbfdf8bffb4": {
   "en": "Hippo spend the day in the clear pools, and their dung feeds the fish that live on it, a chain the filmmakers Alan and Joan Root followed underwater here.",
   "b": "Flusspferde verbringen den Tag in den klaren Becken, und ihr Dung ernährt die Fische, die davon leben, eine Kette, der die Filmemacher Alan und Joan Root hier unter Wasser folgten.",
@@ -8867,6 +8958,15 @@
   "back": "The cloud",
   "check": "ok"
  },
+ "b737558468d7": {
+  "en": "Jul",
+  "a": "Juli",
+  "date": "2026-12-14",
+  "b": "Juli",
+  "tr": "Juli",
+  "back": "July",
+  "check": "ok"
+ },
  "b7bee045feb2": {
   "en": "The balance you have to strike",
   "b": "Die Balance, die du finden musst",
@@ -9015,7 +9115,7 @@
  "bb9bfefd5391": {
   "en": "Nov",
   "b": "Nov.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "a": "Nov.",
   "tr": "Nov.",
   "back": "Nov.",
@@ -9255,9 +9355,9 @@
  },
  "befde54a108c": {
   "en": "Apr",
-  "b": "Apr.",
-  "date": "2026-11-17",
   "a": "Apr.",
+  "date": "2026-12-14",
+  "b": "Apr.",
   "tr": "Apr.",
   "back": "Apr.",
   "check": "ok"
@@ -9458,7 +9558,7 @@
  "c4ba0822462e": {
   "en": "Mar",
   "b": "März",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "a": "März",
   "tr": "März",
   "back": "March",
@@ -9774,9 +9874,9 @@
  },
  "c94f479833c5": {
   "en": "May",
-  "b": "Mai",
-  "date": "2026-11-17",
   "a": "Mai",
+  "date": "2026-12-14",
+  "b": "Mai",
   "tr": "Mai",
   "back": "May",
   "check": "ok"
@@ -9812,7 +9912,7 @@
  "ca5546254a77": {
   "en": "{1} days",
   "b": "{1} Tage",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "a": "{1} Tage",
   "tr": "{1} Tage",
   "back": "{1} days",
@@ -9838,9 +9938,9 @@
  },
  "cad1252c1c19": {
   "en": "{1} places",
-  "b": "{1} Plätze",
-  "date": "2026-11-17",
   "a": "{1} Plätze",
+  "date": "2026-12-14",
+  "b": "{1} Plätze",
   "tr": "{1} Plätze",
   "back": "{1} places",
   "check": "ok"
@@ -10287,6 +10387,15 @@
   "back": "Practice protocols to rewire risk intuition",
   "check": "ok"
  },
+ "d34c3b5584bd": {
+  "en": "Jan, Feb",
+  "a": "Jan., Feb.",
+  "date": "2026-12-14",
+  "b": "Jan., Feb.",
+  "tr": "Jan., Feb.",
+  "back": "Jan., Feb.",
+  "check": "ok"
+ },
  "d35cca4293cc": {
   "en": "Above the snowline",
   "b": "Über der Schneegrenze",
@@ -10651,7 +10760,7 @@
  "dc8415ccfe52": {
   "en": "Feb",
   "b": "Feb.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "a": "Feb.",
   "tr": "Feb.",
   "back": "Feb.",
@@ -11583,7 +11692,7 @@
  "efed3690ea22": {
   "en": "Jan",
   "b": "Jan.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "a": "Jan.",
   "tr": "Jan.",
   "back": "Jan.",
@@ -11814,6 +11923,15 @@
   "a": "Über den Baijnath-Tempel",
   "tr": "Über den Baijnath-Tempel",
   "back": "Over the Baijnath temple",
+  "check": "ok"
+ },
+ "f582e20e72a9": {
+  "en": "Coming up",
+  "a": "Demnächst",
+  "date": "2026-12-14",
+  "b": "Demnächst",
+  "tr": "Demnächst",
+  "back": "Coming soon",
   "check": "ok"
  },
  "f5b7906f2ef7": {
@@ -12161,6 +12279,15 @@
   "a": "Über Samburu",
   "tr": "Über Samburu",
   "back": "About Samburu",
+  "check": "ok"
+ },
+ "fdd289e370bd": {
+  "en": "Sep",
+  "a": "Sept.",
+  "date": "2026-12-14",
+  "b": "Sept.",
+  "tr": "Sept.",
+  "back": "Sept.",
   "check": "ok"
  },
  "fdd28f3767dd": {

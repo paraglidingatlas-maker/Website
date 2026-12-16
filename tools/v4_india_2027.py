@@ -165,7 +165,7 @@ def trips_ld(s):
     sub = []
     for i, (a, b) in enumerate(TOURS):
         sub.append({"@type": "Trip", "name": "India Tour %d, %s" % (i + 1, long(a, b)), "departureTime": str(a), "arrivalTime": str(b),
-                    "offers": {"@type": "Offer", "price": "1100", "priceCurrency": "GBP",
+                    "offers": {"@type": "Offer", "price": "1300", "priceCurrency": "EUR",
                                "url": "https://paraglidingatlas.com/destinations/india.html#dates", "validThrough": str(a)}})
     new = '"subTrip":' + json.dumps(sub, ensure_ascii=False, separators=(",", ":"))
     s2 = re.sub(r'"subTrip":\[\{"@type":"Trip","name":"India Tour 1, 21 to 30 October 2026".*?"validThrough":"2026-11-03"\}\}\]', lambda _: new, s)
@@ -174,7 +174,7 @@ def trips_ld(s):
 
 TEXT = [
     ("Two departures in October and November 2026", "Four departures in 2027, in April, May, October and November"),
-    ("<span>Two departures this autumn, £1,100.</span>", "<span>Four departures in 2027, £1,100.</span>"),
+    ("<span>Two departures this autumn, €1,300.</span>", "<span>Four departures in 2027, €1,300.</span>"),
     ("<h2>Tour Dates For Autumn 2026</h2>", "<h2>Tour Dates For 2027</h2>"),
     ("<p>Two departures of ten days and nine nights in Bir, six pilots on each.</p>",
      "<p>Four departures of ten days and nine nights in Bir, six pilots on each.</p>"),
@@ -185,7 +185,7 @@ TEXT = [
     ("with our first departure on 21 October, it is not something to leave late.",
      "with our first departure on 15 April, it is not something to leave late."),
     ("Both departures are guaranteed to run: we will not cancel either one for low numbers. Because both are less than "
-     "120 days away, the full £1,100 is due when you book, as set out in our",
+     "120 days away, the full €1,300 is due when you book, as set out in our",
      "All four departures are guaranteed to run: we will not cancel any of them for low numbers. What is due when you "
      "book is set out in our"),
     ("<span>Next departure 21 Oct 2026</span>", "<span>Next departure 15 Apr 2027</span>"),

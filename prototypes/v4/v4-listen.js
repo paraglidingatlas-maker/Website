@@ -23,6 +23,14 @@ if (typeof i.currentTime === "number") vt = i.currentTime;
 if (typeof i.playerState === "number") vplaying = i.playerState === 1;
 });
 }
+var dock = w.V4_DOCK || null, own = null, mySrc = null;
+if (audio) mySrc = vid ? audio.src : (audio.currentSrc || audio.getAttribute("src") || ((audio.querySelector("source") || {}).src) || "");
+if (dock && mySrc) { own = vid ? null : audio; audio = dock.audio; }
+function mine() { return !dock || !mySrc || dock.is(mySrc); }
+function info() {
+var og = d.querySelector('meta[property="og:image"]');
+return { title: title, page: location.href.split("#")[0], art: og ? og.content : "" };
+}
 function secs(t) {
 var p = (t || "").trim().split(":").map(Number);
 if (!p.length || p.some(isNaN)) return null;
@@ -169,12 +177,19 @@ paint();
 });
 }
 if (audio) {
-["timeupdate", "play", "pause", "ended", "seeked"].forEach(function (ev) {
-audio.addEventListener(ev, function () { t = audio.currentTime || 0; playing = !audio.paused && !audio.ended; paint(); });
-});
+var heard = function () { if (!mine()) { if (playing) { playing = false; paint(); } return; } t = audio.currentTime || 0; playing = !audio.paused && !audio.ended; paint(); };
+var evs = ["timeupdate", "play", "pause", "ended", "seeked"];
+var bind = function () { evs.forEach(function (ev) { audio.addEventListener(ev, heard); }); };
+bind();
+w.addEventListener("pagehide", function () { evs.forEach(function (ev) { audio.removeEventListener(ev, heard); }); });
+w.addEventListener("pageshow", function (e) { if (e.persisted) bind(); });
 }
 function play() {
-if (audio) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); return; }
+if (audio) {
+if (dock && mySrc) dock.load(mySrc, info(), mine() ? undefined : t);
+if (own && !own.paused) own.pause();
+var p = audio.play(); if (p && p.catch) p.catch(function () {}); return;
+}
 if (live) send("playVideo");
 else seek(t, true);
 }
@@ -185,6 +200,7 @@ function seek(s, go) {
 s = Math.max(0, Math.min(total - 1, s));
 t = s;
 if (audio) {
+if (dock && mySrc && !mine()) dock.load(mySrc, info(), s);
 try { audio.currentTime = s; } catch (e) {}
 if (go !== false) play();
 } else if (frame) {
@@ -305,14 +321,16 @@ el.hidden = false;
 d.documentElement.classList.add("v4-ls-on");
 el.classList.add("is-still");
 cur = -2; curC = -2;
-if (audio) t = audio.currentTime || 0;
+if (audio) t = mine() ? (audio.currentTime || 0) : (own ? own.currentTime || 0 : 0);
+if (audio) playing = mine() && !audio.paused && !audio.ended;
+if (own && !own.paused) { t = own.currentTime || 0; play(); }   // the page's own player was going: carry it on here
 if (vid) {
-if (vt !== vseen) { vseen = vt; t = vt; try { audio.currentTime = vt; } catch (e) {} }   // the video moved since
+if (vt !== vseen) { vseen = vt; t = vt; if (mine()) try { audio.currentTime = vt; } catch (e) {} }   // the video moved since
 if (vplaying) {
 try { vid.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [], id: 1, channel: "widget" }), "*"); } catch (e) {}
 play();
 }
-if ("mediaSession" in navigator && w.MediaMetadata) {
+if (!dock && "mediaSession" in navigator && w.MediaMetadata) {
 var art = d.querySelector('meta[property="og:image"]');
 try { navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: "Paragliding Atlas Podcast", artwork: art ? [{ src: art.content }] : [] }); } catch (e) {}
 }
@@ -331,7 +349,7 @@ function close() {
 el.hidden = true;
 d.documentElement.classList.remove("v4-ls-on");
 unplace();
-if (vid) pause();
+if (vid && !dock) pause();   // with the player that stays, the sound goes on under the page (its bar shows it)
 w.removeEventListener("resize", onResize);
 w.removeEventListener("scroll", onResize);
 d.removeEventListener("keydown", keys);

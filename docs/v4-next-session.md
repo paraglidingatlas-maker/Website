@@ -4,6 +4,243 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 31, 14 Dec 2026: what changed on the site today (pass on in the handover)
+- Tour dates (owner): India spring 15 to 24 Mar and 25 Mar to 3 Apr 2027, now the first departure; India autumn
+  unchanged; Kenya 18 to 29 Jan and 1 to 12 Feb 2028; Panchgani 14 to 21 Feb 2028 (same calendar days as 2027,
+  assumed: the owner gave no new days). tools/v4_dates_2028.py; tools/v4_trip_calm.py's India facts row too.
+- The speed record window moved with Kenya to 18 Jan to 12 Feb 2028 (owner: "Move record to 2028");
+  tools/v4_record_2028.py. The record page's sky is still drawn for 6 Feb 2027 (a quarter of a degree off; not redrawn).
+- Home departures, second form (owner chose it from mockups in docs/owner/table-mockups/, then "deploy directly,
+  we'll make changes on live site itself"): the next departure as a photo card (the opening's photos) beside every
+  departure on a season chart; pointing at a lane turns the card into that departure. tools/v4_departures_next.py
+  rewrites prototypes/v4/samples/departures/index.html, then tools/v4_home_departures.py copies it in. One card
+  per departure is in the HTML, so the translations carry it; 14 new segments went through the i18n stages.
+- 15 Dec, the player that stays (owner: play on "like spotify" through the home screen, other windows and the rest
+  of the site; 15-second skips in the phone's drop-down): src/v2-immersive.js section 18 (window.V4_DOCK, one
+  Audio element in the top window, Media Session handlers, a now-playing bar, and while it plays a same-origin
+  link opens in a frame over the page that holds the player, the address bar following it); src/v4-listen.js plays
+  through it, and closing listening mode no longer pauses. A reload restores the bar from sessionStorage.
+  Not covered: the one YouTube-only episode (can-we-steer-a-round-reserve-parachute-urs-haari-answers) still stops
+  when the phone locks, since an embedded video cannot play in the background.
+- Chat 28 (16 Dec): skip telling it about CSS-only or English-only pushes; do tell it when a push adds or changes text on
+  a translated page (index, enquire, destinations), or touches the nav, v4-i18n.* or tools/data/i18n. Owner asked
+  chat 28 to remind them in a week (about 23 Dec).
+- The local clone was shallow: `git fetch --unshallow origin` before any build, or the root pages' dateModified and
+  the sitemap dates come out wrong and the drift rehearsal fails.
+
+## Chat 31 notes received (pass on in the handover)
+- 5 Dec 2026, from Newsletter Hub 2 (session_018Da7i64jkVYnPWHYqbtuEi), on the owner's instruction: newsletters now
+  belong to the "Newsletter Hub" chat line; website chats leave MailerLite campaigns alone. Draft 203910238840031114
+  (Newsletter 01, Tapalpa) is SUPERSEDED: never send it. The current issue is draft 205785147959674662 (Jean-Baptiste
+  Chandelier), handled by Newsletter Hub. Website flags the owner noted: the episode library stops at Ep 80
+  (8 Sep); the site still advertises Kenya bookings though Kenya is not running; one YouTube title says "Maxico".
+  Later the same day: draft 205785147959674662 was deleted; newsletters restart from scratch. Owner's rule: no old
+  MailerLite draft is sent, scheduled or reused without checking with the owner.
+  Then, on the owner's choice, 10 old MailerLite drafts were deleted (the Tapalpa draft 203910238840031114 and both
+  Kenya drafts among them).
+- 27 Nov 2026, from the invoicing chat (session_018Da7i4x1uLmuVezaTVx8M7): proposed a hidden /admin quick-links
+  page (tiles to the owner's artifacts and tools, noindex, no nav, no secrets). Waiting on the owner's yes, tile
+  list and whether to add a password.
+- Waiting on the owner (asked 24 Nov): the v2-static gate fails on 18 v2 prototype copies (17 topic pages, Tom
+  Lolies) that still hold the old wording; options A update them (blocked by the permission check twice), B accept
+  the failure, C hold the text fixes back. Offline-mode fix (tools/v2_switch.py app_pass) committed, not yet built.
+
+## Chat 31 starts here (24 Nov 2026, from chat 30): audit backlog, the held-back text fixes, parked owner items
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the
+owner's map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", box w-media), open the next
+numbered chat yourself with the session tools (create_session), and give the owner its link. If create_session is
+refused, give the owner the prompt to paste.
+
+**Branch:** start claude/chat31 from claude/chat30 (it holds this handover; main merged in up to the studio cover,
+f34bcdc). Merge origin/main first, never rebase or force.
+
+**Other website chats (message before every push to main):** chat 25 (session_018Da7i8zPtHufNaTNd97Qik) Tapalpa;
+chat 28 (session_018Da7i6VpcykdWKJdoa1b2T) translations (wave 2 on claude/i18n-wave2, paused on the owner;
+data-share-title attributes are translated segments); chat 29 (session_018Da7i8f9zcFTF92MPPAuQT) owns
+srs-2027-calendar.html, the nav label and tools/srs_calendar_pdf.py (rebuilds the PDF and share.jpg when a page
+changes); the calendar design chat (session_018Da7i8GvmpTqQuksKDnhdU) holds an unpublished "v2" set of January to
+September (its cover is superseded). **No pushes to main 02:30-08:00 UTC, and no hand-offs that reach main then**
+(chat 30 broke this once: the studio cover went to main at 03:27 UTC on 24 Nov; told the owner).
+
+**LIVE, done by chat 30 (all checked on paraglidingatlas.com):**
+- 23 Nov (cf72e1b): a Share button on all 93 episode pages (filmed: their YouTube link; audio-only: the page) and on
+  every trip photo (Kenya and Panchgani galleries, India's overview .kfly steps); page#photo-<file> lands on it
+  (v2-immersive.js part 14). tools/v4_ux.py episode_share, trip_photo_share; no-script rule in v4-share.css (the live
+  audit fails any episode page whose own HTML holds display:none). Podcast .ep-play-btn-lg named "Play episode"
+  (src/v4-ux-latest.js; rss-feed.js is never edited); templates/sitemap-template.html one meta description.
+- 24 Nov, via chat 29 (it publishes; chat 30 hands over images on branch claude/srs-calendar-october, handoff/):
+  October (SRS_6_T3_82, F1 streaks and light trails), November (SRS_6_T6_89, broadcast teal, wing toned down),
+  December (SRS_6_T6_106, sunset finale), and the cover (SRS_6_T1_51 as a grey studio shot, the glider matted with
+  a difference matte). Scripts in tools/srs_calendar_2027/{october-f1,november-bc,december-dusk,cover-studio}.
+
+**Owner's design rules learnt here (24 Nov):** lines are never removed from a close-up glider shot (blur the
+background only around a mask that includes the lines, or matte them); a different style for each picture; the
+words "Paragliding Atlas" appear once on a design (the logo counts); no teal/cyan HUD palette ("horrible"); never
+over-expose a wing (hold the highlights back); the owner likes studio-lit, F1-poster references; nothing invented
+on designs (no fake telemetry; facts only: rounds, dates, task, place, photo credit).
+
+**Your queue:**
+1. Held-back text fixes (source done in 799b603, reverted in 799e22e because the v4 copies did not follow and the
+   switch check failed): topic pages' "every one with a full transcript" (generate_tag_pages.py: count with
+   transcripts/<slug>.vtt; 78 of 93 have one) and the Tom Lolies title double space (episode-meta.json,
+   youtube_video_ids.json). Re-apply, then regenerate the v4 copies (prototypes/v4/tags/*.html and
+   episodes/tom-lolies-...html: find which v4 step writes them) so tools/v2_switch.py --site v4 --dry-run passes.
+2. Audit backlog (14 Nov): podcast.html "Latest videos" dead (YouTube feeds/videos.xml 404; a build-time list
+   instead); the service worker never installs (offline.html 404 at /assets/v4/; tools/v4_pwa.py, v2_switch.py);
+   gallery thumbs 800w only (add 400w + srcset), Bassano/Pegalajar maxresdefault thumbs (tools/v4_media.py thumb()),
+   home himalayas-1.webp 374 KB; tags/pegalajar misses "Highlights Day 1 - PWCA Superfinal 2026"; touch targets
+   < 44px (footer links, cd-ts, library search, media e-watch); dead link up-paragliders.com/news/almost-200km-...;
+   library "date to supply" (v4_library_e.py:120). Left alone on purpose: home links to index.html not / (site-wide
+   pattern, both work).
+3. If the owner wants them: the wallpapers (phone and desktop, broadcast style from SRS_6_T6_68; F1 HUD from
+   SRS_6_T1_51) as downloads on the calendar page (chat 29's page): files in handoff/srs-calendar-2027/extras/ on
+   claude/srs-calendar-october, with five unpicked December alternatives.
+4. Parked by the owner, only when they bring it up: Panchgani FAQ, vidIQ fixes, talk thumbnails, Newsletter 01
+   (NEVER send, schedule or test-send without the owner's explicit yes).
+- Build lessons (unchanged): fresh worktree, ./build.sh, python3 tools/v4_build.py, then python3 tools/v4_gates.py
+  (it starts its own server on 8765; starting one by hand was refused by the permission check here). Only
+  live-untouched and the sitemap lastmod audit may FAIL. Copy back only prototypes/v4, and commit uncommitted work
+  first (a cp -a of prototypes/v4 overwrote an uncommitted src/ edit once).
+- Rules: nothing invented ([to supply]); never two builds at once; never force-push; merge, don't rebase; no model
+  IDs in commits; after each live push give the owner a paraglidingatlas.com link.
+
+## Chat 30 starts here (23 Nov 2026, from chat 26): Share buttons on episode pages, audit backlog, parked owner items
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the
+owner's map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", box w-media), open the next
+numbered chat yourself with the session tools (create_session), and give the owner its link. If create_session is
+refused, give the owner the prompt to paste.
+
+**Branch:** start claude/chat30 from claude/chat26 (it holds this handover; main merged in up to chat 29's
+calendar work). Merge origin/main first, never rebase or force.
+
+**Other website chats (message before every push to main):** chat 25 (session_018Da7i8zPtHufNaTNd97Qik) Tapalpa,
+owns COMPS["tapalpa"], media-2026/srs-tapalpa, photo/, the podium code; chat 28 (session_018Da7i6VpcykdWKJdoa1b2T)
+translations de/fr/es/zh; chat 29 (session_018Da7i8f9zcFTF92MPPAuQT) SRS 2027 calendar page + nav label (from
+23 Nov tools/v4_nav_live.py writes "SRS 2027 Calendar" when no comp is live). No pushes to main 02:30-08:00 UTC.
+Pushing to main may be blocked by this session's permission check: then ask the owner for an explicit "yes, push
+to main" and retry.
+
+**LIVE, done by chat 26 (88b5d9d, 17 Nov, checked live), owner's answers of 17 Nov:**
+- media.html "Next" slot hidden while nothing is next (hero() hide attr; v4-media.js slate() sets el.hidden;
+  .e-slate[hidden]). UPCOMING in tools/v4_media.py is now EMPTY; Tapalpa moved to SEASON (key "tapalpa", span
+  8-14 Nov; chat 25's landing page looks itself up by that key: keep it). A new comp goes into UPCOMING again.
+- Tapalpa T1-T3 films in V (comp "tapalpa"): 16 comp videos, 37,029 views counted 17 Nov via vidIQ
+  vidiq_get_videos_by_ids (reads work without the verification). Chips: Tapalpa 3. NV = len(V).
+- Episode count 86 (owner): tools/data/v4_facts.json episode_count value 86 + replacements; v4_polish.feed_count()
+  now returns that value; words() hyphenates ("Eighty-six").
+- Pegalajar/Bassano "Comp dates/Pilots [to supply]" rows and the "Whether it was flown" TBD dropped
+  (tools/v4_comp_gallery.py); season-foot note lost its "(own dates [to supply])" tail.
+- Bir Billing card "autumn 2027" (kb_editorial.py, prototypes/v4/knowledge-base/navigators.html).
+
+**Build lessons:** fresh worktree, `./build.sh`, `python3 tools/v4_build.py` (needs pip: fonttools brotli contourpy
+babel==2.18.0; gates need `pip install playwright==1.63.0`, browsers already in /opt/pw-browsers). v4_build does
+NOT regenerate media.html or the comp pages: run `python3 tools/v4_media.py` and `python3 tools/v4_comp_gallery.py
+pwc bassano piedrahita` after it (never tapalpa: chat 25, needs /home/user/media-2026). Chat 29 says run
+tools/v4_nav_live.py after regenerating a media page; it once rewrote the de/fr/es/zh live cue to English, so check
+git diff on prototypes/v4/{de,fr,es,zh}/ and never commit English there. Then gates with `python3 -m http.server
+8765` at the worktree root (full run about 12 min). CI (deploy.yml) builds the live site from prototypes/v4 via
+v2_switch, so copy back only prototypes/v4 files. Never `git checkout -- .` after copying back.
+
+**Your queue:**
+1. Share buttons (owner, 17 Nov: "you decide, whichever helps the site"; chat 26's pick): the 93 episode pages
+   first (their video; films share their YouTube link: v4-share.js/.css, `<button type="button" data-share>`,
+   data-share-url/-title; see .claude/CLAUDE.md), then the destination pages' photos. New user-facing JS strings
+   need a line in tools/data/i18n/config.json "js" (tell chat 28).
+2. Audit backlog (14 Nov): podcast.html "Latest videos" dead (YouTube feeds/videos.xml 404; build-time list
+   instead); service worker never installs (offline.html 404 at /assets/v4/, scope; tools/v4_pwa.py,
+   tools/v2_switch.py); gallery thumbs 800w only (add 400w + srcset), Bassano/Pegalajar maxresdefault thumbs
+   (tools/v4_media.py thumb()), home himalayas-1.webp 374 KB; tag pages "each with a full transcript" untrue
+   (generate_tag_pages.py 289, 331, 363), tags/pegalajar misses "Highlights Day 1 - PWCA Superfinal 2026"; touch
+   targets < 44px (footer links, cd-ts, library search, media e-watch); podcast ep-play-btn-lg no aria-label;
+   dead link up-paragliders.com/news/almost-200km-...; sitemap.html two meta descriptions; home links index.html
+   not /; library "date to supply" (v4_library_e.py:120); Tom Lolies og:title double space (episode-meta.json).
+3. Parked by the owner ("we do later", 17 Nov), ask only when they bring it up: Panchgani FAQ (pilot rating,
+   price cover; tools/v4_panchgani.py 49, 66); vidIQ verification, then update_video yhHoRUJtyOY title "Miguel
+   Gutiérrez Explains Flying in Tapalpa, Mexico during SRS - Advance Edition 2026" and the FOuAWMeoxs4
+   thumbnail (2027->2026: the two 7s at x 599-615 and 833-849, y 656-682, Inter Regular 37px white); talk
+   thumbnails (Torsten: owner's frame or YouTube link; XC Mag photo is copyright); Newsletter 01 MailerLite DRAFT
+   203910238840031114 (copy docs/emails/newsletter-01-tapalpa.html.txt): needs the new video link, Miguel line,
+   postal address, opener, send date. Race story for it: Matthijs Groeneveld led after T1, Andrés Tello Alvarado
+   led from T2 to the end; Lynsey Haynes led the women T1 to the end; CryMeARiviuk shared the team lead with Gin 2
+   after T1, then led alone. NEVER send, schedule or test-send without the owner's explicit yes; preview only.
+- Rules: nothing invented ([to supply]); never two builds at once; never force-push; no model IDs in commits.
+
+## Chat 29 (23 Nov 2026): the SRS 2027 race calendar is online; its next chat starts here
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the
+owner's map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules"), open the next numbered
+chat yourself with the session tools (create_session), and give the owner its link. If create_session is refused,
+give the owner the prompt to paste.
+
+**LIVE (main f7b9c8e, 23 Nov, checked live at 1440 and 390):** https://paraglidingatlas.com/srs-2027-calendar.html and, in the header slot that
+carried "Live from SRS", "SRS 2027 Calendar" (owner, 23 Nov: "put this online and put the lable in the place next
+instead of srs lvie"; later the same day: "use different styles for different pics and give me a link where i can
+clik and enter the calendar"). September went in the same evening and October on 24 Nov (made by chat 30 with the owner, "f1 style
+with streams and light trails"; its scripts: tools/srs_calendar_2027/october-f1/): and November the same night (chat 30 again,
+from SRS_6_T6_89; tools/srs_calendar_2027/november-bc/): then December (SRS_6_T6_106, a sunset grade;
+tools/srs_calendar_2027/december-dusk/): all thirteen pages are in and "On Their Way" has gone. The complete PDF (the design chat, 24 Nov; img/calendar/srs-2027/SRS-2027-Race-Calendar.pdf, made from the live
+pages) has its button in the opening. WHEN A PAGE'S IMAGE CHANGES the PDF and share.jpg (the cover) must follow:
+`python3 tools/srs_calendar_pdf.py` rebuilds both from the thirteen 2400px pages, then tools/v4_srs_calendar.py
+and v4_nav_live.py. The cover was replaced on 24 Nov (the owner with chat 30, from SRS_6_T1_51, lit on black, orange
+brush lettering: "fix the crop in the glider edges and then go live"; tools/srs_calendar_2027/cover-black/), the PDF
+and share.jpg rebuilt with it. A first "F1 HUD" cover was rejected before it was pushed. That black cover was itself replaced the same night by the
+"studio" one (grey studio, SRS 2027 faint behind; owner: "go"; tools/srs_calendar_2027/cover-studio/). Left: wallpapers (waiting on the owner). NOT LIVE, do not publish without
+the owner's word: the design chat's reworked "v2" pages (a season line on every page) on its branch under
+handoff/srs-calendar-2027/v2/; if he says yes they replace 01 to 10, October to December need the same line,
+and the PDF must be remade. The page images carry
+?v= their content hash (pic() in the generator), so a corrected page gets past caches. Chat 29
+keeps the box "w-srs-calendar" until the last months are in. "Chat 30" is chat 26's successor
+(session_018Da7i86qZYkBT7A9sorMu7: media, newsletter, audit), so the calendar's next chat is 31.
+
+**What is where.**
+- The page: `tools/v4_srs_calendar.py` writes `prototypes/v4/srs-2027-calendar.html` on tools/v4_media.py's shell;
+  `prototypes/v4/v4-calendar.css`, `v4-calendar.js` (the rise, the viewer: fit, tap for full size, arrows, swipe,
+  Download, Share). The pages' images: `prototypes/v4/img/calendar/srs-2027/NN-name-1200.webp` and `-2400.webp`,
+  `share.jpg` (the cover, the link preview), `srs-2027.ics` (Add to Calendar). The design chat's sources:
+  `tools/srs_calendar_2027/`. Three layouts in turn on a laptop (centred; left with its words beside it; right):
+  the owner's "different styles for different pics". Each page: Download (the 2400px WebP) and Share (#month).
+- The nav: `tools/v4_nav_live.py` LIVE (a dated comp, the pulsing dot) else STAND (the calendar: a calendar mark,
+  no dot). Classes `v4-live v4-cal`; CSS in src/v2.css after LIVE FROM SRS; the phone menu (src/v4-menu.js) copies
+  the header's mark and words. "Calendar" alone below 1420px (below 1700px on a translated page), the mark alone
+  below 1150px. To put a live comp back: set LIVE's page and dates; it takes the slot for those days by itself.
+- Owned page: `srs-*.html` joined owned() and OWNED_GIT in tools/v4_build.py; NEW_PAGES in tools/v2_site.py (so
+  sitemap.xml gets its line at the switch); tools/v2_switch.py publishes .ics files.
+- Translations: the nav's two new strings went through the whole pipeline into tools/data/i18n/<lang>.json
+  ("{1}-Kalender {2}", "Calendrier {1} {2}", "Calendario {1} {2}", "{1} {2}日历"; Kalender, Calendrier, Calendario,
+  日历). The calendar page itself is English only (not in config "pages"). A new nav label always needs this first,
+  or the home and Enquire lose their languages at the next build. Chat 28 told (its branch claude/i18n-wave2
+  changes the same memory files: sorted keys, should merge clean).
+
+**A new month (the design chat, session_018Da7i8GvmpTqQuksKDnhdU, pushes to branch
+claude/srs-calendar-2027-assets, folder handoff/srs-calendar-2027/pages, and messages the website chat):**
+`git fetch origin claude/srs-calendar-2027-assets`; copy the month's two files (10-september-1200.webp,
+-2400.webp ... 13-december) into prototypes/v4/img/calendar/srs-2027/ (never commit handoff/ on main); add the
+photo's task and one line on what it shows to PAGES in tools/v4_srs_calendar.py (the alt text); `python3
+tools/v4_srs_calendar.py; python3 tools/v4_nav_live.py`; commit; worktree; `python3 tools/v4_gates.py --quick`
+(needs `pip install fonttools==4.66.0 brotli==1.2.0 numpy==2.4.6 contourpy==1.3.3 babel==2.18.0` in a new
+container); copy back the pages whose hashes moved; message chats 25, 26, 28; push main and claude/v2-prototype.
+The page says by itself which months are here and which are on their way; when all twelve are in, the "On Their
+Way" section goes. Then: wallpapers and the complete PDF (the design chat makes them; add their downloads to the
+opening and tell the owner).
+
+**Lesson:** a `url()` inside a CSS custom property in a style attribute (`style="--glow:url(img/x.webp)"`) passes the
+dry run and breaks live: the switch rewrites it for the page, but the browser reads it from the stylesheet's folder
+(assets/v4/). Put the picture in a real `background-image` on an element instead (the page's .cal-glow).
+
+**Also fixed:** the header scrolled sideways between 941 and 999px since the language menu joined it (live too);
+its parts sit closer there now (src/v2.css, end).
+
+**Not done / for the owner.** Downloads are WebP (what the design chat made); a JPG or the PDF would suit printing
+better. The footer and sitemap.html do not list the calendar (the header and search do). The owner has not said
+whether he likes the label "SRS 2027 Calendar" and the address /srs-2027-calendar.html (both my choice).
+
+**Other chats.** Chat 25 (session_018Da7i8zPtHufNaTNd97Qik, Tapalpa), chat 30 (session_018Da7i86qZYkBT7A9sorMu7,
+media/newsletter/audit, from chat 26), chat 28 (session_018Da7i6VpcykdWKJdoa1b2T, translations wave 2, branch
+claude/i18n-wave2). Message all three before every push to main. Push main and claude/v2-prototype, never forced;
+merge, don't rebase.
+
 ## Chat 28 starts here (17 Nov 2026, from chat 27): the translations, wave 2
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the

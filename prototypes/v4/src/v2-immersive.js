@@ -886,6 +886,16 @@
     }
     w.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
     w.addEventListener("resize", frame);
+    // a shared photo's link (page#photo-name, v4-share.js): the section scrolls to where that frame is on screen
+    function land() {
+      var f = /^#photo-/.test(location.hash) ? d.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      var k = figs.indexOf(f);
+      if (k < 0) return;
+      var r = track.getBoundingClientRect(), span = r.height - w.innerHeight;
+      w.scrollTo(0, w.pageYOffset + r.top + Math.max(1, span) * (k + .5) / n);
+    }
+    w.addEventListener("hashchange", land);
+    if (d.readyState === "complete") setTimeout(land, 60); else w.addEventListener("load", function () { setTimeout(land, 60); });
     frame();
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
@@ -1122,4 +1132,362 @@
       });
     }
   });
+})();
+
+/* 18. THE PLAYER THAT STAYS (owner, 15 Dec 2026: "it should play like spotify or any other application even when
+       the user goes to home screen or some other window and of course when they are browsing the site, and the
+       drop down thingy which plays in the top bar in the phone should have those 15 sec forward and rewind
+       buttons"). One audio element, owned by the window the visitor opened, plays every episode: listening mode
+       (v4-listen.js) plays through it. While it plays:
+         - the phone's and the computer's own media controls (lock screen, the drop-down, the notification) show
+           the episode with 15 seconds back and forward, play and pause, and a scrubber (the Media Session API);
+         - a bar at the foot of every page shows it: the episode, its time, 15 back, play or pause, 15 forward,
+           a way back to its listening mode, and a close;
+         - a link to another page of the site does not stop it: the page stays where it is, hidden, and the next
+           pages open in a frame over it, the address bar following them, Back and Forward too. A new tab, a link
+           off the site, a download or a reload leaves as before;
+         - a reload or a page the frame could not keep remembers where it was (this tab only), and the bar comes
+           back paused at that point, or playing again if the browser allows it.
+       In the frame this script finds the window's player and uses it, so there is only ever one sound. */
+(function () {
+  "use strict";
+  var w = window, d = document, top0 = null;
+  try { if (w.top !== w && w.top.location.origin === location.origin) top0 = w.top; } catch (e) {}
+  if (top0) {
+    // a page in the frame: the window's player is the player
+    var hook = function () { if (top0.V4_DOCK) { w.V4_DOCK = top0.V4_DOCK; top0.V4_DOCK.frame(w); top0.V4_DOCK.adoptWindow(w); } };
+    if (top0.V4_DOCK) hook(); else top0.addEventListener("v4dockready", hook);
+    return;
+  }
+  var KEY = "v4-dock", ms = "mediaSession" in navigator ? navigator.mediaSession : null;
+  var audio = new Audio(); audio.preload = "metadata";
+  var cur = null;            // { src, title, page, art }
+  var bar = null, shell = null, home = location.href, homeTitle = d.title, lastSave = 0, lastPos = 0;
+  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  function clock(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+    return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x;
+  }
+  function store(force) {
+    var now = Date.now();
+    if (!force && now - lastSave < 2000) return;
+    lastSave = now;
+    try {
+      if (!cur) { sessionStorage.removeItem(KEY); return; }
+      sessionStorage.setItem(KEY, JSON.stringify({ src: cur.src, title: cur.title, page: cur.page, art: cur.art,
+        t: audio.currentTime || cur.t || 0, playing: !audio.paused && !audio.ended, at: now }));
+    } catch (e) {}
+  }
+  function meta() {
+    if (!ms || !cur || !w.MediaMetadata) return;
+    try {
+      ms.metadata = new MediaMetadata({ title: cur.title, artist: "Paragliding Atlas Podcast", album: "Paragliding Atlas",
+        artwork: cur.art ? [{ src: cur.art, sizes: "1200x630" }] : [] });
+    } catch (e) {}
+  }
+  function position() {
+    var a = (typeof active !== "undefined" && active) || audio;
+    if (!ms || !ms.setPositionState || !isFinite(a.duration) || !a.duration) return;
+    try { ms.setPositionState({ duration: a.duration, playbackRate: a.playbackRate || 1, position: Math.min(a.duration, a.currentTime || 0) }); } catch (e) {}
+  }
+  function play() { if (!cur) return; var p = audio.play(); if (p && p.catch) p.catch(function () { paint(); }); }
+  function pause() { audio.pause(); }
+  function by(s) {
+    if (!cur) return;
+    var dur = isFinite(audio.duration) ? audio.duration : Infinity;
+    try { audio.currentTime = Math.max(0, Math.min(dur - 0.5, (audio.currentTime || 0) + s)); } catch (e) {}
+    position(); paint();
+  }
+  /* The phone's controls follow whichever player plays: this one, or another on the page (the podcast page's newest
+     episode, the feed's rows). Every start sets the 15-second skips again: an iPhone keeps only the controls set
+     while something plays, and shows the skips only when there is no previous or next track. */
+  var active = audio;
+  function other() { return active && active !== audio; }
+  function aPlay() { if (other()) { var p = active.play(); if (p && p.catch) p.catch(function () {}); } else play(); }
+  function aPause() { if (other()) active.pause(); else pause(); }
+  function aBy(x) {
+    if (!other()) { by(x); return; }
+    var dur = isFinite(active.duration) ? active.duration : Infinity;
+    try { active.currentTime = Math.max(0, Math.min(dur - 0.5, (active.currentTime || 0) + x)); } catch (e) {}
+    position();
+  }
+  function aTo(e) {
+    if (!e || typeof e.seekTime !== "number") return;
+    if (e.fastSeek && active.fastSeek) active.fastSeek(e.seekTime); else active.currentTime = e.seekTime;
+    position(); paint();
+  }
+  function handlers(session) {
+    if (!session) return;
+    var act = function (a, f) { try { session.setActionHandler(a, f); } catch (e) {} };
+    act("play", aPlay);
+    act("pause", aPause);
+    act("stop", function () { if (other()) active.pause(); else stop(); });
+    act("seekbackward", function (e) { aBy(-((e && e.seekOffset) || 15)); });
+    act("seekforward", function (e) { aBy((e && e.seekOffset) || 15); });
+    act("seekto", aTo);
+    act("previoustrack", null); act("nexttrack", null);
+  }
+  handlers(ms);
+  function named(el, win) {
+    var dd = win.document, src = el.currentSrc || el.src || "", t = el._v4title || "";
+    if (!t) { var box = el.closest ? el.closest("[data-title]") : null; if (box) t = box.getAttribute("data-title"); }
+    if (!t && src) {
+      // the card that holds this file (the podcast page's newest episode, a feed row)
+      var hit = [].filter.call(dd.querySelectorAll("[data-audio]"), function (x) { try { return new URL(x.getAttribute("data-audio"), dd.baseURI).href === src; } catch (e) { return false; } })[0];
+      if (hit) { var h = hit.querySelector("h2, h3, .ep-title, a[href*='episodes/'], b, strong"); t = hit.getAttribute("data-title") || (h && h.textContent) || ""; }
+    }
+    if (!t) { var row = dd.querySelector(".ep-row.playing .ep-title, .ep-row.playing h3"); if (row) t = row.textContent; }
+    if (!t) { var h1 = dd.querySelector(".ep2-h1, h1"); t = h1 ? h1.textContent : dd.title; }
+    var og = dd.querySelector('meta[property="og:image"]');
+    return { title: (t || "Paragliding Atlas Podcast").replace(/\s+/g, " ").trim(), art: og ? og.content : "" };
+  }
+  function take(el, win, session) {
+    if (el === audio) { if (other() && !active.paused) active.pause(); active = audio; meta(); }
+    else {
+      if (!audio.paused) audio.pause();
+      if (other() && active !== el && !active.paused) active.pause();
+      active = el;
+      if (!el._v4seen) {
+        el._v4seen = 1;
+        ["timeupdate", "play", "pause", "ratechange", "durationchange"].forEach(function (ev) {
+          el.addEventListener(ev, function () {
+            if (active !== el) return;
+            var now = Date.now();
+            if (ev !== "timeupdate" || now - lastPos > 4000) { lastPos = now; position(); }
+            if (ms) try { ms.playbackState = el.paused ? "paused" : "playing"; } catch (e) {}
+          });
+        });
+      }
+      var n = named(el, win || w);
+      [ms, session].forEach(function (m) {
+        if (!m || !w.MediaMetadata) return;
+        try { m.metadata = new (win || w).MediaMetadata({ title: n.title, artist: "Paragliding Atlas Podcast", album: "Paragliding Atlas", artwork: n.art ? [{ src: n.art, sizes: "1200x630" }] : [] }); } catch (e) {}
+      });
+    }
+    handlers(ms); if (session && session !== ms) handlers(session);
+  }
+  // every audio player in a window reports here as it starts
+  function adoptWindow(win) {
+    try {
+      var P = win.HTMLMediaElement && win.HTMLMediaElement.prototype, session = "mediaSession" in win.navigator ? win.navigator.mediaSession : null;
+      if (!P || P._v4dock) return;
+      var op = P.play;
+      P.play = function () {
+        if (this.tagName === "AUDIO" || this === audio) take(this, win, win === w ? null : session);
+        return op.apply(this, arguments);
+      };
+      P._v4dock = 1;
+      if (session && win !== w) handlers(session);
+    } catch (e) {}
+  }
+  adoptWindow(w);
+  /* load(src, info, at): this episode in the player (the same one carries on where it is) */
+  function load(src, info, at) {
+    src = abs(src);
+    info = info || {};
+    if (!cur || cur.src !== src) {
+      cur = { src: src, title: info.title || d.title, page: abs(info.page || location.href).split("#")[0], art: info.art ? abs(info.art) : "" };
+      audio.src = src;
+      if (at) {
+        var go = function () { try { audio.currentTime = at; } catch (e) {} audio.removeEventListener("loadedmetadata", go); };
+        if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go);
+      }
+    } else {
+      if (info.title) cur.title = info.title;
+      if (info.art) cur.art = abs(info.art);
+      if (typeof at === "number" && Math.abs((audio.currentTime || 0) - at) > 1) try { audio.currentTime = at; } catch (e) {}
+    }
+    meta(); show(); store(true);
+    return audio;
+  }
+  function is(src) { return !!cur && cur.src === abs(src); }
+  function stop() {
+    audio.pause();
+    cur = null;
+    try { audio.removeAttribute("src"); audio.load(); } catch (e) {}
+    if (ms) { try { ms.metadata = null; ms.playbackState = "none"; } catch (e) {} }
+    store(true);
+    if (bar) bar.hidden = true;
+    d.documentElement.classList.remove("v4-dock-on");
+    if (shell) { var u = here(); location.replace(u); }   // leave the frame: its page, as a page of its own
+  }
+
+  /* ---- the bar ---- */
+  var I = {
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 4.2 5.2 9.5l5.1-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="currentColor" font-family="inherit">15</text></svg>',
+    fwd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 0 6.6 4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19.4 4.2 18.8 9.5l-5.1-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="currentColor" font-family="inherit">15</text></svg>',
+    pp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l12 7-12 7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'
+  };
+  function build() {
+    if (bar) return;
+    bar = d.createElement("div");
+    bar.className = "v4-dock";
+    bar.hidden = true;
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Now playing");
+    bar.innerHTML =
+      '<i class="v4-dk-p" aria-hidden="true"></i>' +
+      '<a class="v4-dk-open" href="#"><span class="v4-dk-art" aria-hidden="true"></span><span class="v4-dk-tx"><span class="v4-dk-t"></span><span class="v4-dk-time"></span></span></a>' +
+      '<button type="button" class="v4-dk-b" aria-label="Back 15 seconds">' + I.back + '</button>' +
+      '<button type="button" class="v4-dk-pp" aria-label="Play">' + I.pp + '</button>' +
+      '<button type="button" class="v4-dk-f" aria-label="Forward 15 seconds">' + I.fwd + '</button>' +
+      '<button type="button" class="v4-dk-x" aria-label="Close the player">' + I.x + '</button>';
+    d.body.appendChild(bar);
+    bar.querySelector(".v4-dk-b").addEventListener("click", function () { by(-15); });
+    bar.querySelector(".v4-dk-f").addEventListener("click", function () { by(15); });
+    bar.querySelector(".v4-dk-pp").addEventListener("click", function () { if (audio.paused) play(); else pause(); });
+    bar.querySelector(".v4-dk-x").addEventListener("click", stop);
+    bar.querySelector(".v4-dk-open").addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!cur) return;
+      var to = cur.page + "#listen";
+      if (shell) { go(to); return; }
+      if (abs(location.href).split("#")[0] === cur.page && w.V4_LISTEN) { w.V4_LISTEN.open(); return; }
+      if (abs(location.href).split("#")[0] === cur.page) { var lb = d.querySelector(".v4-ls-open"); if (lb) lb.click(); return; }
+      if (!audio.paused) { go(to); return; }
+      store(true); location.href = to;
+    });
+  }
+  function show() {
+    build();
+    if (!cur) return;
+    bar.hidden = false;
+    d.documentElement.classList.add("v4-dock-on");
+    bar.querySelector(".v4-dk-t").textContent = cur.title;
+    bar.querySelector(".v4-dk-open").href = cur.page + "#listen";
+    bar.querySelector(".v4-dk-open").setAttribute("aria-label", "Open listening mode: " + cur.title);
+    var art = bar.querySelector(".v4-dk-art");
+    art.style.backgroundImage = cur.art ? 'url("' + cur.art.replace(/"/g, "%22") + '")' : "";
+    paint();
+  }
+  function paint() {
+    if (!bar || !cur) return;
+    var on = !audio.paused && !audio.ended;
+    bar.classList.toggle("is-playing", on);
+    bar.querySelector(".v4-dk-pp").setAttribute("aria-label", on ? "Pause" : "Play");
+    var dur = isFinite(audio.duration) ? audio.duration : 0;
+    bar.querySelector(".v4-dk-time").textContent = clock(audio.currentTime) + (dur ? " / " + clock(dur) : "");
+    bar.style.setProperty("--p", dur ? Math.min(1, (audio.currentTime || 0) / dur).toFixed(4) : "0");
+    if (ms) { try { ms.playbackState = on ? "playing" : "paused"; } catch (e) {} }
+  }
+  ["play", "pause", "ended", "seeked", "loadedmetadata", "durationchange"].forEach(function (ev) {
+    audio.addEventListener(ev, function () { paint(); position(); store(true); });
+  });
+  audio.addEventListener("timeupdate", function () {
+    paint(); store();
+    var now = Date.now(); if (now - lastPos > 4000) { lastPos = now; position(); }
+  });
+  w.addEventListener("pagehide", function () { store(true); });
+
+  /* ---- the frame: the site goes on over the page that holds the player ---- */
+  function here() {
+    if (!shell) return location.href;
+    try { return shell.contentWindow.location.href; } catch (e) { return location.href; }
+  }
+  function go(url) {
+    if (!shell) {
+      if (w.V4_LISTEN && d.documentElement.classList.contains("v4-ls-on")) try { w.V4_LISTEN.close(); } catch (e) {}
+      home = location.href; homeTitle = d.title;
+      shell = d.createElement("iframe");
+      shell.className = "v4-shell";
+      shell.title = "Paragliding Atlas";
+      shell.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; clipboard-write; web-share");
+      shell.setAttribute("allowfullscreen", "");
+      shell.addEventListener("load", synced);
+      shell.src = url;
+      d.body.appendChild(shell);
+      d.documentElement.classList.add("v4-shelled");
+      try { history.pushState({ v4shell: 1 }, "", url); } catch (e) {}
+    } else {
+      try { shell.contentWindow.location.href = url; } catch (e) { shell.src = url; }
+    }
+  }
+  function synced() {
+    var f = shell.contentWindow, u;
+    try { u = f.location.href; } catch (e) { return; }
+    if (u === "about:blank") return;
+    try { if (u !== location.href) history.replaceState({ v4shell: 1 }, "", u); } catch (e) {}
+    try { d.title = f.document.title; } catch (e) {}
+    try { f.focus(); } catch (e) {}
+  }
+  w.addEventListener("popstate", function () {
+    if (!shell) return;
+    // Back to the page that holds the player: show it again
+    if (location.href.split("#")[0] === home.split("#")[0]) {
+      shell.remove(); shell = null;
+      d.documentElement.classList.remove("v4-shelled");
+      d.title = homeTitle;
+      return;
+    }
+    try { if (shell.contentWindow.location.href !== location.href) shell.contentWindow.location.replace(location.href); } catch (e) {}
+  });
+  function leaves(a, e) {
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if ((a.target && a.target !== "_self" && a.target !== "_top") || a.hasAttribute("download")) return null;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return null; }
+    if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return null;
+    if (/\.(pdf|ics|mp3|m4a|zip|jpe?g|png|webp|svg|xml|txt|json)$/i.test(u.pathname)) return null;
+    var me = new URL(location.href);
+    if (u.pathname === me.pathname && u.search === me.search && u.hash) return null;   // a place on this page
+    return u.href;
+  }
+  // a page of the site, while something plays: open it in the frame
+  d.addEventListener("click", function (e) {
+    if (shell || !cur || audio.paused) { adopt(e); if (shell || !cur || audio.paused) return; }
+    var a = e.target.closest && e.target.closest("a[href]");
+    var u = leaves(a, e); if (!u) return;
+    e.preventDefault();
+    go(u);
+  }, true);
+  d.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (shell || !cur || audio.paused || !f || (f.method || "get").toLowerCase() !== "get" || (f.target && f.target !== "_self")) return;
+    var u; try { u = new URL(f.action || location.href, location.href); } catch (x) { return; }
+    if (u.origin !== location.origin) return;
+    e.preventDefault();
+    u.search = new URLSearchParams(new FormData(f)).toString();
+    go(u.href);
+  }, true);
+  // another player on this page (the home page's latest episode, an audio-only episode's own player) is playing as
+  // a link is followed: the player takes it over where it is, so it carries on
+  function adopt(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!leaves(a, e)) return;
+    var el = [].filter.call(d.querySelectorAll("audio"), function (x) { return !x.paused && !x.ended && x.currentSrc; })[0];
+    if (!el) return;
+    var box = el.closest("[data-title]"), h1 = d.querySelector(".ep2-h1, h1");
+    var og = d.querySelector('meta[property="og:image"]');
+    var t = el.currentTime;
+    load(el.currentSrc, { title: (box && box.getAttribute("data-title")) || el.getAttribute("aria-label") || (h1 ? h1.textContent.trim() : d.title),
+      page: (box && box.getAttribute("data-page")) || location.href, art: og ? og.content : "" }, t);
+    el.pause();
+    play();
+  }
+  // a page in the frame: its links off the site open beside it, and its own sound pauses the player
+  function frame(fw) {
+    var fd = fw.document;
+    fd.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || e.defaultPrevented) return;
+      var u; try { u = new URL(a.href, fw.location.href); } catch (x) { return; }
+      if (/^https?:$/.test(u.protocol) && u.origin !== location.origin && (!a.target || a.target === "_self" || a.target === "_top")) {
+        a.target = "_blank"; a.rel = "noopener";
+      }
+    }, true);
+    fd.addEventListener("play", function (e) { if (e.target !== audio) pause(); }, true);
+    // the bar is outside the frame; a page's own player that plays the same file hands over to it
+  }
+
+  /* ---- coming back after a reload, or a page that was not kept ---- */
+  function resume() {
+    var s; try { s = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { s = null; }
+    if (!s || !s.src) return;
+    load(s.src, { title: s.title, page: s.page, art: s.art }, s.t || 0);
+    if (s.playing && Date.now() - s.at < 15000) play();
+  }
+  w.V4_DOCK = { audio: audio, load: load, is: is, play: play, pause: pause, by: by, stop: stop, frame: frame, go: go, adoptWindow: adoptWindow };
+  function ready() { build(); resume(); try { w.dispatchEvent(new Event("v4dockready")); } catch (e) {} }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", ready); else ready();
 })();

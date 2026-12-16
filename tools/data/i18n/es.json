@@ -2169,6 +2169,15 @@
   "b": "Fotos próximamente",
   "tr": "Fotos próximamente"
  },
+ "2c7c66b338ab": {
+  "en": "Next one in <x1>{1}</x1> days",
+  "a": "La próxima en <x1>{1}</x1> días",
+  "date": "2026-12-14",
+  "b": "Próxima en <x1>{1}</x1> días",
+  "tr": "La próxima en <x1>{1}</x1> días",
+  "back": "The next one in <x1>{1}</x1> days",
+  "check": "ok"
+ },
  "2c85daa77f37": {
   "en": "Eleven Frames From The Rift",
   "b": "Once imágenes del Rift",
@@ -2774,6 +2783,15 @@
   "date": "2026-11-17",
   "b": "Evento oficial: <x1>{1}, {2}</x1> · <x2>Resultados finales</x2>",
   "tr": "Evento oficial: <x1>{1}, {2}</x1> · <x2>Resultados finales</x2>"
+ },
+ "3acb50ff0af2": {
+  "en": "See the tour",
+  "a": "Ver el viaje",
+  "date": "2026-12-14",
+  "b": "Ver el tour",
+  "tr": "Ver el viaje",
+  "back": "See the trip",
+  "check": "ok"
  },
  "3ad4edd5eba7": {
   "en": "Risk vs Reward",
@@ -3830,11 +3848,11 @@
  },
  "51327aef9866": {
   "en": "Oct",
-  "b": "Oct",
-  "date": "2026-11-17",
-  "a": "Oct",
-  "tr": "Oct",
-  "back": "Oct",
+  "a": "oct.",
+  "date": "2026-12-14",
+  "b": "oct.",
+  "tr": "oct.",
+  "back": "Oct.",
   "check": "ok"
  },
  "514d6e0b3172": {
@@ -3893,9 +3911,9 @@
  },
  "5273e736ef04": {
   "en": "Next departure",
-  "b": "Próxima salida",
-  "date": "2026-11-17",
   "a": "Próxima salida",
+  "date": "2026-12-14",
+  "b": "Próxima salida",
   "tr": "Próxima salida",
   "back": "Next departure",
   "check": "ok"
@@ -4414,6 +4432,15 @@
   "a": "{1}°T · a {2} km de Kijabe Hill",
   "tr": "{1}°T · a {2} km de Kijabe Hill",
   "back": "{1}°T · {2} km from Kijabe Hill",
+  "check": "ok"
+ },
+ "5dcc97d20a97": {
+  "en": "Small group",
+  "a": "Grupo reducido",
+  "date": "2026-12-14",
+  "b": "Grupo reducido",
+  "tr": "Grupo reducido",
+  "back": "Small group",
   "check": "ok"
  },
  "5de967789f50": {
@@ -5216,6 +5243,15 @@
   "back": "<x1>Group</x1>Small group",
   "check": "ok"
  },
+ "6d90df3be4d0": {
+  "en": "Jun",
+  "a": "jun.",
+  "date": "2026-12-14",
+  "b": "jun.",
+  "tr": "jun.",
+  "back": "Jun.",
+  "check": "ok"
+ },
  "6da0bfffc89e": {
   "en": "Reserve, repacked and in date<x1>Essential</x1>",
   "b": "Paracaídas de emergencia, replegado y en vigor<x1>Esencial</x1>",
@@ -5620,6 +5656,15 @@
   "back": "Electricity",
   "check": "ok"
  },
+ "75629af51d7c": {
+  "en": "Aug",
+  "a": "ago.",
+  "date": "2026-12-14",
+  "b": "ago.",
+  "tr": "ago.",
+  "back": "Aug.",
+  "check": "ok"
+ },
  "756a92bb0a97": {
   "en": "About The {1}",
   "b": "Sobre el {1}",
@@ -5744,6 +5789,15 @@
   "date": "2026-11-17",
   "b": "Una manga inicial de {1} km que empezó con poca altura y terminó con un largo planeo contra el viento.",
   "tr": "Una primera manga de {1} km que empezó bajo y terminó con un largo planeo contra el viento."
+ },
+ "7740430886af": {
+  "en": "The season opens in <x1>{1}</x1> days",
+  "a": "La temporada empieza en <x1>{1}</x1> días",
+  "date": "2026-12-14",
+  "b": "La temporada abre en <x1>{1}</x1> días",
+  "tr": "La temporada empieza en <x1>{1}</x1> días",
+  "back": "The season starts in <x1>{1}</x1> days",
+  "check": "ok"
  },
  "77599cd0617f": {
   "en": "{1} · The launch",
@@ -6167,6 +6221,15 @@
   "back": "Chapter {1} of {2}: Rift Valley National Park",
   "check": "ok"
  },
+ "8084e50f4e9d": {
+  "en": "{1} {2} Calendar",
+  "a": "Calendario {1} {2}",
+  "date": "2026-11-23",
+  "b": "Calendario {1} {2}",
+  "tr": "Calendario {1} {2}",
+  "back": "Calendar {1} {2}",
+  "check": "ok"
+ },
  "80d8db7ad9bc": {
   "en": "Reset view",
   "b": "Restablecer vista",
@@ -6183,6 +6246,15 @@
   "a": "El {1} desde encima de {2}: el despegue de {3} en su cresta y la nieve de las cordilleras del fondo detrás, generado a partir de datos abiertos del terreno",
   "tr": "El {1} desde encima de {2}: el despegue de {3} en su cresta y la nieve de las cordilleras del fondo detrás, generado a partir de datos abiertos del terreno",
   "back": "The {1} from above {2}: the {3} takeoff on its ridge and the snow of the back ranges behind, generated from open terrain data",
+  "check": "ok"
+ },
+ "813f722c3ce1": {
+  "en": "Starts in <x1>{1}</x1> days",
+  "a": "Empieza en <x1>{1}</x1> días",
+  "date": "2026-12-14",
+  "b": "Empieza en <x1>{1}</x1> días",
+  "tr": "Empieza en <x1>{1}</x1> días",
+  "back": "Starts in <x1>{1}</x1> days",
   "check": "ok"
  },
  "814e308f50c9": {
@@ -6647,6 +6719,15 @@
   "a": "de {1} preparados",
   "tr": "de {1} preparados",
   "back": "{1} ready",
+  "check": "ok"
+ },
+ "89f159b070ba": {
+  "en": ", {1}, March and April, and October and {2}",
+  "a": ", {1}, marzo y abril, y octubre y {2}",
+  "date": "2026-12-14",
+  "b": ", {1}, marzo y abril, y octubre y {2}",
+  "tr": ", {1}, marzo y abril, y octubre y {2}",
+  "back": ", {1}, March and April, and October and {2}",
   "check": "ok"
  },
  "8a528519bdab": {
@@ -7343,7 +7424,7 @@
  "997f59bc99b2": {
   "en": "Dec",
   "a": "dic.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "dic.",
   "tr": "dic.",
   "back": "Dec.",
@@ -8427,6 +8508,15 @@
   "back": "What Kenya offers as a flying destination",
   "check": "ok"
  },
+ "adab5090ac6a": {
+  "en": "Calendar",
+  "a": "Calendario",
+  "date": "2026-11-23",
+  "b": "Calendario",
+  "tr": "Calendario",
+  "back": "Calendar",
+  "check": "ok"
+ },
  "adbfdf8bffb4": {
   "en": "Hippo spend the day in the clear pools, and their dung feeds the fish that live on it, a chain the filmmakers Alan and Joan Root followed underwater here.",
   "b": "Los hipopótamos pasan el día en las pozas claras, y sus excrementos alimentan a los peces que viven de ellos, una cadena que los cineastas Alan y Joan Root siguieron bajo el agua aquí.",
@@ -8829,6 +8919,15 @@
   "back": "The cloud",
   "check": "ok"
  },
+ "b737558468d7": {
+  "en": "Jul",
+  "a": "jul.",
+  "date": "2026-12-14",
+  "b": "jul.",
+  "tr": "jul.",
+  "back": "Jul.",
+  "check": "ok"
+ },
  "b7bee045feb2": {
   "en": "The balance you have to strike",
   "a": "El equilibrio que hay que encontrar",
@@ -8976,7 +9075,7 @@
  "bb9bfefd5391": {
   "en": "Nov",
   "a": "nov.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "nov.",
   "tr": "nov.",
   "back": "Nov.",
@@ -9212,11 +9311,11 @@
  },
  "befde54a108c": {
   "en": "Apr",
-  "b": "Abr",
-  "date": "2026-11-17",
-  "a": "Abr",
-  "tr": "Abr",
-  "back": "Apr",
+  "a": "abr.",
+  "date": "2026-12-14",
+  "b": "abr.",
+  "tr": "abr.",
+  "back": "Apr.",
   "check": "ok"
  },
  "bfa7440fe011": {
@@ -9414,7 +9513,7 @@
  "c4ba0822462e": {
   "en": "Mar",
   "a": "mar.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "mar.",
   "tr": "mar.",
   "back": "Mar.",
@@ -9732,11 +9831,11 @@
  },
  "c94f479833c5": {
   "en": "May",
-  "b": "May",
-  "date": "2026-11-17",
-  "a": "May",
-  "tr": "May",
-  "back": "May",
+  "a": "may.",
+  "date": "2026-12-14",
+  "b": "may.",
+  "tr": "may.",
+  "back": "May.",
   "check": "ok"
  },
  "c9a314a710f6": {
@@ -9770,7 +9869,7 @@
  "ca5546254a77": {
   "en": "{1} days",
   "a": "{1} días",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "{1} días",
   "tr": "{1} días",
   "back": "{1} days",
@@ -9796,11 +9895,11 @@
  },
  "cad1252c1c19": {
   "en": "{1} places",
-  "b": "{1} plazas",
-  "date": "2026-11-17",
   "a": "{1} plazas",
+  "date": "2026-12-14",
+  "b": "{1} plazas",
   "tr": "{1} plazas",
-  "back": "{1} places",
+  "back": "{1} spots",
   "check": "ok"
  },
  "cafcb789895f": {
@@ -10245,6 +10344,15 @@
   "back": "Field protocols for reprogramming risk intuition",
   "check": "ok"
  },
+ "d34c3b5584bd": {
+  "en": "Jan, Feb",
+  "a": "ene., feb.",
+  "date": "2026-12-14",
+  "b": "ene., feb.",
+  "tr": "ene., feb.",
+  "back": "Jan., Feb.",
+  "check": "ok"
+ },
  "d35cca4293cc": {
   "en": "Above the snowline",
   "b": "Por encima de la línea de nieve",
@@ -10609,7 +10717,7 @@
  "dc8415ccfe52": {
   "en": "Feb",
   "a": "feb.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "feb.",
   "tr": "feb.",
   "back": "Feb.",
@@ -11534,7 +11642,7 @@
  "efed3690ea22": {
   "en": "Jan",
   "a": "ene.",
-  "date": "2026-11-17",
+  "date": "2026-12-14",
   "b": "ene.",
   "tr": "ene.",
   "back": "Jan.",
@@ -11765,6 +11873,15 @@
   "a": "Sobre el templo de Baijnath",
   "tr": "Sobre el templo de Baijnath",
   "back": "Over the Baijnath temple",
+  "check": "ok"
+ },
+ "f582e20e72a9": {
+  "en": "Coming up",
+  "a": "Próximamente",
+  "date": "2026-12-14",
+  "b": "Próximamente",
+  "tr": "Próximamente",
+  "back": "Coming soon",
   "check": "ok"
  },
  "f5b7906f2ef7": {
@@ -12109,6 +12226,15 @@
   "a": "Sobre Samburu",
   "tr": "Sobre Samburu",
   "back": "Over Samburu",
+  "check": "ok"
+ },
+ "fdd289e370bd": {
+  "en": "Sep",
+  "a": "sep.",
+  "date": "2026-12-14",
+  "b": "sep.",
+  "tr": "sep.",
+  "back": "Sep.",
   "check": "ok"
  },
  "fdd28f3767dd": {
