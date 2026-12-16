@@ -4,6 +4,47 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 32 starts here (16 Dec 2026, from chat 31)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; the next free number is 33 unless another chat took it), and give
+the owner its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat32` from `claude/chat31` (it holds this handover and main). Merge origin/main first,
+never rebase or force. Run `git fetch --unshallow origin` once if the clone is shallow (see below). The rules in
+`docs/v4-plan.md` and the chat-31 notes below still hold: nothing invented ([to supply]), one build at a time, before
+any push to main run ./build.sh then python3 tools/v4_build.py in a fresh git worktree, then check.sh and
+python3 tools/v4_gates.py (only live-untouched and the sitemap lastmod audit may FAIL), copy the build output back,
+never force-push, no pushes to main 02:30-08:00 UTC, give the owner a paraglidingatlas.com link after each push.
+Other website chats to tell before a push to main: chat 25 (session_018Da7i8zPtHufNaTNd97Qik) Tapalpa, chat 29
+(session_018Da7i8f9zcFTF92MPPAuQT) the SRS calendar. Chat 28 is closed: translations are now yours (section below).
+
+**Live by the end of chat 31 (14 to 16 Dec):** tour dates (India spring first, Kenya/Panchgani 2028), the speed
+record window 2028, the home departures (next-departure card + season chart), the player that stays (Media Session
+15 s skips, frame over the page while it plays), rounded corners on the episode pages (side boxes 8px, episode cards
+6px), the India price EUR 1,300 (structured data EUR/1300; v4_facts.json maps the old "£1,100"), and, in the last
+push, rounded corners across the site plus the Norway dates (7 to 17 June 2027, 11 days; rating, group and price
+stay [to supply]). Corners: picture frames and cards 8px (About cards and the home listen frame 6px), buttons, tags,
+chips and fields 6px, all in src/v2.css ("ROUNDED CORNERS ACROSS THE SITE"). The owner kept square on purpose:
+podcast video cards, listener quotes, trip date cards, record partner tiers and course switch, the enquire talk
+panel, policy notes (docs/owner/table-mockups/square-kept.png has chat 31's note on each).
+
+**Waiting on the owner:**
+1. The orange left bar: the owner AGREED with chat 31's picks but said "don't push them yet": fading bar on the
+   episode summary (.cd-summary) and the chapter playing (.cd-chap.active), a large soft quote mark on pull-quotes
+   (.cd-quote), a soft wash on the home departures lane (.nx-rows .sl-row.is-on>a, tools/v4_departures_next.py).
+   Mockups: docs/owner/table-mockups/bars-*.png and bars-my-picks.png (the CSS is in chat 31's mockup, keep the
+   bar's width as a transparent border so nothing moves). About 20 places use the bar (list in chat 31's reply:
+   KB checklists, encyclopedia ledes, About facts, Kenya Swahili line, Panchgani quote, policy notes, SRS calendar
+   status, language menu, KB/library tiles on hover...). Build when the owner says go; ask which style for the rest.
+2. French price format: the build writes €1 300 (French spacing, as it wrote £1 100); the owner's brief said €1,300
+   for French. Asked, not answered.
+3. docs/booking/booking-worker.js (a draft payment worker) still charges GBP 1,100 for the 2026 dates; flagged.
+4. Translations: the decisions in the section below (a reminder for 23 Dec was moved by chat 28 to chat 31's
+   session, session_018Da7i7nR2nwCjiH7V5o7HD; if it fires there, it is chat 32's to act on).
+5. Older: the admin quick-links page, the v2 copies, the offline-mode fix (below).
+
 ## Translations, handed from chat 28 to the current chat line (16 Dec 2026)
 The owner (16 Dec): translations must run in the same numbered chat line as everything else, not in a side
 chat. Chat 28 is closed; whoever holds the current chat now holds the translations (box "w-languages" on the
