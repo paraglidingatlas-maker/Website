@@ -3079,3 +3079,25 @@ html .ep2-card{border-radius:6px}
 /* Opened from the home screen: no browser bar above the header. */
 .is-app .page-wrap > nav{padding-top:max(1.5rem,env(safe-area-inset-top));}
 /* app:end */
+
+/* ROUNDED CORNERS ACROSS THE SITE (owner, 16 Dec 2026, from the four before/after sheets): 8px for picture frames and
+   cards, 6px for buttons, tags, chips and fields. Kept square on the owner's word: the podcast's video cards and
+   listener quotes, the trip pages' date cards, the record page's partner tiers and course switch, the enquire talk
+   panel and the policy notes. Each item keeps its own top line, fade, highlight and hover brackets; the brackets take
+   the same radius, and a top line drawn as a border-image (which a browser keeps square) is drawn as a 1px layer. */
+html body :is(.cd-player,figure.md-ph,.v4i-fl-card,a.pw-tile,.v2-host-photo,.wr-portrait){border-radius:8px!important;overflow:hidden}
+html body :is(.cd-player iframe,.v2-host-photo picture,.v2-host-photo img,.wr-portrait picture,.wr-portrait img){border-radius:8px}
+html body :is(.kit-card,.lb-frame){border-radius:6px!important}
+html body .lb-frame{overflow:hidden}
+html body :is(a.tg-tile,a.ep-tile,a.series-card,.cardx){border-radius:8px!important}
+html body .cardx{border-image:none!important;
+  background-image:linear-gradient(90deg,rgba(180,180,180,.4),rgba(180,180,180,.12) 55%,transparent),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.018) 60%,rgba(255,255,255,.01) 100%);
+  background-size:100% 1px,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
+html body :is(.kit-card,a.tg-tile,a.ep-tile,a.series-card,.cardx)::before{border-top-left-radius:8px}
+html body :is(.kit-card,a.tg-tile,a.ep-tile,a.series-card,.cardx)::after{border-bottom-right-radius:8px}
+html body .kit-card::before{border-top-left-radius:6px}
+html body .kit-card::after{border-bottom-right-radius:6px}
+html body :is(button.v4-ls-open,button.cd-more,a.cd-tag,.pill,a.tg-chip,button.v2-chip,.chips a,.clb-how summary,button.v2-rail-btn){border-radius:6px!important}
+html body :is(.enq-field :is(input,select,textarea),.pw-field :is(input,textarea),.e-field :is(input,select),.v2-nl-row input,.ep-search-bar,input.v2-find-input,.v4u-find input){border-radius:6px!important}
+html body .ep-search-bar::before{border-top-left-radius:6px}
+html body .ep-search-bar::after{border-bottom-right-radius:6px}
