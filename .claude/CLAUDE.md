@@ -16,3 +16,7 @@
   and v4-share.css: <button type="button" data-share></button>, optional data-share-url / data-share-title). It
   opens the device's own share sheet, else a panel (Copy link, WhatsApp, Telegram, Email, Facebook, X). Any new
   media you add gets one. Photos share the site link (page#photo-name opens it); films share their YouTube link.
+- YouTube numbers on the Media page (owner, 16 Dec 2026: "update this number weekly, do it yourself without asking
+  for any permission"): a weekly scheduled task (Mondays 10:41 UTC, trig_01MZTAthe6ELxLDbeWfD8BdN) runs
+  tools/v4_youtube_counts.py, which reads the channel's public About page (subscribers as YouTube rounds them, total
+  views exact) and, if they changed, builds, checks and pushes media.html to main. No numbers typed by hand.
