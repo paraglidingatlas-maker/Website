@@ -4,6 +4,51 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Translations, handed from chat 28 to the current chat line (16 Dec 2026)
+The owner (16 Dec): translations must run in the same numbered chat line as everything else, not in a side
+chat. Chat 28 is closed; whoever holds the current chat now holds the translations (box "w-languages" on the
+owner's map). **Standing rule (copy it into every handover):** website chats are numbered. When your job is done,
+or the chat has grown long, hand over without asking the owner: write the handover at the top of this file,
+update the owner's map (collection "modules"), open the next numbered chat yourself (create_session), and give
+the owner its link. If create_session is refused, give the owner the prompt to paste.
+
+**Live:** home and Enquire in de/fr/es/zh (the pilot). **Ready, NOT live:** Panchgani, Kenya, India in de/fr/es/zh
+on branch `claude/i18n-wave2` (main merged in on 16 Dec, c0cca27a). Every sentence passed the full pipeline (two
+translations, reviewer, blind back-translation, meaning check). India needs 2 new segments first (from the 14 Dec
+date/price edits): e26d5e2e283c (meta description) and 1a995116412f "March to April, October to November".
+Then: screenshots at 1440 and 390 + tools/data/i18n/report.md to the owner; nothing goes live before the owner says go.
+
+**Owner's open decisions (a reminder fires on 23 Dec in the current chat):**
+1. The lean method (owner asked about cost): one translator on Sonnet instead of two, reviewer on the default
+   model, blind back on Sonnet, comparer on Sonnet with the default model only re-checking flagged sentences,
+   a terms-only glossary (glossary.json is 54 KB with quotes; every agent read it), fewer and larger agent runs.
+   About a third of the cost. Batch 1 (~10k new words) used ~7M agent tokens with the full method.
+2. Scope and order. Remaining new English words (16 Dec): main pages ~8k (expeditions, about, mission, podcast,
+   knowledge-base, media, partners, library, record-attempt, tags, sitemap, corrections, book, fly-options);
+   Norway + SRS calendar + player labels ~4k; comp galleries ~1k; knowledge-base articles ~42k; tag pages ~5k;
+   episode titles/summaries/notes ~25k; transcripts ~1M (advise against). All but transcripts: ~20M tokens lean.
+   Recommendation given: main pages + Norway + galleries first (~3M lean), then KB by traffic; ask whether
+   to skip Chinese for the KB.
+3. Small: French "Mission Statement" = "Notre mission" or "Mission"; "Rift Immersive" / "Bir Immersive" kept
+   English as names (decided by chat 28, owner may overrule).
+
+**Also queued:** chat 31's player aria-labels (Now playing, Back 15 seconds, Forward 15 seconds, Play, Pause,
+Close the player, Open listening mode: {1}) go into config "js"; the data-share-title attributes on trip photos
+(chat 30) are already read by the tool.
+
+**What chat 28 changed in the tool (on the branch):** `python3 tools/v4_i18n.py prep LANG translate|review|back|compare
+OUT [PAGE]` writes each pass's input (back is blind: translation only); facts show how each {n} prints in the
+language; `validate` honours a reviewer's soft waives. Locked facts now also cover 1,500m (the number, unit stays),
+decades (1960s -> 1960er / années 1960 / años 1960 / 1960年代), ordinals (7th), "1.4 billion" (CLDR compact:
+14亿, 1,4 Milliarden), licence versions (CC BY-SA 4.0). Links to the English-binding pages get hreflang="en", a
+title and a small EN mark; the page note adds "Our terms, privacy and safety pages are in English. The English
+version is binding." (translated). tools/v4_nav_live.py skips the language folders. Briefs used for the agents:
+TRANSLATE / REVIEW / BACK / COMPARE (in docs/v4-i18n.md terms; the glossary check is a plain word match, so tell
+reviewers never to bend meaning to satisfy it and to waive with a reason).
+Lessons: a reviewer told "keep the English name" broke consistency with live pages; always point reviewers at
+the live translation in <lang>.json for repeated labels. Merging main: merge <lang>.json key by key (prefer the
+record whose check is "ok", then the newer), take main's built pages, then rebuild.
+
 ## Chat 31, 14 Dec 2026: what changed on the site today (pass on in the handover)
 - Tour dates (owner): India spring 15 to 24 Mar and 25 Mar to 3 Apr 2027, now the first departure; India autumn
   unchanged; Kenya 18 to 29 Jan and 1 to 12 Feb 2028; Panchgani 14 to 21 Feb 2028 (same calendar days as 2027,
