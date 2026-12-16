@@ -4,6 +4,40 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 34 starts here (16 Dec 2026, from chat 33)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 35) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat34` from `claude/chat33`; merge origin/main first; never rebase or force. Rules as in
+chat 33 below (nothing invented, tell chats 25 and 29 before a push to main, no pushes 02:30-08:00 UTC, link after
+each push, no model IDs in commits, never send a newsletter without the owner's yes).
+
+**PUSH SPEED, the owner's top complaint.** Owner said yes (16 Dec) to: (a) a QUICK LANE for style-only or one-line
+text pushes and (b) batching, one push per round. Chat 33 broke (a) once by running ./check.sh (its step 3 is the
+slow browser smoke test): 11 minutes, the owner was rightly angry. Now: run `tools/quick_lane.sh` (fresh worktree,
+build, v4_gates.py --quick, keeps sitemap.xml and the zh date wording; about 75 s), commit in the worktree it
+prints, fast-forward your branch, push to main. Do NOT run ./check.sh for small changes. Bigger changes (new pages,
+scripts, layout) still get every check. Tell the owner the time it took after each push. Rule also in
+.claude/CLAUDE.md. The live site takes a few minutes after a push; live CSS is at /assets/v4/v2.css?v=<hash>.
+
+**Live by chat 33 (16 Dec):**
+- Orange bar, the other places (owner picked from the sheet https://claude.ai/artifact/CsFadDZjqzA7wWEZzTpAZ2:
+  1A 2C 3C 4B 5D 6A): fading bar on About facts (.v2-facts li) and the Mission verse (.pol-verse); quote mark on
+  the Kenya Swahili line (.dst-swahili), the Panchgani quote (.pg-quote) and the Kenya pilot quotes (.etq-quote,
+  owner agreed they follow the Panchgani pick; off in v4-calm mode); soft wash on the SRS calendar status
+  (.cal-status); no bar on encyclopedia intros (.a-lede). src/v2.css "ORANGE BAR, THE OTHER PLACES". "KB open
+  questions" from chat 32's list could not be found on the site; ask the owner where it is if it comes up.
+- About trip cards (.kit-card, only on about.html): no top-left orange bracket on hover, bottom-right stays; the
+  photo (.kit-card-media) takes the card's 6px top corners (pushed d4811804; check it live and tell the owner).
+
+**Waiting on the owner (unchanged from chat 32):** translations decisions (section "Translations, handed from chat
+28"; reminder fires 23 Dec); booking-worker.js charges GBP 1,100 for 2026 dates; Kenya still advertised though not
+running; the 18 v2 topic copies (A/B/C); admin quick-links page; offline-mode fix; audit backlog; wallpapers.
+
 ## Chat 33 starts here (16 Dec 2026, from chat 32)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
