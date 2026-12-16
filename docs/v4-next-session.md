@@ -22,6 +22,9 @@ the owner's current queue and what the last session learnt doing it.
   through it, and closing listening mode no longer pauses. A reload restores the bar from sessionStorage.
   Not covered: the one YouTube-only episode (can-we-steer-a-round-reserve-parachute-urs-haari-answers) still stops
   when the phone locks, since an embedded video cannot play in the background.
+- Chat 28 (16 Dec): skip telling it about CSS-only or English-only pushes; do tell it when a push adds or changes text on
+  a translated page (index, enquire, destinations), or touches the nav, v4-i18n.* or tools/data/i18n. Owner asked
+  chat 28 to remind them in a week (about 23 Dec).
 - The local clone was shallow: `git fetch --unshallow origin` before any build, or the root pages' dateModified and
   the sitemap dates come out wrong and the drift rehearsal fails.
 
