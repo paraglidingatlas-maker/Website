@@ -4,12 +4,54 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
-## Chat 32 progress (16 Dec 2026)
-- Orange bar: the four picks are built on `claude/chat32` (src/v2.css "ORANGE BAR PICKS"; the rules sit at
-  html .cd-v2 ... because episodes/episode.css loads after v2.css). Screenshots: docs/owner/table-mockups/bars-build-*.png.
-  Options for the other places (A fading bar, B soft wash, C quote mark): bars-other-places-*.png. The owner was asked
-  "push them live?" and "which style for the rest?" and did not answer: NOT live, waiting on the owner.
-- French price format: the owner chose "€1 300" (French style, as the build writes it). Closed, nothing to change.
+## Chat 33 starts here (16 Dec 2026, from chat 32)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 34) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**The repository is `website` (/home/user/website), never V3.** Chat 32 was opened on V3 (a frozen pre-v4 copy) by
+mistake. **Environment:** "Paragliding Atlas website" has a setup script (fonttools contourpy matplotlib scipy babel
+brotli playwright==1.63.0, unshallow) so the build runs first time; network limited to paraglidingatlas.com, YouTube
+and GitHub plus package registries. If a host you need is refused, propose adding it (update_environment).
+
+**Branch:** start `claude/chat33` from `claude/chat32` (main merged in, b7685769). Merge origin/main first; never
+rebase or force. Rules as before: nothing invented ([to supply]); one build at a time; before a push to main: fresh
+worktree, ./build.sh, python3 tools/v4_build.py, ./check.sh, python3 tools/v4_gates.py (only live-untouched and the
+sitemap lastmod audit may FAIL); tell chat 25 (session_018Da7i8zPtHufNaTNd97Qik) and chat 29
+(session_018Da7i8f9zcFTF92MPPAuQT); no pushes 02:30-08:00 UTC; give the owner a paraglidingatlas.com link after each
+push; no model IDs in commits; never send/schedule/test-send a newsletter without the owner's explicit yes.
+
+**Owner is frustrated by slow pushes ("breaks my rhythm").** Chat 32's runs were slow because the machine lacked
+packages (now fixed by the environment) and because it built twice. Ask once, early, and then act:
+- (2) a quick lane for CSS/one-line text pushes (build + fast checks, skip the browser smoke checks) — owner's call,
+  it relaxes their every-push-every-check rule;
+- (3) batching: collect the owner's yeses and push once per round.
+Speak plainly, keep updates short, do not narrate tooling.
+
+**Build lesson (16 Dec):** a newer babel writes Chinese date ranges as "2月1日 – 12日" instead of "2月1日至12日";
+if zh/index.html (or another language page) changes wording only for that reason, keep the committed wording and
+change only the ?v= hashes. Keep the committed sitemap.xml (only lastmod moves with the clock).
+
+**Live by chat 32 (16 Dec, b7685769):** the owner's orange-bar picks (fading bar on .cd-summary and .cd-chap.active,
+a quote mark on .cd-quote, a soft wash on the home departures lane; src/v2.css "ORANGE BAR PICKS"); the Media page's
+YouTube numbers (2.28K subscribers as YouTube rounds them, 322,216 views) from tools/v4_youtube_counts.py, and a
+weekly scheduled task (Mondays 10:41 UTC, trig_01MZTAthe6ELxLDbeWfD8BdN, fresh session each run) that updates and
+pushes them on its own (owner: "without asking for any permission"; rule in .claude/CLAUDE.md). vidIQ has no credits.
+The site's rounded corners (chat 31) were checked live: all done, the circled items square.
+
+**Waiting on the owner:**
+1. Orange bar, the other places (About facts, Kenya Swahili line, Panchgani and Kenya quotes, SRS calendar status,
+   encyclopedia intros, KB open questions, Mission verse; mockups docs/owner/table-mockups/bars-other-places-*.png).
+   The owner wants to mix and match; chat 32 recommended a rule: quotes/verses get the quote mark, everything else the
+   fading bar, the soft wash only on things you point at. Not answered yet; build when they say.
+2. Translations decisions (section "Translations, handed from chat 28" below; reminder fires 23 Dec).
+3. docs/booking/booking-worker.js charges GBP 1,100 for 2026 dates; Kenya still advertised though not running;
+   the 18 v2 topic copies (options A/B/C); admin quick-links page; offline-mode fix; audit backlog; wallpapers.
+Closed by the owner: French price stays "€1 300"; the Norway hero video is dropped ("forget it"; YouTube refused the
+download from the cloud machine).
 
 ## Chat 32 starts here (16 Dec 2026, from chat 31)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
