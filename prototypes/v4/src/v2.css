@@ -3085,6 +3085,17 @@ html body :is(button.v4-ls-open,button.cd-more,a.cd-tag,.pill,a.tg-chip,button.v
 html body :is(.enq-field :is(input,select,textarea),.pw-field :is(input,textarea),.e-field :is(input,select),.v2-nl-row input,.ep-search-bar,input.v2-find-input,.v4u-find input){border-radius:6px!important}
 html body .ep-search-bar::before{border-top-left-radius:6px}
 html body .ep-search-bar::after{border-bottom-right-radius:6px}
+/* ORANGE BAR PICKS (owner, 16 Dec 2026, from chat 31's sheet bars-my-picks.png): the bar keeps its width as a transparent
+   border so nothing moves. Episode summary and the chapter playing: a bar that fades downwards. Pull-quotes: a large
+   soft quote mark in place of the bar. Home departures: a soft wash on the lane, no bar. */
+html .cd-summary,html .cd-v2 .cd-rail .cd-chap.active{border-left-color:transparent;
+  background-image:linear-gradient(180deg,var(--orange),color-mix(in srgb,var(--orange) 0%,transparent) 95%);
+  background-size:2px 100%;background-repeat:no-repeat;background-position:left top;background-origin:border-box;}
+html .cd-quote{position:relative;border-left-color:transparent;padding-left:2.8rem;}
+html .cd-quote::before{content:"\201C";position:absolute;left:0;top:-.05em;font-family:var(--font-display);font-weight:700;
+  font-size:3.4rem;line-height:1;color:var(--orange);opacity:.7;pointer-events:none;}
+html .nx-rows .sl-row>a:hover,html .nx-rows .sl-row.is-on>a{box-shadow:none;border-radius:6px;
+  background:color-mix(in srgb,var(--orange) 9%,transparent);}
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
