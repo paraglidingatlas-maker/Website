@@ -381,6 +381,7 @@ def main():
         run([PY, "tools/v4_nav_record.py"])
         run([PY, "tools/v4_nav_live.py"])     # "Live from SRS" while a covered comp runs (owner, 9 Nov)
         run([PY, "tools/v4_search.py"])
+        run([PY, "tools/v4_library_refresh.py"])  # its episodes, guests and counts from episode-meta.json (chat 34)
         run([PY, "tools/v4_library_live.py"])     # the immersion chat's library over library.html (28 Oct)
         run([PY, "tools/v4_footer.py"])     # the shorter footer (28 Oct)
         run([PY, "tools/v4_breakers.py"])   # one photograph between two sections on the long pages (29 Oct)

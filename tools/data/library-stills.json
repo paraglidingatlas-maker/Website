@@ -50,6 +50,15 @@
   ],
   "video_id": "zKabIDewXn0"
  },
+ "anatomy-of-a-dream-with-damien-lacaze": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
+ },
  "art-of-flight-in-norwegian-skies": {
   "how": "no face: right side",
   "used": [
@@ -183,6 +192,15 @@
    709
   ],
   "video_id": "VqkYy6YhXcY"
+ },
+ "demystifying-the-science-behind-parakites-bryan-van-ostheim": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
  },
  "eddie-colfox-storytime-chasing-adventure-with-the-real-og": {
   "how": "face",
@@ -319,6 +337,20 @@
   ],
   "video_id": "yNNqjTpQkRQ"
  },
+ "how-to-make-a-living-out-of-paragliding-tom-de-dorlodot": {
+  "how": "face",
+  "pface": [
+   0.123,
+   0.362,
+   0.704
+  ],
+  "used": [
+   631,
+   25,
+   649
+  ],
+  "video_id": "JLq0R7i5qAM"
+ },
  "how-to-thermal-like-a-pro-find-center-climb-paragliding": {
   "how": "face",
   "pface": [
@@ -347,6 +379,20 @@
   ],
   "video_id": "AvSCngFI7R0"
  },
+ "inside-bgd-story-behind-the-brand-a-talk-by-bruce": {
+  "how": "face",
+  "pface": [
+   0.088,
+   0.366,
+   0.762
+  ],
+  "used": [
+   817,
+   44,
+   405
+  ],
+  "video_id": "IS7euSLRuQk"
+ },
  "insights-from-the-gaggle-with-tilen-ceglar-stan": {
   "how": "face",
   "pface": [
@@ -360,6 +406,24 @@
    572
   ],
   "video_id": "jdiYdzJ9U5w"
+ },
+ "jean-baptiste-chandelier-making-the-impossible-look-easy": {
+  "how": "face",
+  "pface": [
+   0.098,
+   0.369,
+   0.757
+  ],
+  "size": [
+   480,
+   270
+  ],
+  "used": [
+   284,
+   8,
+   196
+  ],
+  "video_id": "TuRx8zd3NrE"
  },
  "just-another-day-in-paradise-oslo-paragliding-norway": {
   "how": "face",
@@ -383,6 +447,15 @@
    500
   ],
   "video_id": "pFxe7oZTH2E"
+ },
+ "legacy-and-lifetimes-of-gin-seok-song": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
  },
  "living-the-dream-benjamin-jordan": {
   "how": "face",
@@ -421,6 +494,24 @@
   ],
   "video_id": "pYzuw5bTIe8"
  },
+ "mastering-the-unknown-neuroscience-of-crisis-management": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
+ },
+ "maxime-pinot-the-journey-within": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
+ },
  "metacognition-paragliding-s-hidden-psychology-with-beni": {
   "how": "face",
   "pface": [
@@ -448,6 +539,20 @@
    455
   ],
   "video_id": "DIHf30B2NoY"
+ },
+ "miguel-gutierrez-explains-flying-in-tapalpa-mexico": {
+  "how": "face",
+  "pface": [
+   0.095,
+   0.368,
+   0.757
+  ],
+  "used": [
+   725,
+   58,
+   401
+  ],
+  "video_id": "yhHoRUJtyOY"
  },
  "navigating-australia-godfrey-wenness": {
   "how": "no face: right side",
@@ -536,6 +641,15 @@
    550
   ],
   "video_id": "MxwM1lJEVIU"
+ },
+ "new-technologies-3-stephan-stiegler": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
  },
  "new-technologies-4-veselin-ovcharov": {
   "how": "face",
@@ -723,6 +837,15 @@
   ],
   "video_id": "qZRa_Ozz0Hg"
  },
+ "science-backed-pre-flight-rituals": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
+ },
  "scoring-in-paragliding-competitions-a-new-pilot-s-guide-to": {
   "how": "face",
   "pface": [
@@ -778,6 +901,15 @@
    720
   ],
   "video_id": "QmprO-5qkR8"
+ },
+ "snippet-a-reserve-parachute-trick-every-pilot-should-know": {
+  "how": "no face: right side",
+  "used": [
+   560,
+   0,
+   720
+  ],
+  "video_id": ""
  },
  "sports-psychology-for-paragliding-train-your-mind-to-fly": {
   "how": "face",
@@ -1011,6 +1143,20 @@
   ],
   "video_id": "iurDFHlgJjI"
  },
+ "torsten-siegel-on-glider-design-ccc-wings-and-100-world": {
+  "how": "face",
+  "pface": [
+   0.084,
+   0.371,
+   0.781
+  ],
+  "used": [
+   539,
+   58,
+   640
+  ],
+  "video_id": "NBqwZBe0yBU"
+ },
  "touch-the-sky-with-glory": {
   "how": "face",
   "pface": [
@@ -1089,6 +1235,20 @@
    469
   ],
   "video_id": "YGU7-ctBYYE"
+ },
+ "why-we-race-how-can-we-continue-to-do-so-sebastian": {
+  "how": "face",
+  "pface": [
+   0.081,
+   0.348,
+   0.729
+  ],
+  "used": [
+   640,
+   0,
+   619
+  ],
+  "video_id": "Dbteo0ExhLE"
  },
  "ziad-bassil-finest-paragliding-reviews-superpower-of": {
   "how": "face",
