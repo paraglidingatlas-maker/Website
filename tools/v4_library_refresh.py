@@ -40,6 +40,9 @@ META = os.path.join(ROOT, "episode-meta.json")
 REC = os.path.join(ROOT, "tools", "data", "library-stills.json")
 STILLS = os.path.join(V4, "img", "library", "stills")
 HOST = "Aninder Singh"
+# one person under two names (owner, 17 Dec 2026: Heli Schrempf and Helmut Schrempf are the same person): the
+# library lists them once, under the name on the right; written into the data ("ga") so a press finds both
+ALIAS = {"Heli Schrempf": "Helmut Schrempf"}
 E = lambda t: html.escape(t, quote=True)  # noqa: E731
 STOP = set("a an and the of to in on for with by at from is are was be it its this that as or but not you your we our i "
            "my me he she they them their his her what how why when who which do does did can will just so if about into "
@@ -156,6 +159,7 @@ def main():
         if not e["d"]:
             e["x"] = -1
     d["eps"] = eps = dated + undated
+    d["ga"] = {a.lower(): b.lower() for a, b in ALIAS.items()}
     d["t0"], d["t1"] = t0.isoformat(), t1.isoformat()
     d["yrs"] = [[t0.year, 0.0]] + [[y, round((D.date(y, 1, 1) - t0).days / span, 4)] for y in range(t0.year + 1, t1.year + 1)]
     s = s[:m.start(2)] + json.dumps(d, ensure_ascii=False, separators=(", ", ": ")) + s[m.end(2):] if False else \
@@ -243,7 +247,7 @@ def guest_list(eps):
     for e in eps:
         if not e["g"] or not e["i"]:
             continue
-        for n in [p.strip() for p in e["g"].split("&")]:
+        for n in [ALIAS.get(p.strip(), p.strip()) for p in e["g"].split("&")]:
             k = fold(n)          # one person spelt two ways (Beni Kälin, Beni Kalin): one guest, the accented spelling
             if k not in spell or (n != k and spell[k] == k) or sum(1 for c in n if ord(c) > 127) > sum(1 for c in spell[k] if ord(c) > 127):
                 spell[k] = n
