@@ -1,6 +1,6 @@
 /* SCROLL FEEL (chat 35, 17 Dec 2026; a PREVIEW on the home page only, not live until the owner says yes).
    The owner's spec: a premium event-venue feel, slow, heavy, cinematic, calm. One motion language:
-   1. Lenis smooth wheel scroll (lerp .085). Touch stays native. Anchor links land 70px above their target.
+   1. Lenis smooth wheel scroll (lerp .085), only below the hero (the hero scrolls natively). Touch stays native. Anchor links land 70px above their target.
       Stopped while the menu, an episode card or any dialog is open; without Lenis the page scrolls natively.
    2. One IntersectionObserver reveals what is marked: .rv (text rises 36px and fades in, 1.2s), .rv-line
       (a heading drawn up from behind a line, clip-path; its parent is observed), .rv-img (a photo wiped in
@@ -18,8 +18,24 @@
 
   /* 1. Smooth wheel scroll */
   var lenis = null;
+  /* The opening (hero) keeps the browser's own scroll (owner, 17 Dec 2026: the smooth scroll made the hero
+     "erratic"; "activate it after the section"). Lenis smooths the wheel only once the hero has scrolled away;
+     coming back up, it hands over to the native scroll as the hero returns. */
+  function heroEnd() {
+    var hero = d.querySelector(":is(.page-wrap,#v4-main)>:is(.kit-hero,header)");
+    return hero ? hero.getBoundingClientRect().bottom + w.scrollY : 0;
+  }
+  function inHero(e) {
+    var y = w.scrollY, end = heroEnd() - 1;
+    return e && e.deltaY < 0 ? y <= end : y < end;
+  }
   if (w.Lenis) {
     lenis = new w.Lenis({
+      virtualScroll: function (e) {
+        if (!inHero(e)) return true;
+        if (lenis && lenis.isScrolling === "smooth") lenis.reset();   // never two scrolls at once
+        return false;                                                // the browser scrolls the hero itself
+      },
       lerp: 0.085,
       smoothWheel: true,
       syncTouch: false,                  // a finger scrolls natively, as the phone does everywhere else
