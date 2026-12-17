@@ -523,23 +523,8 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
    without them, or a visitor who asked for less motion, gets the still page.
    ========================================================================= */
 @media (prefers-reduced-motion: no-preference){
-  /* ---- page changes move through altitude ---- */
-  html.vt-descend::view-transition-old(root){animation:v2-lift-away .56s var(--ease-in) both;}
-  html.vt-descend::view-transition-new(root){animation:v2-rise-in .72s var(--ease) .08s both;}
-  html.vt-climb::view-transition-old(root){animation:v2-sink-away .56s var(--ease-in) both;}
-  html.vt-climb::view-transition-new(root){animation:v2-drop-in .72s var(--ease) .08s both;}
-  html.vt-glide::view-transition-old(root){animation:v2-glide-out .5s var(--ease-in) both;}
-  html.vt-glide::view-transition-new(root){animation:v2-glide-in .66s var(--ease) .06s both;}
-  /* no flicker (owner, 17 Dec 2026): the old page stays solid while the new one fades in over it, so the dark
-     background never shows through between the two; no blur (heavy on a phone) */
-  @keyframes v2-lift-away{to{transform:translateY(-6vh) scale(1.04);}}
-  @keyframes v2-rise-in{from{opacity:0;transform:translateY(9vh) scale(.97);}}
-  @keyframes v2-sink-away{to{transform:translateY(6vh) scale(.97);}}
-  @keyframes v2-drop-in{from{opacity:0;transform:translateY(-8vh) scale(1.03);}}
-  @keyframes v2-glide-out{to{transform:translateX(-5vw);}}
-  @keyframes v2-glide-in{from{opacity:0;transform:translateX(6vw);}}
-  ::view-transition-group(v2-dest){animation-duration:.7s;animation-timing-function:var(--ease);}
-  ::view-transition-group(v2-hud){animation-duration:.5s;}
+  /* page changes: written once, in styles.css "PAGE CHANGES" (chat 35, docs/v4-transitions-plan.md); the
+     direction moves that were here (lift, sink, slide) fought it and are gone */
 
   /* ---- arrival: the hero's words come in one after another ---- */
   .kit-hero-copy > *{animation:v2-arrive .9s var(--ease) backwards;}
@@ -547,7 +532,7 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
   .kit-hero-copy > :nth-child(3){animation-delay:.16s;}
   .kit-hero-copy > :nth-child(4){animation-delay:.24s;}
   .kit-hero-copy > :nth-child(n+5){animation-delay:.32s;}
-  @keyframes v2-arrive{from{opacity:0;transform:translateY(18px);filter:blur(6px);}}
+  @keyframes v2-arrive{from{opacity:0;transform:translateY(18px);}}  /* no blur (owner: smeary in a page change) */
 
   /* ---- the hero sky follows the pointer ---- */
   .kit-hero-media{translate:var(--hx,0) var(--hy,0);transition:translate .9s var(--ease);}

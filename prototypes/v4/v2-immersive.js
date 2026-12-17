@@ -380,35 +380,18 @@ function slugOf(href) {
 var m = /\/episodes\/([^\/?#]+)\.html/.exec(href || "");
 return m ? m[1] : null;
 }
-if (!still) {
-d.addEventListener("click", function (e) {
-if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-var a = e.target.closest && e.target.closest('a[href*="episodes/"]');
-if (!a) return;
-var slug = slugOf(a.href);
-var box = a.closest(".ep-modal, [class*='ep-modal'], .map-popup");
-var img = a.querySelector(".ep-art img, .ep-th img, .ep2-card-art img, .kit-card-media img, img") ||
-(box && box.querySelector("img"));
-if (!slug || !img) return;
-d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
-img.style.viewTransitionName = "ep-" + slug;
-img.setAttribute("data-v4-vt", "");
-store.set("v4-card", slug);
-}, true);
-w.addEventListener("pagereveal", function (e) {
-var slug = store.get("v4-card"); store.set("v4-card", "");
-if (!slug || !e.viewTransition) return;
-var p = d.querySelector(".ep2-hero-media .cd-player");
-if (p && !p.style.viewTransitionName) {
-p.style.viewTransitionName = "ep-" + slug;
-var off = function () { p.style.viewTransitionName = ""; };
-e.viewTransition.finished.then(off, off);
-}
-});
 w.addEventListener("pageshow", function () {
 d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
 });
-}
+w.addEventListener("pagereveal", function (e) {
+var grow = store.get("pga-grow"); store.set("pga-grow", "");
+if (!e.viewTransition) return;
+var p = d.querySelector(".cd-player");
+if (!p || grow === slugOf(location.href)) return;
+p.style.viewTransitionName = "none";
+var back = function () { p.style.viewTransitionName = ""; };
+e.viewTransition.finished.then(back, back);
+});
 if (!still) {
 w.addEventListener("pagereveal", function (e) {
 var nav = w.navigation, act = nav && nav.activation;

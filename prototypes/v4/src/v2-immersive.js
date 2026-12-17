@@ -479,36 +479,26 @@
     return m ? m[1] : null;
   }
 
-  /* ------------------------------------------ 6. cards open into the page */
-  if (!still) {
-    d.addEventListener("click", function (e) {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      var a = e.target.closest && e.target.closest('a[href*="episodes/"]');
-      if (!a) return;
-      var slug = slugOf(a.href);
-      var box = a.closest(".ep-modal, [class*='ep-modal'], .map-popup");
-      var img = a.querySelector(".ep-art img, .ep-th img, .ep2-card-art img, .kit-card-media img, img") ||
-                (box && box.querySelector("img"));
-      if (!slug || !img) return;
-      d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
-      img.style.viewTransitionName = "ep-" + slug;
-      img.setAttribute("data-v4-vt", "");
-      store.set("v4-card", slug);
-    }, true);
-    w.addEventListener("pagereveal", function (e) {
-      var slug = store.get("v4-card"); store.set("v4-card", "");
-      if (!slug || !e.viewTransition) return;
-      var p = d.querySelector(".ep2-hero-media .cd-player");
-      if (p && !p.style.viewTransitionName) {
-        p.style.viewTransitionName = "ep-" + slug;
-        var off = function () { p.style.viewTransitionName = ""; };
-        e.viewTransition.finished.then(off, off);
-      }
-    });
-    w.addEventListener("pageshow", function () {
-      d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
-    });
-  }
+  /* ------------------------------------------ 6. cards open into the page
+     Done once, in script.js (only a link that holds its own picture on screen grows into the player). This
+     file named a picture too, falling back to any picture nearby, so a text link flew the wrong one across
+     the screen (owner's recording, 17 Dec 2026). Removed; only the clean-up on return stays. */
+  w.addEventListener("pageshow", function () {
+    d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
+  });
+  /* The episode player carries its name in the page itself, so a thumbnail can grow into it. It grows only
+     when script.js marked a thumbnail press for this very episode (pga-grow); arriving any other way (a text
+     link, the menu, a search) it is part of the page and comes with it, or it would pop onto the old page
+     first. Here, in the head, because pagereveal comes before the first picture is taken. */
+  w.addEventListener("pagereveal", function (e) {
+    var grow = store.get("pga-grow"); store.set("pga-grow", "");
+    if (!e.viewTransition) return;
+    var p = d.querySelector(".cd-player");
+    if (!p || grow === slugOf(location.href)) return;
+    p.style.viewTransitionName = "none";
+    var back = function () { p.style.viewTransitionName = ""; };
+    e.viewTransition.finished.then(back, back);
+  });
 
   /* ------------------------------- 6b. back out of an episode, into its card
      Going back from an episode, the player shrinks into the card that opened
