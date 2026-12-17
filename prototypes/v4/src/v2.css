@@ -530,12 +530,14 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
   html.vt-climb::view-transition-new(root){animation:v2-drop-in .72s var(--ease) .08s both;}
   html.vt-glide::view-transition-old(root){animation:v2-glide-out .5s var(--ease-in) both;}
   html.vt-glide::view-transition-new(root){animation:v2-glide-in .66s var(--ease) .06s both;}
-  @keyframes v2-lift-away{to{opacity:0;transform:translateY(-6vh) scale(1.04);filter:blur(8px);}}
-  @keyframes v2-rise-in{from{opacity:0;transform:translateY(9vh) scale(.97);filter:blur(10px);}}
-  @keyframes v2-sink-away{to{opacity:0;transform:translateY(6vh) scale(.97);filter:blur(8px);}}
-  @keyframes v2-drop-in{from{opacity:0;transform:translateY(-8vh) scale(1.03);filter:blur(10px);}}
-  @keyframes v2-glide-out{to{opacity:0;transform:translateX(-5vw);filter:blur(6px);}}
-  @keyframes v2-glide-in{from{opacity:0;transform:translateX(6vw);filter:blur(8px);}}
+  /* no flicker (owner, 17 Dec 2026): the old page stays solid while the new one fades in over it, so the dark
+     background never shows through between the two; no blur (heavy on a phone) */
+  @keyframes v2-lift-away{to{transform:translateY(-6vh) scale(1.04);}}
+  @keyframes v2-rise-in{from{opacity:0;transform:translateY(9vh) scale(.97);}}
+  @keyframes v2-sink-away{to{transform:translateY(6vh) scale(.97);}}
+  @keyframes v2-drop-in{from{opacity:0;transform:translateY(-8vh) scale(1.03);}}
+  @keyframes v2-glide-out{to{transform:translateX(-5vw);}}
+  @keyframes v2-glide-in{from{opacity:0;transform:translateX(6vw);}}
   ::view-transition-group(v2-dest){animation-duration:.7s;animation-timing-function:var(--ease);}
   ::view-transition-group(v2-hud){animation-duration:.5s;}
 
