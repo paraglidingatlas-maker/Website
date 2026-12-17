@@ -4,6 +4,58 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 35 starts here (17 Dec 2026, from chat 34)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 36) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat35` from `claude/chat34`; merge origin/main first; never rebase or force. Rules as
+before (nothing invented: [to supply]; one build at a time; tell chat 25 session_018Da7i8zPtHufNaTNd97Qik and chat
+29 session_018Da7i8f9zcFTF92MPPAuQT before a push to main; no pushes 02:30-08:00 UTC; a paraglidingatlas.com link
+after each push; no model IDs in commits; never send a newsletter without the owner's yes). PUSH SPEED: style-only
+or one-line text -> tools/quick_lane.sh (about 80 s, then 2 min to live); bigger -> fresh worktree, ./build.sh,
+python3 tools/v4_build.py, keep sitemap.xml and the zh wording, ./check.sh, python3 tools/v4_gates.py (about 16 min
+in all). Tell the owner the time. **Lesson (chat 34):** never leave a test web server on port 8765 (the checks
+start their own there); a stray one made every page FAIL and cost a 10-minute rerun.
+
+**Live by chat 34 (17 Dec):**
+- Coupe Icare 2026 page https://paraglidingatlas.com/media-coupe-icare-2026 (tools/v4_comp_gallery.py, key
+  "icare": the films-only layout, stops = brand stands, no season strip; FILMS and LINES hold the 7 films' facts from
+  the playlist feed youtube.com/feeds/videos.xml?playlist_id=PLcTqPkskL4t8, read 16 Dec; festival 15-20 Sep 2026 from
+  the video descriptions). Linked from media.html's e-more row.
+- The Library (https://paraglidingatlas.com/library) is now written from episode-meta.json on every build by
+  tools/v4_library_refresh.py (run in v4_build.py before v4_library_live.py; `--check` shows what would change; it
+  reproduces the old page exactly when nothing is new). 92 conversations, 74 guests incl. the host (each guest of a
+  two-guest episode listed; accents merged; ALIAS: Heli Schrempf = Helmut Schrempf, owner 17 Dec); guests with only
+  title artwork get initials. Stills for new episodes: python3 tools/library_stills.py --raw <dir of
+  <video_id>.jpg maxresdefault thumbnails> --missing (needs opencv-python-headless<5; uses the artwork when there is
+  no video). Chandelier's video has no maxresdefault on YouTube (still made from hqdefault; his page's og:image is
+  that 404ing URL; the owner was told a custom thumbnail would fix both). Frantisek Pavlousek's only episode is in
+  the Films band, so he is not in the guests.
+- Page-change flicker fixed (src/v2.css IMMERSION keyframes: the old page no longer fades and nothing blurs; the
+  new page fades in over it). Owner saw it on desktop and phone; ask them to confirm it is gone.
+
+**NEXT JOB (owner's yes, 17 Dec): a scroll-feel PREVIEW on the home page only**, from the spec the owner pasted
+(premium event-venue feel: slow, heavy, cinematic, calm). Chat 34 agreed with the owner to take: Lenis smooth wheel
+scroll (lerp .085, touch native, anchors offset -70, lenis.stop() while the menu/modal is open, native fallback);
+one easing cubic-bezier(.16,1,.3,1) with long durations; one IntersectionObserver for reveals (.rv text 36px rise
+1.2s; .rv-line headings by clip-path, observe the parent; .rv-img photo wipe inset(12% 0 0 0) -> 0 and the image
+1.14 -> 1.001; --d stagger; count-ups 1.8s ease-out-quart); a 2px progress line at the top in the site's ORANGE (not
+gold); the header shrinking after 60px; animate only transform/opacity/clip-path; prefers-reduced-motion = none of
+it; content visible without JS (.js class on html). Pinned horizontal gallery: only where a gallery fits, later.
+SKIP: custom cursor, hero parallax (owner turned parallax off 4 Oct, "one motion language"), a new intro loader (the
+site has one, v4ld). Mind the existing motion (view transitions, src/v2-immersive.js: the header that hides on
+scroll, drawings that draw in) so it reads calmer, not busier. Build it as a separate preview page (not on the live
+home), give the owner a link to try on laptop and phone, test 1440x900 and 390x844 (no sideways scroll, no layout
+shift), and roll out only on their yes.
+
+**Waiting on the owner (unchanged):** translations decisions (reminder 23 Dec); booking-worker.js GBP 1,100 for 2026
+dates; Kenya still advertised; the 18 v2 topic copies (A/B/C); admin quick-links page; offline-mode fix; audit
+backlog; wallpapers. Not asked for: the 5 SRS Bassano live streams and 48 Shorts.
+
 ## Chat 34 starts here (16 Dec 2026, from chat 33)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
