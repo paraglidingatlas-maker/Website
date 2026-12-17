@@ -1,0 +1,114 @@
+/* SCROLL FEEL (chat 35, 17 Dec 2026; a PREVIEW on the home page only, not live until the owner says yes).
+   The owner's spec: a premium event-venue feel, slow, heavy, cinematic, calm. One motion language:
+   1. Lenis smooth wheel scroll (lerp .085). Touch stays native. Anchor links land 70px above their target.
+      Stopped while the menu, an episode card or any dialog is open; without Lenis the page scrolls natively.
+   2. One IntersectionObserver reveals what is marked: .rv (text rises 36px and fades in, 1.2s), .rv-line
+      (a heading drawn up from behind a line, clip-path; its parent is observed), .rv-img (a photo wiped in
+      from the bottom while it settles from 1.14 to 1), and count-ups (1.8s, ease-out-quart). --d staggers.
+   3. A 2px progress line in the site's orange at the very top.
+   4. The pinned header goes compact once the page is 60px down.
+   Only transform, opacity and clip-path move. prefers-reduced-motion: none of this runs. Without script the
+   page is exactly as it is now: the hidden states live under html.sp-js, which only this file sets. */
+(function () {
+  "use strict";
+  var w = window, d = document, root = d.documentElement;
+  if (w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in w)) return;
+  root.classList.add("sp-js");
+
+  /* 1. Smooth wheel scroll */
+  var lenis = null;
+  if (w.Lenis) {
+    lenis = new w.Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      syncTouch: false,                  // a finger scrolls natively, as the phone does everywhere else
+      anchors: { offset: -70 },
+      allowNestedScroll: true,           // a panel that scrolls on its own (search results, the menu) keeps its wheel
+      autoRaf: true
+    });
+    w.spLenis = lenis;
+    // anything that covers the page: the menu, an episode card, a dialog, the phone menu, a body lock
+    var OPEN = '.v4-menu:not([hidden]), dialog[open], .ep-modal.open, .ep-modal.is-open, .ep-modal-overlay.active,' +
+               ' .page-wrap > nav.is-open';
+    var stopped = false;
+    function covered() {
+      if (d.querySelector(OPEN)) return true;
+      var b = d.body;
+      return !!b && (getComputedStyle(b).overflow === "hidden" || getComputedStyle(root).overflow === "hidden");
+    }
+    function sync() {
+      var c = covered();
+      if (c === stopped) return;
+      stopped = c;
+      if (c) lenis.stop(); else lenis.start();
+    }
+    var queued = false;
+    var later = function () {
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () { queued = false; sync(); });
+    };
+    new MutationObserver(later).observe(root, { attributes: true, subtree: true, attributeFilter: ["class", "hidden", "open"] });
+    // a scroll lock set as a style on the page itself (inline styles elsewhere change every frame; not watched)
+    var lock = new MutationObserver(later);
+    lock.observe(root, { attributes: true, attributeFilter: ["style"] });
+    if (d.body) lock.observe(d.body, { attributes: true, attributeFilter: ["style"] });
+  }
+
+  /* 2. Reveals */
+  var EASE_Q = function (t) { return 1 - Math.pow(1 - t, 4); };
+  function countUp(el) {
+    var txt = el.textContent, m = /-?[\d,]+(\.\d+)?/.exec(txt);
+    if (!m) return;
+    var end = parseFloat(m[0].replace(/,/g, "")), dec = (m[1] || "").length - (m[1] ? 1 : 0);
+    if (!isFinite(end) || end === 0) return;
+    var pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length), t0 = 0, DUR = 1800;
+    var fmt = function (v) { return v.toLocaleString("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec }); };
+    el.style.fontVariantNumeric = "tabular-nums";
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / DUR);
+      el.textContent = pre + fmt(end * EASE_Q(k)) + post;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = txt;
+    }
+    requestAnimationFrame(step);
+  }
+  function show(el) {
+    el.classList.add("sp-in");
+    el.querySelectorAll(".rv-line").forEach(function (h) { h.classList.add("sp-in"); });
+    if (el.matches("[data-count]")) countUp(el);
+    el.querySelectorAll("[data-count]").forEach(countUp);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      show(e.target);
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0 });
+  function arm() {
+    d.querySelectorAll(".rv, .rv-img, [data-count]").forEach(function (el) {
+      if (!el.closest(".rv, .rv-img") || el.matches(".rv, .rv-img")) io.observe(el);
+    });
+    // a heading is clipped, so its parent decides when it shows
+    d.querySelectorAll(".rv-line").forEach(function (h) { io.observe(h.parentElement); });
+  }
+  // printing, or arriving deep in the page by a link: everything already above the fold or passed shows at once
+  w.addEventListener("beforeprint", function () { d.querySelectorAll(".rv, .rv-line, .rv-img").forEach(function (el) { el.classList.add("sp-in"); }); });
+
+  /* 3. Progress line, 4. compact header: one scroll listener, one frame each */
+  var bar = d.createElement("div");
+  bar.className = "sp-progress"; bar.setAttribute("aria-hidden", "true");
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var max = root.scrollHeight - w.innerHeight, y = w.scrollY;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ")";
+    root.classList.toggle("sp-small", y > 60);
+  }
+  w.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  w.addEventListener("resize", onScroll, { passive: true });
+
+  function init() { d.body.appendChild(bar); onScroll(); arm(); }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+})();

@@ -1,0 +1,47 @@
+/* SCROLL FEEL (chat 35; preview on the home page only). See src/v4-scroll.js. Every hidden state sits under
+   html.sp-js, which the script sets only when motion is allowed, so without script (or with reduced motion)
+   nothing here applies and the page reads as it does today. One easing, long durations; only transform,
+   opacity and clip-path animate. */
+:root{--sp-ease:cubic-bezier(.16,1,.3,1);}
+
+/* Lenis's own rules (lenis 1.3.4, MIT) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+/* Lenis does the easing: the browser's own smooth scroll would fight it */
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* text: rises 36px and fades in */
+html.sp-js .rv{opacity:0;transform:translate3d(0,36px,0);
+  transition:opacity 1.2s var(--sp-ease),transform 1.2s var(--sp-ease);transition-delay:calc(var(--d,0) * 90ms);}
+html.sp-js .rv.sp-in{opacity:1;transform:none;}
+
+/* headings: drawn up from behind a line */
+html.sp-js .rv-line{clip-path:inset(0 0 100% 0);transform:translate3d(0,.45em,0);
+  transition:clip-path 1.4s var(--sp-ease),transform 1.4s var(--sp-ease);transition-delay:calc(var(--d,0) * 90ms + 80ms);}
+html.sp-js .rv-line.sp-in{clip-path:inset(0 0 -.2em 0);transform:none;}
+
+/* photos: wiped in from the bottom while they settle */
+html.sp-js .rv-img{clip-path:inset(12% 0 0 0);opacity:.001;
+  transition:clip-path 1.6s var(--sp-ease),opacity .9s var(--sp-ease);transition-delay:calc(var(--d,0) * 90ms);}
+/* the photo inside settles (the separate scale property, so the site's own transforms on it are kept) */
+html.sp-js .rv-img .rv-zoom{scale:1.14;transition:scale 2s var(--sp-ease);transition-delay:calc(var(--d,0) * 90ms);}
+html.sp-js .rv-img.sp-in{clip-path:inset(0 0 0 0);opacity:1;}
+html.sp-js .rv-img.sp-in .rv-zoom{scale:1.001;}
+
+/* the 2px progress line, in the site's orange */
+.sp-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:200;pointer-events:none;
+  background:var(--orange,#ff7517);transform:scaleX(0);transform-origin:0 50%;will-change:transform;}
+
+/* the pinned header, compact once the page has moved 60px */
+html.sp-js .page-wrap > nav .wordmark{transform-origin:0 50%;transition:transform .9s var(--sp-ease);}
+html.sp-js.sp-small .page-wrap > nav.v2-nav-pinned .wordmark{transform:scale(.84);}
+
+@media (prefers-reduced-motion: reduce){
+  .sp-progress{display:none;}
+}
+@media print{
+  html.sp-js .rv,html.sp-js .rv-line,html.sp-js .rv-img,html.sp-js .rv-img img{opacity:1!important;transform:none!important;clip-path:none!important;}
+  .sp-progress{display:none;}
+}

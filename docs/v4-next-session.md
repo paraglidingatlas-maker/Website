@@ -4,6 +4,40 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 36 starts here (17 Dec 2026, from chat 35)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 37) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat36` from `claude/chat35`; merge origin/main first; never rebase or force. Rules as in
+chat 35 below (nothing invented, one build at a time, tell chats 25 and 29 before a push to main, no pushes
+02:30-08:00 UTC, a link after each push, no model IDs in commits (Co-Authored-By: Claude, no model name), never a
+newsletter without the owner's yes, quick lane for small changes, never a stray server on 8765).
+
+**Page changes (chat 35, owner 17 Dec: "flicker has gotten worse ... should be immersive and smooth ... site
+wide").** Plan and reasons: docs/v4-transitions-plan.md. Four pieces of code drove the same page change and fought.
+Now ONE place: styles.css "PAGE CHANGES": the new page solid under the old, the old fades out on top (.38s), the new
+settles 1.02 -> 1 (.7s), mix-blend normal; named pictures: the old stays on top until it lands
+(pga-hand-over), one-sided names arrive with no fade. v2.css direction moves removed; v2-arrive no longer blurs;
+v2-immersive.js no longer names pictures on click (script.js does, only for a link holding its own on-screen
+picture, and sets sessionStorage pga-grow); v2-immersive.js (in the head, so before the first picture is taken)
+unnames .cd-player on pagereveal unless pga-grow is this episode. NEVER animate ::view-transition-*(root) anywhere
+else. Test harness used (frames at 25 fps, laptop + phone): a Playwright script that clicks episode card, episode
+text link, home -> episode, home -> destination, menu link, then ffmpeg + brightness per frame (no frame darker
+than both pages) and contact sheets. Not testable here: Safari/iPhone: ask the owner to try on their phone.
+
+**Scroll-feel preview (chat 35): https://claude.ai/artifact/DqcNRRncFWEQ3vmuGcWujz** (owner to try on laptop and
+phone; roll out only on their yes). Built by tools/v4_scroll_preview.py OUT_DIR from prototypes/v4/index.html +
+lib/lenis.min.js (lenis 1.3.4, MIT) + src/v4-scroll.css + src/v4-scroll.js (Lenis lerp .085, touch native, anchors
+-70, stopped while a menu/dialog/episode card is open; one IntersectionObserver: .rv text 36px rise 1.2s, .rv-line
+headings by clip-path (parent observed), .rv-img wipe inset(12% 0 0 0) with .rv-zoom scale 1.14 -> 1, count-ups
+[data-count] 1.8s; 2px orange progress line; pinned header logo .84 after 60px; html.sp-js only, reduced motion =
+none). Tested 1440x900 and 390x844: no sideways scroll, CLS 0.001, no errors. The booking call (.v4-call) keeps its
+own arrival. To roll out: add the two files + lenis to the home (or site-wide) through the build, not by hand.
+
 ## Chat 35 starts here (17 Dec 2026, from chat 34)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
