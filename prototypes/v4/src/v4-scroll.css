@@ -1,4 +1,4 @@
-/* SCROLL FEEL (chat 35; preview on the home page only). See src/v4-scroll.js. Every hidden state sits under
+/* SCROLL FEEL (chat 35; live on the home page from 20 Dec, chat 36). See src/v4-scroll.js. Every hidden state sits under
    html.sp-js, which the script sets only when motion is allowed, so without script (or with reduced motion)
    nothing here applies and the page reads as it does today. One easing, long durations; only transform,
    opacity and clip-path animate. */

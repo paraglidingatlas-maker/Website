@@ -1,4 +1,4 @@
-/* SCROLL FEEL (chat 35, 17 Dec 2026; a PREVIEW on the home page only, not live until the owner says yes).
+/* SCROLL FEEL (chat 35, 17 Dec 2026; live on the home page from 20 Dec, owner's yes in chat 36; tools/v4_scroll.py).
    The owner's spec: a premium event-venue feel, slow, heavy, cinematic, calm. One motion language:
    1. Lenis smooth wheel scroll (lerp .085), only below the hero (the hero scrolls natively). Touch stays native. Anchor links land 70px above their target.
       Stopped while the menu, an episode card or any dialog is open; without Lenis the page scrolls natively.

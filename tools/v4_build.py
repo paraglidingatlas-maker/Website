@@ -386,6 +386,7 @@ def main():
         run([PY, "tools/v4_footer.py"])     # the shorter footer (28 Oct)
         run([PY, "tools/v4_breakers.py"])   # one photograph between two sections on the long pages (29 Oct)
         run([PY, "tools/v4_loader.py"])     # the loading screen, on a slow load only (28 Oct)
+        run([PY, "tools/v4_scroll.py"])     # the home's scroll feel (owner's yes, 20 Dec; chat 36)
         run([PY, "tools/v4_min.py"])
 
         put_back(keep)
