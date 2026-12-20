@@ -4,6 +4,19 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 36 progress (20 Dec 2026)
+- **Owner's rule (20 Dec): never message chats 25 or 29 (or any other chat) before a push.** Messaging wakes a
+  long chat and costs more than the push. Complete silence: just `git fetch` + merge origin/main right before
+  every push, which is what keeps two chats from overwriting each other. Drop "tell chats 25 and 29" everywhere.
+- **Scroll feel LIVE on the home page (en, de, es, fr) since 20 Dec 06:27 UTC** (owner allowed a push inside the
+  02:30-08:00 window that once). tools/v4_scroll.py (build step after v4_loader) marks the home and links
+  v4-scroll.css, lib/lenis.min.js, v4-scroll.js (v4_min serves src/v4-scroll.*). The hero keeps the native scroll;
+  Lenis smooths the wheel only below it. The orange lead on each section rule glides right with the scroll, softens
+  and fades (owner's idea). zh keeps the old home (quick lane restores the committed zh). Preview tool still works.
+- Owner still to say: what looked "erratic" in the hero (device?), and the page-changes verdict (iPhone Safari).
+- Build noise: ./build.sh re-dates the old live pages (dateModified); v4_gates "live-untouched" FAILs on that
+  alone. Leave those files out of the commit; the deploy rebuilds them.
+
 ## Chat 36 starts here (17 Dec 2026, from chat 35)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
@@ -13,7 +26,7 @@ the next numbered chat yourself (create_session; next is 37) ON THE ENVIRONMENT 
 its link. If create_session is refused, give the owner the prompt to paste.
 
 **Branch:** start `claude/chat36` from `claude/chat35`; merge origin/main first; never rebase or force. Rules as in
-chat 35 below (nothing invented, one build at a time, tell chats 25 and 29 before a push to main, no pushes
+chat 35 below (nothing invented, one build at a time, NO messages to chats 25/29 (owner, 20 Dec), no pushes
 02:30-08:00 UTC, a link after each push, no model IDs in commits (Co-Authored-By: Claude, no model name), never a
 newsletter without the owner's yes, quick lane for small changes, never a stray server on 8765).
 
