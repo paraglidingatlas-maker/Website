@@ -45,3 +45,14 @@ html.sp-js.sp-small .page-wrap > nav.v2-nav-pinned .wordmark{transform:scale(.84
   html.sp-js .rv,html.sp-js .rv-line,html.sp-js .rv-img,html.sp-js .rv-img img{opacity:1!important;transform:none!important;clip-path:none!important;}
   .sp-progress{display:none;}
 }
+
+/* the orange lead on a section's rule travels with the scroll (owner, 20 Dec 2026: "move to the right as the
+   scroll proceeds ... subtle and elegant ... fading on both ends once it starts moving, then disappears as it
+   goes out of view"). The script sets --sp-x (how far along), --sp-w (its length), --sp-s (how soft its ends,
+   0 = crisp as today) and --sp-a (how visible) on each head; at rest it is exactly today's 2.5rem lead. */
+html.sp-js .kit-head.sp-run:not(.is-center)::after{
+  --sp-c:color-mix(in srgb,var(--orange) calc(var(--sp-a,1) * 100%),transparent);
+  background:
+    linear-gradient(90deg,transparent 0,var(--sp-c) calc(var(--sp-s,0) * 45%),var(--sp-c) calc(100% - var(--sp-s,0) * 45%),transparent 100%)
+      no-repeat var(--sp-x,0px) 0 / var(--sp-w,2.5rem) 100%,
+    linear-gradient(90deg,var(--edge-hi) 0,var(--line) 55%,transparent);}

@@ -7,6 +7,7 @@
       from the bottom while it settles from 1.14 to 1), and count-ups (1.8s, ease-out-quart). --d staggers.
    3. A 2px progress line in the site's orange at the very top.
    4. The pinned header goes compact once the page is 60px down.
+   5. The orange lead on each section rule glides right with the scroll and fades away (owner, 20 Dec).
    Only transform, opacity and clip-path move. prefers-reduced-motion: none of this runs. Without script the
    page is exactly as it is now: the hidden states live under html.sp-js, which only this file sets. */
 (function () {
@@ -125,6 +126,37 @@
   w.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   w.addEventListener("resize", onScroll, { passive: true });
 
-  function init() { d.body.appendChild(bar); onScroll(); arm(); }
+  /* 5. The orange lead on each section rule glides right as its head moves up the screen, its ends soften
+     once it moves, and it fades away as the head leaves the top. Only heads below the hero, only on screen. */
+  var heads = [], live = new Set(), runQueued = false;
+  var ease = function (t) { return t * t * (3 - 2 * t); };
+  function run() {
+    runQueued = false;
+    var vh = w.innerHeight;
+    live.forEach(function (h) {
+      var r = h.getBoundingClientRect(), line = r.bottom;
+      // 0 while the rule sits low on the screen (just arrived), 1 when it reaches the top
+      var p = Math.max(0, Math.min(1, (vh * 0.72 - line) / (vh * 0.72)));
+      var grow = ease(Math.min(1, p * 3));
+      h.style.setProperty("--sp-x", (p * r.width * 0.55).toFixed(1) + "px");
+      h.style.setProperty("--sp-w", (2.5 + 4 * grow).toFixed(3) + "rem");
+      h.style.setProperty("--sp-s", grow.toFixed(3));
+      h.style.setProperty("--sp-a", (1 - ease(Math.max(0, (p - 0.6) / 0.4))).toFixed(3));
+    });
+  }
+  function queueRun() { if (!runQueued) { runQueued = true; requestAnimationFrame(run); } }
+  function armHeads() {
+    var hero = d.querySelector(":is(.page-wrap,#v4-main)>:is(.kit-hero,header)");
+    heads = [].filter.call(d.querySelectorAll(".kit-head:not(.is-center)"), function (h) { return !(hero && hero.contains(h)); });
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) live.add(e.target); else live.delete(e.target); });
+      queueRun();
+    });
+    heads.forEach(function (h) { h.classList.add("sp-run"); seen.observe(h); });
+    w.addEventListener("scroll", queueRun, { passive: true });
+    w.addEventListener("resize", queueRun, { passive: true });
+  }
+
+  function init() { d.body.appendChild(bar); onScroll(); arm(); armHeads(); }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 })();
