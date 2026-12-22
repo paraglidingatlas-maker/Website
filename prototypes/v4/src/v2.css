@@ -562,10 +562,15 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
     /* ---- sections are flown into, not scrolled past ---- */
     :is(.kit-head, .dst-head, .k-head, .ep2-next-head){animation:v2-wipe linear backwards;animation-timeline:view();animation-range:entry 0% entry 80%;}
     @keyframes v2-wipe{from{clip-path:inset(0 100% 0 0);opacity:.2;transform:translateX(-14px);}}
-    :is(.kit-panel, .kit-card, .kit-row, .ep-tile, .tg-v2 .tg-ep, .tile, .v2-question, .v2-nl, .kit-feature-copy, .cta-card, .kit-stat, .ep2 .cd-box, .ep2 .cd-summary, .ep2-card, .ep2-quote):not(.v2-rail > *){
-      animation:v2-surface linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%;}
-    @keyframes v2-surface{from{opacity:0;transform:translateY(34px) scale(.97);filter:blur(6px);}}
+    /* panels rise in as their top comes on screen and are sharp and whole by the time a third of them is up (audit
+       22 Dec 2026, 1.12, site-3): no blur and no shrink, which held them 6px blurred until they were 70% on screen
+       and left the phone's question form blurred after the scroll stopped. The episode's summary and a phone's topic
+       cards are read as they come up, so they do not move at all */
+    :is(.kit-panel, .kit-card, .kit-row, .ep-tile, .tg-v2 .tg-ep, .tile, .v2-question, .v2-nl, .kit-feature-copy, .cta-card, .kit-stat, .ep2 .cd-box, .ep2-card, .ep2-quote):not(.v2-rail > *){
+      animation:v2-surface linear backwards;animation-timeline:view();animation-range:entry 0% entry 30%;}
+    @keyframes v2-surface{from{opacity:0;transform:translateY(16px);}}
     .kit-hero .kit-stat{animation:none;}
+    @media (max-width:560px){ html .tg-v2 .tg-ep:not(.v2-rail > *){animation:none;} }
   }
 }
 
