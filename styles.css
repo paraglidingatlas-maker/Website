@@ -317,13 +317,23 @@ img{max-width:100%;display:block;}
   background:var(--orange);color:var(--bg);font-weight:600;font-size:0.95rem;
   padding:0.9rem 1.8rem;
   transform:skewX(-10deg);
+  /* The slant leans out at the top right only: the foot of the button stays on the
+     column's edge (from the centre it poked 4px past the edge at the bottom left).
+     A button that ends on the right edge leans the other way (transform-origin
+     100% 0, beside its own layout). */
+  transform-origin:0 100%;
   transition:transform 0.2s ease, var(--t-press);
 }
+/* A <button> drawn as the solid button: no browser bevel (a grey 3D border round
+   the orange), and the page's font, not the system one. Size and weight stay the
+   class's own, so a <button> and a link look the same. */
+button.btn-solid{border:0;font-family:inherit;line-height:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;}
 .btn-solid span{display:inline-block;transform:skewX(10deg);}
 .btn-solid:hover{transform:skewX(-10deg) translateY(-2px);}
 .btn-lines{
   display:inline-block;color:var(--white);font-weight:500;font-size:0.95rem;
-  padding:0.6rem 0.2rem;
+  /* the label sits inside its two lines, not on their ends */
+  padding:0.7rem 1.1rem;
   border-top:1px solid var(--edge-hi);
   border-bottom:1px solid var(--edge-hi);
   transition:transform 0.2s ease, var(--t-press);

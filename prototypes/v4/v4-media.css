@@ -19,7 +19,6 @@ html body .kit-hero .kit-stat span{color:var(--gray-light);margin-top:.55rem}
 .md-day+.md-day{border-top:1px solid var(--line)}
 .md-day .md-frame{max-width:62rem;margin-top:var(--sp-4)}
 .md-day .md-grid,.md-day .md-now{max-width:62rem}
-.cta-buttons .btn-lines{align-self:center}
 
 /* the showreel: one big frame, the others beside it, each plays in place (youtube-nocookie, only on a tap) */
 .md-reel{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:stretch}
@@ -163,6 +162,7 @@ html{scroll-padding-top:var(--e-sp)}
   text-shadow:0 1px 16px rgba(12,13,17,.5)}
 .e-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.7rem;margin-top:clamp(1.3rem,3.2vh,2rem)}
 .e-actions .btn-solid{margin:0;font-size:1rem;padding:1rem 2rem}
+.e-actions .btn-lines{font-size:1rem}   /* one size for the pair (audit 1.5) */
 
 /* who hired him: the two organisers' own marks (H4; SRS from sportsracingseries.org, the World Cup from pwca.org, both
    set in white for the dark ground, chat 19) */
@@ -322,7 +322,7 @@ html.e-move .e-stage.is-done .e-cam{visibility:hidden}
 .e-run b{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--white);line-height:1.3}
 .e-run em{font-style:normal;font-size:var(--fs-small);line-height:1.5;color:var(--gray-light);margin-top:.15rem}
 .e-pk-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:clamp(1.2rem,2.4vw,1.6rem)}
-.e-pk-foot .btn-solid{margin:0}
+.e-pk-foot .btn-solid{margin:0;transform-origin:100% 0}   /* it ends on the card's right edge: the slant leans in from there (audit 1.5) */
 .e-pk-price{font-size:var(--fs-micro);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-light)}
 .e-addons{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.6rem;margin:clamp(1.4rem,3vw,2rem) 0 0;font-size:var(--fs-body-s);color:var(--gray-light)}
 .e-addons b{font-size:var(--fs-micro);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
@@ -576,7 +576,7 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
   .e-bar-l{min-width:0}
   .e-bar-l b{display:block;font-family:var(--font-display);font-weight:700;font-size:.86rem;line-height:1.2;color:var(--white)}
   .e-bar-l small{display:block;font-size:.72rem;color:var(--gray-light)}
-  .e-bar .btn-solid{flex:none;margin:0;padding:.6rem 1.15rem;font-size:.86rem}
+  .e-bar .btn-solid{flex:none;margin:0;padding:.6rem 1.15rem;font-size:.86rem;transform-origin:100% 0}
 }
 
 /* ================================================================ narrower screens ==== */
@@ -590,6 +590,7 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
   .e-pk-card .e-cov{grid-column:1;margin-top:1.2rem}
   .e-pk-card .e-run{margin-top:0;grid-column:2;grid-row:1 / span 3}
   .e-pk-foot{grid-column:1;align-self:end;flex-direction:column;align-items:flex-start}
+  .e-pk-foot .btn-solid{transform-origin:0 100%}
   .e-pick{position:static;margin-top:.9rem}
   .e-spons{grid-template-columns:minmax(0,1fr)}
   .e-spons ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -685,6 +686,7 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
   .e-pk-card .e-cov{margin-top:1.1rem}
   .e-pk-card .e-run{margin-top:1rem}
   .e-pk-foot{flex-direction:row;align-items:center;align-self:stretch}
+  .e-pk-foot .btn-solid{transform-origin:100% 0}
   .e-run li{grid-template-columns:5.2rem minmax(0,1fr);column-gap:.8rem}
   .e-cov span{font-size:.6875rem;letter-spacing:.06em}
   .e-spons ul{grid-template-columns:minmax(0,1fr)}

@@ -578,8 +578,10 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
   .sl .v4-call{padding:24px 20px}
   .sl .v4-call-actions{display:flex;flex-direction:column;align-items:stretch;width:100%}
   /* both buttons one height, their labels centred (the slanted one's too) */
-  .sl .v4-call-actions :is(.btn-solid,.btn-lines){display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px}
+  .sl .v4-call-actions :is(.btn-solid,.btn-lines){display:flex;align-items:center;justify-content:center;text-align:center;min-height:3.32rem}
 }
+/* the solid button's label is dark on its orange, as everywhere (the band's ".sl a{color:inherit}" made it white, 2.2:1) */
+.sl .v4-call-actions .btn-solid{color:var(--bg)}
 /* the Himalaya photo's fade starts right under the band, not after a strip of flat dark (its own <style> sits
    between the two) */
 #destinations:has(+ .v4br,+ style + .v4br){padding-bottom:var(--sp-3)}

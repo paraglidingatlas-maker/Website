@@ -133,6 +133,23 @@ def site_edge(css):
     return css
 
 
+def site_buttons(css):
+    """The opening's buttons as the site's (audit 22 Dec 2026, 1.5): the lines button's label sits inside its two
+    lines (it had .2rem at each end, so the lines ended on the label), and the solid button's slanted colour keeps
+    its foot on the edge and leans out at the top right, or, where the button ends on the right edge (the trip's
+    button beside the readout, wider than a phone), keeps its top right corner on that edge."""
+    swaps = (
+        ("#held .btn-lines{padding:.95rem .2rem;", "#held .btn-lines{padding:.95rem 1.1rem;"),
+        ("#held .btn-solid::before{content:\"\";position:absolute;inset:0;background:var(--orange);transform:skewX(-8deg);",
+         "#held .btn-solid::before{content:\"\";position:absolute;inset:0;background:var(--orange);transform:skewX(-8deg);transform-origin:0 100%;"),
+    )
+    for a, b in swaps:
+        if css.count(a) != 1:
+            raise SystemExit("v4_home_opening: the opening's button rule moved (%r)" % a)
+        css = css.replace(a, b)
+    return css + "@media (min-width:861px){#held .t-go .btn-solid::before{transform-origin:100% 0}}"
+
+
 def rename_html_classes(js):
     return re.sub(r"(classList\.(?:add|remove|toggle|contains)\(')(%s)(')" % "|".join(re.escape(c) for c in HTML_CLASSES),
                   r"\1op-\2\3", js)
@@ -173,7 +190,7 @@ def main():
             "#held .btn-solid,#held .btn-solid:hover{transform:none;background:none}"
             # the site's header lies over the photograph, as in the sample (it pins as the page scrolls, as everywhere)
             ".page-wrap:has(>#v4-main>#held)>nav:not(.v2-nav-pinned){position:absolute;top:0;left:0;right:0;z-index:40}")
-    scoped = site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker"))
+    scoped = site_buttons(site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker")))
 
     # the script: photo paths under img/opening/, its classes on <html> renamed
     js = rename_html_classes(main_js)

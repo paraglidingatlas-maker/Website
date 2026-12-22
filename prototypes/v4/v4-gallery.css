@@ -384,7 +384,7 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
   .gffv-end{gap:.35rem}
   .gffv-end-a{gap:.4rem 1rem;margin-top:.3rem}
   .gffv-end-a .btn-solid{padding:.62rem 1.2rem;font-size:.88rem}
-  .gffv-end-a .btn-lines{padding:.4rem .1rem;font-size:.88rem}
+  .gffv-end-a .btn-lines{padding:.4rem 1.1rem;font-size:.88rem}   /* the label inside its lines (audit 1.5) */
   .gffv-end-s{display:none}
 }
 /* a phone on its side: the film has the whole screen; only the close button stays, in the margin */
