@@ -225,6 +225,20 @@
     camT.k = Math.max(0.3, k);
     camT.x = narrow ? vw / 2 / camT.k : W / 2;
     camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
+    var sc = narrow ? null : root.querySelector('.sky-alt-sc');
+    if (sc && sc.offsetWidth) {
+      var lr = sc.getBoundingClientRect().right - view.getBoundingClientRect().left + 24;
+      camT.k = Math.max(0.3, Math.min((vw - 60 - lr) / W, (vh - top - bottom) / H));
+      camT.x = W / 2 - (lr / 2) / camT.k;
+      camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
+    }
+    if (narrow && regions[0]) {
+      var lt = regions[0].g.querySelector('.sky-region-name'), lw = 0;
+      try { lw = lt.getBBox().width; } catch (e) {}
+      var ls = Math.max(1, Math.min(1.5, 0.62 / camT.k)), gut = Math.min(64, Math.max(24, vw * 0.05));
+      var over = (regions[0].cx - camT.x) * camT.k + vw / 2 + lw / 2 * ls * camT.k - (vw - gut);
+      if (over > 0) camT.x += over / camT.k;
+    }
   }
   function frameCon(c) {
     var pad = narrow ? 40 : 150, top = narrow ? 30 : 130, bottom = narrow ? 190 : 90;

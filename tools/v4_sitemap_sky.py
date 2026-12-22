@@ -175,7 +175,30 @@ PATCHES = [
      "    if (shoot) draw(now);\n    else if (!reduce && skyOn && !document.hidden) sky(now);\n"),
     # the ground is written into the page (ground() below): keep it
     ("    ground.innerHTML = h + '</div>';\n",
-     "    if (!ground.querySelector('.sky-g')) ground.innerHTML = h + '</div>';\n"),
+     "    if (!ground.querySelector('.sky-g')) ground.innerHTML = h + '</div>';\n"),    # the whole sky on the page's edges (audit 22 Dec 2026, 1.9, sitemap-1): on a wide screen the sky is framed to the
+    # right of the knowledge base's altitude scale, which stands on the logo's edge; on a phone the first region's name
+    # (CORE SERIES, cut by the screen's right edge) is brought inside the page's edge
+    ("""    camT.x = narrow ? vw / 2 / camT.k : W / 2;
+    camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
+  }
+""", """    camT.x = narrow ? vw / 2 / camT.k : W / 2;
+    camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
+    var sc = narrow ? null : root.querySelector('.sky-alt-sc');
+    if (sc && sc.offsetWidth) {
+      var lr = sc.getBoundingClientRect().right - view.getBoundingClientRect().left + 24;
+      camT.k = Math.max(0.3, Math.min((vw - 60 - lr) / W, (vh - top - bottom) / H));
+      camT.x = W / 2 - (lr / 2) / camT.k;
+      camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
+    }
+    if (narrow && regions[0]) {
+      var lt = regions[0].g.querySelector('.sky-region-name'), lw = 0;
+      try { lw = lt.getBBox().width; } catch (e) {}
+      var ls = Math.max(1, Math.min(1.5, 0.62 / camT.k)), gut = Math.min(64, Math.max(24, vw * 0.05));
+      var over = (regions[0].cx - camT.x) * camT.k + vw / 2 + lw / 2 * ls * camT.k - (vw - gut);
+      if (over > 0) camT.x += over / camT.k;
+    }
+  }
+"""),
 ]
 
 
@@ -286,7 +309,7 @@ MARKS_SKY = ("<!--v4marks:sky-->", "<!--/v4marks:sky-->")
 MARKS_BAND = ("<!--v4marks:band-->", "<!--/v4marks:band-->")
 MARKS_CSS = (
     ".sky-mk{position:absolute;z-index:4;display:flex;gap:clamp(1rem,2.4vw,2rem);align-items:flex-start;"
-    "top:clamp(1.2rem,2.4vw,2rem);right:clamp(1.5rem,5vw,4rem)}"
+    "top:clamp(1.2rem,2.4vw,2rem);right:var(--edge-x)}"
     ".sky-mk a,.sky-hz a,.sky-alt-sc a{color:inherit;text-decoration:none}"
     ".sky-mk a{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}"
     ".sky-mk b,.sky-hz b{font-family:var(--font-display);font-weight:600;font-size:.95rem;color:var(--white);line-height:1.2}"
@@ -304,7 +327,7 @@ MARKS_CSS = (
     ".sky-mk a:is(:hover,:focus-visible) .sky-atlas-o{transform:scale(1.1) rotate(-8deg)}"
     ".sky-mk a:is(:hover,:focus-visible) b,.sky-hz a:is(:hover,:focus-visible) b,.sky-alt-sc a:is(:hover,:focus-visible) b{color:var(--orange)}"
     # the knowledge base's levels, an altitude scale up the left edge
-    ".sky-alt-sc{position:absolute;z-index:4;left:clamp(.6rem,1.6vw,1.4rem);top:30%;bottom:16%}"
+    ".sky-alt-sc{position:absolute;z-index:4;left:var(--edge-x);top:30%;bottom:16%}"
     ".sky-alt-sc ol{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:0 0 0 .8rem;"
     "border-left:1px solid var(--edge-hi);margin:0;list-style:none}"
     ".sky-alt-sc li{position:relative}.sky-alt-sc li::before{content:\"\";position:absolute;left:-.8rem;top:.55rem;width:.5rem;height:1px;background:var(--edge-hi)}"
@@ -339,12 +362,15 @@ MARKS_CSS = (
     "filter:drop-shadow(0 0 6px color-mix(in srgb,var(--white) 70%,transparent));transition:transform .4s var(--ease)}"
     ".sky-st b{font-size:.85rem;font-weight:500}"
     ".sky-st a:is(:hover,:focus-visible) i{transform:scale(1.5) rotate(45deg);background:var(--orange)}"
-    "@media (max-width:759px){.sky-mk{top:.8rem;left:.8rem;right:auto;gap:1rem}.sky-moon-o{width:52px;height:52px}"
+    "@media (max-width:759px){.sky-mk{top:.8rem;left:var(--edge-x);right:auto;gap:1rem}.sky-moon-o{width:52px;height:52px}"
     ".sky-moon-o::before{width:10px;height:10px;left:28px;top:12px}.sky-moon-o::after{width:6px;height:6px;left:14px;top:30px}"
     ".sky-atlas-o{width:40px;height:40px;margin-top:6px}.sky-mk b{font-size:.8rem}.sky-mk small{display:none}"
     ".sky-alt-sc{display:none}.sky-hz{height:300px}.sky-pl li{--r:58px!important}.sky-pl small{display:none}"
+    # the trips in a row that scrolls, on the page's edges (Kazakhstan ran off the screen; audit 22 Dec 2026, 1.9)
+    ".sky-hz .sky-pl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:1.25rem;overflow-x:auto;overflow-y:hidden;padding-inline:var(--edge-x);scroll-padding-inline:var(--edge-x);scroll-snap-type:x proximity;scrollbar-width:none}"
+    ".sky-pl::-webkit-scrollbar{display:none}.sky-pl li{position:static;transform:none;flex:none;scroll-snap-align:start}"
     ".sky-st li{left:var(--xs)!important;top:var(--ys)!important}"
-    ".sky-hz .sky-hz-k{left:clamp(1.25rem,5vw,2rem);bottom:104px;transform:none}}"
+    ".sky-hz .sky-hz-k{left:var(--edge-x);bottom:104px;transform:none}}"
     "@media (prefers-reduced-motion:reduce){.sky-moon-o,.sky-atlas-o,.sky-pl .o,.sky-st i{transition:none}}"
 )
 

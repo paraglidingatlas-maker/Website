@@ -2672,7 +2672,6 @@ html .footer-content{max-width:none;margin:0;padding-left:var(--edge-x);padding-
 html .cta-band{padding-left:var(--edge-x);padding-right:var(--edge-x);}
 html .v4-menu-in{max-width:none;margin:0;padding-left:var(--edge-x);padding-right:var(--edge-x);}
 html main.nf{max-width:none;margin-left:0;margin-right:0;padding-left:var(--edge-x);padding-right:var(--edge-x);}
-@media (min-width:821px){ html .sky .sky-hud{left:var(--edge-x);} }
 :is(.v2-fly,.v2-listen,.v2-map,.v2-glimpse) > .kit-in,html .v2-rail-nav{max-width:calc(var(--measure) + 2 * var(--gutter));}
 html .v2-rail{padding-left:var(--edge-x);padding-right:var(--edge-x);scroll-padding-inline:var(--edge-x);}
 /* the home's podcast band on a phone: its own styles give it a 16px gutter, so "Hear Where We Fly", the search,
@@ -2947,7 +2946,6 @@ html .gxa-rail{left:var(--edge-x);right:calc(var(--edge-x) + 11rem);}
 html .tm-km{right:var(--edge-x);}
 html .tm-cards{left:var(--edge-x);width:min(26rem,calc(100% - 2 * var(--edge-x)));}
 /* the sitemap's controls on the same edge as its title */
-@media (min-width:821px){ html .sky .sky-actions{left:var(--edge-x);} html .sky .sky-ctrl{right:var(--edge-x);} }
 /* ===== THE USABILITY PASS (owner's brief, 7 Oct 2026; docs/ux-report.md) =====
    Measured problems fixed, not a new look: the kit's tokens, the type scale and
    the two button kinds only. The markup side is tools/v4_ux.py; every item is
@@ -3059,6 +3057,16 @@ html body .clb-hero-in{max-width:none;margin-left:0;margin-right:0;padding-left:
 @media (max-width:900px){ html body .clb-hero-in{padding-right:var(--edge-x)} html .v4-climb{padding-left:var(--edge-x);padding-right:var(--edge-x)} }
 @media (max-width:760px){ html .clb-stations{padding-left:var(--edge-x);padding-right:var(--edge-x)} }
 @media (max-width:600px){ html body .clb-topics .clb-topic{max-width:none} }
+/* the sitemap (sitemap-1, sitemap-2): its heading, its buttons, the zoom and the message on the page's edges at every
+   width (on a phone they had their own 13 and 20px; the two rules for 821px up that were here are folded in). The
+   altitude scale, the two bodies at the top and the horizon are tools/v4_sitemap_sky.py's */
+html .sky .sky-hud{left:var(--edge-x)}
+html .sky .sky-actions{left:var(--edge-x)}
+html .sky .sky-ctrl{right:var(--edge-x)}
+@media (max-width:760px){
+  html .sky .sky-hud{padding-left:var(--edge-x);padding-right:var(--edge-x)}
+  html .sky :is(.sky-actions,.sky-toast){left:var(--edge-x);right:var(--edge-x)}
+}
 /* ======================= FOOTER, shorter (owner, 28 Oct 2026; tools/v4_footer.py) =======================
    the brand and three menus of four; above the line "Listen on" and the copyright at the two corners; below
    it one line on a desktop, the platforms at the left and the legal pages at the right */
