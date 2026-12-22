@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The scroll feel on the home page (owner's yes, 20 Dec 2026, chat 36; built as a preview in chat 35).
+"""SWITCHED OFF 22 Dec 2026 (owner: "the scroll is glitchy, revert it"); no longer a build step. Kept for a
+later try. The scroll feel on the home page (owner's yes, 20 Dec 2026, chat 36; built as a preview in chat 35).
 
 Marks what reveals below the hero on prototypes/v4/index.html (text .rv, headings .rv-line, photos .rv-img with
 .rv-zoom inside, count-ups data-count, a --d stagger) and links v4-scroll.css (head) and lib/lenis.min.js +
