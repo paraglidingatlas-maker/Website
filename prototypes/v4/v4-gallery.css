@@ -535,9 +535,11 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
   background:radial-gradient(55% 45% at 50% 92%,color-mix(in srgb,var(--a1) 55%,transparent),transparent 70%),
              radial-gradient(40% 35% at 8% 10%,color-mix(in srgb,var(--a2) 45%,transparent),transparent 70%),
              linear-gradient(180deg,rgba(18,13,26,.55) 0%,rgba(18,13,26,.15) 30%,rgba(18,13,26,.55) 62%,rgba(12,9,18,.94) 100%)}
-.gr-in{max-width:min(1120px,calc(100% - 2*var(--gutter)));margin:0 auto}
+/* the podium on the page's edges, the logo's (audit 22 Dec 2026, 1.8, media-19): its 1120px middle column put it at
+   160px under a logo at 70 on a 1440 screen, apart from every other section of the page */
+.gr-in{max-width:calc(100% - 2 * var(--edge-x,var(--gutter)));margin:0 auto}
 .gr .gf-kicker{color:var(--a1);text-shadow:0 1px 12px rgba(0,0,0,.4)}
-.gr-h{width:fit-content;font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,9vw,5.5rem);line-height:.95;letter-spacing:-.035em;margin:.35rem 0 1.6rem;padding-bottom:.05em;
+.gf .gr-h{width:fit-content;font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,9vw,5.5rem);line-height:.95;letter-spacing:-.035em;margin:.35rem 0 1.6rem;padding-bottom:.05em;
   color:var(--white);background:linear-gradient(95deg,#fff 0%,#fff 45%,var(--a1) 75%,var(--a2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 4px 24px rgba(0,0,0,.35))}
 .gr-tabs{display:none}
@@ -640,8 +642,10 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
 
 /* ---- the comp's talks (chat 25, 17 Nov 2026): two frames that play in place, who and what under each ---- */
 .gt{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--line)}
-.gt-in{max-width:min(1120px,calc(100% - 2*var(--gutter)));margin:0 auto}
-.gt-h{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,6vw,3.6rem);line-height:1;letter-spacing:-.03em;color:var(--white);margin:.35rem 0 1.8rem}
+.gt-in{max-width:calc(100% - 2 * var(--edge-x,var(--gutter)));margin:0 auto}   /* on the page's edges, as the podium (1.8) */
+/* .gf .gt-h and .gf .gr-h: the page's reset (.gf h2{margin:0}) outweighed their own margins, so the titles sat on the
+   frames and the tabs under them (audit 22 Dec 2026, 1.8) */
+.gf .gt-h{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,6vw,3.6rem);line-height:1;letter-spacing:-.03em;color:var(--white);margin:.35rem 0 1.8rem}
 .gt-cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(1rem,3vw,2rem)}
 @media (max-width:760px){.gt-cs{grid-template-columns:1fr}}
 .gt-c .md-frame{border-radius:10px}
