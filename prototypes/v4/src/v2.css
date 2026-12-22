@@ -273,9 +273,9 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
   border-top:1px solid;border-image:linear-gradient(270deg,var(--live),var(--line) 55%,transparent) 1;}
 /* its warm light reaches past the panel and is gone before its own edge: as the panel's background it stopped in a
    straight line at the panel's right side and top (audit 22 Dec 2026, 1.10, home-25, podcast-6) */
-.v2-nl::before{content:"";position:absolute;inset:-4rem -4rem -2rem -2rem;z-index:-1;pointer-events:none;
+.v2-nl::before{content:"";position:absolute;inset:-4rem calc(-1 * min(4rem,var(--edge-x))) -2rem -2rem;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side at 80% 20%,rgba(255,117,23,.10),rgba(255,117,23,.03) 55%,transparent);}
-/* on one column it stays inside the screen: it reaches the screen's edge and no further (no sideways scroll) */
+/* it reaches the screen's edge and no further (no sideways scroll): 4rem past the panel, or the page's edge if less */
 @media (max-width:980px){ .v2-nl::before{inset:-3rem calc(-1 * var(--edge-x)) -2rem -1.5rem;} }
 .v2-nl .kit-intro{margin-bottom:var(--sp-4);}
 .v2-nl-row{display:flex;gap:.8rem;flex-wrap:wrap;}
