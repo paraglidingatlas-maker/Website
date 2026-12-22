@@ -2626,8 +2626,29 @@ html .v2-search-label{color:var(--gray-light);font-size:var(--fs-small);font-wei
 @media (max-width:760px){
   .v4-voices p{font-size:1.25rem;text-align:left;color:var(--edge);}
   html .v4-voices .is-lit{animation:none;}
-  .v4-voices{align-items:flex-start;padding-top:2rem;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 22%,transparent 46%);mask-image:linear-gradient(180deg,#000 0%,#000 22%,transparent 46%);}
+  .v4-voices{align-items:flex-start;padding-top:2rem;}
+}
+/* no motion behind the words you read (audit 22 Dec 2026, 1.11, podcast-1; the wall itself the owner approved on 20 Oct):
+   on a wide screen the wall stands to the right of the opening's words, masked off behind them and under the menu, and
+   only names in its open part light up (tools/v4_polish.py moves the lit ones there); the drifting cloud keeps to the
+   same right-hand side. Below 1000px the words run across the hero: the wall is a still, faint texture in its right
+   third (no lights, no drift) and the cloud is not drawn */
+@media (min-width:1000px){
+  .v4-voices{-webkit-mask-image:linear-gradient(90deg,transparent 0 50%,#000 68%),linear-gradient(180deg,transparent 0,#000 12%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0 50%,#000 68%),linear-gradient(180deg,transparent 0,#000 12%);mask-composite:intersect;}
+  .kit-hero.v4-voices-hero::before{-webkit-mask-image:linear-gradient(90deg,transparent 0 52%,#000 70%),linear-gradient(180deg,transparent 0%,#000 38%,#000 58%,transparent 88%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0 52%,#000 70%),linear-gradient(180deg,transparent 0%,#000 38%,#000 58%,transparent 88%);mask-composite:intersect;}
+}
+@media (max-width:999px){
+  .v4-voices{opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent 0 65%,#000 82%);mask-image:linear-gradient(90deg,transparent 0 65%,#000 82%);}
+  html .v4-voices .is-lit{animation:none;}
+  html .v4-voices p span{transform:none!important;}
+  .kit-hero.v4-voices-hero::before{content:none;}
+}
+/* on a phone, as before, only its top rows show (the words start lower down) */
+@media (max-width:760px){
+  .v4-voices{-webkit-mask-image:linear-gradient(90deg,transparent 0 65%,#000 82%),linear-gradient(180deg,#000 0%,#000 22%,transparent 46%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0 65%,#000 82%),linear-gradient(180deg,#000 0%,#000 22%,transparent 46%);mask-composite:intersect;}
 }
 
 /* About: an editorial split. The words on the plain page, the photograph

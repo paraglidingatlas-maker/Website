@@ -983,6 +983,17 @@ setTimeout(show,500)})();</script><!--/v4ld-->
       rowOf = names.map(function (n) { return tops.indexOf(n.offsetTop); });
     }
     if (names.length) { html.classList.add('v4-rows'); rows(); }
+    /* on a wide screen the wall is masked off behind the opening's words (src/v2.css): only names in its open right-hand
+       part light up, in turn, about nine of them, so the sequence never pauses on a hidden name (audit 22 Dec 2026, 1.11) */
+    function relight() {
+      if (!names.length || !(window.matchMedia && window.matchMedia('(min-width: 1000px)').matches)) return;
+      var wall = vp.parentNode, W = wall.clientWidth || 1, open = [];
+      names.forEach(function (n) { n.classList.remove('is-lit'); n.style.removeProperty('--n'); if (n.offsetLeft / W >= .66) open.push(n); });
+      var step = Math.max(1, Math.round(open.length / 9)), j = 0;
+      for (var k = Math.min(1, open.length - 1); k < open.length; k += step) { open[k].classList.add('is-lit'); open[k].style.setProperty('--n', j++); }
+      wall.style.setProperty('--lit', Math.max(1, j));
+    }
+    relight();
     var hero = document.querySelector('.v4-voices-hero'), map = document.getElementById('map');
     var lastY = window.scrollY, lit = -1, raf = 0;
     function tick() {
@@ -1011,7 +1022,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
       lastY = y;
     }
     window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-    window.addEventListener('resize', function () { if (names.length) rows(); if (!raf) raf = requestAnimationFrame(tick); });
+    window.addEventListener('resize', function () { if (names.length) { rows(); relight(); } if (!raf) raf = requestAnimationFrame(tick); });
     tick();
   });
 })();</script><!--/v4p:polish-->
