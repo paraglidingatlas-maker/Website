@@ -1258,13 +1258,10 @@ html body[data-v2="ep"] .cd-head h1{font-size:var(--fs-title-s);font-weight:700;
 .sl .v4-call.kh-run::after{background:linear-gradient(90deg,transparent 0,var(--orange) calc(var(--kh-s,0) * 40%),transparent 100%)
     no-repeat var(--kh-x,0px) 0 / var(--kh-w,30%) 100%,
   linear-gradient(90deg,var(--edge) 0,var(--edge) 30%,transparent);}
-/* The home's booking band breathes (owner, 22 Dec 2026: "the text is right on the border ... right on the edge").
-   Its tinted box (::before) and top line (::after) reach a little past the text on both sides, so the words and
-   the WhatsApp button sit inside the box while still lining up with the rest of the page. section.sl outranks
-   the page's own .sl .v4-call rules. */
-section.sl .v4-call{--call-bleed:clamp(14px,2.6vw,44px);}
-section.sl .v4-call::before{inset:0 calc(-1 * var(--call-bleed)) calc(-.5 * var(--call-bleed));border-radius:4px;}
-section.sl .v4-call::after{left:calc(-1 * var(--call-bleed));right:calc(-1 * var(--call-bleed));}
+/* The home's booking band breathes (owner, 22 Dec 2026: "the text is right on the border ... right on the edge"):
+   since the audit of 22 Dec (1.2) the band keeps the page's column and pads its words in, in its own styles
+   (prototypes/v4/samples/departures/index.html, copied into the home by tools/v4_home_departures.py). The
+   negative bleed that was here pushed the box off the screen above 1440px. */
 .kit-head.is-center::after{margin-left:auto;margin-right:auto;max-width:28rem;
   background:linear-gradient(90deg,transparent,var(--line) 25%,var(--orange) calc(50% - 1.25rem),var(--orange) calc(50% + 1.25rem),var(--line) 75%,transparent);}
 .kit-head:has(> .kit-note){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:end;}
