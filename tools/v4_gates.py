@@ -3,7 +3,7 @@
 Every gate of docs/v4-plan.md, in order, with one summary line each.
 
     python3 tools/v4_gates.py            # all gates
-    python3 tools/v4_gates.py --quick    # no smoke test, v4 check without the browser
+    python3 tools/v4_gates.py --quick    # no smoke test, v4 check without the browser, no edge check
 
 Exit status 1 if any gate fails. Logs go to /tmp/claude-0/gates/.
 """
@@ -98,6 +98,11 @@ def gates():
         good &= g
     g, _ = run("v4-check", "python3 tools/v2_check.py --site v4" + (" --static" if quick else ""), r"\| 0 FAIL")
     good &= g
+    if not quick:
+        # one left edge (audit 22 Dec 2026, 1.9): every page kind's h1 and h2 start where the logo starts, at 390, 820
+        # and 1440 px, but for the deliberate columns tools/v4_edges.py lists with their reasons (about 40 s)
+        g, _ = run("edges", "python3 tools/v4_edges.py", r"EDGES: 0 misses")
+        good &= g
     g, _ = run("v4-switch", "python3 tools/v2_switch.py --site v4 --dry-run", r"\| 0 FAIL")
     good &= g
     # v2-static retired (owner, 9 Dec 2026: "yes" to dropping the v2 check): prototypes/v2 is not built or
