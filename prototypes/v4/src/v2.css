@@ -3059,6 +3059,9 @@ html body .clb-hero-in{max-width:none;margin-left:0;margin-right:0;padding-left:
 @media (max-width:900px){ html body .clb-hero-in{padding-right:var(--edge-x)} html .v4-climb{padding-left:var(--edge-x);padding-right:var(--edge-x)} }
 @media (max-width:760px){ html .clb-stations{padding-left:var(--edge-x);padding-right:var(--edge-x)} }
 @media (max-width:600px){ html body .clb-topics .clb-topic{max-width:none} }
+/* an episode (the live episode.css gives its column a 4vw gutter in a 1400px box): on the edge up to 1440 (at 820
+   its title, transcript and side boxes stood 8px left of the logo, at 33 under 41); above, ONE WIDTH's 72 */
+@media (max-width:1440px){ html body .cd-wrap{max-width:none;padding-left:var(--edge-x);padding-right:var(--edge-x)} }
 /* the sitemap (sitemap-1, sitemap-2): its heading, its buttons, the zoom and the message on the page's edges at every
    width (on a phone they had their own 13 and 20px; the two rules for 821px up that were here are folded in). The
    altitude scale, the two bodies at the top and the horizon are tools/v4_sitemap_sky.py's */
