@@ -391,16 +391,28 @@ html.e-move .e-stage.is-done .e-cam{visibility:hidden}
 .e-tl-today i{position:absolute;right:.4rem;top:-.05rem;font-style:normal;font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-light);white-space:nowrap}
 .e-season:has(.e-row[data-i="1"]:is(:hover,:focus-within)) .e-tl-k[data-i="1"],.e-season:has(.e-row[data-i="2"]:is(:hover,:focus-within)) .e-tl-k[data-i="2"],
 .e-season:has(.e-row[data-i="3"]:is(:hover,:focus-within)) .e-tl-k[data-i="3"],.e-season:has(.e-row[data-i="4"]:is(:hover,:focus-within)) .e-tl-k[data-i="4"]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px rgba(246,244,244,.22)}
-.e-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--edge)}
-.e-row{display:grid;grid-template-columns:8.6rem minmax(0,1.25fr) minmax(0,1fr) minmax(5rem,10rem) 7.2rem 5.2rem;grid-template-areas:"d n m bar v w";
-  column-gap:clamp(.9rem,1.6vw,1.5rem);align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);transition:background .2s var(--ease)}
+/* one table (audit 1.14): the views and the link take the room their words need, never a fixed width a longer label
+   runs out of ("Photos and films" was printed over the views), and every row shares the same columns (subgrid), so
+   the views line up and the link column is as wide as its longest label. --e-cols is the one template; the
+   breakpoints below change only it. Browsers without subgrid keep a grid per row on the same template. */
+.e-rows{--e-cols:8.6rem minmax(0,1.25fr) minmax(0,1fr) minmax(5rem,10rem) max-content max-content;list-style:none;margin:0;padding:0;border-top:1px solid var(--edge)}
+.e-row{display:grid;grid-template-columns:var(--e-cols);grid-template-areas:"d n m bar v w";
+  column-gap:1.5rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);transition:background .2s var(--ease)}
+@supports (grid-template-columns:subgrid){
+  .e-rows{display:grid;grid-template-columns:var(--e-cols);column-gap:1.5rem}
+  .e-row{grid-column:1 / -1;grid-template-columns:subgrid}
+}
 .e-row:hover{background:rgba(246,244,244,.02)}
 .e-row-d{grid-area:d;display:flex;align-items:center;gap:.45rem;font-size:var(--fs-small);font-weight:600;color:var(--gray-light);white-space:nowrap}
 .e-row-n{grid-area:n;min-width:0}
 .e-row-n b{display:block;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.3;color:var(--white)}
 .e-row-n small{display:block;margin-top:.15rem;font-size:var(--fs-small);line-height:1.4;color:var(--gray)}
 /* the middot between the edition and the place is real text, for the same reason (critic-2-5) */
-.e-row-sep{margin:0 .2rem}
+.e-row-sep{margin:0 .2rem;white-space:nowrap}
+/* when the column cannot hold the edition and the place on one line, each takes its own line and the middot goes,
+   in every row alike, so no row ends or starts a line on a middot (audit 1.14; the phone rule below does the same) */
+.e-row-n{container-type:inline-size}
+@container (max-width:22.5rem){.e-row-n small span{display:block}.e-row-n small .e-row-sep{display:none}}
 .e-row-m{grid-area:m;font-size:var(--fs-small);line-height:1.45;color:var(--gray-light)}
 .e-row-bar{grid-area:bar;position:relative;height:8px}
 .e-row-bar i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) * 100%);min-width:6px;background:rgba(246,244,244,.78);border-radius:0 4px 4px 0;
@@ -597,12 +609,16 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
   .e-reach-in,.e-two,.e-del-grid,.e-faq-in{grid-template-columns:minmax(0,1fr)}
   .e-total{text-align:left}
   .e-most{margin-left:0}
-  .e-row{grid-template-columns:7.4rem minmax(0,1fr) minmax(4rem,9rem) 6.6rem;grid-template-areas:"d n bar v" "d m m w";row-gap:.35rem}
-  .e-row.is-next{grid-template-areas:"d n n n" "d m w w"}
   html body .cta-band .cta-card.e-dates-card{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none}
   html body .cta-band .e-dates-card>*{grid-area:auto}
   .e-form{padding-top:0}
   .e-dates-card>.e-cal{margin-top:var(--sp-4)}
+}
+/* the season rows go to two lines while one line would squeeze the names and the notes (audit 1.14; was 1100px) */
+@media (max-width:1279px){
+  .e-rows{--e-cols:7.4rem minmax(0,1fr) minmax(4rem,9rem) max-content}
+  .e-row{grid-template-areas:"d n bar v" "d m m w";row-gap:.35rem}
+  .e-row.is-next{grid-template-areas:"d n n n" "d m w w"}
 }
 @media (max-width:900px){
   .md-reel{grid-template-columns:minmax(0,1fr)}
@@ -703,7 +719,8 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
   /* the edition and the place each on their own line, no middot at a line's start (critic-1-8) */
   .e-row-n small span{display:block}
   .e-row-n small .e-row-sep{display:none}
-  .e-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d d" "n v" "m m" "bar bar" "w w";row-gap:.45rem;padding:1.1rem 0}
+  .e-rows{--e-cols:minmax(0,1fr) auto}
+  .e-row{grid-template-areas:"d d" "n v" "m m" "bar bar" "w w";row-gap:.45rem;padding:1.1rem 0}
   .e-row.is-next{grid-template-areas:"d d" "n n" "m m" "w w"}
   .e-row-v{align-self:start}
   .e-watch{justify-self:start;padding:.35rem 0 0}
