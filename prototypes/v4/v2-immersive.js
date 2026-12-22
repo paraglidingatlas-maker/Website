@@ -1249,6 +1249,15 @@ queued = false;
 var vh = w.innerHeight;
 live.forEach(function (h) {
 var r = h.getBoundingClientRect();
+if (h.classList.contains("v4-call")) {
+var q = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.72)));
+var g = ease(Math.min(1, q * 3)), seg = r.width * 0.3;
+h.style.setProperty("--kh-x", (ease(q) * (r.width - seg)).toFixed(1) + "px");
+h.style.setProperty("--kh-w", seg.toFixed(1) + "px");
+h.style.setProperty("--kh-s", g.toFixed(3));
+h.style.setProperty("--kh-gx", (ease(q) * 100).toFixed(2) + "%");
+return;
+}
 var p = Math.max(0, Math.min(1, (vh * 0.72 - r.bottom) / (vh * 0.72)));   // 0 low on screen, 1 at the top
 var grow = ease(Math.min(1, p * 3));
 h.style.setProperty("--kh-x", (p * r.width * 0.55).toFixed(1) + "px");
@@ -1261,12 +1270,13 @@ function queue() { if (!queued) { queued = true; requestAnimationFrame(run); } }
 function arm() {
 var hero = d.querySelector(":is(.page-wrap,#v4-main)>:is(.kit-hero,header)");
 var heads = [].filter.call(d.querySelectorAll(".kit-head:not(.is-center)"), function (h) { return !(hero && hero.contains(h)); });
-if (!heads.length) return;
+if (!heads.length && !d.querySelector(".sl .v4-call")) return;
 var seen = new IntersectionObserver(function (es) {
 es.forEach(function (e) { if (e.isIntersecting) live.add(e.target); else live.delete(e.target); });
 queue();
 });
 heads.forEach(function (h) { h.classList.add("kh-run"); seen.observe(h); });
+[].forEach.call(d.querySelectorAll(".sl .v4-call"), function (b) { b.classList.add("kh-run"); seen.observe(b); });
 w.addEventListener("scroll", queue, { passive: true });
 w.addEventListener("resize", queue, { passive: true });
 }
