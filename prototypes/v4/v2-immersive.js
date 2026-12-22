@@ -1236,3 +1236,39 @@ w.V4_DOCK = { audio: audio, load: load, is: is, play: play, pause: pause, by: by
 function ready() { build(); resume(); try { w.dispatchEvent(new Event("v4dockready")); } catch (e) {} }
 if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", ready); else ready();
 })();
+(function () {
+"use strict";
+var w = window, d = document;
+if (!("IntersectionObserver" in w) || !w.CSS || !CSS.supports("color", "color-mix(in srgb, red 50%, transparent)")) return;
+var still = w.matchMedia ? w.matchMedia("(prefers-reduced-motion: reduce)") : null;
+if (still && still.matches) return;
+var live = new Set(), queued = false;
+var ease = function (t) { return t * t * (3 - 2 * t); };
+function run() {
+queued = false;
+var vh = w.innerHeight;
+live.forEach(function (h) {
+var r = h.getBoundingClientRect();
+var p = Math.max(0, Math.min(1, (vh * 0.72 - r.bottom) / (vh * 0.72)));   // 0 low on screen, 1 at the top
+var grow = ease(Math.min(1, p * 3));
+h.style.setProperty("--kh-x", (p * r.width * 0.55).toFixed(1) + "px");
+h.style.setProperty("--kh-w", (2.5 + 4 * grow).toFixed(3) + "rem");
+h.style.setProperty("--kh-s", grow.toFixed(3));
+h.style.setProperty("--kh-a", (1 - ease(Math.max(0, (p - 0.6) / 0.4))).toFixed(3));
+});
+}
+function queue() { if (!queued) { queued = true; requestAnimationFrame(run); } }
+function arm() {
+var hero = d.querySelector(":is(.page-wrap,#v4-main)>:is(.kit-hero,header)");
+var heads = [].filter.call(d.querySelectorAll(".kit-head:not(.is-center)"), function (h) { return !(hero && hero.contains(h)); });
+if (!heads.length) return;
+var seen = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) live.add(e.target); else live.delete(e.target); });
+queue();
+});
+heads.forEach(function (h) { h.classList.add("kh-run"); seen.observe(h); });
+w.addEventListener("scroll", queue, { passive: true });
+w.addEventListener("resize", queue, { passive: true });
+}
+if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", arm); else arm();
+})();

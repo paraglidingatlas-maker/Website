@@ -1242,6 +1242,14 @@ html body[data-v2="ep"] .cd-head h1{font-size:var(--fs-title-s);font-weight:700;
    (.kit-note: a count, a link, a caption) sits right, on the title's line. */
 .kit-head::after{content:"";display:block;height:1px;margin-top:var(--sp-3);
   background:linear-gradient(90deg,var(--orange) 0 2.5rem,var(--edge-hi) 2.5rem,var(--line) 55%,transparent);}
+/* The orange lead travels (owner, 20 Dec 2026, back on its own 22 Dec without the smooth scroll): as a section
+   head moves up the screen its 2.5rem lead glides right, grows a little, softens at both ends, and fades out
+   near the top. src/v2-immersive.js sets --kh-x (how far), --kh-w (length), --kh-s (0 crisp .. 1 soft ends)
+   and --kh-a (how visible), and adds .kh-run only when motion is allowed; at rest it is exactly the lead above. */
+.kit-head.kh-run:not(.is-center)::after{
+  --kh-c:color-mix(in srgb,var(--orange) calc(var(--kh-a,1) * 100%),transparent);
+  background:linear-gradient(90deg,transparent 0,var(--kh-c) calc(var(--kh-s,0) * 45%),var(--kh-c) calc(100% - var(--kh-s,0) * 45%),transparent 100%) no-repeat var(--kh-x,0px) 0 / var(--kh-w,2.5rem) 100%,
+    linear-gradient(90deg,var(--edge-hi) 0,var(--line) 55%,transparent);}
 .kit-head.is-center::after{margin-left:auto;margin-right:auto;max-width:28rem;
   background:linear-gradient(90deg,transparent,var(--line) 25%,var(--orange) calc(50% - 1.25rem),var(--orange) calc(50% + 1.25rem),var(--line) 75%,transparent);}
 .kit-head:has(> .kit-note){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:end;}
