@@ -2173,7 +2173,7 @@ html [data-v2="tg"] .tg-tile:is(:hover,:focus-visible) .tg-sp-l{stroke:#ff9a4d;s
 @media (max-width:56.25em){
   html .bf-media{aspect-ratio:auto;height:62vw;}
   html .bf-media img{object-fit:cover;object-position:80% center;}
-  html .bf-q{position:static;transform:none;width:auto;padding:1.4rem clamp(1.5rem,5vw,4rem) 2.4rem;}
+  html .bf-q{position:static;transform:none;width:auto;padding:1.4rem var(--edge-x) 2.4rem;}
 }
 /* DG-8: dots and bars drawn only with a background keep their colour in forced colours */
 @media (forced-colors:active){ .cfl-dot,.live-dot,.cd-chap-dot,.kdates-bar,.v2-status::before{forced-color-adjust:none;} }
@@ -3034,13 +3034,28 @@ html .tm-cards{left:var(--edge-x);width:min(26rem,calc(100% - 2 * var(--edge-x))
   html body :is(.kb-cat-grid,.k-head,.faq,.cards,.band,.band-draw,.ep-grid,.ep-empty){max-width:none}
   html body .v4e-in{max-width:var(--measure)}
   html body .k-sec{padding-left:var(--gutter);padding-right:var(--gutter)}
-  html body .k-hero-copy{padding-left:var(--gutter);padding-right:var(--gutter)}
-  html body .clb-hero-in{max-width:var(--measure);margin-left:auto;margin-right:auto;padding-left:0}
+  /* .k-hero-copy and .clb-hero-in: on the edge at every width now, in ONE LEFT EDGE below */
   html body .cd-wrap{max-width:var(--measure);padding-left:0;padding-right:0}
   /* the library (library-live.html): its opening, finder and list kept a 1440px / 1320px column in the middle, so
      on a 1920 screen the title and the voice started at 312px under a logo at 72 (audit 22 Dec 2026, 1.8) */
   html body :is(.v4l1-in,.v4l-find-in,.v4l-rows-in){max-width:none}
 }
+/* ===== ONE LEFT EDGE (audit 22 Dec 2026, 1.8 and 1.9; sw-8) =====
+   Every page's words start where the logo starts, var(--edge-x), at every width: 24px on a phone, 41 at 820, 70 at
+   1440, 72 above. tools/v4_edges.py holds every page's h1 and h2 to it at 390, 820 and 1440 (run by tools/v4_gates.py),
+   and lists the deliberate exceptions (cards, centred columns) with their reasons. */
+/* knowledge base topic pages and the encyclopedia: the opening's words and the quote over a picture sat on the band
+   gutter, 64px under a logo at 70 on a 1440 screen (knowledge-8) */
+html body .k-hero-copy{padding-left:var(--edge-x);padding-right:var(--edge-x)}
+html [data-v2="kb"] .bf-q{left:var(--edge-x)}
+/* the knowledge base hub (knowledge-m2): its opening on the edge at every width (it sat at 140px under a logo at 70 on
+   a 1440 screen, at 19px on a phone); its levels on the edge on a phone and the topic cards as wide as the column
+   (19px on the left, 35 on the right). From 761px the levels leave the left to the altimeter rail beside them
+   (Round 8, 8.8, decides on one altimeter) */
+html body .clb-hero-in{max-width:none;margin-left:0;margin-right:0;padding-left:var(--edge-x)}
+@media (max-width:900px){ html body .clb-hero-in{padding-right:var(--edge-x)} html .v4-climb{padding-left:var(--edge-x);padding-right:var(--edge-x)} }
+@media (max-width:760px){ html .clb-stations{padding-left:var(--edge-x);padding-right:var(--edge-x)} }
+@media (max-width:600px){ html body .clb-topics .clb-topic{max-width:none} }
 /* ======================= FOOTER, shorter (owner, 28 Oct 2026; tools/v4_footer.py) =======================
    the brand and three menus of four; above the line "Listen on" and the copyright at the two corners; below
    it one line on a desktop, the platforms at the left and the legal pages at the right */

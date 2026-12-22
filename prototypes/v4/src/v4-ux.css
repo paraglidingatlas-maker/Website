@@ -197,7 +197,10 @@ html .clb-topics{align-items:stretch;}
 @media (max-width:760px){
   html :is(.clb-face-t,.clb-cue,.clb-how summary,.clb-hero-in .kicker,.clb-tag,.clb-n,.clb-count){font-size:max(12px,1em);}
   html .clb-face-t{font-size:12px;}
-  html .clb-cue,html .clb-how summary,html .clb-hero-in .kicker{font-size:12px;}
+  /* written as one :is() list, so it weighs what the max(12px,1em) rule above weighs and comes after it: as three
+     selectors it lost, and "How to use this resource" and "Scroll to climb" were 16px, the first on two lines on
+     the page's 24px edge (audit 22 Dec 2026, 1.8) */
+  html :is(.clb-cue,.clb-how summary,.clb-hero-in .kicker){font-size:12px;}
   html .clb-alt i{font-size:12px;}
 }
 
