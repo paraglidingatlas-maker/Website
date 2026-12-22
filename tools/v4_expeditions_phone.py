@@ -49,7 +49,7 @@ def phone(h):
     .ex-phone .ex-atlas{height:calc(100svh + (var(--n) - .55) * 110svh);margin-top:0;}
     .ex-phone .ex-stage{top:0;}
     .ex-phone .ex-stop:not(.ex-open){top:auto;bottom:0;left:0;right:0;width:auto;align-items:flex-end;
-      padding:1.6rem 16px calc(var(--ex-yh) + 1.4rem);}
+      padding:1.6rem var(--ex-x) calc(var(--ex-yh) + 1.4rem);}
     .ex-phone .ex-stop.is-on:not(.ex-open,.ex-outro){background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--bg) 55%,transparent) 3rem,var(--bg) 7.5rem);}
     .ex-phone .ex-place .ex-when .ex-lab,.ex-phone .ex-place .ex-facts dt{display:none;}
     .ex-phone .ex-place .ex-facts dd{margin-top:0;}

@@ -906,7 +906,9 @@ CSS = r"""
   position:relative;overflow-x:clip;color:var(--gray-light);}
 @media (max-width:1023px){.ex{--ex-yh:84px;}}
 @media (max-width:759px){.ex{--ex-yh:64px;}}
-@media (max-width:560px){.ex{--ex-x:var(--sp-2);--ex-w:9vh;}}
+/* phones keep the site's edge, the logo's, like every other page (audit 22 Dec 2026, 1.8, trips-20): the 16px that
+   was here put the chapters, the captions over the two skies and the year 8px left of it */
+@media (max-width:560px){.ex{--ex-w:9vh;}}
 :where(.ex) :where(p,h1,h2,dl,dd,figure,ol){margin:0;}
 .ex-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .ex :focus-visible{outline:2px solid var(--white);outline-offset:3px;}
@@ -1143,6 +1145,15 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
   .ex-yplaces b{font-size:var(--fs-micro);}
   .ex-yplaces li:has(a[href="#kazakhstan"]){translate:-10px 0;}
   .ex-yplaces li:has(a[href="#india"]){translate:10px 0;}
+  /* Peru (Nov 2027) and Kenya (Jan 2028) ran into each other on a 360-375px phone, more so on the page's 24px edge
+     (audit 22 Dec 2026, 1.8): Peru steps left into the empty summer, Kenya a little right */
+  .ex-yplaces li:has(a[href="#peru"]){translate:-12px 0;}
+  .ex-yplaces li:has(a[href="#kenya"]){translate:4px 0;}
+}
+@media (max-width:359px){
+  .ex-yplaces li:has(a[href="#india"]){translate:6px 0;}
+  .ex-yplaces li:has(a[href="#kazakhstan"]){translate:-6px 0;}
+  .ex-yplaces li:has(a[href="#peru"]){translate:-15px 0;}
 }
 @media (min-width:760px) and (max-width:1023px){
   .ex-yplaces a{flex-direction:column;gap:0;padding-top:8px;}
@@ -1169,6 +1180,10 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
   html:not(.ex-fly) .ex-journey{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;}
   html:not(.ex-fly) .ex-year{grid-column:1 / -1;align-self:start;}
   html:not(.ex-fly) .ex-world{grid-column:1;padding:var(--sp-5) 0 0 var(--ex-x);}
+  /* the world chapter is a grid item, so the site's edge (a share of its own column) came out at 64px under a logo
+     at 70 on a 1440 screen: up to 1440 it is worked out on the whole journey (cqw) instead (audit 22 Dec 2026, 1.8) */
+  html:not(.ex-fly) .ex-journey{container-type:inline-size;}
+  @media (max-width:1440px){html:not(.ex-fly) .ex-world{padding-left:max(var(--gutter),calc((100cqw - var(--measure)) / 2));}}
   html:not(.ex-fly) .ex-plate{grid-column:2;margin:var(--sp-5) 0 0;}
   html:not(.ex-fly) .ex-place{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;
     gap:var(--sp-4);padding-left:var(--ex-x);}
