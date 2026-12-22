@@ -6,9 +6,10 @@
      the slate counts down to the next comp, lights "On air now" during its task days, and drops the countdown after (H3);
      the pull-back: the first screen is one shot of a race; scrolling pulls the camera back until that shot is the second
        of four posters, the other three sliding in under it, the board's words showing once the shot has cleared them;
-       the shot is the Daily Highlights link at every stage; on a touch screen a stop between the two ends finishes the
-       move (P1 to P4). Scroll drives it both ways; nothing moves on its own; reduced motion and no JavaScript show the
-       finished page;
+       the shot is the Daily Highlights link at every stage (P1 to P4). Scroll drives it both ways and nothing moves on
+       its own: a stop between the two ends stays where it is, on a touch screen too (audit 22 Dec 2026, 1.13; P4's
+       "a stop never leaves a half-scaled frame" scrolled the page by itself); reduced motion and no JavaScript show
+       the finished page;
      every Check dates and every package a poster names picks that package in the form (K2); an open month of 2027 fills
        the dates (S1); the form hands the name and email over in sessionStorage, never in the address bar (S3);
      the phone bar shows only when no other orange button is on screen (S4). */
@@ -341,7 +342,6 @@
       // one, and on a short phone it brings up the three numbers), and ends within 0.8 of a screen from the top (P4)
       G.S = Math.round(G.phone ? Math.max(G.top + H * .45, H * .8) : G.top + H * .82);
       wrap.style.setProperty("--e-travel", Math.max(0, G.S - G.top) + "px");
-      G.snap = G.phone || mm("(pointer: coarse)");
       // the other three come in under the shot, in event order, never from beyond the screen's edge; their words wait
       // until the shot has cleared them (critic-1-1). Whenever they show they are opaque (P2, qa-2-2): at V each lies
       // wholly under the shot, its slide trimmed until it does, so the shrinking frame uncovers it; nothing fades in
@@ -448,32 +448,11 @@
     function tick() { raf = 0; if (!on) return; var p = target(); if (p !== P || G.phone && G.homing) { P = p; render(p); } }
     function onScroll() { if (on && !raf) raf = requestAnimationFrame(tick); }
 
-    // a stop between the two ends on a touch screen finishes the move the way it was going (P4)
-    var touching = 0, lastY = w.scrollY, dir = 0, idle = 0, settling = 0, lastT = 0;
-    function settle() {
-      clearTimeout(idle); idle = 0;
-      if (!on || !G.snap || touching || settling) return;
-      // a flick's momentum is still running (the page moved in the last 120 ms): wait for it, never pull against the
-      // finger's throw (chat 19: the page jumped back under the nav when the snap fired mid-glide)
-      var since = (w.performance ? performance.now() : Date.now()) - lastT;
-      if (since < 120) { idle = setTimeout(settle, 140 - since); return; }
-      var p = target(); if (p <= 0 || p >= .9) return;
-      // on to the four, or back to the whole opening. Down, a small push finishes the move; up, it takes a real pull
-      // (more than a third of the move) to fly back in, so a nudge to re-read the heading keeps the four (qa-2-4)
-      var to = (dir >= 0 ? p > .12 : p > .62) ? G.S : G.top;
-      settling = 1; w.scrollTo({ top: to, behavior: "smooth" });
-      setTimeout(function () { settling = 0; }, 900);
-    }
-    w.addEventListener("scroll", function () {
-      var y = w.scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; lastT = w.performance ? performance.now() : Date.now(); }
-      onScroll();
-      if (on && G.snap) { clearTimeout(idle); idle = setTimeout(settle, "onscrollend" in w ? 400 : 160); }
-    }, { passive: true });
-    if ("onscrollend" in w) w.addEventListener("scrollend", function () { if (!touching) settle(); });
-    w.addEventListener("touchstart", function () { touching = 1; }, { passive: true });
-    function lift() { touching = 0; clearTimeout(idle); idle = setTimeout(settle, 160); }
-    w.addEventListener("touchend", lift, { passive: true });
-    w.addEventListener("touchcancel", lift, { passive: true });
+    // the page goes where the finger takes it, and stays where it stops: the move follows the scroll 1:1 and never
+    // finishes itself (audit 22 Dec 2026, 1.13, media-2). The touch-screen "settle" that ran here (P4) scrolled the page
+    // on to the four or back to the top whenever a swipe stopped between the two ends, the glitchy scroll the owner
+    // had removed elsewhere; a CSS scroll-snap in its place waits for the owner's yes
+    w.addEventListener("scroll", onScroll, { passive: true });
 
     function enable() {
       if (on || !can()) return;
