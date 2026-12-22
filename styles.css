@@ -582,15 +582,14 @@ img{max-width:100%;display:block;}
 .cta-card{
   position:relative;overflow:hidden;background:#101116;
   /* No orange bar down the left. The card already announces itself with the
-     recess, the sheen and the corner bracket, and the bar was a fourth signal
-     doing the same job louder. */
+     recess and the sheen, and the bar was a third signal doing the same job
+     louder. (The orange corner bracket went too, 22 Dec 2026: a lone L in the
+     bottom-right corner, under nothing.) */
   padding:clamp(2.2rem,4vw,3.4rem);
   display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;
 }
 .cta-card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(246,244,244,0.045),transparent 34%);}
-.cta-card::after{content:"";position:absolute;bottom:10px;right:10px;width:16px;height:16px;
-  z-index:2;border:1.5px solid var(--live);border-left:none;border-top:none;}
 /* Named, not `.cta-card > *`. A blanket child selector beat .cta-hud-tag's own
    position:absolute and shunted it into the grid, which pushed every column one
    cell along. */

@@ -2650,20 +2650,37 @@ html .v2-rail{padding-left:var(--edge-x);padding-right:var(--edge-x);scroll-padd
 @media (max-width:600px){ html .v2-listen > .kit-in{padding-inline:var(--edge-x);} html .v2-listen .v2-rail{padding-inline:var(--edge-x);scroll-padding-inline:var(--edge-x);} }
 .kit-head.is-center :is(.kit-kicker,.kicker){justify-content:center;}
 /* 11. one booking card: the eyebrow, then the title beside the buttons, the
-   note (or the fold) under them; one column on a phone. "30-minute" stays whole. */
+   note (or the fold) under them; one column on a phone. "30-minute" stays whole.
+   Audit 22 Dec 2026 (1.4): the fold has a row of its own under the title (it floated in the middle of the card,
+   under neither column) and no row is left to stretch; a note sits straight under the title, the buttons
+   beside the two (three buttons on two rows left a gap under the title); every button is one height; the corner
+   bracket is gone (styles.css). On a phone the status ("Booking open") leads at the left instead of floating
+   top right, and the sentence that explains the call comes before its buttons. */
 .v4-nw{white-space:nowrap;}
-html .cta-band .cta-card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  grid-template-areas:"eyebrow ." "title buttons" "body fold";grid-template-rows:auto auto 1fr;
-  column-gap:var(--sp-5);row-gap:var(--sp-2);align-items:start;}
+html .cta-band .cta-card{column-gap:var(--sp-5);row-gap:var(--sp-2);align-items:start;}
 html .cta-band .cta-card > :not(.cta-hud-tag){position:relative;z-index:1;}
-html .cta-band .cta-card > .cta-eyebrow{grid-area:eyebrow;margin:0;}
-html .cta-band .cta-card > h2{grid-area:title;margin:0;text-wrap:balance;}
-html .cta-band .cta-card > .cta-buttons{grid-area:buttons;align-self:center;margin:0;}
-@media (min-width:821px){ html .cta-band .cta-card > .cta-buttons{justify-self:end;} }   /* the buttons at the card's right edge (owner, 29 Oct 2026) */
-html .cta-band .cta-card > .cta-body{grid-area:body;margin:0;max-width:52ch;}
-html .cta-band .cta-card > .v4-fold{grid-area:fold;margin:0;}
+html .cta-band .cta-card > .cta-eyebrow{margin:0;}
+html .cta-band .cta-card > h2{margin:0;text-wrap:balance;}
+html .cta-band .cta-card > .cta-buttons{align-self:center;margin:0;}
+html .cta-band .cta-card > .cta-body{margin:0;max-width:52ch;}
+html .cta-band .cta-card > .v4-fold{margin:0;}
+html .cta-band .cta-buttons > *{display:inline-flex;align-items:center;justify-content:center;min-height:52px;}
+@media (min-width:821px){
+  html .cta-band .cta-card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-areas:"eyebrow eyebrow" "title buttons" "fold fold";grid-template-rows:auto auto auto;}
+  html .cta-band .cta-card:has(> .cta-body){grid-template-areas:"eyebrow eyebrow" "title buttons" "body buttons";}
+  html .cta-band .cta-card > .cta-eyebrow{grid-area:eyebrow;}
+  html .cta-band .cta-card > h2{grid-area:title;}
+  html .cta-band .cta-card > .cta-buttons{grid-area:buttons;justify-self:end;}   /* the buttons at the card's right edge (owner, 29 Oct 2026) */
+  html .cta-band .cta-card > .cta-body{grid-area:body;}
+  html .cta-band .cta-card > .v4-fold{grid-area:fold;}
+}
 @media (max-width:820px){
-  html .cta-band .cta-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"eyebrow" "title" "buttons" "body" "fold";grid-template-rows:none;}
+  html .cta-band .cta-card{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;}
+  html .cta-band .cta-card > .cta-hud-tag{position:static;justify-self:start;}
+  html .cta-band .cta-card > .cta-body{order:1;}
+  html .cta-band .cta-card > .cta-buttons{order:2;}
+  html .cta-band .cta-card > .v4-fold{order:3;}
 }
 /* 4. words over bright footage stay readable */
 html .v2-fb-alt li:not(.is-on){color:rgba(246,244,244,.72);text-shadow:0 1px 2px rgba(20,21,25,.85),0 1px 12px rgba(20,21,25,.75);}
