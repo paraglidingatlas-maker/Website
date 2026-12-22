@@ -2193,19 +2193,22 @@ html [data-v2="tg"] .tg-tile:is(:hover,:focus-visible) .tg-sp-l{stroke:#ff9a4d;s
 .gxa-f.is-on img{will-change:transform;}
 .gxa-f::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(13,14,17,.7) 0%,rgba(13,14,17,0) 30%,rgba(13,14,17,0) 52%,rgba(13,14,17,.88) 100%);}
-.gxa-f figcaption{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(5rem,12vh,7.5rem);z-index:2;max-width:42rem;
+.gxa-f figcaption{position:absolute;left:var(--edge-x);right:var(--edge-x);bottom:clamp(5rem,12vh,7.5rem);z-index:2;max-width:42rem;
   opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease) .25s,transform .7s var(--ease) .25s;}
 .gxa-f.is-on figcaption{opacity:1;transform:none;}
 .gxa-f figcaption b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,4.6vw,3.8rem);line-height:1.04;color:var(--white);letter-spacing:-.015em;
   text-shadow:0 2px 30px rgba(0,0,0,.4);}
 .gxa-n{display:block;font-size:var(--fs-micro);letter-spacing:.22em;color:var(--orange);font-weight:600;margin-bottom:.7rem;}
 .gxa-alt{display:block;margin-top:.7rem;color:rgba(246,244,244,.8);font-size:var(--fs-body-s);max-width:34rem;}
+/* the photographs' words, the progress line and, without motion, the heading keep the logo's edge, var(--edge-x),
+   like the heading and the count (they were on the band gutter: 64px under a logo at 70 on a 1440 screen; audit
+   22 Dec 2026, 1.8) */
 .gxa-head{position:absolute;z-index:3;left:var(--edge-x);top:clamp(5.5rem,13vh,8rem);}
 .gxa-head h2{margin:.35rem 0 0;color:var(--white);font-size:var(--fs-h3);}
 .gxa-count{position:absolute;z-index:3;right:var(--edge-x);top:clamp(5.5rem,13vh,8rem);font-variant-numeric:tabular-nums;color:rgba(246,244,244,.7);
   font-size:var(--fs-small);letter-spacing:.12em;}
 .gxa-count b{color:var(--white);font-size:1.7rem;font-family:var(--font-display);letter-spacing:0;margin-right:.2rem;}
-.gxa-rail{position:absolute;z-index:3;left:var(--gutter);right:calc(var(--gutter) + 11rem);bottom:clamp(2.2rem,5vh,3rem);height:1px;background:rgba(246,244,244,.18);}
+.gxa-rail{position:absolute;z-index:3;left:var(--edge-x);right:calc(var(--edge-x) + 11rem);bottom:clamp(2.2rem,5vh,3rem);height:1px;background:rgba(246,244,244,.18);}
 .gxa-fill{position:absolute;left:0;top:-.5px;height:2px;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#f6f4f4,#ffcf94 60%,#ff7517);}
 .gxa-rail i{position:absolute;top:-4px;width:1px;height:9px;background:rgba(246,244,244,.4);}
 .gxa-skip{position:absolute;z-index:3;right:var(--edge-x);bottom:clamp(1.4rem,4vh,2.2rem);min-height:44px;display:inline-flex;align-items:center;gap:.4rem;
@@ -2213,8 +2216,8 @@ html [data-v2="tg"] .tg-tile:is(:hover,:focus-visible) .tg-sp-l{stroke:#ff9a4d;s
 .gxa-skip:hover,.gxa-skip:focus-visible{color:var(--orange);}
 @media (max-width:760px){
   /* above the trip page's booking bar (about 4.5rem tall on a phone) */
-  .gxa-rail{right:var(--gutter);bottom:8.6rem;}
-  .gxa-skip{left:var(--gutter);right:auto;bottom:5rem;}
+  .gxa-rail{right:var(--edge-x);bottom:8.6rem;}
+  .gxa-skip{left:var(--edge-x);right:auto;bottom:5rem;}
   .gxa-f figcaption{bottom:10rem;}
   .gxa-f img{transform-origin:50% 50%;}
 }
@@ -2223,7 +2226,7 @@ html [data-v2="tg"] .tg-tile:is(:hover,:focus-visible) .tg-sp-l{stroke:#ff9a4d;s
   .gxa-head{order:-1;}
   .gxa-f{position:relative;opacity:1;height:72vh;margin-bottom:2px;transition:none;} .gxa-f img{transform:none;}
   .gxa-f figcaption{opacity:1;transform:none;bottom:2rem;transition:none;}
-  .gxa-head{position:static;padding:var(--sp-5) var(--gutter) var(--sp-3);} .gxa-count,.gxa-rail,.gxa-skip{display:none;}
+  .gxa-head{position:static;padding:var(--sp-5) var(--edge-x) var(--sp-3);} .gxa-count,.gxa-rail,.gxa-skip{display:none;}
 }
 @media print{ .gxa-track{height:auto !important;} .gxa-pin{position:static;height:auto;} .gxa-f{position:relative;opacity:1;height:auto;break-inside:avoid;}
   .gxa-f img{transform:none;height:auto;} .gxa-f::after,.gxa-count,.gxa-rail,.gxa-skip{display:none !important;} .gxa-f figcaption{position:static;opacity:1;transform:none;color:#141519;} .gxa-head{position:static;} }
