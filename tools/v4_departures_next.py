@@ -273,7 +273,11 @@ def build(rows, call, call_script):
         lab = {"go": "Guaranteed to run", "open": "Booking open", "set": "Dates set", "soon": "Register interest"}[k]
         if any(kind(r["cls"], r["lab"]) == k for r in rows):
             used.append('<li><i class="%s"></i><span>%s</span></li>' % (k, lab))
+    # the band's content sits in the kit's column (.kit-in), like every other band: above 1440px the site's ONE
+    # WIDTH rule (src/v2.css) takes a band's side padding to 0 and lets .kit-in keep the 72px edge, so without it
+    # the departures and the call ran from screen edge to screen edge (audit 22 Dec 2026, home-m1)
     sec = """<section id="destinations" class="kit-band sl" aria-labelledby="slTitle">
+<div class="kit-in">
   <div class="kit-head sl-head" id="dates">
     <span class="kit-kicker">Dates &amp; prices</span>
     <h2 class="kit-title" id="slTitle">Every Departure</h2>
@@ -295,6 +299,7 @@ def build(rows, call, call_script):
   </div>
 
 %s
+</div>
 %s
 %s
 </section>""" % ("\n".join(cards), n, "".join(years), "".join(months), n, "\n".join(lanes), "".join(used), call, call_script, SCRIPT)
