@@ -27,7 +27,8 @@
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
     host.appendChild(cv);
     var ctx = cv.getContext("2d");
-    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, aspect = 1.4, R = 0, ox = 0, oy = 0;
+    var specks = [];
+    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, aspect = 1.4, ox = 0, oy = 0;
     function measure() {
       var hb = host.getBoundingClientRect();
       dpr = Math.min(2, w.devicePixelRatio || 1);
@@ -42,13 +43,15 @@
       var c = p.matrixTransform(m);
       cx = c.x - hb.left; cy = c.y - hb.top;
       aspect = Math.max(1, Math.min(2.2, b.width / b.height));
-      R = Math.min(H * 0.56, (W - cx) * 1.1);          // the outermost ring a speck can start on: the chart's own
+      if (!specks.length) for (var i = 0; i < 60; i++) specks.push(spawn({}, true));   // once the opening has a size
     }
-    var specks = [];
     function spawn(s, fresh) {
-      s.a = Math.random() * Math.PI * 2;
-      // start anywhere on the first draw, then always back out at the edge
-      s.r = fresh ? 30 + Math.sqrt(Math.random()) * R : R * (0.8 + Math.random() * 0.2);
+      // start anywhere in the opening on the first draw, then always back in from its edge, so the whole
+      // opening holds specks evenly (owner, 22 Dec: "all over the thing")
+      var px = Math.random() * W, py = Math.random() * H;
+      if (!fresh) { var e = Math.random() * 2 * (W + H); if (e < W) py = -4; else if (e < 2 * W) { px = e - W; py = H + 4; } else if (e < 2 * W + H) { px = -4; py = e - 2 * W; } else { px = W + 4; py = e - 2 * W - H; } if (e < W) px = e; }
+      var ux = (px - cx) / Math.sqrt(aspect), uy = (py - cy) * Math.sqrt(aspect);
+      s.a = Math.atan2(uy, ux); s.r = Math.max(30, Math.sqrt(ux * ux + uy * uy));
       s.z = Math.random();                              // depth: 0 far, 1 near
       s.size = 0.9 + s.z * 1.8;
       s.alpha = 0.18 + s.z * 0.32;
@@ -57,7 +60,6 @@
       s.life = fresh ? 1 : 0;                           // fades in when it is born
       return s;
     }
-    for (var i = 0; i < 34; i++) specks.push(spawn({}, true));
     return {
       host: host, cv: cv, measure: measure,
       step: function (dt, mx, my, fade) {
@@ -79,8 +81,8 @@
           s.dx += (tx - s.dx) * ease; s.dy += (ty - s.dy) * ease;
           x += s.dx; y += s.dy;
           if (x < -10 || y < -10 || x > W + 10 || y > H + 10) continue;
-          // fainter toward the left, where the title sits, so nothing moves behind the words
-          var side = Math.max(0, Math.min(1, (x / W - 0.4) / 0.15));
+          // across the whole opening (owner, 22 Dec), but fainter behind the title and text so the words stay clear
+          var side = 0.45 + 0.55 * Math.max(0, Math.min(1, (x / W - 0.35) / 0.2));
           var a = s.alpha * s.life * side * fade;
           if (a < 0.01) continue;
           ctx.globalAlpha = a;
