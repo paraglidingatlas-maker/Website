@@ -1251,8 +1251,9 @@ live.forEach(function (h) {
 var r = h.getBoundingClientRect();
 if (h.classList.contains("v4-call")) {
 var q = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.72)));
-var g = ease(Math.min(1, q * 3)), seg = r.width * 0.3;
-h.style.setProperty("--kh-x", (ease(q) * (r.width - seg)).toFixed(1) + "px");
+var lw = parseFloat(getComputedStyle(h, "::after").width) || r.width;   // the top line, bleed included
+var g = ease(Math.min(1, q * 3)), seg = lw * 0.3;
+h.style.setProperty("--kh-x", (ease(q) * (lw - seg)).toFixed(1) + "px");
 h.style.setProperty("--kh-w", seg.toFixed(1) + "px");
 h.style.setProperty("--kh-s", g.toFixed(3));
 h.style.setProperty("--kh-gx", (ease(q) * 100).toFixed(2) + "%");
