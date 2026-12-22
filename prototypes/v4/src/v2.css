@@ -2644,6 +2644,10 @@ html main.nf{max-width:none;margin-left:0;margin-right:0;padding-left:var(--edge
 @media (min-width:821px){ html .sky .sky-hud{left:var(--edge-x);} }
 :is(.v2-fly,.v2-listen,.v2-map,.v2-glimpse) > .kit-in,html .v2-rail-nav{max-width:calc(var(--measure) + 2 * var(--gutter));}
 html .v2-rail{padding-left:var(--edge-x);padding-right:var(--edge-x);scroll-padding-inline:var(--edge-x);}
+/* the home's podcast band on a phone: its own styles give it a 16px gutter, so "Hear Where We Fly", the search,
+   "More conversations" and the library link sat 8px left of the logo and every other section; they keep the
+   page's edge like its rail of cards (audit 22 Dec 2026, 1.7) */
+@media (max-width:600px){ html .v2-listen > .kit-in{padding-inline:var(--edge-x);} html .v2-listen .v2-rail{padding-inline:var(--edge-x);scroll-padding-inline:var(--edge-x);} }
 .kit-head.is-center :is(.kit-kicker,.kicker){justify-content:center;}
 /* 11. one booking card: the eyebrow, then the title beside the buttons, the
    note (or the fold) under them; one column on a phone. "30-minute" stays whole. */

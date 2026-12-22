@@ -98,6 +98,41 @@ def strip_comments(css):
     return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 
+def site_edge(css):
+    """The opening on the site's one left edge (audit 22 Dec 2026, 1.7: home-4, home-6, home-15, home-21, sw-8).
+    The sample keeps its own gutter (16px on a phone, 5vw up to 72px); on the home page the headline, the giant
+    place name, the route and the dock stand on the page's edge, --edge-x, like the logo above them and every
+    section below (24px on a phone, 41px on a tablet, 70px at 1440, 72px wider)."""
+    swaps = (
+        # the opening's gutter is the page's edge
+        ("--gutter:clamp(16px,5vw,72px)", "--gutter:var(--edge-x)"),
+        # on a phone and a tablet the place name and the dock had 16px written in
+        ("#held .w{left:calc(16px - .05em)}", "#held .w{left:calc(var(--gutter) - .05em)}"),
+        ("margin:calc(64px + 74vw) 16px 0", "margin:calc(64px + 74vw) var(--gutter) 0"),
+        # the pause button at the end of the line stays on the screen (its 44px tap area ran 17px past the line's
+        # end, off the screen on a phone); the line stops where the button starts
+        ("#held .play{display:none;position:absolute;right:-17px;", "#held .play{display:none;position:absolute;right:0;"),
+        ("#held.auto .deck::after{content:\"\";position:absolute;top:-1px;left:0;width:calc(100% - 36px);",
+         "#held.auto .deck::after{content:\"\";position:absolute;top:-1px;left:0;width:calc(100% - 44px);"),
+    )
+    for a, b in swaps:
+        if css.count(a) != 1:
+            raise SystemExit("v4_home_opening: the opening's edge rule moved (%r)" % a)
+        css = css.replace(a, b)
+    # the last place on the route (Panchgani) reads back from the end of the line, so its name never runs past the
+    # line or off a phone's screen: its box runs from its marker to the line's end and the name ends there. From
+    # 600px up it shares the other names' line; below, where Kenya's name stands in the way, it keeps its row above.
+    css += ("@media (max-width:860px){#held .tp.lt{right:0;width:auto}"
+            "#held .tp.lt .tp-n{top:4px;left:auto;right:0;text-align:right;translate:none;margin:-8px -4px 0 0}}"
+            "@media (max-width:599px){#held .tp.lt .tp-n{top:-10px}}"
+            # on that edge a phone's column is 16px narrower: the price's label ("From, per pilot") keeps its one
+            # line (its column takes its own width), and the note beside the trip's button breaks before "6 places",
+            # not before a lone last word
+            "@media (max-width:559px){#held .trip{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}"
+            "#held .t-go small{text-wrap:pretty}")
+    return css
+
+
 def rename_html_classes(js):
     return re.sub(r"(classList\.(?:add|remove|toggle|contains)\(')(%s)(')" % "|".join(re.escape(c) for c in HTML_CLASSES),
                   r"\1op-\2\3", js)
@@ -138,7 +173,7 @@ def main():
             "#held .btn-solid,#held .btn-solid:hover{transform:none;background:none}"
             # the site's header lies over the photograph, as in the sample (it pins as the page scrolls, as everywhere)
             ".page-wrap:has(>#v4-main>#held)>nav:not(.v2-nav-pinned){position:absolute;top:0;left:0;right:0;z-index:40}")
-    scoped = tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker")
+    scoped = site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker"))
 
     # the script: photo paths under img/opening/, its classes on <html> renamed
     js = rename_html_classes(main_js)
