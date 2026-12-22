@@ -5,6 +5,15 @@ the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
 ## Chat 36 progress (20-22 Dec 2026)
+- **22 Dec, LIVE ~19:30 UTC: the travelling orange lead, without the smooth scroll.** Every left-aligned .kit-head
+  rule (22 pages) and the home's booking band (.sl .v4-call: corner glow + top line glide fully right). Code: the
+  last block of src/v2-immersive.js + the .kh-run rules beside .kit-head::after in src/v2.css. Reduced motion: off.
+- **Air preview (NOT live): https://claude.ai/artifact/XCxaqcfioLznRLFx3WLnLt** — Meteorology opening, ~60 faint
+  specks circling the low anticlockwise across the whole opening (half strength behind the text), pushed aside by
+  the cursor; off on phones / reduced motion. src/v4-air.js (data-air="isobars"), tools/v4_air_preview.py.
+  Designers D, E, F (22 Dec): Meteorology first, then Flight Mechanics (airflow lines) and 404 (vario sink,
+  specks streaming up); drop India snow, Kenya dust, record streaks, sitemap stars, Coupe Icare confetti.
+  Owner: "air preview looks good"; going live needs their separate yes.
 - **22 Dec: scroll feel SWITCHED OFF (owner: "glitchy, revert it").** Home back exactly as before 20 Dec; build step
   and v4_min entries removed; tools/v4_scroll.py + src/v4-scroll.* kept for a later try. Do not re-enable without
   the owner's yes. Lenis (smooth wheel) is the likely cause; reveals/orange line could be tried without it.
