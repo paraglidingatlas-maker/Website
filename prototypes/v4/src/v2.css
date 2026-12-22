@@ -2726,6 +2726,14 @@ html .v4-trip :is(.tm-head,.gxa-head,.kfaq-rail,.v4t-fs-t) h2{font-family:var(--
 :is(.kit-title,.kit-hero h1,.v4-call-title,.cta-card h2,.k-head h2,.dst-head h2,.cd-head h1){text-wrap:balance;}
 :is(.kit-intro,.kit-kicker){text-wrap:pretty;}
 .v2-home-hero .kit-intro{text-wrap:balance;}
+/* No word left alone on a last line, on every page (audit 22 Dec 2026, 1.6: "...stable / wing", "Unsubscribe any /
+   time.", "...come out of / it.", "Legal / Basis", "HOST OF THE / PODCAST"). Running text, list items, captions,
+   definitions and sources break so their last line is not one short word; titles, kickers, the policy headings and
+   the founder's role line break into lines of even length. Written with the longhand text-wrap-style, which changes
+   how a block breaks and never whether it does: anything kept on one line (white-space:nowrap, its own or inherited)
+   stays on one line. The rules above that name a class still win where they say otherwise. */
+p,li,figcaption,dd,.src{text-wrap-style:pretty;}
+h1,h2,h3,.pol-body h2,.kit-kicker,.v2-person-role{text-wrap-style:balance;}
 @media (max-width:560px){ html .v2-nac{gap:.5rem var(--sp-2);letter-spacing:0;font-size:min(var(--fs-body),4vw);} }/* 14. topics: the hash is grey until pointed at; the four biggest topics lead (rows end full);
    on a phone, one ledger row a topic */
 html [data-v2="tg"] .tg-tile .tg-hash{color:var(--gray);transition:color .2s var(--ease);}
