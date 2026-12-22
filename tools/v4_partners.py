@@ -303,8 +303,11 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
    short shade and back into it at its foot on a long one */
 .pw-air{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);
   align-items:end;min-height:clamp(560px,88vh,900px);margin-top:clamp(3rem,6vw,5rem);}
+/* the photograph dissolves into the dark at its left edge, and now at its top and foot too (audit 22 Dec 2026, 1.10:
+   it began and ended in straight lines under the reel and above the record) */
 .pw-air-photo{position:relative;grid-column:2;grid-row:1;align-self:stretch;z-index:-2;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,var(--bg) 24%);mask-image:linear-gradient(90deg,transparent 0,var(--bg) 24%);}
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,var(--bg) 24%),linear-gradient(180deg,transparent,var(--bg) 12%,var(--bg) 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,var(--bg) 24%),linear-gradient(180deg,transparent,var(--bg) 12%,var(--bg) 88%,transparent);mask-composite:intersect;}
 .pw-air-photo picture{display:block;width:100%;height:100%;}
 .pw-air-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block;}
 .pw-air::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:@@AIR_SHADE@@;}
@@ -447,7 +450,7 @@ html footer::after{display:none;}
   .pw-hero-copy{padding:0 var(--gutter) 2rem;margin-top:-3.2rem;}
   .pw-caption{display:none;}
   .pw-air{display:block;min-height:0;}
-  .pw-air-photo{aspect-ratio:9/10;-webkit-mask-image:linear-gradient(0deg,transparent 0,var(--bg) 26%);mask-image:linear-gradient(0deg,transparent 0,var(--bg) 26%);}
+  .pw-air-photo{aspect-ratio:9/10;-webkit-mask-image:linear-gradient(0deg,transparent 0,var(--bg) 26%,var(--bg) 90%,transparent);mask-image:linear-gradient(0deg,transparent 0,var(--bg) 26%,var(--bg) 90%,transparent);}
   .pw-air-photo img{object-position:50% 40%;}
   .pw-air-copy{max-width:none;margin-top:1.4rem;padding-bottom:2.5rem;}
   .pw-air-cap{text-align:left;padding:.8rem var(--gutter) 0;}

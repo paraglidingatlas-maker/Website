@@ -547,7 +547,9 @@ ABOUT_CSS = (
     "html body .v2-origin-grid{grid-template-columns:minmax(0,1fr);max-width:46rem}"
     # the flight, as the live About page draws it (about.html's own rules, the steps at 16 px)
     ".v2-origin .ab2-flight{margin:clamp(2.5rem,6vw,4.5rem) 0 0}"
-    ".ab2-track{display:block;width:100%;height:auto;overflow:visible}"
+    # the strip fades in at its left end, out at its right and into the ground at its foot (audit 22 Dec 2026, 1.10,
+    # about-6: the ridge stopped in straight lines at both ends and along its foot)
+    ".ab2-track{display:block;width:100%;height:auto;overflow:visible;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,#000 78%,transparent);mask-composite:intersect}"
     ".ab2-track path,.ab2-track rect,.ab2-track circle{fill:none;vector-effect:non-scaling-stroke}"
     ".ab2-alt path{stroke:var(--line);stroke-dasharray:2 8}"
     ".ab2-ridge{stroke:var(--edge-hi);stroke-width:1.2}"

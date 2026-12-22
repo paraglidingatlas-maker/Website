@@ -416,6 +416,9 @@ setTimeout(show,500)})();</script><!--/v4ld-->
 .v4l-noscript{position:absolute;left:var(--lgut);bottom:36vh;color:var(--lgl)}
 /* the finder: stills and faces do the work; at rest everything sits dimmed and quiet, what the visitor touches lights up, nothing moves by itself */
 .v4l-find,.v4l-rows{background:var(--lb);color:var(--lw);padding:clamp(3rem,7vh,5rem) var(--lgut)}
+/* the list's ground fades out over its last 8rem, under the films, into the page's own ground below (audit 22 Dec
+   2026, 1.10, library-8: it ended in a straight line above Topics) */
+.v4l-rows{background:linear-gradient(180deg,var(--lb) calc(100% - 8rem),transparent)}
 .v4l-find-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(2.5rem,6vw,6rem);max-width:var(--measure-wide,1320px);margin:0 auto}
 .v4l-find h2,.v4l-rows h2{font-family:var(--font-display,Poppins,sans-serif);font-weight:700;font-size:clamp(1.8rem,3vw,2.3rem);margin:.3rem 0 1.4rem;letter-spacing:-.01em}
 /* the search: a hairline, not a box, ending in a mono readout; focus draws an orange line along it */

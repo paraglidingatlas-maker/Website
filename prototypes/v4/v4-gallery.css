@@ -526,13 +526,16 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
 .gr,.gr-b{--a1:#ff8a1f;--a2:#ff3d7f}
 #gr-p-1,.gr[data-b="1"]{--a1:#ff4fb0;--a2:#8b5cff}
 #gr-p-2,.gr[data-b="2"]{--a1:#17d1c0;--a2:#3478ff}
-.gr{position:relative;isolation:isolate;overflow:hidden;padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,4.5rem);scroll-margin-top:64px;background:#120d1a;transition:background-color .6s}
-.gr-bg{position:absolute;inset:0;z-index:-1}
+/* the backdrop comes out of the page's ground and goes back into it (audit 22 Dec 2026, 1.10, media-10): it stopped in
+   straight lines at the band's top and foot, its glow cut by the foot; the band's own ground is the page's, the
+   backdrop's mask fades its first 14% and last 18%, and the glow's centre is up at 70% */
+.gr{position:relative;isolation:isolate;overflow:hidden;padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,4.5rem);scroll-margin-top:64px;background:var(--bg);transition:background-color .6s}
+.gr-bg{position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent)}
 .gr-bg img{width:100%;height:100%;object-fit:cover;opacity:.9;filter:saturate(1.15) contrast(1.05)}
 .gr-bg::before{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;transition:opacity .6s;
   background:linear-gradient(120deg,var(--a2) 0%,transparent 45%,var(--a1) 100%)}
 .gr-bg::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(55% 45% at 50% 92%,color-mix(in srgb,var(--a1) 55%,transparent),transparent 70%),
+  background:radial-gradient(55% 45% at 50% 70%,color-mix(in srgb,var(--a1) 55%,transparent),transparent 70%),
              radial-gradient(40% 35% at 8% 10%,color-mix(in srgb,var(--a2) 45%,transparent),transparent 70%),
              linear-gradient(180deg,rgba(18,13,26,.55) 0%,rgba(18,13,26,.15) 30%,rgba(18,13,26,.55) 62%,rgba(12,9,18,.94) 100%)}
 /* the podium on the page's edges, the logo's (audit 22 Dec 2026, 1.8, media-19): its 1120px middle column put it at
