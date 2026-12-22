@@ -291,8 +291,13 @@
     if (dead) return;
     if (!reduce && !shoot && now > shootT) {
       var fromLeft = rnd() > 0.5;
-      shoot = { t: now, x: (fromLeft ? 0.1 : 0.9) * vw + (rnd() - 0.5) * vw * 0.3, y: rnd() * vh * 0.35,
-                dx: (fromLeft ? 1 : -1) * (260 + rnd() * 240), dy: 120 + rnd() * 120 };
+      var hud = root.querySelector('.sky-hud'), sc = root.querySelector('.sky-alt-sc'), vr = view.getBoundingClientRect();
+      var hb = hud && hud.offsetHeight ? Math.max(0, hud.getBoundingClientRect().bottom - vr.top) : 0, sdy = 120 + rnd() * 120;
+      if (hb < vh * 0.7) {
+        shoot = { t: now, x: (fromLeft ? 0.1 : 0.9) * vw + (rnd() - 0.5) * vw * 0.3, y: hb + sdy * 0.22 + rnd() * (vh - hb) * 0.35,
+                  dx: (fromLeft ? 1 : -1) * (260 + rnd() * 240), dy: sdy };
+        if (sc && sc.offsetWidth) shoot.x += Math.max(0, sc.getBoundingClientRect().right - vr.left + 16 - (shoot.dx > 0 ? shoot.x - shoot.dx * 0.22 : shoot.x + shoot.dx));
+      }
       shootT = now + 5000 + rnd() * 7000;
     }
     if (shoot) draw(now);

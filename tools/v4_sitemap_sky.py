@@ -175,7 +175,8 @@ PATCHES = [
      "    if (shoot) draw(now);\n    else if (!reduce && skyOn && !document.hidden) sky(now);\n"),
     # the ground is written into the page (ground() below): keep it
     ("    ground.innerHTML = h + '</div>';\n",
-     "    if (!ground.querySelector('.sky-g')) ground.innerHTML = h + '</div>';\n"),    # the whole sky on the page's edges (audit 22 Dec 2026, 1.9, sitemap-1): on a wide screen the sky is framed to the
+     "    if (!ground.querySelector('.sky-g')) ground.innerHTML = h + '</div>';\n"),
+    # the whole sky on the page's edges (audit 22 Dec 2026, 1.9, sitemap-1): on a wide screen the sky is framed to the
     # right of the knowledge base's altitude scale, which stands on the logo's edge; on a phone the first region's name
     # (CORE SERIES, cut by the screen's right edge) is brought inside the page's edge
     ("""    camT.x = narrow ? vw / 2 / camT.k : W / 2;
@@ -198,6 +199,19 @@ PATCHES = [
       if (over > 0) camT.x += over / camT.k;
     }
   }
+"""),
+    # no motion behind words being read (audit 22 Dec 2026, 1.11, sitemap-5): a shooting star starts under the page's
+    # title and intro (.sky-hud, over the top left of the sky on tablets and wider), with room for its tail, and keeps
+    # clear of the altitude scale's labels on the left edge
+    ("""      shoot = { t: now, x: (fromLeft ? 0.1 : 0.9) * vw + (rnd() - 0.5) * vw * 0.3, y: rnd() * vh * 0.35,
+                dx: (fromLeft ? 1 : -1) * (260 + rnd() * 240), dy: 120 + rnd() * 120 };
+""", """      var hud = root.querySelector('.sky-hud'), sc = root.querySelector('.sky-alt-sc'), vr = view.getBoundingClientRect();
+      var hb = hud && hud.offsetHeight ? Math.max(0, hud.getBoundingClientRect().bottom - vr.top) : 0, sdy = 120 + rnd() * 120;
+      if (hb < vh * 0.7) {
+        shoot = { t: now, x: (fromLeft ? 0.1 : 0.9) * vw + (rnd() - 0.5) * vw * 0.3, y: hb + sdy * 0.22 + rnd() * (vh - hb) * 0.35,
+                  dx: (fromLeft ? 1 : -1) * (260 + rnd() * 240), dy: sdy };
+        if (sc && sc.offsetWidth) shoot.x += Math.max(0, sc.getBoundingClientRect().right - vr.left + 16 - (shoot.dx > 0 ? shoot.x - shoot.dx * 0.22 : shoot.x + shoot.dx));
+      }
 """),
 ]
 
