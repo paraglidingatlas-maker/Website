@@ -336,7 +336,9 @@ setTimeout(show,500)})();</script><!--/v4ld-->
 <!-- /site-schema --><script src="v2.js?v=65d2113c"></script>
 <script src="v2-immersive.js?v=ee96bb2a"></script>
 <style>
-.v4l{--lb:#141519;--lc:#202127;--lo:#ff7517;--lw:#f6f4f4;--lg:#9a9aa3;--lgl:#c9c9cf;--lgut:var(--gutter,clamp(1.2rem,4vw,4rem))}
+/* the page's one edge (audit 22 Dec 2026, 1.8, library-2): the logo's, var(--edge-x), on every width; the phone's own
+   16px gutter is gone (it sat 8px left of the logo and of every other page) */
+.v4l{--lb:#141519;--lc:#202127;--lo:#ff7517;--lw:#f6f4f4;--lg:#9a9aa3;--lgl:#c9c9cf;--lgut:var(--edge-x,var(--gutter,clamp(1.2rem,4vw,4rem)))}
 .v4l .v4l-head,.v4l .v4l-no,.v4l .v4l-dt,.v4l .v4l-ln,.v4l .v4l-more,.v4l .v4l-si-no,.v4l .v4l-si-ro,.v4l .v4l-sro,.v4l .v4l-g-n,.v4l .v4l-t small,.v4l .v4l-fro,.v4l .v4l-fm-no,.v4l .v4l-fm-mt,.v4l .v4l-fm-tag,.v4l .v4l-fm-w,.v4l .v4l-fall,.v4l .v4l-fdraw,.v4l .v4l-gall{font-family:var(--font-mono,"DM Mono",monospace)}
 .v4l-kk{display:flex;align-items:center;gap:12px;font-family:var(--font-mono,"DM Mono",monospace)!important;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lg);margin:0 0 .5rem}.v4l-kk:before{content:"";flex:none;width:28px;height:1px;background:var(--lo)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -513,7 +515,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
 .v4l-films-ft{flex-direction:column;align-items:flex-start;gap:4px}.v4l-fall,.v4l-fdraw{min-height:44px}.v4l-head,.v4l-row{grid-template-columns:50px 120px 160px 1fr 70px 30px}.v4l-st img,.v4l-nost{width:160px;height:90px}.v4l-row{height:116px}.v4l-sh{display:none}.v4l-head span:nth-child(5){display:none}}
 @media (max-width:700px){
 /* the phone: the still fills a photo box at the top (the masthead over its top band, the sentence a title card over its lower part), then the position band, the name line, the mono strip, the voice row and a ridge for a thumb. No blur but the clip's. */
-.v4l1-hero{--lgut:16px;--v4l1-ph:clamp(400px,120vw,468px);--v4l1-lum:.92;--v4l1-blur:0px;min-height:0;touch-action:pan-y pinch-zoom}.v4l1-hero.is-voice{--v4l1-lum:.28;--v4l1-blur:3px}
+.v4l1-hero{--v4l1-ph:clamp(400px,120vw,468px);--v4l1-lum:.92;--v4l1-blur:0px;min-height:0;touch-action:pan-y pinch-zoom}.v4l1-hero.is-voice{--v4l1-lum:.28;--v4l1-blur:3px}
 .v4l1-bg{left:0;right:0;top:0;bottom:auto;height:var(--v4l1-ph)}
 .v4l1-bg img{top:var(--v4l1-land,16px);bottom:auto;height:100%;object-position:80% 50%;transform-origin:50% 35%;transition:opacity 1.4s var(--ease,ease),filter var(--v4l1-lt) var(--v4l1-ease),top .5s var(--v4l1-ease),-webkit-mask-position .5s var(--v4l1-ease),mask-position .5s var(--v4l1-ease);
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 72px);mask-image:linear-gradient(180deg,transparent 0,#000 72px);-webkit-mask-size:100% calc(100% + 72px);mask-size:100% calc(100% + 72px);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}   /* landing: the still's top edge fades into the masthead's band */
@@ -569,7 +571,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
 .v4l-si-no{display:none}.v4l-si-st{grid-area:st;width:96px;height:54px;margin-top:3px}.v4l-si-tx{grid-area:tx}.v4l-si-tx>b{font-size:1.15rem}.v4l-si-sub{min-height:0}.v4l-si-new{display:none}.v4l-si:hover .v4l-si-sub i,.v4l-si:focus-visible .v4l-si-sub i{opacity:1}
 .v4l-si-ro{grid-area:ro;text-align:left;display:flex;gap:8px;white-space:normal}.v4l-si-ro i{display:inline}.v4l-si-ro i:before{content:"\00b7  "}
 .v4l-si-rg{grid-area:rg;width:100%;height:22px;margin-top:4px}.v4l-si-go{display:none}.v4l-sbd{display:none}
-.v4l-guests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--lgut)) 1rem;padding:0 var(--lgut) 6px;scrollbar-width:none}.v4l-guests::-webkit-scrollbar{display:none}
+.v4l-guests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--lgut)) 1rem;padding:0 var(--lgut) 6px;scroll-padding-inline:var(--lgut);scrollbar-width:none}.v4l-guests::-webkit-scrollbar{display:none}
 .v4l-g{flex:0 0 92px;scroll-snap-align:start}.v4l-g-nm{font-size:12px}.v4l-guests.is-all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin:0 0 1rem;padding:0}.v4l-guests.is-all .v4l-g{flex:auto}
 .v4l-mini{height:56px}}
 @media (max-width:374px){.v4l1-k{font-size:11px;letter-spacing:.03em}.v4l1-h1{font-size:26px}}

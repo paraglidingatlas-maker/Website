@@ -3037,6 +3037,9 @@ html .tm-cards{left:var(--edge-x);width:min(26rem,calc(100% - 2 * var(--edge-x))
   html body .k-hero-copy{padding-left:var(--gutter);padding-right:var(--gutter)}
   html body .clb-hero-in{max-width:var(--measure);margin-left:auto;margin-right:auto;padding-left:0}
   html body .cd-wrap{max-width:var(--measure);padding-left:0;padding-right:0}
+  /* the library (library-live.html): its opening, finder and list kept a 1440px / 1320px column in the middle, so
+     on a 1920 screen the title and the voice started at 312px under a logo at 72 (audit 22 Dec 2026, 1.8) */
+  html body :is(.v4l1-in,.v4l-find-in,.v4l-rows-in){max-width:none}
 }
 /* ======================= FOOTER, shorter (owner, 28 Oct 2026; tools/v4_footer.py) =======================
    the brand and three menus of four; above the line "Listen on" and the copyright at the two corners; below
