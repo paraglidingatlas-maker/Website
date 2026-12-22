@@ -771,8 +771,11 @@ CSS = r"""
   --wr-x:var(--gutter);
   /* one easing curve for every motion on the page: the site's own --ease, long and decelerating (no snap, no overshoot) */
   position:relative;overflow-x:clip;}
-@media (max-width:560px){.wr{--wr-x:var(--sp-2);}}
-.wr-in{box-sizing:border-box;width:100%;max-width:var(--measure);margin:0 auto;padding-inline:var(--wr-x);}
+/* phones keep the site's edge too (it was 16px here, 8px left of the logo; audit 22 Dec 2026, 1.9) */
+/* the column's padding is inside its width, so the width takes the two paddings on top of the measure: the words
+   start on the logo's edge, var(--edge-x), at every width (with the measure alone they drifted from 64 to 134px
+   between 1300 and 1440px wide, under a logo at 70, and jumped to 72 at 1441; audit 22 Dec 2026, 1.9) */
+.wr-in{box-sizing:border-box;width:100%;max-width:calc(var(--measure) + 2 * var(--wr-x));margin:0 auto;padding-inline:var(--wr-x);}
 .wr-tbd{font-style:italic;font-weight:400;color:var(--gray);white-space:nowrap;letter-spacing:0;text-transform:none;font-family:var(--font-body);}
 .wr-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 
@@ -988,7 +991,7 @@ CSS = r"""
    the still day's own colour there otherwise), so the photograph meets the sky without a band */
 .wr-par::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,@@PAR_GRADE@@);}
 .wr-facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-4);
-  box-sizing:border-box;max-width:var(--measure);margin:0 auto;padding:var(--sp-4) var(--wr-x) 0;}
+  box-sizing:border-box;max-width:calc(var(--measure) + 2 * var(--wr-x));margin:0 auto;padding:var(--sp-4) var(--wr-x) 0;}
 .wr-facts div{padding-top:var(--sp-2);border-top:1px solid var(--edge-hi);}
 .wr-facts dt{font-family:var(--font-mono);font-size:var(--fs-micro);color:var(--gray-light);}
 .wr-facts dd{margin:.45rem 0 0;font-size:var(--fs-body);line-height:1.35;color:var(--white);}
