@@ -3029,7 +3029,9 @@ html .tm-cards{left:var(--edge-x);width:min(26rem,calc(100% - 2 * var(--edge-x))
   :root{--gutter:72px;--measure:calc(100% - 144px)}
   .kit-band{padding-left:0;padding-right:0}
   /* pages with their own containers, brought onto the same 72px edge */
-  html body :is(.pw-air-copy,.pw-hero-copy,.pw-journey,.pw-rec-in,.pw-reel-h,.pw-stats){padding-left:0;padding-right:0}
+  /* Partners' other columns take the measure plus their paddings (tools/v4_partners.py, audit 22 Dec 2026, 1.9), so
+     they reach the 72px edge with their own padding and need nothing here */
+  html body .pw-air-copy{padding-left:0;padding-right:0}
   html body .wr-in{--wr-x:0px}
   html body .v4e-band{padding-left:0;padding-right:0}
   html body :is(.kb-cat-grid,.k-head,.faq,.cards,.band,.band-draw,.ep-grid,.ep-empty){max-width:none}

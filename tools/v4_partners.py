@@ -256,13 +256,16 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
   mask-image:@@HERO_MASK@@;mask-composite:intersect;}
 .pw-hero-photo picture{display:block;width:100%;height:100%;}
 .pw-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 40%;}
-.pw-hero-copy{position:relative;max-width:var(--measure);width:100%;margin:0 auto;padding:5.5rem var(--gutter) 2.2rem;}
+/* one edge for the whole page, the logo's (audit 22 Dec 2026, 1.9: Partners used six, from 66 to 198px at 1440): each
+   column's padding sits inside its width, so the width is the measure plus the two paddings, and the words start on
+   var(--edge-x) at every width (with the measure alone they sat at 134px under a logo at 70 on a 1440 screen) */
+.pw-hero-copy{position:relative;max-width:calc(var(--measure) + 2 * var(--gutter));width:100%;margin:0 auto;padding:5.5rem var(--gutter) 2.2rem;}
 .pw-hero-copy .kicker{display:block;margin-bottom:1rem;}
 .pw-hero-copy h1{font-family:var(--font-display);font-weight:800;font-size:var(--fs-display);line-height:1.02;color:var(--white);margin:0 0 1.2rem;max-width:11ch;letter-spacing:-.01em;}
 .pw-hero-copy h1 em{font-style:normal;color:var(--orange);}
 .pw-hero-copy p{color:var(--gray-light);font-size:var(--fs-lead);line-height:1.75;max-width:30rem;margin:0 0 .9rem;}
 .pw-hero-copy p strong{color:var(--white);font-weight:500;}
-.pw-caption{position:absolute;right:var(--gutter);bottom:var(--sp-5);z-index:1;text-align:right;color:var(--white);font-size:var(--fs-small);
+.pw-caption{position:absolute;right:var(--edge-x);bottom:var(--sp-5);z-index:1;text-align:right;color:var(--white);font-size:var(--fs-small);
   text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 85%,transparent);}
 .pw-caption span{display:block;color:var(--orange-lite);font-size:var(--fs-micro);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.25rem;}
 
@@ -270,7 +273,7 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
    .wr-stats); each sized to its own column, so 100,000+ stays on one line at every width, with the columns'
    gap (3rem four across, 2rem two by two) clear between it and 130+; the labels in small capitals, as on the
    pushed page */
-.pw-stats{max-width:var(--measure);margin:0 auto;padding:var(--sp-4) var(--gutter) 0;}
+.pw-stats{max-width:calc(var(--measure) + 2 * var(--gutter));margin:0 auto;padding:var(--sp-4) var(--gutter) 0;}
 .pw-figs{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);}
 @media (min-width:1100px){.pw-figs{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-4) var(--sp-5);}}
 .pw-figs > div{container-type:inline-size;min-width:0;display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-top:var(--sp-3);border-top:1px solid var(--edge);}
@@ -283,13 +286,13 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
 /* the episodes: two still rows, each the visitor's own to swipe (a native scroll that snaps to a tile, its
    bar hidden); nothing drifts. A tile takes its colour back under the pointer */
 .pw-reel{padding:clamp(2.2rem,5vw,3.4rem) 0 0;}
-.pw-reel-h{max-width:var(--measure);margin:0 auto 1.2rem;padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;}
+.pw-reel-h{max-width:calc(var(--measure) + 2 * var(--gutter));margin:0 auto 1.2rem;padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;}
 .pw-reel-h p{margin:0;color:var(--gray-light);font-size:var(--fs-body-s);}
 .pw-reel-h a{color:var(--orange);font-size:var(--fs-small);text-decoration:none;}
 .pw-rows{display:flex;flex-direction:column;gap:8px;-webkit-mask-image:@@EDGE_FADE@@;mask-image:@@EDGE_FADE@@;}
-.pw-row{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;}
+.pw-row{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge-x);scrollbar-width:none;}
 .pw-row::-webkit-scrollbar{display:none;}
-.pw-track{display:flex;gap:8px;width:max-content;padding-inline:var(--gutter);}
+.pw-track{display:flex;gap:8px;width:max-content;padding-inline:var(--edge-x);}   /* the first tile on the edge */
 .pw-tile{flex:none;width:clamp(150px,15vw,240px);aspect-ratio:16/9;overflow:hidden;background:var(--card);border:1px solid var(--edge);scroll-snap-align:start;}
 .pw-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.75);transition:filter var(--dur-m) var(--ease);}
 .pw-tile:hover img,.pw-tile:focus-visible img{filter:none;}
@@ -306,6 +309,18 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
 .pw-air-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block;}
 .pw-air::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:@@AIR_SHADE@@;}
 .pw-air-copy{grid-column:1;grid-row:1;width:100%;max-width:36rem;justify-self:end;padding:0 var(--gutter) clamp(2rem,6vw,4.5rem);}
+/* on a wide screen the band's words start on the edge, like every other section's (they stood at the right of their
+   column, at 122px under a logo at 70 on a 1440 screen): the grid is padded to the edge on its left, the words start
+   there; the photograph still runs to the right edge, and its caption ends on the page's edge (worked out on the
+   band's width, cqw, as the caption is in a column of its own) */
+@media (min-width:821px){
+  .pw-air{container-type:inline-size;padding-left:var(--edge-x);}
+  .pw-air .pw-air-copy{justify-self:start;padding-left:0;}
+  /* the band is padded by the edge on its left, so its own width (cqw) is the page's less that edge, and the edge
+     on the right works out to 100cqw less the measure */
+  .pw-air .pw-air-cap{padding-right:max(var(--gutter),calc(100cqw - var(--measure)));}
+}
+@media (min-width:1441px){ .pw-air .pw-air-cap{padding-right:var(--gutter);} }
 .pw-air-copy p+p{margin-top:.9rem;}
 .pw-air-cap{position:relative;z-index:1;grid-column:2;grid-row:2;margin:0;padding:.9rem var(--gutter) 0;text-align:right;color:var(--white);font-size:var(--fs-small);
   text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 85%,transparent);}
@@ -319,7 +334,7 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
    out until the record page itself goes live (its mark in the markup, tools/v2_site.py). Room under it, so the
    flight line, which starts below it, never meets its title or its button */
 .pw-rec{padding:var(--sp-section) 0 calc(var(--sp-section) + var(--sp-3));}
-.pw-rec-in{max-width:var(--measure);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--sp-3) clamp(2rem,6vw,6rem);align-items:end;}
+.pw-rec-in{max-width:calc(var(--measure) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--sp-3) clamp(2rem,6vw,6rem);align-items:end;}
 .pw-rec .kicker{display:flex;margin-bottom:var(--sp-2);}
 .pw-rec h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.03em;color:var(--white);max-width:12ch;text-wrap:balance;}
 .pw-rec-in p{margin:0;max-width:30rem;font-size:var(--fs-lead);line-height:1.55;color:var(--gray-light);text-wrap:pretty;}
@@ -332,7 +347,7 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
 /* the flight line, the page's one moment: one track down the page, a node at each chapter. Drawn whole by
    default (no script, reduced motion); the script adds .pw-glide, which starts it where the scroll is and
    eases it toward the scroll with weight, and lights a node when the line reaches it */
-.pw-journey{--jp:1;position:relative;max-width:var(--measure);margin:0 auto;padding:0 var(--gutter);}
+.pw-journey{--jp:1;position:relative;max-width:calc(var(--measure) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter);}
 .pw-journey::before,.pw-fill{content:"";position:absolute;left:calc(var(--gutter) + 13px);top:0;bottom:0;width:1px;}
 .pw-journey::before{background:linear-gradient(180deg,var(--rule),var(--rule) 90%,transparent);}
 .pw-fill{background:linear-gradient(180deg,transparent,var(--orange));transform-origin:50% 0;}
@@ -387,6 +402,9 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
 .pw-contact::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:@@CLOSE_SHADE@@;}
 .pw-contact-in{position:relative;max-width:var(--measure);margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,4.5rem);
   padding:clamp(1.8rem,4.5vw,3.4rem);border:1px solid color-mix(in srgb,var(--white) 10%,transparent);background:color-mix(in srgb,var(--bg) 66%,transparent);}
+/* above 1440 the measure is a share of the page (100% - 144px), which here is the band's own width inside its padding:
+   the card stood 144px in; it fills the band's width, so its frame is on the 72px edge (audit 22 Dec 2026, 1.9) */
+@media (min-width:1441px){ .pw-contact-in{max-width:none;} }
 .pw-contact-copy .kicker{display:block;margin-bottom:.8rem;}
 .pw-contact-copy h2{font-family:var(--font-display);font-weight:800;font-size:var(--fs-h2);line-height:1.12;color:var(--white);margin:0 0 1rem;}
 .pw-contact-copy > p{color:var(--gray-light);font-size:var(--fs-body);line-height:1.7;margin:0;}
