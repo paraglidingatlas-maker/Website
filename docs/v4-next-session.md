@@ -4,7 +4,10 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
-## Chat 36 progress (20 Dec 2026)
+## Chat 36 progress (20-22 Dec 2026)
+- **22 Dec: scroll feel SWITCHED OFF (owner: "glitchy, revert it").** Home back exactly as before 20 Dec; build step
+  and v4_min entries removed; tools/v4_scroll.py + src/v4-scroll.* kept for a later try. Do not re-enable without
+  the owner's yes. Lenis (smooth wheel) is the likely cause; reveals/orange line could be tried without it.
 - **Owner's rule (20 Dec): never message chats 25 or 29 (or any other chat) before a push.** Messaging wakes a
   long chat and costs more than the push. Complete silence: just `git fetch` + merge origin/main right before
   every push, which is what keeps two chats from overwriting each other. Drop "tell chats 25 and 29" everywhere.
