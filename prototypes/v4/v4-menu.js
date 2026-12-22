@@ -45,8 +45,8 @@ menu.innerHTML =
 '<div class="v4-menu-bar"><a class="v4-menu-home" href="' + BASE + 'index.html">' + homeMark() + '</a>' +
 '<button type="button" class="v4-menu-x" aria-label="Close menu"><span aria-hidden="true"></span></button></div>' +
 '<div class="v4-menu-search" role="search"><label class="v4-menu-lab" for="v4q">Search episodes, the knowledge base and trips</label>' +
-'<input id="v4q" type="search" autocomplete="off" placeholder="Search" aria-controls="v4hits">' +
-'<ol class="v4-hits" id="v4hits" aria-live="polite"></ol></div>' +
+'<input id="v4q" type="search" autocomplete="off" placeholder="Search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="v4hits">' +
+'<ol class="v4-hits" id="v4hits" aria-label="Results"></ol><p class="v4-hits-n" role="status"></p></div>' +
 (function (a) {
 if (!a) return "";
 var mark = a.querySelector("svg, i"), words = a.querySelector(".v4-live-l"), sub = a.getAttribute("data-sub");
@@ -68,14 +68,61 @@ if (l && l.hash && l.pathname === location.pathname) close();
 menu.addEventListener("keydown", function (e) {
 if (e.key === "Escape") { e.preventDefault(); close(); return; }
 if (e.key !== "Tab") return;
-var f = [].slice.call(menu.querySelectorAll("a[href], button, input")).filter(function (x) { return x.offsetParent !== null; });
+var f = [].slice.call(menu.querySelectorAll("a[href], button, input")).filter(function (x) { return x.offsetParent !== null && x.tabIndex >= 0; });
 if (!f.length) return;
 if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
 else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
 });
-var q = menu.querySelector("#v4q");
-q.addEventListener("input", function () { search(q.value); });
+var q = menu.querySelector("#v4q"), hits = menu.querySelector("#v4hits");
+q.addEventListener("input", function () { pending = false; search(q.value); });
 q.addEventListener("focus", loadIndex, { once: true });
+q.addEventListener("keydown", function (e) {
+if (e.isComposing || e.keyCode === 229 || e.altKey) return;
+var o = opts();
+if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+if (!o.length) return;
+e.preventDefault();
+var i = o.indexOf(hits.querySelector(".is-active"));
+pick(o, e.key === "ArrowDown" ? (i + 1) % o.length : (i <= 0 ? o.length : i) - 1, true);
+} else if (e.key === "Enter") {
+e.preventDefault();
+if (o.length) openHit(hits.querySelector(".is-active") || o[0], e);
+else if (q.value.trim() && !idx) pending = true;   // the search is still loading
+}
+});
+hits.addEventListener("mousemove", function (e) {
+var a = e.target.closest && e.target.closest('[role="option"]');
+if (a && !a.classList.contains("is-active")) pick(opts(), opts().indexOf(a), false);
+});
+}
+var pending = false;                          // Enter pressed before the search could load
+function opts() { return menu ? [].slice.call(menu.querySelectorAll('#v4hits [role="option"]')) : []; }
+function pick(o, i, scroll) {
+var q = menu.querySelector("#v4q");
+o.forEach(function (a, k) { a.classList.toggle("is-active", k === i); a.setAttribute("aria-selected", k === i ? "true" : "false"); });
+if (o[i]) {
+q.setAttribute("aria-activedescendant", o[i].id);
+if (scroll) o[i].scrollIntoView({ block: "nearest" });
+} else q.removeAttribute("aria-activedescendant");
+}
+function openHit(a, e) {
+if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) { w.open(a.href, "_blank", "noopener"); return; }
+a.click();   // as a click: a place on this page closes the menu, a page change runs as it does for a click
+}
+function wire(ol) {
+var q = menu.querySelector("#v4q"), n = menu.querySelector(".v4-hits-n");
+var o = [].slice.call(ol.querySelectorAll("li > a[href]")).filter(function (a) { return !a.closest(".v4-hit-none"); });
+if (o.length) {
+ol.setAttribute("role", "listbox");
+ol.querySelectorAll("li").forEach(function (li) { li.setAttribute("role", "none"); });
+o.forEach(function (a, k) { a.id = "v4hit-" + k; a.setAttribute("role", "option"); a.tabIndex = -1; });
+} else ol.removeAttribute("role");
+q.setAttribute("aria-expanded", o.length ? "true" : "false");
+pick(o, o.length ? 0 : -1, false);
+n.textContent = !last[0] ? "" : o.length ? o.length + (o.length === 1 ? " result" : " results") :
+ol.querySelector(".v4-hit-none") ? (idx ? "Nothing found" : "The search could not load") : "";
+if (pending && o.length) { pending = false; openHit(o[0]); }
+else if (pending && idx) pending = false;
 }
 var loadingIdx = false, last = null;          // last: the search waiting for the index ([words, list])
 function loadIndex() {
@@ -88,6 +135,8 @@ s.onload = function () { idx = w.V4_SEARCH || []; if (last) render(last[0], last
 s.onerror = function () {
 loadingIdx = false;
 if (last) last[1].innerHTML = '<li class="v4-hit-none">The search could not load. The <a href="' + IDX.replace(/[^\/]*$/, "") + 'sitemap.html">sitemap</a> lists every page.</li>';
+pending = false;
+if (last && menu && last[1].id === "v4hits") wire(last[1]);
 };
 d.head.appendChild(s);
 }
@@ -95,7 +144,7 @@ function search(v) { render(v, menu.querySelector("#v4hits")); }
 function render(v, ol) {
 v = v.trim().toLowerCase();
 last = [v, ol];
-if (!v) { ol.innerHTML = ""; return; }
+if (!v) { ol.innerHTML = ""; if (menu && ol.id === "v4hits") wire(ol); return; }
 if (!idx) { loadIndex(); return; }
 var STOP = " a an and are can do does for how i in is it me much my of on or the to what when where which who why will with you your ";
 var NEAR = { cost: ["price", "fee"], costs: ["price", "fee"], price: ["cost", "fee"], prices: ["cost", "fee"], fee: ["price", "cost"],
@@ -136,6 +185,7 @@ return '<li><a href="' + BASE + e.u + '"><span class="v4-hit-k">' + esc(e.k) + '
 (l ? '<span class="v4-hit-s">' + esc(l) + "</span>" : "") + "</span></a></li>";
 }).join("") : '<li class="v4-hit-none">Nothing found. <a href="' + BASE + 'tags.html">Topics</a> <a href="' + BASE +
 'library.html">Library</a> <a href="' + BASE + 'destinations/india.html">India</a> <a href="' + BASE + 'destinations/kenya.html">Kenya</a> <a href="' + BASE + 'destinations/panchgani.html">Panchgani</a></li>';
+if (menu && ol.id === "v4hits") wire(ol);
 }
 function open(focusSearch) {
 if (!menu) build();

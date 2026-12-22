@@ -1813,6 +1813,14 @@ html.v4-menu-open{overflow:hidden;}
 .v4-hit-t{color:var(--white);font-size:var(--fs-body);}
 .v4-hits a:hover .v4-hit-t,.v4-hits a:focus-visible .v4-hit-t{color:var(--orange);}
 .v4-hit-none{padding:.8rem 0;color:var(--gray);}
+/* 1.19: the result Enter opens (the first, or the one the arrows or the pointer moved to), with the key's mark at
+   the row's end where there is a keyboard; the count, said to a screen reader, is not shown */
+.v4-hits a{position:relative;padding-right:3rem;}
+.v4-hits a.is-active .v4-hit-t{color:var(--orange);}
+.v4-hits a.is-active::after{content:"\21B5";position:absolute;right:0;top:50%;translate:0 -50%;width:1.9rem;height:1.6rem;display:grid;place-items:center;
+  border:1px solid var(--edge-hi);border-radius:4px;font-family:var(--font-mono);font-size:.85rem;line-height:1;color:var(--gray-light);}
+@media (hover:none),(max-width:560px){ .v4-hits a{padding-right:0;} .v4-hits a.is-active::after{content:none;} }
+.v4-hits-n{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
 .v4-menu-go{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);flex:1;min-height:0;}
 .v4-mg{position:relative;display:flex;flex-direction:column;}
 .v4-mg-a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(220px,42vh,440px);padding:var(--sp-3);
