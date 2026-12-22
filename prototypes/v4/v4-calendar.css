@@ -45,8 +45,10 @@
 .cal-rail span{color:rgba(246,244,244,.34)}
 
 /* ---------------------------------------------------------------- the pages */
+/* a page is centred, never wider than the column between the page's edges (the logo's, var(--edge-x)): at 820 it
+   sat 8px left of the logo (88vw); on a phone it runs the full width, square-cornered, its words on the edge */
 .cal-sheets{padding:clamp(1rem,3vw,2rem) 0 var(--sp-section)}
-.cal .cal-sheet{width:min(1500px,88vw,calc((100svh - 10rem) * 1.415));margin:0 auto;padding:clamp(3rem,8vw,6.5rem) 0 0;scroll-margin-top:1rem}
+.cal .cal-sheet{width:min(1500px,calc(100% - 2 * var(--edge-x,var(--gutter))),calc((100svh - 10rem) * 1.415));margin:0 auto;padding:clamp(3rem,8vw,6.5rem) 0 0;scroll-margin-top:1rem}
 .cal-page{display:block;border-radius:6px;overflow:hidden;background:#141519;box-shadow:0 50px 110px -40px rgba(0,0,0,.9),0 0 0 1px rgba(246,244,244,.07);cursor:zoom-in}
 .cal-sheet figcaption{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:.2rem 1.2rem;padding:1rem .1rem 0}
 .cal-no{font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
@@ -63,7 +65,9 @@
 /* three ways of laying a page out, in turn, so no two neighbours look alike (owner, 23 Nov 2026: "use different styles
    for different pics"): centred with its words under it (above); to the left, its words standing beside it; to the right */
 @media (min-width:1100px){
-  .cal .cal-sheet:is(.cal-b,.cal-c){width:min(1640px,94vw,calc((100svh - 7rem) * 1.415 + 20rem));display:grid;grid-template-columns:minmax(0,1fr) 17rem;column-gap:3rem;align-items:end}
+  /* a page and its words never wider than the page's column: their outer edges on the logo's edge (they sat 43px
+     from a 1440 screen's edge under a logo at 70; audit 22 Dec 2026, 1.8) */
+  .cal .cal-sheet:is(.cal-b,.cal-c){width:min(1640px,calc(100% - 2 * var(--edge-x,var(--gutter))),calc((100svh - 7rem) * 1.415 + 20rem));display:grid;grid-template-columns:minmax(0,1fr) 17rem;column-gap:3rem;align-items:end}
   .cal .cal-sheet.cal-c{grid-template-columns:17rem minmax(0,1fr)}
   .cal-sheet.cal-c .cal-page{grid-column:2;grid-row:1}
   .cal-sheet:is(.cal-b,.cal-c) figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:0 0 .3rem}
