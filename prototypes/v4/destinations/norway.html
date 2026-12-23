@@ -77,7 +77,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
 .nw-hero .nw-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .nw-sites{margin-top:clamp(1.6rem,3vw,2.4rem)}
 .nw-site .nw-n{display:block;font-family:var(--font-mono,ui-monospace,monospace);font-size:.8rem;color:var(--orange);margin-bottom:.3rem}
-.nw-site .nw-tbd{color:var(--gray);font-size:.9rem}
+.nw-note{margin:var(--sp-3) 0 0;color:var(--gray);font-size:.9rem}
 .nw-dates .kdates-grid{grid-template-columns:1fr}
 .nw-films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:clamp(.8rem,2vw,1.2rem)}
 .nw-film{display:flex;flex-direction:column;gap:.6rem;color:var(--white);text-decoration:none}
@@ -168,7 +168,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
      "name": "Who is this tour for?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The pilot rating and experience the tour asks for are to be confirmed."
+      "text": "The pilot rating and experience the tour asks for: to be confirmed"
      }
     },
     {
@@ -176,7 +176,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
      "name": "How do we get between the places?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The route and how the group travels between the seven places are to be confirmed."
+      "text": "The route and how the group travels between the seven places: to be confirmed"
      }
     },
     {
@@ -184,7 +184,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
      "name": "What does the price cover?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "What the tour price covers (stays, transport, guiding, meals) is to be confirmed."
+      "text": "What the tour price covers (stays, transport, guiding, meals): to be confirmed"
      }
     },
     {
@@ -623,9 +623,8 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
     <div class="dst-spec-item"><span class="l">Dates</span><span class="v">7 to 17 Jun 2027</span></div>
     <div class="dst-spec-item"><span class="l">Duration</span><span class="v">11 days</span></div>
     <div class="dst-spec-item"><span class="l">Places</span><span class="v">7</span></div>
-    <div class="dst-spec-item"><span class="l">Pilot rating</span><span class="v"><i class="v2-tbd">[to supply]</i></span></div>
-    <div class="dst-spec-item"><span class="l">Group</span><span class="v"><i class="v2-tbd">[to supply]</i></span></div>
   </div>
+  <p class="dst-spec-more">More details to follow</p>
 </section>
 <aside class="v4t-trust" aria-label="Booking with us">
   <ul><li><a href="../terms.html"><b>Registered in Norway</b><span>Organisasjonsnummer 937116934</span></a></li><li><a href="../terms.html"><b>Package travel rights</b><span>Under Norwegian and EU law</span></a></li><li><a href="../terms.html"><b>Refunds within 14 days</b><span>Where a refund is due</span></a></li><li><a href="../participant-agreement.html"><b>Not a waiver</b><span>Of our responsibility to you</span></a></li></ul>
@@ -644,45 +643,39 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
       <span class="nw-n">01</span>
       <h3>Oslo</h3>
       <p>The capital, at the head of the Oslofjord. Where the tour starts.</p>
-      <p class="nw-tbd">The flying here: <i class="v2-tbd">[to supply]</i></p>
     </div>
     <div class="kov-q nw-site">
       <span class="nw-n">02</span>
       <h3>Grefsen</h3>
       <p>A hill on the north side of Oslo, above the city.</p>
-      <p class="nw-tbd">The flying here: <i class="v2-tbd">[to supply]</i></p>
     </div>
     <div class="kov-q nw-site">
       <span class="nw-n">03</span>
       <h3>Hvittingfoss</h3>
       <p>A village in Kongsberg, south-west of Oslo.</p>
-      <p class="nw-tbd">The flying here: <i class="v2-tbd">[to supply]</i></p>
     </div>
     <div class="kov-q nw-site">
       <span class="nw-n">04</span>
       <h3>Vågå</h3>
       <p>In the Otta valley of Innlandet, between the Rondane and Jotunheimen mountains.</p>
-      <p class="nw-tbd">The flying here: <i class="v2-tbd">[to supply]</i></p>
     </div>
     <div class="kov-q nw-site">
       <span class="nw-n">05</span>
       <h3>Voss</h3>
       <p>In Vestland, between Bergen and the Sognefjord.</p>
-      <p class="nw-tbd">The flying here: <i class="v2-tbd">[to supply]</i></p>
     </div>
     <div class="kov-q nw-site">
       <span class="nw-n">06</span>
       <h3>Loen</h3>
       <p>On the Nordfjord in Vestland, where the Loen Skylift climbs Mount Hoven.</p>
-      <p class="nw-tbd">The flying here: <i class="v2-tbd">[to supply]</i></p>
     </div>
     <div class="kov-q nw-site">
       <span class="nw-n">07</span>
       <h3>Lofoten</h3>
       <p>The island chain in Nordland, north of the Arctic Circle.</p>
-      <p class="nw-tbd">The flying here: <i class="v2-tbd">[to supply]</i></p>
     </div>
   </div>
+  <p class="nw-note">More details on the flying at each place to follow.</p>
 </section>
 
 <section class="dst-sec is-loud kdates nw-dates" id="dates">
@@ -748,7 +741,8 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
           <span class="kfaq-mark" aria-hidden="true"></span>
         </summary>
         <div class="kfaq-body"><div class="kfaq-inner">
-        <p>The pilot rating and experience the tour asks for are <i class="v2-tbd">[to supply]</i>.</p>
+        <p>The pilot rating and experience the tour asks for:</p>
+        <p><i class="v2-tbd">[to supply]</i></p>
         </div></div>
       </details>
       <details class="kfaq-item">
@@ -758,7 +752,8 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
           <span class="kfaq-mark" aria-hidden="true"></span>
         </summary>
         <div class="kfaq-body"><div class="kfaq-inner">
-        <p>The route and how the group travels between the seven places are <i class="v2-tbd">[to supply]</i>.</p>
+        <p>The route and how the group travels between the seven places:</p>
+        <p><i class="v2-tbd">[to supply]</i></p>
         </div></div>
       </details>
       <details class="kfaq-item is-key">
@@ -768,7 +763,8 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
           <span class="kfaq-mark" aria-hidden="true"></span>
         </summary>
         <div class="kfaq-body"><div class="kfaq-inner">
-        <p>What the tour price covers (stays, transport, guiding, meals) is <i class="v2-tbd">[to supply]</i>.</p>
+        <p>What the tour price covers (stays, transport, guiding, meals):</p>
+        <p><i class="v2-tbd">[to supply]</i></p>
         </div></div>
       </details>
       <details class="kfaq-item">

@@ -1469,6 +1469,8 @@ html .v4-trip .v4t-spec{background:none;border:0;padding:var(--sp-4) var(--edge-
 html .v4-trip .v4t-spec .dst-spec-grid{gap:var(--sp-3) var(--sp-4);}
 html .v4-trip .v4t-spec .dst-spec-item .l{color:var(--orange);font-size:var(--fs-micro);font-weight:600;letter-spacing:.14em;text-transform:uppercase;}
 html .v4-trip .v4t-spec .dst-spec-item .v{font-size:var(--fs-body);margin-top:.3rem;}
+/* a trip's key facts show only what is known; one quiet line says more follows (audit 2.9: Norway, Panchgani) */
+html .v4t-spec .dst-spec-more{margin:var(--sp-3) 0 0;color:var(--gray-light);font-size:var(--fs-small);}
 
 /* ---- the trust strip: four facts from the terms, each a link to its source ---- */
 .v4t-trust{padding:0 var(--edge-x) var(--sp-4);}

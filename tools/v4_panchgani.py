@@ -46,7 +46,7 @@ FAQ = [
       "Panchgani for more than ten years, advises an SIV course: the thermals can be punchy and there is wind "
       "in the mix. He would not send a pilot used only to alpine air with little knowledge of wind, because "
       "on the lee side the site is not forgiving.",
-      "The pilot rating for the tour is %s." % TBD]),
+      "The pilot rating for the tour:", TBD]),     # the gap on its own line (audit 2.9)
     ("What wing should I bring?", False,
      ["A high B or a C is great, and even a low B does well; an A will be a bit frustrating. Do not bring your "
       "best wing: the take-off at Harrison's Folly is red dust, and the local pilots keep a second wing that "
@@ -63,7 +63,7 @@ FAQ = [
     ("How do I get there?", False,
      ["Panchgani is about two hours by road from Pune and four and a half to five hours from Mumbai. No train "
       "goes to Panchgani: take the train from Mumbai to Pune, about four hours, then a taxi or a bus.",
-      "What the tour price covers is %s." % TBD]),
+      "What the tour price covers:", TBD]),
     ("What is the cancellation policy?", True,
      ['The deposit, when the balance is due and what happens if you cancel are all in the '
       '<a href="../terms.html#cancel-you">booking terms</a>. Read them before you book, and take out trip '
@@ -177,11 +177,9 @@ BODY = '''<header class="khero pg-hero">
     <div class="dst-spec-item"><span class="l">Country</span><span class="v">India</span></div>
     <div class="dst-spec-item"><span class="l">Duration</span><span class="v">8 days</span></div>
     <div class="dst-spec-item"><span class="l">Dates</span><span class="v">14 to 21 Feb 2028</span></div>
-    <div class="dst-spec-item"><span class="l">Launch</span><span class="v">TBD</span></div>
-    <div class="dst-spec-item"><span class="l">Pilot rating</span><span class="v">TBD</span></div>
-    <div class="dst-spec-item"><span class="l">Group</span><span class="v">TBD</span></div>
     <div class="dst-spec-item"><span class="l">Season</span><span class="v">November to March</span></div>
   </div>
+  <p class="dst-spec-more">More details to follow</p>
 </section>
 TRUST
 

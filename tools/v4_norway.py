@@ -43,11 +43,11 @@ SITES = [
 
 FAQ = [
     ("Who is this tour for?", True,
-     ["The pilot rating and experience the tour asks for are %s." % TBD]),
+     ["The pilot rating and experience the tour asks for:", TBD]),     # the gap on its own line (audit 2.9)
     ("How do we get between the places?", False,
-     ["The route and how the group travels between the seven places are %s." % TBD]),
+     ["The route and how the group travels between the seven places:", TBD]),
     ("What does the price cover?", True,
-     ["What the tour price covers (stays, transport, guiding, meals) is %s." % TBD]),
+     ["What the tour price covers (stays, transport, guiding, meals):", TBD]),
     ("How light is it in June?", False,
      ["June is the month of the longest days in Norway. North of the Arctic Circle, in Lofoten, the sun does not "
       "set at all through June."]),
@@ -91,8 +91,7 @@ def sites_html():
       <span class="nw-n">%02d</span>
       <h3>%s</h3>
       <p>%s</p>
-      <p class="nw-tbd">The flying here: %s</p>
-    </div>''' % (i, html.escape(n), html.escape(t), TBD) for i, (n, t) in enumerate(SITES, 1))
+    </div>''' % (i, html.escape(n), html.escape(t)) for i, (n, t) in enumerate(SITES, 1))
 
 
 def films_html():
@@ -145,9 +144,8 @@ BODY = '''<header class="khero nw-hero">
     <div class="dst-spec-item"><span class="l">Dates</span><span class="v">7 to 17 Jun 2027</span></div>
     <div class="dst-spec-item"><span class="l">Duration</span><span class="v">11 days</span></div>
     <div class="dst-spec-item"><span class="l">Places</span><span class="v">7</span></div>
-    <div class="dst-spec-item"><span class="l">Pilot rating</span><span class="v">TBD</span></div>
-    <div class="dst-spec-item"><span class="l">Group</span><span class="v">TBD</span></div>
   </div>
+  <p class="dst-spec-more">More details to follow</p>
 </section>
 TRUST
 
@@ -162,6 +160,7 @@ TRUST
   <div class="kov-quiet nw-sites">
 SITES
   </div>
+  <p class="nw-note">More details on the flying at each place to follow.</p>
 </section>
 
 <section class="dst-sec is-loud kdates nw-dates" id="dates">
@@ -222,7 +221,7 @@ STYLE = '''<style>
 .nw-hero .nw-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .nw-sites{margin-top:clamp(1.6rem,3vw,2.4rem)}
 .nw-site .nw-n{display:block;font-family:var(--font-mono,ui-monospace,monospace);font-size:.8rem;color:var(--orange);margin-bottom:.3rem}
-.nw-site .nw-tbd{color:var(--gray);font-size:.9rem}
+.nw-note{margin:var(--sp-3) 0 0;color:var(--gray);font-size:.9rem}
 .nw-dates .kdates-grid{grid-template-columns:1fr}
 .nw-films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:clamp(.8rem,2vw,1.2rem)}
 .nw-film{display:flex;flex-direction:column;gap:.6rem;color:var(--white);text-decoration:none}

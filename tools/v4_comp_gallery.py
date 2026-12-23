@@ -866,8 +866,9 @@ def opening(comp, have, media, film=False):
     """the event's opening: the picture, the place in giant type, its readout and what the page holds"""
     c = COMPS[comp]
     ev = c.get("event")
+    # no "Official event Coming soon" while the event's own page is not known (audit 2.9): the link, or nothing
     off = ('<a class="ev-off" href="%s" target="_blank" rel="noopener">Official event %s</a>' % (E(ev[1]), NE) if ev
-           else '<span class="ev-off">Official event %s</span>' % TBD)
+           else "")
     return ('<header class="gf-lead ev-open%s">\n  <div class="gf-lead-media">%s</div>\n  <div class="gf-lead-copy ev-copy">\n'
             '    <a class="gf-back" href="media.html"><i aria-hidden="true">&larr;</i> Media</a>\n'
             '    <p class="gf-kicker">%s</p>\n    <h1 class="gf-name ev-name">%s <span>%s</span></h1>\n'

@@ -229,7 +229,9 @@ def build(slug, meta):
     # ---- fly with us, first in the side column ----
     fly = ['\n      <div class="cd-box ep2-fly">', "        <h2>Fly with us</h2>"]
     for place, dates, days, price, href in FLY:
-        fly.append('        <a class="ep2-fly-row" href="%s"><b>%s</b><span>%s &middot; %s &middot; from %s</span><i aria-hidden="true">&rarr;</i></a>' % (href, place, dates, days, price))
+        # a price still to come is left out, not shown as "from Coming soon" (audit 22 Dec 2026, 2.9)
+        cost = "" if "[to supply]" in price else " &middot; from %s" % price
+        fly.append('        <a class="ep2-fly-row" href="%s"><b>%s</b><span>%s &middot; %s%s</span><i aria-hidden="true">&rarr;</i></a>' % (href, place, dates, days, cost))
     fly.append('        <p class="ep2-fly-note">Small-group guided expeditions, from the people behind the podcast.</p>')
     fly.append("      </div>\n")
     src = src.replace('<aside class="cd-side">\n', '<aside class="cd-side">\n' + "\n".join(fly), 1)

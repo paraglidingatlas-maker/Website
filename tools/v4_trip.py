@@ -243,8 +243,9 @@ def build(trip):
         dates = dates.replace("\n</section>", '\n  <p class="kdates-terms">' + note + "</p>\n</section>", 1)
 
     # ---- who guides: out of "what it is like", into the first read -----------------
-    proof = ('\n  <div class="v4t-proof"><span class="kicker">From past pilots</span>'
-             '<p><i class="v2-tbd">[to supply]</i></p></div>')
+    # "From past pilots" waits for a real pilot's words: an empty quote with a [to supply] mark (live, "Coming soon")
+    # under the guides promised one that is not there (audit 22 Dec 2026, 2.9); put the block back with the quote
+    proof = ""
     gm = re.search(r'\s*<div class="kguides" aria-labelledby="guides-h">.*?<p class="kguides-note">.*?</p>\s*</div>', reality, re.S)
     if gm:
         reality = reality.replace(gm.group(0), "", 1)

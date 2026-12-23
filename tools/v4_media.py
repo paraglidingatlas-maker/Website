@@ -464,7 +464,8 @@ def packages():
 </section>''' % dict(
         c1=cover(["days"]), c2=cover(["before", "days", "after"]), c3=cover([], season=True),
         r1=run([("Task days", "Daily Highlights", "A long-form video each task day"),
-                ("Task days", "Social clips", "9:16, %s per task day" % TBD),
+                ("Task days", "Social clips", "9:16, per task day"),     # how many a day is the owner's to give;
+                                                                         # not "9:16, Coming soon per task day" (audit 2.9)
                 ("Task days", "Results newsletter", "The results, by email")]),
         r2=run([("Before", "Pre-Race Show", "A podcast episode on your venue and its conditions"),
                 ("Task days", "Daily Highlights", "With social clips and a results newsletter"),
@@ -604,14 +605,14 @@ def delivery():
         <ol class="e-needs">
           <li><b>Internet on site</b><span>For same-day delivery</span></li>
           <li><b>Access to footage</b><span>The daily timing depends on it too</span></li>
-          <li><b>%s</b><span>Anything else an event provides</span></li>
         </ol>
       </div>
     </div>
     <p class="e-rider"><b>Delivery</b><span>The same day or at the end of the week, as you need, subject to the internet on site, the task finish time and access to footage.</span></p>
   </div>
 </section>''' % (fr("is-169", "SRS_5_T3_57", "16:9", "Videos"), fr("is-916", "SRS_5_T2_76", "9:16", "Social clips"),
-                 fr("is-still", "SRS_5_T3_121", "Stills", "Web and full size"), TBD)
+                 fr("is-still", "SRS_5_T3_121", "Stills", "Web and full size"))
+    # (a third need, "[to supply]: anything else an event provides", is left out until the owner names it; audit 2.9)
 
 
 FAQ = [
