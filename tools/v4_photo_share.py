@@ -8,7 +8,8 @@ photographs the trip galleries (tools/v4_ux.py) and the breakers (tools/v4_break
   - Norway: each film card (.nw-film) gets the site's play mark (the YouTube-style rounded rectangle, never round)
     and a Share button beside its title; a filmed episode shares its YouTube link, one without a film its page;
   - About: the glacier still of the opening and the founder's portrait;
-  - Partners: the opening photograph (Coupe Icare), OverOslo and the portrait beside the trust rules.
+  - Partners: the opening photograph (Coupe Icare), OverOslo and the portrait beside the trust rules;
+  - the podcast: the host's portrait (its Share under it, the portrait fading out at its edges).
 A photo shares the page's own link, page#photo-<name>, which opens on it (the photo carries that id). The pages with
 a Share button get v4-share.css and v4-share.js between tools/v4_ux.py's own marks.
 
@@ -166,7 +167,14 @@ def partners(src):
     return src
 
 
-PAGES = {"destinations/india.html": india, "destinations/norway.html": norway, "about.html": about, "partners.html": partners}
+def podcast(src):
+    # the host's portrait fades out at its edges (a vignette): its Share goes under it, not on it
+    return after_block(src, r'<div class="v2-host-photo"[^>]*>', "v4sh-cap v2-host-share",
+                       title="Aninder Singh, host of the Paragliding Atlas podcast")
+
+
+PAGES = {"destinations/india.html": india, "destinations/norway.html": norway, "about.html": about, "partners.html": partners,
+         "podcast.html": podcast}
 
 
 def main():

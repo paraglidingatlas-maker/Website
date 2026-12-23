@@ -3,7 +3,7 @@
 Every gate of docs/v4-plan.md, in order, with one summary line each.
 
     python3 tools/v4_gates.py            # all gates
-    python3 tools/v4_gates.py --quick    # no smoke test, v4 check without the browser, no edge check
+    python3 tools/v4_gates.py --quick    # no smoke test, v4 check without the browser, no edge or share check
 
 Exit status 1 if any gate fails. Logs go to /tmp/claude-0/gates/.
 """
@@ -121,6 +121,11 @@ def gates():
         # one left edge (audit 22 Dec 2026, 1.9): every page kind's h1 and h2 start where the logo starts, at 390, 820
         # and 1440 px, but for the deliberate columns tools/v4_edges.py lists with their reasons (about 40 s)
         g, _ = run("edges", "python3 tools/v4_edges.py", r"EDGES: 0 misses")
+        good &= g
+        # a Share button on every photo and film (the owner's rule; audit 22 Dec 2026, 1.15): every photograph of
+        # 280 px or more and every film on one page of each kind, but the places tools/v4_shares.py lists with
+        # their reasons (about 20 s)
+        g, _ = run("shares", "python3 tools/v4_shares.py", r"SHARES: 0 photographs")
         good &= g
     good &= one_footer()
     g, _ = run("v4-switch", "python3 tools/v2_switch.py --site v4 --dry-run", r"\| 0 FAIL")

@@ -656,3 +656,8 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
 .gt-t{margin-top:.3rem;font-family:var(--font-display);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.2;color:var(--gray-light)}
 .gt-t b{display:block;color:var(--white);font-weight:700}
 .gt-l{margin-top:.5rem;font-size:var(--fs-body-s);color:var(--gray-light);max-width:52ch}
+/* a talk's Watch on YouTube and Share, as the event pages' films have them (audit 1.15) */
+.gt-a{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem;margin-top:.5rem;font-size:var(--fs-small)}
+.gt-a a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--white);text-decoration:none;border-bottom:1px solid transparent}
+.gt-a a:hover,.gt-a a:focus-visible{border-bottom-color:var(--orange)}
+.gt-a i{font-style:normal}

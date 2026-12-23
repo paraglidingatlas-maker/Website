@@ -105,10 +105,11 @@ def srcset(stem, ws=(800, 1600, 2400)):
 def figure(stem, where="Piedrahita 2026"):
     w, h, t, alt = PH[stem]
     r = w / h
-    return ('<figure class="md-ph" style="--r:%.4f"><a href="%s" data-full="%s"><img src="%s" srcset="%s" '
+    # the id photo-<file name>: the viewer's Share gives media#photo-<file name>, which opens on the still (audit 1.15)
+    return ('<figure class="md-ph" id="photo-%s" style="--r:%.4f"><a href="%s" data-full="%s"><img src="%s" srcset="%s" '
             'sizes="(max-width:700px) 70vw, 40vw" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></a>'
             '<figcaption><b>%s, Task %d</b></figcaption></figure>'
-            % (r, src(stem, 2400), src(stem, 2400), src(stem, 800), srcset(stem, (800, 1600)),
+            % (E(stem), r, src(stem, 2400), src(stem, 2400), src(stem, 800), srcset(stem, (800, 1600)),
                1600 if r >= 1 else round(1600 * r), round(1600 / r) if r >= 1 else 1600, E(alt), where, t))
 
 
@@ -264,6 +265,9 @@ ICON_WA = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
 
 VIEWER = ('<dialog class="v4i-fl-lb" id="v4i-fl-lb" aria-label="The photograph, enlarged"><div class="v4i-fl-lbs"><img alt="" draggable="false"></div>'
           '<button class="v4i-fl-lbx" type="button" aria-label="Close the photograph"></button><span class="v4i-fl-lbc"></span>'
+          # Share and the credit (audit 1.15; the move to the event galleries' viewer is Round 5, 5.5)
+          '<p class="v4i-fl-lbf"><button type="button" class="v4i-fl-lbsh" data-share></button>'
+          '<span class="v4i-fl-lbcr">Photo: Aninder Singh, Paragliding Atlas</span></p>'
           '<button class="v4i-fl-lbn v4i-fl-lbp" type="button" hidden aria-label="Previous photograph"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>'
           '<button class="v4i-fl-lbn v4i-fl-lbnx" type="button" hidden aria-label="Next photograph"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>'
           '<span class="v4i-fl-lbh" aria-hidden="true">Click to come closer &middot; Scroll or pinch for more &middot; Drag to move &middot; Arrows for the next &middot; Click outside to close</span></dialog>')

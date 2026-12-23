@@ -567,8 +567,11 @@ def talks(comp):
     cards = "".join(
         '<article class="gt-c"><div class="md-frame" data-vid="%s"><img src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">'
         '<a class="md-play" href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener" aria-label="Play %s: %s">%s</a></div>'
-        '<p class="gt-k">%s &middot; %s</p><h3 class="gt-t"><b>%s</b> %s</h3><p class="gt-l">%s</p></article>'
-        % (t["id"], t["id"], t["id"], E(t["who"]), E(t["title"]), M.PLAY, "Talk", t["len"], E(t["who"]), E(t["title"]), E(t["line"]))
+        '<p class="gt-k">%s &middot; %s</p><h3 class="gt-t"><b>%s</b> %s</h3><p class="gt-l">%s</p>'
+        # Watch on YouTube and Share, as the event pages' films have them (the owner's rule; audit 1.15)
+        '<p class="gt-a"><a href="%s%s" target="_blank" rel="noopener">Watch on YouTube %s</a><button type="button" data-share></button></p></article>'
+        % (t["id"], t["id"], t["id"], E(t["who"]), E(t["title"]), M.PLAY, "Talk", t["len"], E(t["who"]), E(t["title"]), E(t["line"]),
+           YT, E(t["id"]), NE)
         for t in ts)
     return ('<section class="gt" id="talks" aria-labelledby="gt-h"><div class="gt-in"><p class="gf-kicker">On the ground</p>'
             '<h2 id="gt-h" class="gt-h">%s Talks</h2><div class="gt-cs">%s</div></div></section>\n'

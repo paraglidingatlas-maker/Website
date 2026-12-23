@@ -146,6 +146,10 @@
       if (big) { var pre = new Image(); pre.onload = function () { if (Z.set[Z.i] === a) lbImg.src = big; }; pre.src = big; }
       lbImg.alt = im.alt || "";
       if (lbCap) { lbCap.textContent = cap ? cap.textContent : ""; if (Z.set.length > 1) { var k = d.createElement("span"); k.className = "v4i-fl-lbi"; k.textContent = (Z.i + 1) + " / " + Z.set.length; lbCap.appendChild(k); } }
+      // the Share shares the still on show: the page's own link to it (media#photo-<name>), with its caption (audit 1.15)
+      var sh = lb.querySelector("[data-share]");
+      if (sh) { if (fig && fig.id) sh.setAttribute("data-share-url", "#" + fig.id); else sh.removeAttribute("data-share-url");
+                if (cap) sh.setAttribute("data-share-title", cap.textContent + (im.alt ? ": " + im.alt : "")); }
       lbPrev.hidden = Z.i <= 0; lbNext.hidden = Z.i >= Z.set.length - 1;
       lbApply();
     }

@@ -108,6 +108,11 @@ html body .e-proof .v2-chip[aria-pressed="true"] i{color:var(--white);opacity:.7
 .v4i-fl-lbp{left:1rem}
 .v4i-fl-lbnx{right:1rem}
 .v4i-fl-lbh{position:absolute;right:1.25rem;bottom:1.2rem;font-size:var(--fs-micro);letter-spacing:.04em;color:var(--gray);white-space:nowrap;pointer-events:none}
+/* the viewer's Share and the photograph's credit, at its top left, clear of the photo (audit 1.15) */
+.v4i-fl-lbf{position:absolute;left:1rem;top:1rem;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.1rem;margin:0;max-width:calc(100vw - 5rem)}
+.v4i-fl-lbf .v4i-fl-lbsh{padding:0 .85rem;border-radius:999px;background:rgba(20,21,25,.5);box-shadow:inset 0 0 0 1px rgba(246,244,244,.3)}
+.v4i-fl-lbf .v4i-fl-lbsh:hover,.v4i-fl-lbf .v4i-fl-lbsh:focus-visible{box-shadow:inset 0 0 0 1px var(--orange)}
+.v4i-fl-lbcr{font-size:var(--fs-micro);letter-spacing:.04em;color:var(--gray-light)}
 
 /* a stop reached with the keyboard never lands under the nav (WCAG 2.4.11, qa-3-2): going back with Shift+Tab the
    browser shows each stop just at the top edge, and that scroll up brings the nav back over it. The page keeps the
