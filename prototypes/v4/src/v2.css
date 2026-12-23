@@ -1591,6 +1591,28 @@ html :is(.v2-hud.is-flying, .cd-ts, .cd-block-time, .cd-chap time, .ep-au-cur, .
 html .v2-hud-row em{font-style:normal;}
 html .v4t-read dd{font-weight:500;letter-spacing:-.01em;}
 
+/* ===========================================================================
+   THE VERSE (audit 2.13). The Mission page's Bhagavad Gita 11.24 in Noto Serif
+   Devanagari (SIL Open Font License, fonts/Noto-Serif-Devanagari-OFL.txt),
+   self-hosted, one weight, subset to the verse's own letters and their
+   conjuncts (18 KB), so every device draws it in the same face instead of
+   whatever system font it has. unicode-range keeps it to Devanagari: no other
+   page downloads it. If the verse's text changes, subset again from the
+   fontsource devanagari-400 file:
+     pyftsubset noto-serif-devanagari-devanagari-400-normal.woff2 --text-file=VERSE
+       --layout-features='*' --flavor=woff2 --no-hinting --output-file=fonts/noto-serif-devanagari-verse.woff2
+   A no-break space before each danda keeps it on its line; the lines balance;
+   the source sits under the box, on the verse's own inset.
+   ========================================================================= */
+@font-face{font-family:"Noto Serif Devanagari Verse";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/noto-serif-devanagari-verse.woff2") format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+html body .pol-verse-fig{margin:1.6rem 0 1.2rem;}
+html body .pol-verse-fig .pol-verse{margin:0;}
+html body .pol-verse p{font-family:"Noto Serif Devanagari Verse",var(--font-body);font-size:1.14rem;line-height:1.95;
+  text-wrap:balance;}
+html body .pol-verse-src{margin:.6rem 0 0;padding-left:calc(1.4rem + 2px);font-size:var(--fs-micro);font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gray);}
+
 /* ---- the altimeter (v2-immersive.js, 7): long pages, wide screens ---- */
 .v4-alti{position:fixed;z-index:15;pointer-events:none;left:clamp(12px,1.2vw,22px);top:20vh;bottom:20vh;width:14px;
   opacity:0;transition:opacity .6s var(--ease);}

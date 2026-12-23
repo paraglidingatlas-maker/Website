@@ -374,10 +374,13 @@ MISSION = """
 
 <h2 id="origin">Where it comes from</h2>
 <p>The line is taken from the eleventh chapter of the Bhagavad Gita, the discourse given by Lord Krishna to Arjuna on the battlefield of Kurukshetra during the great war of the Mahabharata. Krishna is showing Arjuna his supreme divine form, and that form reaches the sky with glory, overwhelming Arjuna and emptying him of self-control.</p>
+<figure class="pol-verse-fig">
 <blockquote class="pol-verse" lang="sa">
-  <p>नभ:स्पृशं दीप्तमनेकवर्णं व्यात्ताननं दीप्तविशालनेत्रम् ।</p>
-  <p>दृष्ट्वा हि त्वां प्रव्यथितान्तरात्मा धृतिं न विन्दामि शमं च विष्णो ।।</p>
+  <p>नभःस्पृशं दीप्तमनेकवर्णं व्यात्ताननं दीप्तविशालनेत्रम्&nbsp;।</p>
+  <p>दृष्ट्वा हि त्वां प्रव्यथितान्तरात्मा धृतिं न विन्दामि शमं च विष्णो&nbsp;॥</p>
 </blockquote>
+<figcaption class="pol-verse-src">Bhagavad Gita 11.24</figcaption>
+</figure>
 <p class="pol-verse-en">Lord, seeing your form touching the sky with glory, effulgent, multi-coloured, its mouth wide open and possessing large flaming eyes, I, with my innermost self frightened, have lost self-control and find no peace.</p>
 <p>The Indian Air Force took the phrase to describe overwhelming an adversary through the application of air power. We took it for a quieter reason, and we want to be clear that we claim no affiliation with them.</p>
 
