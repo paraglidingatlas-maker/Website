@@ -682,8 +682,8 @@ def dates():
     </form>
     <div class="e-or">
       <span>Or talk first</span>
-      <a class="btn-lines" href="%(call)s" target="_blank" rel="noopener" data-hover>Book a Call</a>
-      <a class="btn-lines" href="%(wa)s" target="_blank" rel="noopener" data-hover>WhatsApp</a>
+      <div class="e-or-b"><a class="btn-lines" href="%(call)s" target="_blank" rel="noopener" data-hover>Book a Call</a>
+      <a class="btn-lines" href="%(wa)s" target="_blank" rel="noopener" data-hover>WhatsApp</a></div>
     </div>
   </div>
 </section>''' % dict(cells="".join(cells), tbd=TBD, call=CALL, wa=WA, opts=opts)

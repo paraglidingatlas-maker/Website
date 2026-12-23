@@ -456,6 +456,13 @@ html.md-js .e-season:not(.is-in) .e-row-bar i{transform:scaleX(0)}
 .e-stills-head h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:var(--fs-h3);color:var(--white)}
 .e-stills-head p{margin:0;font-size:var(--fs-small);color:var(--gray)}
 .e-more{margin-top:var(--sp-4);display:flex;flex-wrap:wrap;gap:1rem 1.6rem}
+/* on a phone the three gallery links are one list: each as wide as the column, a hairline under each, the name half a
+   rem inside its lines and on one line from 360px up ("Tapalpa 2026, each task day from 8 / Nov" broke at 360 once its
+   lines got their padding, audit 1.5 repair); where a name must break (a 320px phone) it breaks into even halves */
+@media (max-width:700px){
+  .e-more{flex-direction:column;gap:0;border-top:1px solid var(--edge-hi)}
+  .e-more .btn-lines{display:block;padding:.85rem .5rem;border-top:0;text-wrap:balance}
+}
 
 /* ================================================================ delivery ==== */
 .e-del-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
@@ -535,6 +542,9 @@ html body .cta-band .e-dates-card h2{margin:0;font-size:var(--fs-h2)}
 .e-cal-note{margin:.85rem 0 0;font-size:var(--fs-small);line-height:1.5;color:var(--gray)}
 .e-or{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--line)}
 .e-or>span{font-size:var(--fs-small);color:var(--gray)}
+/* the two buttons are one pair: where the three do not fit on one line (a phone), the pair goes under the words
+   together, side by side, instead of WhatsApp dropping alone onto a line of its own (audit 1.5 repair) */
+.e-or-b{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem}
 .e-form{position:relative;padding-top:clamp(.4rem,2vw,2.6rem)}
 .e-f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem}
 .e-field{margin:0 0 1.1rem;min-width:0}

@@ -1395,6 +1395,21 @@ html .pw-field :is(input, textarea):focus{border-bottom-color:var(--orange);}
   /* the listen links read down a list on a phone: two to a row, one hairline between rows */
   html .listen-buttons{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;border-top:1px solid var(--edge-hi);}
   html .listen-btn{border-top:0;justify-content:flex-start;padding:.8rem 1rem;}
+  /* In the podcast's two-column list each name stays on one line (audit 1.5 repair): with 1rem each side
+     "Apple Podcasts" and "Amazon Music" broke in two at 390 and 360 and their rows grew from 51 to 75px. Here the
+     lines are the list's own rules, one column wide, so the label keeps a half-rem inside them; a column is never
+     narrower than its longest name, and the gap gives way first. */
+  html .listen-buttons{grid-template-columns:repeat(2,minmax(max-content,1fr));column-gap:.75rem;}
+  html .listen-buttons .listen-btn{padding:.8rem .5rem;}
+  html .listen-buttons .listen-btn > span{white-space:nowrap;}
+}
+/* the narrow phones (360px and under): the names a touch smaller, so the two columns still fit; under 346px (a
+   320px phone) the two columns cannot hold "Apple Podcasts" at all, so the list is one name to a row */
+@media (max-width:370px){
+  html .listen-buttons .listen-btn > span{font-size:.88rem;gap:.5rem;}
+}
+@media (max-width:345px){
+  html .listen-buttons{grid-template-columns:minmax(0,1fr);}
 }
 
 /* ---- no empty voids before the footer ----
