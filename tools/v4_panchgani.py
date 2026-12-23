@@ -168,7 +168,7 @@ BODY = '''<header class="khero pg-hero">
     <a href="#from-the-show">From The Show</a>
     <a href="#faq">FAQ</a>
     <a href="#enquire" class="last">Enquire</a>
-    <span class="v4u-jbook"><span class="v4u-jprice"><small>From</small> TBD</span><a href="#dates" class="btn-solid" data-hover><span>Hold a place</span></a></span>
+    <span class="v4u-jbook"><span class="v4u-jprice">Price to follow</span><a href="#dates" class="btn-solid" data-hover><span>Hold a place</span></a></span>
   </div>
 </div>
 
@@ -243,7 +243,7 @@ TRUST
         <p class="kdates-meta">8 days &middot; Sahyadri hills</p>
       </div>
       <div class="kdates-card-r">
-        <p class="kdates-price"><span>Starting from</span><b class="v2-tbd">[to supply]</b></p>
+        <p class="kdates-price"><span>Price</span><b class="v2-tbd">[to supply]</b></p>
         <a href="../enquire.html?trip=panchgani&amp;when=14+to+21+February+2028" class="btn-solid" data-hover><span>Hold a place</span></a>
       </div>
     </article>
@@ -366,8 +366,9 @@ def build():
     trust = re.search(r'<aside class="v4t-trust".*?</aside>', rest, re.S).group(0)
     tail = rest[rest.index('<section class="cta-band" id="enquire">'):]
     tail = re.sub(r'<span class="n">.*?</span><span class="w">.*?</span></span></div>',
-                  '<span class="n"><small>From</small> %s</span><span class="w"><span>8 days</span> &middot; '
-                  '<span>Next departure 14 Feb 2028</span></span></div>' % TBD, tail, count=1, flags=re.S)
+                  # no "From" before a price still to come (it read "From Coming soon" live; audit 2.3)
+                  '<span class="n">Price to follow</span><span class="w"><span>8 days</span> &middot; '
+                  '<span>Next departure 14 Feb 2028</span></span></div>', tail, count=1, flags=re.S)
     # the scripts this page uses: the booking bar, the FAQ heights, the folds; not the slideshow,
     # the fly-through, the packing list or the etiquette run, which have no section here
     for marker in ("/* Hero. Five photographs", "/* Overview prototype.", "/* Packing kit:", "/* Flying Etiquette:"):

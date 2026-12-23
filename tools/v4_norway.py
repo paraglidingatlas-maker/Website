@@ -134,7 +134,7 @@ BODY = '''<header class="khero nw-hero">
     <a href="#from-the-show">Films</a>
     <a href="#faq">FAQ</a>
     <a href="#enquire" class="last">Enquire</a>
-    <span class="v4u-jbook"><span class="v4u-jprice"><small>From</small> TBD</span><a href="#dates" class="btn-solid" data-hover><span>Hold a place</span></a></span>
+    <span class="v4u-jbook"><span class="v4u-jprice">Price to follow</span><a href="#dates" class="btn-solid" data-hover><span>Hold a place</span></a></span>
   </div>
 </div>
 
@@ -179,7 +179,7 @@ SITES
         <p class="kdates-meta">Oslo to Lofoten &middot; 7 places</p>
       </div>
       <div class="kdates-card-r">
-        <p class="kdates-price"><span>Starting from</span><b class="v2-tbd">[to supply]</b></p>
+        <p class="kdates-price"><span>Price</span><b class="v2-tbd">[to supply]</b></p>
         <a href="../enquire.html?trip=norway&amp;when=June+2027" class="btn-solid" data-hover><span>Hold a place</span></a>
       </div>
     </article>
@@ -290,8 +290,9 @@ def build():
     trust = re.search(r'<aside class="v4t-trust".*?</aside>', rest, re.S).group(0)
     tail = rest[rest.index('<section class="cta-band" id="enquire">'):]
     tail = re.sub(r'<span class="n">.*?</span><span class="w">.*?</span></span></div>',
-                  '<span class="n"><small>From</small> %s</span><span class="w"><span>7 to 17 June 2027</span> &middot; '
-                  '<span>Oslo to Lofoten</span></span></div>' % TBD, tail, count=1, flags=re.S)
+                  # no "From" before a price still to come (it read "From Coming soon" live; audit 2.3)
+                  '<span class="n">Price to follow</span><span class="w"><span>7 to 17 June 2027</span> &middot; '
+                  '<span>Oslo to Lofoten</span></span></div>', tail, count=1, flags=re.S)
     for marker in ("/* Hero. Five photographs", "/* Overview prototype.", "/* Packing kit:", "/* Flying Etiquette:"):
         i = tail.index(marker)
         a = tail.rindex("<script>", 0, i)

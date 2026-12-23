@@ -69,7 +69,9 @@ def trip_bar(src):
         return src            # done already
     length, nxt = m.group(1).strip(), m.group(2).strip()
     label, amount = trip_price(src)
-    if label.lower().endswith("from"):
+    if "[to supply]" in amount:       # no "From" before a price still to come ("From Coming soon" live; audit 2.3)
+        n = "Price to follow"
+    elif label.lower().endswith("from"):
         n = '<small>From</small> %s' % amount
     else:
         n = '%s <small>%s</small>' % (amount, label.lower())
@@ -165,7 +167,8 @@ def trip_subnav(src):
     if "v4u-jbook" in src:
         return src
     label, amount = trip_price(src)
-    price = ('<small>From</small> %s' % amount) if label.lower().endswith("from") else ('%s <small>%s</small>' % (amount, label.lower()))
+    price = ("Price to follow" if "[to supply]" in amount else     # audit 2.3, as trip_bar
+             ('<small>From</small> %s' % amount) if label.lower().endswith("from") else ('%s <small>%s</small>' % (amount, label.lower())))
     return re.sub(r'(<a href="#enquire" class="last">Enquire</a>)',
                   r'\1\n    <span class="v4u-jbook"><span class="v4u-jprice">%s</span>'
                   r'<a href="#dates" class="btn-solid" data-hover><span>Hold a place</span></a></span>' % price.replace("\\", r"\\"),
