@@ -57,6 +57,11 @@ LIVE_FROM = {} if NAME == "v2" else {"library.html": "library-live.html"}
 
 
 def proto_only(rel):
+    # a translated page (de/, fr/, es/, zh/ from tools/v4_i18n.py) stays prototype-only while its English page does
+    # (chat 36: de/book.html and de/fly-options.html must not go live before book.html and fly-options.html)
+    m = re.match(r"(?:de|fr|es|zh)/(.+)$", rel)
+    if m:
+        return proto_only(m.group(1))
     # record-a/b/c.html: the record page's design options stay prototype-only
     return (rel in PROTO_ONLY or rel.startswith("samples/") or re.match(r"record-[a-z]\.html$", rel) is not None
             or rel.startswith("expeditions-")  # the expeditions page's design options (owner, 19 Oct)
@@ -127,5 +132,6 @@ I18N_DIRS = () if IS_V2 else ("de", "fr", "es", "zh")
 for _d in I18N_DIRS:
     for _w, _, _fs in os.walk(os.path.join(DIR, _d)):
         for _f in _fs:
-            if _f.endswith(".html"):
+            _rel = os.path.relpath(os.path.join(_w, _f), DIR).replace(os.sep, "/")
+            if _f.endswith(".html") and not proto_only(_rel):   # a translated draft stays out (chat 36)
                 NEW_PAGES.add(os.path.relpath(os.path.join(_w, _f), DIR).replace(os.sep, "/"))

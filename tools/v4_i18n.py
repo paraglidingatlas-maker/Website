@@ -27,6 +27,7 @@ prototypes/v4 and is never edited by hand. The method (docs/v4-i18n.md has it in
 Commands:
   python3 tools/v4_i18n.py jobs           write tools/data/i18n/work/<lang>-todo.json: what still needs translating
   python3 tools/v4_i18n.py ingest LANG STAGE FILE   take an agent's output (STAGE a|b|tr|back|check) into <lang>.json
+  python3 tools/v4_i18n.py prep LANG STAGE OUT [PAGE]   one pass's input (translate|review|back|compare), blind for back
   python3 tools/v4_i18n.py build          write every page whose segments all pass; mark the English pages
   python3 tools/v4_i18n.py check          the check report: tools/data/i18n/report.md (and .json); exit 1 on a FAIL
 """
@@ -56,7 +57,7 @@ ATTRS = ("alt", "title", "aria-label", "placeholder", "aria-description", "data-
          "aria-roledescription", "label")
 META_NAMES = {"description", "og:title", "og:description", "twitter:title", "twitter:description", "og:image:alt",
               "twitter:image:alt", "apple-mobile-web-app-title"}
-SKIP_CLASSES = {"rt-m", "sl-m", "word", "nav-coords", "notranslate", "gr-fn", "gr-ln", "gr-meta", "gr-rc-n", "gr-lp"}
+SKIP_CLASSES = {"rt-m", "sl-m", "word", "srh-word", "nav-coords", "notranslate", "gr-fn", "gr-ln", "gr-meta", "gr-lp"}   # gr-rc-n is a sentence now (chat 36): translated
 I18N_BLOCK = re.compile(r"[ \t]*<!--i18n-->.*?<!--/i18n-->\n?", re.S)    # with its own indent, so a rebuild adds none
 
 
@@ -91,7 +92,7 @@ DATE_RX = [
     ("my", re.compile(r"\b((?:January|February|March|April|May|June|July|August|September|October|November|December)) (\d{4})\b")),
 ]
 URL_RX = re.compile(r"https?://[^\s<>\"']+|www\.[^\s<>\"']+|[\w.+-]+@[\w-]+\.[\w.-]+\w")
-NUM_RX = re.compile(r"(?<![\w.,])(?:US\$|[$€£₹])?\d+(?:[,.:]\d+)*(?![\w])")
+NUM_RX = re.compile(r"(?<![\w.,])(?:US\$|[$€£₹])?\d+(?:[,.:]\d+)*(?:(?![\w])|(?=(?:km|m|h|min|kg)(?![\w])))")     # 1,500m: the number, the unit stays
 TOKEN_RX = re.compile(r"\{(\d+)\}")
 TAG_PH = re.compile(r"</?x(\d+)/?>")
 
@@ -132,6 +133,10 @@ def lock_text(text, toks):
         take(rx, kind)
     if KEEP_RX:
         take(KEEP_RX, "keep")
+    take(LICENCE_RX, "keep")      # CC BY-SA 4.0: a licence's version, never a decimal (chat 28)
+    take(BIG_RX, "big")
+    take(DECADE_RX, "decade")
+    take(ORD_RX, "ord")
     take(NUM_RX, "num")
     take(re.compile(r"[{}<>]"), "keep")
     spans.sort()
@@ -195,7 +200,35 @@ def fmt_date(kind, v, lang):
     return v
 
 
+DECADE_RX = re.compile(r"(?<![\w])\d{3}0s(?![\w])")     # the 1960s: one locked fact, written the language's way
+DECADE = {"de": "%ser", "fr": "années %s", "es": "años %s", "zh": "%s年代"}
+
+
+ORD_RX = re.compile(r"(?<![\w])\d+(?:st|nd|rd|th)(?![\w])")     # 7th: an ordinal, written the language's way
+ORD = {"de": "%s.", "fr": "%se", "es": "%s.º", "zh": "第%s"}
+
+
+LICENCE_RX = re.compile(r"(?:(?<=CC BY )|(?<=CC BY-SA )|(?<=CC BY-ND )|(?<=CC BY-NC )|(?<=CC BY-NC-SA )|(?<=CC0 ))\d\.\d(?![\w.])")
+BIG_RX = re.compile(r"(?<![\w.,])\d+(?:\.\d+)? (?:million|billion)(?![\w-])")   # 1.4 billion: one fact (zh 14亿)
+
+
+def fmt_big(v, lang):
+    from babel.numbers import format_compact_decimal
+    num, word = v.split(" ")
+    n = float(num) * (1e6 if word == "million" else 1e9)
+    dec = len(num.split(".")[1]) if "." in num else 0
+    return format_compact_decimal(n, format_type="short" if lang == "zh" else "long",
+                                  locale=LANGS[lang]["babel"], fraction_digits=dec)
+
+
 def render_tok(kind, v, lang):
+    if kind == "big":
+        return fmt_big(v, lang) if lang in LANGS else v
+    if kind == "ord":
+        n = v[:-2]
+        return ("1er" if lang == "fr" and n == "1" else ORD.get(lang, "%s") % n) if lang in ORD else v
+    if kind == "decade":
+        return DECADE.get(lang, "%ss") % v[:-1]
     if kind == "num":
         return fmt_num(v, lang)
     if kind in dict(DATE_RX):
@@ -222,6 +255,13 @@ class Seg:
     def __init__(self, prot, tags, toks, where):
         self.prot, self.tags, self.toks, self.where = prot, tags, toks, where
         self.key = seg_key(prot)
+        # config "split_by_kind" (chat 36): one English form whose {n} is sometimes a name and sometimes a
+        # number ("{1} views": "YouTube views", "7,414 views") gets a translation for each kind of fact
+        if prot in CFG.get("split_by_kind", []) and toks:
+            self.key = seg_key(prot + "|" + ",".join(k for k, _ in toks))
+        # config "split_by_value": the kept names change the grammar ("The {1}": der Dhauladhar, l'Atlas)
+        if prot in CFG.get("split_by_value", []) and toks:
+            self.key = seg_key(prot + "|" + ",".join(v for k, v in toks if k == "keep"))
 
 
 def text_seg(raw_text, where):
@@ -407,12 +447,34 @@ def walk(src, page, visit_text, visit_attr):
             run.append(("text", t, None))
         else:
             flush()
-            out.append(visit_raw(t, page, visit_attr))
+            out.append(visit_raw(t, page, visit_attr, in_skip()))
     flush()
     return "".join(out)
 
 
-def visit_raw(t, page, visit_attr):
+def visit_raw(t, page, visit_attr, skip=False):
+    # chat 36: a chart drawn as an SVG names itself (aria-label, <title>, <desc>) and a textarea has a placeholder;
+    # both are read, so both are translated. An svg hidden from screen readers is decoration and stays as it is.
+    m = re.match(r"<(svg|textarea)\b", t, re.I)
+    if m and not skip:
+        name = m.group(1).lower()
+        head = re.match(r"<[^>]*>", t).group(0)
+        if name == "svg" and re.search(r'\saria-hidden="true"', head):
+            return t
+        if name == "textarea":
+            return translate_attrs(head, name, page, visit_attr, False) + t[len(head):]
+
+        def tag(mm):
+            return translate_attrs(mm.group(0), TAGNAME.match(mm.group(0)).group(2).lower(), page, visit_attr, False)
+
+        def tdesc(mm):
+            inner = mm.group(2)
+            if letters(html.unescape(inner)) < 2 or "<" in inner:
+                return mm.group(0)
+            r = visit_attr(" ".join(html.unescape(inner).split()), page)
+            return mm.group(0) if r is None else mm.group(1) + html.escape(r, quote=False) + mm.group(3)
+        t = re.sub(r"(<(?:title|desc)\b[^>]*>)(.*?)(</(?:title|desc)>)", tdesc, t, flags=re.S | re.I)
+        return re.sub(r"<[a-zA-Z][^>]*>", tag, t)
     # the loading screen's page name (v4_loader.py): {"k":"page","n":"Enquire"}
     m = re.match(r'(<script type="application/json" id="v4ld-c">)(.*?)(</script>)$', t, re.S)
     if m:
@@ -715,6 +777,32 @@ def cmd_ingest(lang, stage, path):
     print("%s %s: %d taken" % (lang, stage, n))
 
 
+def cmd_prep(lang, stage, out, page=None):
+    """The input file of one pass (chat 28): STAGE translate | review | back | compare, for the segments of
+    PAGE (a path prefix, e.g. destinations/kenya.html) or of every page. back gets the translation only (blind)."""
+    segs = all_segments()
+    mem = load_mem(lang)
+    res = {}
+    for k, s in segs.items():
+        if page and not s.where.startswith(page):
+            continue
+        r = mem.get(k) or {}
+        facts = {"{%d}" % (i + 1): "%s: %s" % (kind, v) + ("" if render_tok(kind, v, lang) == v else
+                 " (printed as: %s)" % render_tok(kind, v, lang)) for i, (kind, v) in enumerate(s.toks)}
+        if stage == "translate" and not r.get("tr") and not r.get("a" if out.endswith("-a.json") else "b"):
+            res[k] = {"en": s.prot, "where": s.where, "facts": facts}
+        elif stage == "review" and not r.get("tr") and r.get("a") and r.get("b"):
+            res[k] = {"en": s.prot, "where": s.where, "facts": facts, "a": r["a"], "b": r["b"]}
+        elif stage == "back" and r.get("tr") and not r.get("back"):
+            res[k] = r["tr"]
+        elif stage == "compare" and r.get("tr") and r.get("back") and not r.get("check"):
+            res[k] = {"en": s.prot, "facts": facts, "translation": r["tr"], "back": r["back"]}
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(res, fh, ensure_ascii=False, indent=1)
+    print("%s %s: %d segments -> %s" % (lang, stage, len(res), out))
+
+
 # ---------------------------------------------------------------- build
 def out_rel(page, lang):
     return "%s/%s" % (LANGS[lang]["dir"], page)
@@ -805,6 +893,11 @@ def relink(src, page, lang, pages_here):
                  lambda m: m.group(1) + ", ".join(" ".join([fix(c.strip().split(" ")[0])] + c.strip().split(" ")[1:])
                                                   for c in m.group(2).split(",") if c.strip()) + m.group(3), src)
     src = re.sub(r'(url\(([\"\']?))([^)\"\']+)(\2\))', lambda m: m.group(1) + fix(m.group(3)) + m.group(4), src)
+    # inline scripts that load files by a relative path (the podcast globe's lazy loader, chat 36): one level deeper too
+    file_rx = re.compile(r'(["\'])((?:\./|\.\./)+[^"\'\s<>]+\.(?:js|css|json|mp3|jpe?g|png|webp|avif|svg|woff2))\1')
+    src = re.sub(r'(<script\b(?![^>]*\ssrc=)[^>]*>)(.*?)(</script>)',
+                 lambda m: m.group(1) + file_rx.sub(lambda f: f.group(1) + fix(f.group(2)) + f.group(1), m.group(2)) + m.group(3),
+                 src, flags=re.S)
     return src
 
 
@@ -891,9 +984,20 @@ def js_dict(page, lang, mem):
             exact[s.prot] = rec["tr"]
         elif s.where == "_js" and not TOKEN_RX.search(s.prot):
             exact[s.prot] = rec["tr"]
-        elif s.where == "_js" or all(k in ("num", "keep") for k, _ in s.toks):
+        elif s.where == "_js":
             if [s.prot, rec["tr"]] not in pat:
                 pat.append([s.prot, rec["tr"]])
+        elif all(k == "keep" for k, _ in s.toks) or (all(k in ("num", "keep") for k, _ in s.toks)
+                                                    and any(k == "keep" for k, _ in s.toks)):
+            # chat 36: a page segment with a name in it is looked up as written, never as a pattern ("The {1}"
+            # once turned "The site as a night sky" into "Der site as a night sky")
+            en = TOKEN_RX.sub(lambda m: s.toks[int(m.group(1)) - 1][1], s.prot)
+            exact[en] = TOKEN_RX.sub(lambda m: render_tok(*s.toks[int(m.group(1)) - 1], lang), rec["tr"])
+        elif all(k == "num" for k, _ in s.toks):
+            # a number slot matches a number only ({1#}: "{1} of {2}" once took "Places of the final top ten")
+            en = TOKEN_RX.sub(lambda m: "{%s#}" % m.group(1), s.prot)
+            if [en, rec["tr"]] not in pat:
+                pat.append([en, rec["tr"]])
     pat.sort(key=lambda p: -len(p[0]))
     return {"lang": LANGS[lang]["html"], "exact": exact, "pat": pat}
 
@@ -938,6 +1042,7 @@ def build_page(page, lang, avail_by_page, mem):
         FACTS_LANG[0] = None
     here_pages = {p for p, av in avail_by_page.items() if lang in av}
     out = relink(out, page, lang, here_pages)
+    out, binding = mark_binding(out, lang)
     out = re.sub(r'<html lang="en"', '<html lang="%s"' % L["html"], out, count=1)
     canon = "https://paraglidingatlas.com/%s/%s" % (L["dir"], "" if page == "index.html" else page)
     eng = "https://paraglidingatlas.com/%s" % ("" if page == "index.html" else page)
@@ -959,12 +1064,39 @@ def build_page(page, lang, avail_by_page, mem):
             '<span aria-hidden="true"> · </span><a href="%s../%s">%s</a></p></div><!--/i18n-->\n'
             % (html.escape(ui["Translated from English."]), eng_href, html.escape(ui["Read the English page"]),
                up(page), CFG["report_error"], html.escape(ui["Report a translation error"])))
+    if binding:
+        note = note.replace("</p></div>", '</p><p class="v4-i18n-bind">%s %s</p></div>' % (
+            html.escape(ui[BIND_UI]), html.escape(ui["The English version is binding."])), 1)
     # at the end of the page's main content, in the flow (the nav floats over the top of some pages)
     if "</main>" in out:
         out = out.replace("</main>", note + "</main>", 1)
     else:
         out = re.sub(r'(<main\b[^>]*>\n?)', lambda m: m.group(1) + note, out, count=1)
     return out
+
+
+BIND_UI = "Our terms, privacy and safety pages are in English."
+
+
+def mark_binding(src, lang):
+    """Links to the pages whose English is binding (config english_binding, never translated): hreflang="en",
+    the binding sentence as their title, and a small EN after a plain-text link. Returns (src, any link marked)."""
+    names = "|".join(re.escape(p[:-5]) for p in CFG["english_binding"])
+    rx = re.compile(r'<a(\s[^>]*?href="(?:\.\./)*(?:%s)\.html(?:#[^"]*)?"[^>]*)>(.*?)</a>' % names, re.S)
+    title = html.escape(UI[lang]["The English version is binding."], quote=True)
+    hit = [False]
+
+    def mark(m):
+        attrs, inner = m.group(1), m.group(2)
+        hit[0] = True
+        if "hreflang=" not in attrs:
+            attrs += ' hreflang="en"'
+        if "title=" not in attrs:
+            attrs += ' title="%s"' % title
+        if "<" not in inner and inner.strip():
+            inner += '<span class="v4-en" lang="en" aria-hidden="true">EN</span>'
+        return "<a%s>%s</a>" % (attrs, inner)
+    return rx.sub(mark, src), hit[0]
 
 
 def load_ui():
@@ -1058,7 +1190,8 @@ def cmd_check():
             for s in page_segments(page):
                 for kind, v in s.toks:
                     r = " ".join(html.unescape(render_tok(kind, v, lang)).split())
-                    if r not in tr_t:
+                    # a loader's facts sit in its JSON script, which visible_text leaves out (chat 36)
+                    if r not in tr_t and not ("(loader)" in s.where and r in html.unescape(tr_src)):
                         miss.append(r)
             # links: every relative link resolves
             broken = []
@@ -1124,11 +1257,15 @@ if __name__ == "__main__":
                 bad += 1
                 continue
             pr = check_seg(a[1], segs[k]["en"], v)
+            waived = list(data[k].get("waive") or {}) if isinstance(data[k], dict) else []
+            pr = [x for x in pr if not any(x.startswith(w) for w in waived if w in SOFT)]
             if pr:
                 print("%s: %s | EN: %s | TR: %s" % (k, "; ".join(pr), segs[k]["en"][:80], v[:80]))
                 bad += 1
         print("%d problems" % bad)
         sys.exit(1 if bad else 0)
+    elif a[0] == "prep" and len(a) in (4, 5):
+        cmd_prep(a[1], a[2], a[3], a[4] if len(a) == 5 else None)
     elif a[0] == "segments":
         for s in page_segments(a[1]):
             print(s.key, s.where, s.prot, s.toks)

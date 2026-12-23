@@ -36,7 +36,8 @@
 
 /* long words: German and French headings break where the language allows, never past the edge */
 html[lang="de"] :is(h1,h2,h3,h4,.kit-kicker,.btn-solid,.btn-lines,legend,label,dt,th),
-html[lang="fr"] :is(h1,h2,h3,h4),html[lang="es"] :is(h1,h2,h3,h4){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+html[lang="fr"] :is(h1,h2,h3,h4),html[lang="es"] :is(h1,h2,h3,h4){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
+  hyphenate-limit-chars:10 4 4}   /* chat 36: only long words break ("dei-nen", "ap-prendre" did) */
 /* Chinese: the system's own Chinese face (no web font download, which mainland China may block) */
 html[lang="zh-Hans"] body{font-synthesis:none}
 html[lang="zh-Hans"] :is(h1,h2,h3,h4){letter-spacing:0;line-break:strict}
@@ -81,3 +82,9 @@ html[lang="zh-Hans"] :is(.kit-kicker,.op-kicker){letter-spacing:.08em}
   html:not([lang="en"]) .page-wrap>nav .v4-nav a{font-size:.84rem;padding-left:.35rem;padding-right:.35rem}
   html:not([lang="en"]) .page-wrap>nav .nav-cta{padding-left:.9rem;padding-right:.9rem}
 }
+
+/* links to the pages whose English is binding (terms, privacy, cookies, participant agreement, safety):
+   a small EN after the link, and the sentence in the note at the end of the page (chat 28) */
+.v4-en{display:inline-block;margin-left:.3em;padding:.08em .32em;font-size:.68em;line-height:1.2;font-weight:600;
+  letter-spacing:.06em;vertical-align:.12em;border:1px solid currentColor;border-radius:2px;opacity:.7;text-decoration:none}
+.v4-i18n-note p.v4-i18n-bind{margin-top:.35rem}

@@ -38,7 +38,9 @@ function drawTitle(M, bright) {
   // each look comes in over the last, which stays at full strength until it is covered: the letters never thin out on the way
   const ka = Math.min(1, 2 * wa), kb = Math.min(1, 2 * wb), kc = Math.min(1, 2 * wc);
   const font = `700 ${fs}px Poppins`, spc = (ls * fs) + 'px';
-  const words = [['wa', 'WORLD', -1], ['wd', 'ATTEMPT', 1]].map(([id, t, side]) => ({ t, x: pos[id][0] + side * exitK * W * .6, y: pos[id][1] + fs * .78 }));
+  // the words come from the page's own spans, so a translated page draws its own words (chat 36)
+  const lang = document.documentElement.lang || 'en';
+  const words = [['wa', -1], ['wd', 1]].map(([id, side]) => ({ t: $(id).textContent.trim().toLocaleUpperCase(lang), x: pos[id][0] + side * exitK * W * .6, y: pos[id][1] + fs * .78 }));
   const text = (cx, stroke) => { cx.font = font; try { cx.letterSpacing = spc; } catch (e) {} cx.textBaseline = 'alphabetic'; for (const q of words) stroke ? cx.strokeText(q.t, q.x, q.y) : cx.fillText(q.t, q.x, q.y); };
   const buf = id => {
     const b = drawTitle[id] || (drawTitle[id] = document.createElement('canvas')); if (b.width !== w || b.height !== h) { b.width = w; b.height = h; }
