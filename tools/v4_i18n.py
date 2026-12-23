@@ -1141,7 +1141,8 @@ def cmd_check():
             for s in page_segments(page):
                 for kind, v in s.toks:
                     r = " ".join(html.unescape(render_tok(kind, v, lang)).split())
-                    if r not in tr_t:
+                    # a loader's facts sit in its JSON script, which visible_text leaves out (chat 36)
+                    if r not in tr_t and not ("(loader)" in s.where and r in html.unescape(tr_src)):
                         miss.append(r)
             # links: every relative link resolves
             broken = []

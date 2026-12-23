@@ -47,7 +47,28 @@
     "enquire.html",
     "destinations/panchgani.html",
     "destinations/kenya.html",
-    "destinations/india.html"
+    "destinations/india.html",
+    "expeditions.html",
+    "about.html",
+    "mission.html",
+    "podcast.html",
+    "knowledge-base.html",
+    "media.html",
+    "partners.html",
+    "library.html",
+    "record-attempt.html",
+    "tags.html",
+    "sitemap.html",
+    "corrections.html",
+    "book.html",
+    "fly-options.html",
+    "destinations/norway.html",
+    "srs-2027-calendar.html",
+    "media-coupe-icare-2026.html",
+    "media-pwc-pegalajar-2026.html",
+    "media-srs-bassano-2026.html",
+    "media-srs-piedrahita-2026.html",
+    "media-srs-tapalpa-2026.html"
   ],
   "english_binding": [
     "terms.html",
@@ -133,7 +154,14 @@
     "Partner With Me",
     "Media",
     "Sitemap",
-    "{1}, Kenya · {2}"
+    "{1}, Kenya · {2}",
+    "Now playing",
+    "Back 15 seconds",
+    "Forward 15 seconds",
+    "Play",
+    "Pause",
+    "Close the player",
+    "Open listening mode: {1}"
   ],
   "_pilot": "Owner, 17 Nov 2026: the pilot is the home page and Enquire only; Panchgani and Tapalpa wait (their reviewed translations stay in memory)."
 }
