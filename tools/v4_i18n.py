@@ -452,6 +452,9 @@ def walk(src, page, visit_text, visit_attr):
     return "".join(out)
 
 
+KB_EP_FIELDS = ("title", "quote", "summary", "series", "epno", "date", "dur")
+
+
 def visit_raw(t, page, visit_attr, skip=False):
     # chat 36: a chart drawn as an SVG names itself (aria-label, <title>, <desc>) and a textarea has a placeholder;
     # both are read, so both are translated. An svg hidden from screen readers is decoration and stays as it is.
@@ -475,6 +478,38 @@ def visit_raw(t, page, visit_attr, skip=False):
             return mm.group(0) if r is None else mm.group(1) + html.escape(r, quote=False) + mm.group(3)
         t = re.sub(r"(<(?:title|desc)\b[^>]*>)(.*?)(</(?:title|desc)>)", tdesc, t, flags=re.S | re.I)
         return re.sub(r"<[a-zA-Z][^>]*>", tag, t)
+    # chat 37: the knowledge-base pages' episode cards (episode-modal.js reads them from #kbEpisodes): the title,
+    # quote, summary, series, number, date, length, chapter titles and topic names are read, so translated
+    m = re.match(r'(<script type="application/json" id="kbEpisodes">)(.*?)(</script>)$', t, re.S)
+    if m:
+        if skip:
+            return t
+        try:
+            eps = json.loads(m.group(2))
+        except ValueError:
+            return t
+        changed = [False]
+
+        def one(obj, k):
+            v = obj.get(k)
+            if isinstance(v, str) and letters(v) >= 2:
+                r = visit_attr(" ".join(v.split()), page + " (episode card)")
+                if r is None and FACTS_LANG[0]:
+                    f = html.unescape(facts_only(v))      # a date alone ("17 December 2023"): the language's format
+                    r = f if f != v else None
+                if r is not None:
+                    obj[k] = r
+                    changed[0] = True
+        for e in eps if isinstance(eps, list) else []:
+            for k in KB_EP_FIELDS:
+                one(e, k)
+            for c in e.get("chapters") or []:
+                one(c, "title")
+            for tg in e.get("tags") or []:
+                one(tg, "name")
+        if changed[0]:
+            return m.group(1) + json.dumps(eps, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + m.group(3)
+        return t
     # the loading screen's page name (v4_loader.py): {"k":"page","n":"Enquire"}
     m = re.match(r'(<script type="application/json" id="v4ld-c">)(.*?)(</script>)$', t, re.S)
     if m:
@@ -561,9 +596,17 @@ def js_segments():
     looks that part up again, or keeps it)."""
     out = []
     for u in CFG.get("js", []):
-        n = len(TOKEN_RX.findall(u))
-        out.append(Seg(u, [], [("wild", "{%d}" % (i + 1)) for i in range(n)], "_js"))
+        # chat 37: {1#} marks a slot that is a number only (v4-i18n.js); the segment itself reads {1}
+        p = NUM_SLOT.sub(r"{\1}", u)
+        if p != u:
+            JS_NUM[p] = u
+        n = len(TOKEN_RX.findall(p))
+        out.append(Seg(p, [], [("wild", "{%d}" % (i + 1)) for i in range(n)], "_js"))
     return out
+
+
+NUM_SLOT = re.compile(r"\{(\d+)#\}")
+JS_NUM = {}
 
 
 # ---------------------------------------------------------------- memory
@@ -886,13 +929,37 @@ def relink(src, page, lang, pages_here):
         target = os.path.normpath(os.path.join(here, path)).replace(os.sep, "/")
         if target in pages_here:
             return url
-        return "../" + url
+        # chat 37: from /<dir>/<here>/ to the English target (a page in the same folder, knowledge-base/x.html ->
+        # encyclopedia/y.html, once became ../encyclopedia/y.html: /de/encyclopedia/, which does not exist)
+        new = os.path.relpath(target, os.path.join(d, here) if here else d).replace(os.sep, "/")
+        if path.endswith("/") and not new.endswith("/"):
+            new += "/"
+        return new + tail
     src = re.sub(r'(\s(?:href|src|poster|data-src|data-v4-src|data-poster|data-loop|action)=")([^"]*)(")',
                  lambda m: m.group(1) + fix(m.group(2)) + m.group(3), src)
     src = re.sub(r'(\s(?:srcset|data-srcset|data-v4-srcset)=")([^"]*)(")',
                  lambda m: m.group(1) + ", ".join(" ".join([fix(c.strip().split(" ")[0])] + c.strip().split(" ")[1:])
                                                   for c in m.group(2).split(",") if c.strip()) + m.group(3), src)
     src = re.sub(r'(url\(([\"\']?))([^)\"\']+)(\2\))', lambda m: m.group(1) + fix(m.group(3)) + m.group(4), src)
+
+    # chat 37: the episode cards' links (#kbEpisodes): the episode page and artwork as any link; a topic link,
+    # which episode-modal.js puts after "../" (or nothing when libRoot), is fixed as that whole path
+    def kb(m):
+        try:
+            eps = json.loads(m.group(2))
+        except ValueError:
+            return m.group(0)
+        for e in eps if isinstance(eps, list) else []:
+            for k in ("page", "seriesPage", "artwork"):
+                if isinstance(e.get(k), str) and e[k]:
+                    e[k] = fix(e[k])
+            pre = "" if e.get("libRoot") else "../"
+            for tg in e.get("tags") or []:
+                if isinstance(tg.get("page"), str) and tg["page"]:
+                    f = fix(pre + tg["page"])
+                    tg["page"] = f[len(pre):] if f.startswith(pre) else f
+        return m.group(1) + json.dumps(eps, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + m.group(3)
+    src = re.sub(r'(<script type="application/json" id="kbEpisodes">)(.*?)(</script>)', kb, src, flags=re.S)
     return src
 
 
@@ -976,8 +1043,9 @@ def js_dict(page, lang, mem):
         elif s.where == "_js" and not TOKEN_RX.search(s.prot):
             exact[s.prot] = rec["tr"]
         elif s.where == "_js":
-            if [s.prot, rec["tr"]] not in pat:
-                pat.append([s.prot, rec["tr"]])
+            en = JS_NUM.get(s.prot, s.prot)
+            if [en, rec["tr"]] not in pat:
+                pat.append([en, rec["tr"]])
         elif all(k == "keep" for k, _ in s.toks) or (all(k in ("num", "keep") for k, _ in s.toks)
                                                     and any(k == "keep" for k, _ in s.toks)):
             # chat 36: a page segment with a name in it is looked up as written, never as a pattern ("The {1}"
@@ -1137,10 +1205,17 @@ def cmd_build():
 def visible_text(src):
     """The page's text as a reader meets it: the words, and the attributes people read (placeholders, alt
     text, labels, the description); whitespace of every kind as one space."""
+    # chat 37: a chart's own name (an svg's aria-label, <title>, <desc>) is read, and translated, so its facts count
+    svg = []
+    for m in re.finditer(r"(?s)<svg\b[^>]*>.*?</svg>", src):
+        blk = m.group(0)
+        if re.match(r'<svg\b[^>]*\saria-hidden="true"', blk):
+            continue
+        svg += re.findall(r'\saria-label="([^"]*)"', blk) + re.findall(r"(?s)<(?:title|desc)\b[^>]*>(.*?)</(?:title|desc)>", blk)
     b = re.sub(r"(?s)<(script|style|svg|template)\b[^>]*>.*?</\1>", " ", src)
     b = re.sub(r"(?s)<!--.*?-->", " ", b)
     attrs = " ".join(m.group(2) for m in re.finditer(r'\s(alt|title|aria-label|placeholder|content|value|data-l|data-lines)="([^"]*)"', b))
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", b) + " " + attrs).split())
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", b) + " " + attrs + " " + " ".join(svg)).split())
 
 
 def cmd_check():
@@ -1177,12 +1252,14 @@ def cmd_check():
             en_src = I18N_BLOCK.sub("", open(os.path.join(V4, page), encoding="utf-8").read())
             tr_src = open(dst, encoding="utf-8").read()
             en_t, tr_t = visible_text(en_src), visible_text(I18N_BLOCK.sub("", tr_src))
+            tr_raw = " ".join(html.unescape(tr_src).split())     # a loader's or episode card's JSON, spaces as one
             miss = []
             for s in page_segments(page):
                 for kind, v in s.toks:
                     r = " ".join(html.unescape(render_tok(kind, v, lang)).split())
                     # a loader's facts sit in its JSON script, which visible_text leaves out (chat 36)
-                    if r not in tr_t and not ("(loader)" in s.where and r in html.unescape(tr_src)):
+                    if r not in tr_t and not (("(loader)" in s.where or "(episode card)" in s.where)
+                                             and r in tr_raw):
                         miss.append(r)
             # links: every relative link resolves
             broken = []
