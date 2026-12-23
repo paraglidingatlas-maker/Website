@@ -161,7 +161,35 @@
     "Play",
     "Pause",
     "Close the player",
-    "Open listening mode: {1}"
+    "Open listening mode: {1}",
+    "Northbound, into Turn {1}",
+    "Turn {1}",
+    "Southbound, back to land",
+    "{1}, {2}, {3} photos and the highlights film",
+    "{1}, {2}, {3} photo and the highlights film",
+    "{1}, {2}, {3} photos",
+    "{1}, {2}, {3} photo",
+    "{1}, {2}, flying today, photos tonight",
+    "{1}, {2}, photos coming",
+    "{1}, {2}, to come",
+    "{1}, {2}, cancelled, no task flown",
+    "Mon {1}",
+    "Tue {1}",
+    "Wed {1}",
+    "Thu {1}",
+    "Fri {1}",
+    "Sat {1}",
+    "Sun {1}",
+    "Could not reach the live feed right now. Every episode is in the",
+    "library",
+    "{1} of {2} constellations found",
+    "All {1} constellations found"
   ],
-  "_pilot": "Owner, 17 Nov 2026: the pilot is the home page and Enquire only; Panchgani and Tapalpa wait (their reviewed translations stay in memory)."
+  "_pilot": "Owner, 17 Nov 2026: the pilot is the home page and Enquire only; Panchgani and Tapalpa wait (their reviewed translations stay in memory).",
+  "split_by_kind": [
+    "{1} views"
+  ],
+  "split_by_value": [
+    "The {1}"
+  ]
 }

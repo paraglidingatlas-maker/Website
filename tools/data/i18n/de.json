@@ -1,4 +1,12 @@
 {
+ "00299a408dc3": {
+  "en": "library",
+  "a": "Archiv",
+  "date": "2026-12-23",
+  "tr": "Archiv",
+  "back": "Archive",
+  "check": "ok"
+ },
  "003a688d9237": {
   "en": "Not a waiver",
   "b": "Kein Verzicht",
@@ -263,6 +271,15 @@
   "back": "You are the precedent",
   "check": "ok"
  },
+ "032f9cee02d3": {
+  "en": "Northbound, into Turn {1}",
+  "a": "Nach Norden, in Wende {1}",
+  "date": "2026-12-23",
+  "tr": "Nach Norden, zu Wendepunkt {1}",
+  "tr_note": "Changed 'in Wende {1}' to 'zu Wendepunkt {1}'. 'In Wende' is not idiomatic German. A numbered 'Turn' on a flight route is a turnpoint, so the glossary term 'Wendepunkt' applies. 'Nach Norden' matches the live label.",
+  "back": "Northbound, to turnpoint {1}",
+  "check": "ok"
+ },
  "03415eb60d01": {
   "en": "{1} Immersive",
   "b": "{1} Immersiv",
@@ -512,6 +529,14 @@
   "back": "Northern Kenya",
   "check": "ok"
  },
+ "0627d5314d08": {
+  "en": "Patti Mayfield: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Patti Mayfield: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Patti Mayfield: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Patti Mayfield: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "0629d788085f": {
   "en": "This is an {1} adventure tour for autonomous pilots. The minimum is being able to manage your own takeoffs and outlandings, with strong thermalling and ridge soaring skills recommended. An {2} course is highly desirable for handling collapses and turbulence.",
   "b": "Das ist eine {1}-Abenteuerreise für selbstständige Piloten. Mindestvoraussetzung ist, dass du deine eigenen Starts und Außenlandungen beherrschst; gutes Kreisen in der Thermik und Hangsoaring-Fähigkeiten werden empfohlen. Ein {2}-Kurs ist sehr wünschenswert, um mit Einklappern und Turbulenzen umzugehen.",
@@ -636,6 +661,14 @@
   "a": "Die Tracker-Frage",
   "tr": "Die Tracker-Frage",
   "back": "The tracker question",
+  "check": "ok"
+ },
+ "07bc7749ca7f": {
+  "en": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "07c981c58181": {
@@ -1141,6 +1174,14 @@
   "date": "2026-12-23",
   "tr": "Orte",
   "back": "Places",
+  "check": "ok"
+ },
+ "0cdbb6827a15": {
+  "en": "CryMeARiviuk: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "CryMeARiviuk: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "CryMeARiviuk: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "CryMeARiviuk: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "0ce7f440e93f": {
@@ -1746,6 +1787,15 @@
   "back": "Task {1}, no film",
   "check": "ok"
  },
+ "12d4b5188806": {
+  "en": "Place after each task, on points so far: the final top ten of {1}.",
+  "a": "Platzierung nach jedem Task nach bisherigem Punktestand: die Top Ten der Endwertung von {1}.",
+  "date": "2026-12-23",
+  "tr": "Platzierung nach jedem Task, nach bisherigem Punktestand: die endgültigen Top Ten von {1}.",
+  "tr_note": "„die Top Ten der Endwertung von {1}“ las sich, als hätte die Endwertung selbst {1}. Gemeint ist: die letzten Top Ten von {1} (Piloten). Deshalb jetzt „die endgültigen Top Ten von {1}“. Ein Komma trennt die beiden „nach“-Angaben wie im Englischen.",
+  "back": "Placing after each task, based on the score standings so far: the final top ten of {1}.",
+  "check": "ok"
+ },
  "12dd6826c893": {
   "en": "{1} countries",
   "a": "{1} Länder",
@@ -1890,6 +1940,14 @@
   "date": "2026-12-23",
   "tr": "Medien · Für Veranstalter und Sponsoren",
   "back": "Media · For organisers and sponsors",
+  "check": "ok"
+ },
+ "144a4cb425c8": {
+  "en": "Riley Ferre: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Riley Ferre: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Riley Ferre: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Riley Ferre: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "145ae87021b4": {
@@ -2887,6 +2945,14 @@
   "back": "Brand stories",
   "check": "ok"
  },
+ "1ecbc724e568": {
+  "en": "Lift Equations: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Lift Equations: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Lift Equations: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Lift Equations: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "1edf448cd173": {
   "en": "Navigating Colombia",
   "a": "Navigieren in Kolumbien",
@@ -3082,6 +3148,16 @@
   "tr": "Thermikfliegen wie ein Profi: Finden, zentrieren & steigen mit Brett Janaway",
   "back": "Thermalling like a pro: Find, centre & climb with Brett Janaway",
   "check": "ok"
+ },
+ "2119a9dcef91": {
+  "en": "The {1}",
+  "a": "Die {1}",
+  "date": "2026-12-23",
+  "tr": "Der {1}",
+  "tr_note": "Dhauladhar is treated as masculine on the live site ('Der {1} · Startplatz auf etwa {2} m', 'Hänge des {1}')",
+  "back": "The {1}",
+  "check": "ok",
+  "note_split": "copied from 883a6e06ab34 (checked with Dhauladhar) when \"The {1}\" was split by name, chat 36"
  },
  "2124b6ea9c87": {
   "en": "The part most brands leave out",
@@ -3289,6 +3365,15 @@
   "back": "New technologies",
   "check": "ok"
  },
+ "23bbf93fbdde": {
+  "en": "{1} views",
+  "a": "{1} Aufrufe",
+  "date": "2026-12-23",
+  "tr": "{1} Aufrufe",
+  "tr_note": "The translation is unchanged and correct. The live label '{1}-Aufrufe' for the same English label is wrong German: a hyphen between a number and a noun is not used here ('7.414-Aufrufe'). It also conflicts with the other live labels ('{1} Aufrufe · {2}', '{1} Aufrufe insgesamt'). The live label should be fixed to '{1} Aufrufe'.",
+  "back": "{1} views",
+  "check": "ok"
+ },
  "23d66087f03c": {
   "en": "Learn from experienced pilots and real-world scenarios",
   "a": "Lerne von erfahrenen Piloten und aus Situationen der Praxis",
@@ -3406,6 +3491,14 @@
   "back": "launch from the meadow in {1},",
   "check": "ok"
  },
+ "245a15185db8": {
+  "en": "Rasa Grigoraitiene: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Rasa Grigoraitiene: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Rasa Grigoraitiene: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Rasa Grigoraitiene: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "2473e96bc614": {
   "en": "Introduction",
   "b": "Einführung",
@@ -3466,6 +3559,14 @@
   "a": "Schwebe über dem Land der Inka",
   "tr": "Schwebe über dem Land der Inka",
   "back": "Float above the land of the Inca",
+  "check": "ok"
+ },
+ "256c65384fe2": {
+  "en": "The {1}",
+  "a": "Der {1}",
+  "date": "2026-12-23",
+  "tr": "Der {1}",
+  "back": "The {1}",
   "check": "ok"
  },
  "257c704f93d2": {
@@ -3922,6 +4023,14 @@
   "back": "Write an email to <x1>{1}</x1> or start at the <x2>episode archive</x2>. Eighty-six conversations are a wide field; the <x3>knowledge base</x3> sorts them by topic.",
   "check": "ok"
  },
+ "2a1a68a4b197": {
+  "en": "{1}, {2}, {3} photo",
+  "a": "{1}, {2}, {3} Foto",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, {3} Foto",
+  "back": "{1}, {2}, {3} photo",
+  "check": "ok"
+ },
  "2a21f3066ab7": {
   "en": "Every task day: Daily Highlights, a video each task day with social clips and a results newsletter.",
   "a": "An jedem Task-Tag: Daily Highlights, ein Video pro Task-Tag mit Social-Media-Clips und ein Ergebnis-Newsletter.",
@@ -4277,6 +4386,14 @@
   "back": "Matthijs Groeneveld led after Task {1}; Andrés Tello Alvarado took over the lead after Task {2} and held it to the end.",
   "check": "ok"
  },
+ "2df140838994": {
+  "en": "Each bar is one of the {1} conversations in the library, placed by the date it was published and as tall as it is long; the longest is {2} minutes. {3} have no publish date and are not drawn.",
+  "a": "Jeder Balken steht für eines der {1} Gespräche im Archiv, eingeordnet nach Veröffentlichungsdatum und so hoch, wie das Gespräch lang ist; das längste dauert {2} Minuten. {3} haben kein Veröffentlichungsdatum und sind nicht eingezeichnet.",
+  "date": "2026-12-23",
+  "tr": "Jeder Balken steht für eines der {1} Gespräche im Archiv, eingeordnet nach Veröffentlichungsdatum und so hoch, wie das Gespräch lang ist; das längste dauert {2} Minuten. {3} haben kein Veröffentlichungsdatum und sind nicht eingezeichnet.",
+  "back": "Each bar stands for one of the {1} conversations in the archive, placed by publication date and as tall as the conversation is long; the longest lasts {2} minutes. {3} have no publication date and are not shown.",
+  "check": "ok"
+ },
  "2df935d4641b": {
   "en": "Back to the photo",
   "b": "Zurück zum Foto",
@@ -4300,6 +4417,14 @@
   "date": "2026-12-23",
   "tr": "Folgen in diesem Sternbild",
   "back": "Episodes in this constellation",
+  "check": "ok"
+ },
+ "2e2039e8314b": {
+  "en": "{1}, {2}, {3} photos and the highlights film",
+  "a": "{1}, {2}, {3} Fotos und Highlight-Film",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, {3} Fotos und Highlight-Film",
+  "back": "{1}, {2}, {3} photos and highlight film",
   "check": "ok"
  },
  "2e32078b470a": {
@@ -4759,6 +4884,14 @@
   "back": "How are paragliders and harnesses developed and manufactured?",
   "check": "ok"
  },
+ "32c9ba04b224": {
+  "en": "Julia Menzel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Julia Menzel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Julia Menzel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Julia Menzel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "32dc7997042d": {
   "en": "Founded {1}, elevation {2}m.",
   "b": "Gegründet {1}, Höhe {2} m.",
@@ -5055,6 +5188,14 @@
   "tr": "Auf dem Heimweg noch {1} dranhängen",
   "tr_note": "more natural",
   "back": "Tack on {1} on the way home",
+  "check": "ok"
+ },
+ "35613544a82b": {
+  "en": "Airtribune: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Airtribune: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Airtribune: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Airtribune: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "35c2a02cd4d0": {
@@ -5419,6 +5560,22 @@
   "back": "Bill Belcourt: The uncomfortable truth in the current safety paradox that nobody talks about",
   "check": "ok"
  },
+ "3959c0e8d1f9": {
+  "en": "Ozone {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "a": "Ozone {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "date": "2026-12-23",
+  "tr": "Ozone {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "back": "Ozone {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "check": "ok"
+ },
+ "39cb15d39b08": {
+  "en": "Luke Nicol: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Luke Nicol: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Luke Nicol: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Luke Nicol: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "39d4aca547ef": {
   "en": "November: see the page large",
   "a": "November: Seite groß ansehen",
@@ -5511,6 +5668,14 @@
   "a": "Frauen",
   "tr": "Frauen",
   "back": "Women",
+  "check": "ok"
+ },
+ "3a6a5629d634": {
+  "en": "Summer Barham: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Summer Barham: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Summer Barham: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Summer Barham: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "3a96e7de66f2": {
@@ -6268,6 +6433,14 @@
   "back": "Physiology & safety protocols in paragliding | Dr. Matt Wilkes explains: biophysics in the art of flying",
   "check": "ok"
  },
+ "41d391fb8096": {
+  "en": "Arnold Castro: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Arnold Castro: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Arnold Castro: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Arnold Castro: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "41dfc0a6c927": {
   "en": "Window",
   "a": "Zeitfenster",
@@ -6501,6 +6674,14 @@
   "a": "Wir fliegen die Route gemeinsam oder improvisieren über Funk, wenn der Tag andere Pläne hat. Bei mäßigem Ostwind ist es oft schlicht nicht möglich, in der Luft aufeinander zu warten.",
   "tr": "Wir fliegen die Route gemeinsam oder improvisieren über Funk, wenn der Tag andere Pläne hat. Bei mäßigem Ostwind ist es oft schlicht nicht möglich, in der Luft aufeinander zu warten.",
   "back": "We fly the route together or improvise over the radio if the day has other plans. In moderate east wind it is often simply not possible to wait for one another in the air.",
+  "check": "ok"
+ },
+ "4443b91ed053": {
+  "en": "Michael Sigel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Michael Sigel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Michael Sigel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Michael Sigel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "44495602a8ba": {
@@ -6783,6 +6964,14 @@
   "tr": "Das Dzongsar Khyentse Chökyi Lodrö Institute, eine buddhistische Hochschule am Hang bei Chauntra, wenige Kilometer südöstlich von {1}. Der heutige Campus wurde {2} eröffnet und beherbergt mehrere hundert Mönche.",
   "tr_note": "merged",
   "back": "The Dzongsar Khyentse Chökyi Lodrö Institute, a Buddhist college on the hillside near Chauntra, a few kilometres south-east of {1}. The present campus was opened {2} and houses several hundred monks.",
+  "check": "ok"
+ },
+ "4792c4495bcf": {
+  "en": "The five levels of the knowledge base, as a climb from {1} m to {2} m",
+  "a": "Die fünf Niveaus der Wissensdatenbank als Steigflug von {1} m auf {2} m",
+  "date": "2026-12-23",
+  "tr": "Die fünf Niveaus der Wissensdatenbank als Steigflug von {1} m auf {2} m",
+  "back": "The five levels of the knowledge base as a climb from {1} m to {2} m",
   "check": "ok"
  },
  "479b2ba5fc81": {
@@ -7368,6 +7557,14 @@
   "a": "Du willst den Himmel für dich allein. Im Herbst kommen inzwischen Hunderte Gastpiloten nach {1}.",
   "tr": "Du willst den Himmel für dich allein. Im Herbst kommen inzwischen Hunderte Gastpiloten nach {1}.",
   "back": "You want the sky to yourself. In autumn, hundreds of visiting pilots now come to {1}.",
+  "check": "ok"
+ },
+ "4ce5cdd4ceff": {
+  "en": "{1}, {2}, flying today, photos tonight",
+  "a": "{1}, {2}, heute wird geflogen, Fotos heute Abend",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, heute wird geflogen, Fotos heute Abend",
+  "back": "{1}, {2}, flying today, photos this evening",
   "check": "ok"
  },
  "4cfce3db7e4a": {
@@ -7976,6 +8173,14 @@
   "back": "Alain Zoller",
   "check": "ok"
  },
+ "54176970bfde": {
+  "en": "{1} of {2} constellations found",
+  "a": "{1} von {2} Sternbildern gefunden",
+  "date": "2026-12-23",
+  "tr": "{1} von {2} Sternbildern gefunden",
+  "back": "{1} of {2} constellations found",
+  "check": "ok"
+ },
  "5442381aa518": {
   "en": "Long-form interviews",
   "a": "Ausführliche Interviews",
@@ -8015,6 +8220,14 @@
   "date": "2026-12-23",
   "tr": "Vorträge in {1}",
   "back": "Talks in {1}",
+  "check": "ok"
+ },
+ "549348957088": {
+  "en": "Chaeden Luebberke: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Chaeden Luebberke: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Chaeden Luebberke: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Chaeden Luebberke: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "54acc2806d4d": {
@@ -8087,6 +8300,14 @@
   "date": "2026-12-23",
   "tr": "Arbeite mit {1} zusammen",
   "back": "Work with {1}",
+  "check": "ok"
+ },
+ "55425f73e69b": {
+  "en": "All {1} constellations found",
+  "a": "Alle {1} Sternbilder gefunden",
+  "date": "2026-12-23",
+  "tr": "Alle {1} Sternbilder gefunden",
+  "back": "All {1} constellations found",
   "check": "ok"
  },
  "5548ae4f34cb": {
@@ -8197,6 +8418,14 @@
   "back": "Gods of the Sky: Flying to Win",
   "check": "ok"
  },
+ "55eccb82bace": {
+  "en": "Szilard Forgo: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Szilard Forgo: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Szilard Forgo: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Szilard Forgo: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "561f386ce08e": {
   "en": "<x1>Expedition Two</x1>{1}",
   "a": "<x1>Expedition Zwei</x1>{1}",
@@ -8272,6 +8501,14 @@
   "date": "2026-12-23",
   "tr": "Pal Takats",
   "back": "Pal Takats",
+  "check": "ok"
+ },
+ "56d445142293": {
+  "en": "Rodrigo De Obeso: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Rodrigo De Obeso: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Rodrigo De Obeso: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Rodrigo De Obeso: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "56d75b537aec": {
@@ -8847,6 +9084,14 @@
   "date": "2026-12-23",
   "tr": "Buche ein kostenloses Gespräch von {1} Minuten oder sende eine Anfrage.",
   "back": "Book a free {1}-minute call or send an enquiry.",
+  "check": "ok"
+ },
+ "5d6957f50b87": {
+  "en": "Lynsey Haynes: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Lynsey Haynes: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Lynsey Haynes: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Lynsey Haynes: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "5d7391e4069c": {
@@ -9811,6 +10056,14 @@
   "back": "Task highlights",
   "check": "ok"
  },
+ "67b6e3741283": {
+  "en": "{1}, {2}, {3} photo and the highlights film",
+  "a": "{1}, {2}, {3} Foto und Highlight-Film",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, {3} Foto und Highlight-Film",
+  "back": "{1}, {2}, {3} photo and highlight film",
+  "check": "ok"
+ },
  "67db2b6f1cd0": {
   "en": "Meteorology {1}: A beginner’s Guide",
   "a": "Meteorologie {1}: Ein Leitfaden für Einsteiger",
@@ -9910,6 +10163,22 @@
   "a": "Zwergflamingos",
   "tr": "Zwergflamingos",
   "back": "Lesser flamingos",
+  "check": "ok"
+ },
+ "68c46f706e70": {
+  "en": "The site as a night sky. Each star is an episode and each constellation a series. A full text index is part of this page for anyone not using the map.",
+  "a": "Die Website als Nachthimmel. Jeder Stern ist eine Folge und jedes Sternbild eine Serie. Für alle, die die Karte nicht nutzen, enthält diese Seite ein vollständiges Textverzeichnis.",
+  "date": "2026-12-23",
+  "tr": "Die Website als Nachthimmel. Jeder Stern ist eine Folge und jedes Sternbild eine Serie. Für alle, die die Karte nicht nutzen, enthält diese Seite ein vollständiges Textverzeichnis.",
+  "back": "The website as a night sky. Every star is an episode and every constellation a series. For everyone who does not use the map, this page contains a complete text index.",
+  "check": "ok"
+ },
+ "68ed81004a32": {
+  "en": "Celia Viermann: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Celia Viermann: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Celia Viermann: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Celia Viermann: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "68eed731dd83": {
@@ -10808,6 +11077,14 @@
   "back": "{1}, Kenya · {2}<x1>North, to turnpoint {3}</x1>",
   "check": "ok"
  },
+ "724de9e7815e": {
+  "en": "El Geriátrico: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "El Geriátrico: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "El Geriátrico: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "El Geriátrico: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "72542bccf7d2": {
   "en": "A photo from {1} {2}",
   "b": "Ein Foto von {1} {2}",
@@ -10935,6 +11212,14 @@
   "date": "2026-12-23",
   "tr": "Die {1} Wettbewerbsvideos aus {2}, nach Wettbewerb geordnet und das meistgesehene zuerst: Task {3} des Superfinals, {4} Aufrufe. Alle lassen sich hier abspielen.",
   "back": "The {1} competition videos from {2}, sorted by competition with the most watched first: Task {3} of the Superfinal, {4} views. All of them can be played here.",
+  "check": "ok"
+ },
+ "738b1e28615c": {
+  "en": "Magdalena Janaway: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Magdalena Janaway: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Magdalena Janaway: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Magdalena Janaway: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "738e437a9196": {
@@ -11699,6 +11984,14 @@
   "back": "Covers the time before the race, the task days and the time after the race",
   "check": "ok"
  },
+ "7b5b12f4493f": {
+  "en": "The {1} km and {2} km out-and-return courses drawn to one scale: out from the start to a turnpoint at half the distance, round it, and straight back",
+  "a": "Die Zielrückkehr-Strecken über {1} km und {2} km im selben Maßstab: vom Start hinaus zu einem Wendepunkt auf halber Distanz, um ihn herum und direkt zurück",
+  "date": "2026-12-23",
+  "tr": "Die Zielrückkehr-Strecken über {1} km und {2} km im selben Maßstab: vom Start hinaus zu einem Wendepunkt auf halber Distanz, um ihn herum und direkt zurück",
+  "back": "The out-and-return courses over {1} km and {2} km at the same scale: from the start out to a turnpoint at half distance, around it and straight back",
+  "check": "ok"
+ },
  "7b6c0aefc7d8": {
   "en": "Highlights every task day, live commentary and stills, as joint posts on your channels and ours.",
   "a": "Highlights an jedem Task-Tag, Live-Kommentar und Fotos, als gemeinsame Posts auf euren und unseren Kanälen.",
@@ -11715,6 +12008,14 @@
   "a": "Juli, Aug., Sep.",
   "tr": "Juli, Aug., Sept.",
   "back": "July, Aug., Sept.",
+  "check": "ok"
+ },
+ "7b9042d3610d": {
+  "en": "What you make, who you want to reach, and any timing I should know about.",
+  "a": "Was du herstellst, wen du erreichen möchtest und welche Termine ich kennen sollte.",
+  "date": "2026-12-23",
+  "tr": "Was du herstellst, wen du erreichen möchtest und welche Termine ich kennen sollte.",
+  "back": "What you make, who you want to reach and which dates I should know about.",
   "check": "ok"
  },
  "7b970c21fe9c": {
@@ -11933,6 +12234,14 @@
   "back": "About the land of the Maasai",
   "check": "ok"
  },
+ "7dcd53dd2b2b": {
+  "en": "Monika Takáts: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Monika Takáts: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Monika Takáts: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Monika Takáts: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "7dea5fc2273d": {
   "en": "Guiding",
   "b": "Begleitung",
@@ -11966,6 +12275,14 @@
   "a": "Gepacktes ausblenden",
   "tr": "Gepacktes ausblenden",
   "back": "Hide packed",
+  "check": "ok"
+ },
+ "7e2de6274b08": {
+  "en": "Gin {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "a": "Gin {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "date": "2026-12-23",
+  "tr": "Gin {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "back": "Gin {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
   "check": "ok"
  },
  "7e3b5c9a7b93": {
@@ -12311,6 +12628,14 @@
   "date": "2026-12-23",
   "tr": "<x1></x1>Termine stehen fest",
   "back": "<x1></x1>Dates are set",
+  "check": "ok"
+ },
+ "812fbcc531a3": {
+  "en": "Every conversation in the library by date and length",
+  "a": "Alle Gespräche im Archiv nach Datum und Dauer",
+  "date": "2026-12-23",
+  "tr": "Alle Gespräche im Archiv nach Datum und Dauer",
+  "back": "All conversations in the archive by date and length",
   "check": "ok"
  },
  "8134bd877fa8": {
@@ -12701,6 +13026,14 @@
   "back": "Point at the name: a second look at Kenya",
   "check": "ok"
  },
+ "84caefd5fab8": {
+  "en": "Southbound, back to land",
+  "a": "Nach Süden, zurück zum Landen",
+  "date": "2026-12-23",
+  "tr": "Nach Süden, zurück zum Landen",
+  "back": "Southbound, back to land",
+  "check": "ok"
+ },
  "84ce31606ac7": {
   "en": "Expeditions",
   "b": "Expeditionen",
@@ -12798,6 +13131,15 @@
   "back": "Ivelin Kalushkov",
   "check": "ok"
  },
+ "85a2be8b9148": {
+  "en": "Places of the final top ten after each task",
+  "a": "Platzierungen der finalen Top Ten nach jedem Task",
+  "date": "2026-12-23",
+  "tr": "Platzierungen der Top Ten der Endwertung nach jedem Task",
+  "tr_note": "„finale Top Ten“ is awkward in German. „Top Ten der Endwertung“ is what pilots say for the top ten of the final results. The meaning is unchanged.",
+  "back": "Placings of the top ten in the final standings after each task",
+  "check": "ok"
+ },
  "85b0539fda28": {
   "en": "Ear plugs<x1>Hotels can be noisy</x1>",
   "b": "Ohrstöpsel<x1>Hotels können laut sein</x1>",
@@ -12880,6 +13222,14 @@
   "date": "2026-12-23",
   "tr": "An jedem Task-Tag",
   "back": "On every task day",
+  "check": "ok"
+ },
+ "86cf465f2b89": {
+  "en": "Bill Belcourt: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Bill Belcourt: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Bill Belcourt: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Bill Belcourt: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "86e1f3162a56": {
@@ -15382,6 +15732,14 @@
   "back": "Equipment that has been replaced by successors, recalled, recertified or discontinued",
   "check": "ok"
  },
+ "a1601607708e": {
+  "en": "The {1}",
+  "a": "Der {1}",
+  "date": "2026-12-23",
+  "tr": "Der {1}",
+  "back": "The {1}",
+  "check": "ok"
+ },
  "a181f10efc45": {
   "en": "<x1>Trips for pilots who want to fly somewhere that asks something of them.</x1> Small groups, flown by people who know the sites, with the difficult parts described honestly before anyone books rather than discovered on arrival.",
   "a": "<x1>Reisen für Piloten, die an einem Ort fliegen wollen, der ihnen etwas abverlangt.</x1> Kleine Gruppen, geflogen von Leuten, die die Fluggelände kennen, wobei die schwierigen Seiten vor der Buchung ehrlich beschrieben und nicht erst bei der Ankunft entdeckt werden.",
@@ -15413,6 +15771,14 @@
   "a": "Der Pass fällt bei Barot ins Uhl-Tal ab, wo {1} ein Ableitungsdamm für das im Jahr darauf eröffnete Wasserkraftwerk Shanan gebaut wurde, eines der ersten in diesen Bergen. Der Uhl ist für seine Forellen bekannt.",
   "tr": "Der Pass fällt bei Barot ins Uhl-Tal ab, wo {1} ein Ableitungsdamm für das im Jahr darauf eröffnete Wasserkraftwerk Shanan gebaut wurde, eines der ersten in diesen Bergen. Der Uhl ist für seine Forellen bekannt.",
   "back": "At Barot the pass drops into the Uhl valley, where {1} a diversion dam was built for the Shanan hydroelectric plant opened the following year, one of the first in these mountains. The Uhl is known for its trout.",
+  "check": "ok"
+ },
+ "a1923b15476c": {
+  "en": "{1}, {2}, cancelled, no task flown",
+  "a": "{1}, {2}, abgesagt, kein Task geflogen",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, abgesagt, kein Task geflogen",
+  "back": "{1}, {2}, cancelled, no task flown",
   "check": "ok"
  },
  "a19bbc5b94bd": {
@@ -17554,6 +17920,14 @@
   "back": "X-Alps",
   "check": "ok"
  },
+ "b79014a118f3": {
+  "en": "{1}, {2}, {3} photos",
+  "a": "{1}, {2}, {3} Fotos",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, {3} Fotos",
+  "back": "{1}, {2}, {3} photos",
+  "check": "ok"
+ },
  "b79ca4ba7bec": {
   "en": "Cognitive Bias of Dunning Kruger Effect",
   "a": "Die kognitive Verzerrung des Dunning-Kruger-Effekts",
@@ -18654,8 +19028,9 @@
   "en": "The latest event",
   "a": "Die neueste Veranstaltung",
   "date": "2026-12-23",
-  "tr": "Die neueste Veranstaltung",
-  "back": "The latest event",
+  "tr": "Neuestes Event",
+  "tr_note": "layout (chat 36): 'Die neueste Veranstaltung' was cut off in the gallery timeline on the phone",
+  "back": "Latest event",
   "check": "ok"
  },
  "c304df9704a4": {
@@ -20743,6 +21118,14 @@
   "back": "A paraglider low over the crowd at the OverOslo festival on Grefsenkollen in {1}, with a forest behind",
   "check": "ok"
  },
+ "d9524e139fcf": {
+  "en": "Pamela Diez: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Pamela Diez: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Pamela Diez: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Pamela Diez: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "d96d3c1747b2": {
   "en": "The itinerary is designed with ample flexibility, built around the best flying windows and integrated with authentic cultural experiences for when your feet are back on the ground.",
   "b": "Die Reiseroute ist mit viel Spielraum geplant, richtet sich nach den besten Flugfenstern und ist mit echten kulturellen Erlebnissen verbunden, für die Zeit, wenn du wieder festen Boden unter den Füßen hast.",
@@ -21585,6 +21968,14 @@
   "back": "Making the impossible look easy",
   "check": "ok"
  },
+ "e2c7395d1a26": {
+  "en": "Gin: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Gin: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Gin: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Gin: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "e2e55a0f5b9c": {
   "en": "{1}: Podcast, Knowledge Base and Guided Expeditions",
   "b": "{1}: Podcast, Wissensdatenbank und geführte Expeditionen",
@@ -21652,6 +22043,14 @@
   "date": "2026-12-23",
   "tr": "<x1>Expedition Eins</x1>{1}",
   "back": "<x1>Expedition One</x1>{1}",
+  "check": "ok"
+ },
+ "e3b7c49cd2f4": {
+  "en": "Advance: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Advance: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Advance: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Advance: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "e3bb8740bb2c": {
@@ -21880,6 +22279,14 @@
   "date": "2026-12-23",
   "tr": "Der Teil, den die meisten Marken weglassen",
   "back": "The part most brands leave out",
+  "check": "ok"
+ },
+ "e6063886e7a2": {
+  "en": "{1}, {2}, photos coming",
+  "a": "{1}, {2}, Fotos folgen",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, Fotos folgen",
+  "back": "{1}, {2}, photos to follow",
   "check": "ok"
  },
  "e610f8570e95": {
@@ -22413,6 +22820,14 @@
   "back": "How a day runs",
   "check": "ok"
  },
+ "eb1bffff20ac": {
+  "en": "Andrés Tello Alvarado: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Andrés Tello Alvarado: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Andrés Tello Alvarado: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Andrés Tello Alvarado: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "eb1de0182dc6": {
   "en": "About Triund",
   "b": "Über Triund",
@@ -22666,6 +23081,14 @@
   "back": "Dr. Matt Wilkes",
   "check": "ok"
  },
+ "ee913e9445f2": {
+  "en": "Salvador Diaz Arriaga: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Salvador Diaz Arriaga: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Salvador Diaz Arriaga: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Salvador Diaz Arriaga: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "eeb692087d62": {
   "en": "Full name",
   "a": "Vollständiger Name",
@@ -22823,6 +23246,14 @@
   "date": "2026-12-23",
   "tr": "<x1>{1}</x1>Wer du bist",
   "back": "<x1>{1}</x1>Who you are",
+  "check": "ok"
+ },
+ "f09e01ad1416": {
+  "en": "Could not reach the live feed right now. Every episode is in the",
+  "a": "Der Live-Feed ist gerade nicht erreichbar. Alle Folgen findest du im",
+  "date": "2026-12-23",
+  "tr": "Der Live-Feed ist gerade nicht erreichbar. Alle Folgen findest du im",
+  "back": "The live feed is currently unavailable. You can find all episodes in the",
   "check": "ok"
  },
  "f0a3ce2aea68": {
@@ -23185,6 +23616,14 @@
   "back": "A {1}-minute conversation, non-binding and without preparation, is usually faster than any form. A message is too.",
   "check": "ok"
  },
+ "f42d2e8fbdd8": {
+  "en": "Ozone: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Ozone: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Ozone: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "back": "Ozone: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "f44204af2184": {
   "en": "The Majestic Himalayas",
   "a": "Der majestätische Himalaya",
@@ -23333,6 +23772,14 @@
   "date": "2026-12-23",
   "tr": "Die Seite {1} des {2}-Rennkalenders: ein orange-gelb-weißer Schirm von der Seite, neben den Daten des Monats",
   "back": "The {1} page of the {2} race calendar: an orange, yellow and white wing from the side, next to the month's dates",
+  "check": "ok"
+ },
+ "f625c41c48a0": {
+  "en": "{1}, {2}, to come",
+  "a": "{1}, {2}, folgt noch",
+  "date": "2026-12-23",
+  "tr": "{1}, {2}, folgt noch",
+  "back": "{1}, {2}, still to come",
   "check": "ok"
  },
  "f63a0baebd1d": {
@@ -23579,6 +24026,15 @@
   "tr": "Wie hoch kommt man?",
   "back": "How high do you get?",
   "check": "ok"
+ },
+ "f824cff889aa": {
+  "en": "{1} views",
+  "a": "{1}-Aufrufe",
+  "date": "2026-12-23",
+  "tr": "{1}-Aufrufe",
+  "back": "{1} views",
+  "check": "ok",
+  "note_split": "copied from dc5952bc7399 (checked with the fact YouTube) when \"{1} views\" was split by kind, chat 36"
  },
  "f8276098d29e": {
   "en": "Close the player",
@@ -24223,6 +24679,15 @@
   "a": "Richte dich nach deinem Gastgeber",
   "tr": "Richte dich nach deinem Gastgeber",
   "back": "Follow your host",
+  "check": "ok"
+ },
+ "ff92a0311137": {
+  "en": "Turn {1}",
+  "a": "Wende {1}",
+  "date": "2026-12-23",
+  "tr": "Wendepunkt {1}",
+  "tr_note": "Changed 'Wende' to 'Wendepunkt', the usual German term for a numbered turn on a route (glossary: turnpoint). This keeps it consistent with segment 032f9cee02d3.",
+  "back": "Turnpoint {1}",
   "check": "ok"
  },
  "ffafc38c32d1": {

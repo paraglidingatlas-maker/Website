@@ -1,4 +1,12 @@
 {
+ "00299a408dc3": {
+  "en": "library",
+  "a": "节目库",
+  "date": "2026-12-23",
+  "tr": "节目库",
+  "back": "episode library",
+  "check": "ok"
+ },
  "003a688d9237": {
   "en": "Not a waiver",
   "a": "并非弃权",
@@ -264,6 +272,14 @@
   "back": "You are the precedent",
   "check": "ok"
  },
+ "032f9cee02d3": {
+  "en": "Northbound, into Turn {1}",
+  "a": "向北飞行，进入第{1}个转弯",
+  "date": "2026-12-23",
+  "tr": "向北飞行，进入第{1}个转弯",
+  "back": "Fly north into turn {1}",
+  "check": "ok"
+ },
  "03415eb60d01": {
   "en": "{1} Immersive",
   "b": "{1}深度体验",
@@ -512,6 +528,14 @@
   "back": "Northern Kenya",
   "check": "ok"
  },
+ "0627d5314d08": {
+  "en": "Patti Mayfield: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Patti Mayfield：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Patti Mayfield：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Patti Mayfield: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "0629d788085f": {
   "en": "This is an {1} adventure tour for autonomous pilots. The minimum is being able to manage your own takeoffs and outlandings, with strong thermalling and ridge soaring skills recommended. An {2} course is highly desirable for handling collapses and turbulence.",
   "b": "这是一次面向自主飞行员的{1}冒险行程。最低要求是能自己处理起飞和野外降落，并建议具备出色的热气流盘旋和动力气流飘飞技术。强烈建议上过{2}课程，以便应对塌陷和紊流。",
@@ -634,6 +658,14 @@
   "a": "追踪器问题",
   "tr": "追踪器问题",
   "back": "The tracker question",
+  "check": "ok"
+ },
+ "07bc7749ca7f": {
+  "en": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Zes Kitchen：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Zes Kitchen：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "07c981c58181": {
@@ -1147,6 +1179,14 @@
   "date": "2026-12-23",
   "tr": "地点",
   "back": "Places",
+  "check": "ok"
+ },
+ "0cdbb6827a15": {
+  "en": "CryMeARiviuk: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "CryMeARiviuk：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "CryMeARiviuk：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "CryMeARiviuk: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "0ce7f440e93f": {
@@ -1754,6 +1794,14 @@
   "back": "Task {1}, no film",
   "check": "ok"
  },
+ "12d4b5188806": {
+  "en": "Place after each task, on points so far: the final top ten of {1}.",
+  "a": "每个任务后按累计积分排出的名次：{1}名飞行员中的最终前十名。",
+  "date": "2026-12-23",
+  "tr": "每个任务后按累计积分排出的名次：{1}名飞行员中的最终前十名。",
+  "back": "The ranking by cumulative points after each task: the final top ten out of {1} pilots.",
+  "check": "ok"
+ },
  "12dd6826c893": {
   "en": "{1} countries",
   "a": "{1}个国家",
@@ -1899,6 +1947,14 @@
   "date": "2026-12-23",
   "tr": "媒体 · 面向主办方和赞助商",
   "back": "Media · for organisers and sponsors",
+  "check": "ok"
+ },
+ "144a4cb425c8": {
+  "en": "Riley Ferre: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Riley Ferre：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Riley Ferre：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Riley Ferre: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "145ae87021b4": {
@@ -2903,6 +2959,14 @@
   "back": "Brand stories",
   "check": "ok"
  },
+ "1ecbc724e568": {
+  "en": "Lift Equations: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Lift Equations：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Lift Equations：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Lift Equations: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "1edf448cd173": {
   "en": "Navigating Colombia",
   "a": "探路哥伦比亚",
@@ -3098,6 +3162,15 @@
   "tr": "如何像高手一样盘热气流：寻找、对准中心与爬升，对话Brett Janaway",
   "back": "How to thermal like a pro: finding, centring and climbing, with Brett Janaway",
   "check": "ok"
+ },
+ "2119a9dcef91": {
+  "en": "The {1}",
+  "a": "{1}山脉",
+  "date": "2026-12-23",
+  "tr": "{1}山脉",
+  "back": "{1} mountains",
+  "check": "ok",
+  "note_split": "copied from 883a6e06ab34 (checked with Dhauladhar) when \"The {1}\" was split by name, chat 36"
  },
  "2124b6ea9c87": {
   "en": "The part most brands leave out",
@@ -3305,6 +3378,16 @@
   "back": "New technology",
   "check": "ok"
  },
+ "23bbf93fbdde": {
+  "en": "{1} views",
+  "a": "{1}观看次数",
+  "date": "2026-12-23",
+  "tr": "{1}次观看",
+  "check_note": "{1}次观看",
+  "tr_note": "default-model re-check: comparer right, a number takes the measure-word form (as in {1}次观看 · {2})",
+  "back": "{1} views",
+  "check": "ok"
+ },
  "23d66087f03c": {
   "en": "Learn from experienced pilots and real-world scenarios",
   "a": "从经验丰富的飞行员和真实情境中学习",
@@ -3418,6 +3501,14 @@
   "back": "Launching from the meadow at {1},",
   "check": "ok"
  },
+ "245a15185db8": {
+  "en": "Rasa Grigoraitiene: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Rasa Grigoraitiene：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Rasa Grigoraitiene：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Rasa Grigoraitiene: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "2473e96bc614": {
   "en": "Introduction",
   "a": "简介",
@@ -3480,6 +3571,14 @@
   "b": "翱翔在印加人的故土",
   "tr": "翱翔印加之地",
   "back": "Soar over the land of the Incas",
+  "check": "ok"
+ },
+ "256c65384fe2": {
+  "en": "The {1}",
+  "a": "{1}",
+  "date": "2026-12-23",
+  "tr": "{1}",
+  "back": "{1}",
   "check": "ok"
  },
  "257c704f93d2": {
@@ -3940,6 +4039,14 @@
   "back": "Email <x1>{1}</x1>, or start with the <x2>episode library</x2>. The eighty-six conversations cover a lot of ground; the <x3>knowledge base</x3> sorts them by topic.",
   "check": "ok"
  },
+ "2a1a68a4b197": {
+  "en": "{1}, {2}, {3} photo",
+  "a": "{1}，{2}，{3}张照片",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，{3}张照片",
+  "back": "{1}, {2}, {3} photos",
+  "check": "ok"
+ },
  "2a21f3066ab7": {
   "en": "Every task day: Daily Highlights, a video each task day with social clips and a results newsletter.",
   "a": "每个任务日：每日精彩集锦，每个任务日一支视频，附社交媒体短片和成绩简报邮件。",
@@ -4293,6 +4400,14 @@
   "back": "Matthijs Groeneveld led after Task {1}; Andrés Tello Alvarado took the lead after Task {2} and held it to the end.",
   "check": "ok"
  },
+ "2df140838994": {
+  "en": "Each bar is one of the {1} conversations in the library, placed by the date it was published and as tall as it is long; the longest is {2} minutes. {3} have no publish date and are not drawn.",
+  "a": "每根柱子代表节目库中{1}场对话中的一场，按发布日期排列，柱子高度表示时长；最长的一场为{2}分钟。有{3}场没有发布日期，未绘出。",
+  "date": "2026-12-23",
+  "tr": "每根柱子代表节目库中{1}场对话中的一场，按发布日期排列，柱子高度表示时长；最长的一场为{2}分钟。有{3}场没有发布日期，未绘出。",
+  "back": "Each bar represents one of the {1} conversations in the episode library, arranged by publication date, with bar height showing length; the longest is {2} minutes. {3} have no publication date and are not plotted.",
+  "check": "ok"
+ },
  "2df935d4641b": {
   "en": "Back to the photo",
   "a": "返回照片",
@@ -4316,6 +4431,14 @@
   "date": "2026-12-23",
   "tr": "这个星座中的节目",
   "back": "Episodes in this constellation",
+  "check": "ok"
+ },
+ "2e2039e8314b": {
+  "en": "{1}, {2}, {3} photos and the highlights film",
+  "a": "{1}，{2}，{3}张照片及精彩集锦视频",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，{3}张照片及精彩集锦视频",
+  "back": "{1}, {2}, {3} photos and a highlight video",
   "check": "ok"
  },
  "2e32078b470a": {
@@ -4793,6 +4916,14 @@
   "back": "How are paragliders and harnesses designed and made?",
   "check": "ok"
  },
+ "32c9ba04b224": {
+  "en": "Julia Menzel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Julia Menzel：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Julia Menzel：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Julia Menzel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "32dc7997042d": {
   "en": "Founded {1}, elevation {2}m.",
   "b": "建于{1}年，海拔{2}m。",
@@ -5087,6 +5218,14 @@
   "a": "回程时加上{1}",
   "tr": "回程时加上{1}",
   "back": "Add {1} on the way back",
+  "check": "ok"
+ },
+ "35613544a82b": {
+  "en": "Airtribune: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Airtribune：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Airtribune：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Airtribune: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "35c2a02cd4d0": {
@@ -5451,6 +5590,22 @@
   "back": "Bill Belcourt: the uncomfortable truth no one talks about in today's safety paradox",
   "check": "ok"
  },
+ "3959c0e8d1f9": {
+  "en": "Ozone {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "a": "Ozone {1}：T1 {2}，T2 {3}，T3 {4}，T4 {5}，T6 {6}",
+  "date": "2026-12-23",
+  "tr": "Ozone {1}：T1 {2}，T2 {3}，T3 {4}，T4 {5}，T6 {6}",
+  "back": "Ozone {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "check": "ok"
+ },
+ "39cb15d39b08": {
+  "en": "Luke Nicol: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Luke Nicol：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Luke Nicol：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Luke Nicol: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "39d4aca547ef": {
   "en": "November: see the page large",
   "a": "十一月：查看大图",
@@ -5543,6 +5698,14 @@
   "b": "女子",
   "tr": "女子",
   "back": "Women",
+  "check": "ok"
+ },
+ "3a6a5629d634": {
+  "en": "Summer Barham: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Summer Barham：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Summer Barham：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Summer Barham: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "3a96e7de66f2": {
@@ -6315,6 +6478,14 @@
   "back": "Paragliding physiology and safety protocols | Dr Matt Wilkes explains: the biophysics of the art of flight",
   "check": "ok"
  },
+ "41d391fb8096": {
+  "en": "Arnold Castro: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Arnold Castro：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Arnold Castro：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Arnold Castro: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "41dfc0a6c927": {
   "en": "Window",
   "a": "时间窗口",
@@ -6553,6 +6724,14 @@
   "a": "我们一起飞完航线，或者在天气另有打算时通过无线电临场应变。在中等强度的东风下，往往根本无法在空中互相等待。",
   "tr": "我们一起飞完航线，或者在天气另有打算时通过无线电临场应变。在中等强度的东风下，往往根本无法在空中互相等待。",
   "back": "We fly the route together, or improvise over the radio when the weather has other plans. In moderate easterly wind, it is often simply impossible to wait for one another in the air.",
+  "check": "ok"
+ },
+ "4443b91ed053": {
+  "en": "Michael Sigel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Michael Sigel：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Michael Sigel：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Michael Sigel: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "44495602a8ba": {
@@ -6837,6 +7016,14 @@
   "tr": "宗萨钦哲确吉罗卓学院（Dzongsar Khyentse Chökyi Lodrö Institute），一所佛学院，位于{1}东南几公里处 Chauntra 的山坡上。现在的校园于{2}年启用，有数百名僧人在此生活。",
   "tr_note": "merged a and b, wording and Han/Latin spacing as on live pages",
   "back": "The Dzongsar Khyentse Chökyi Lodrö Institute, a Buddhist college, on the hillside at Chauntra a few kilometres southeast of {1}. The present campus opened in {2}, and several hundred monks live there.",
+  "check": "ok"
+ },
+ "4792c4495bcf": {
+  "en": "The five levels of the knowledge base, as a climb from {1} m to {2} m",
+  "a": "知识库的五个层级，呈现为一段从{1} m到{2} m的爬升",
+  "date": "2026-12-23",
+  "tr": "知识库的五个层级，呈现为一段从{1} m到{2} m的爬升",
+  "back": "The five levels of the knowledge base, shown as a climb from {1} m to {2} m",
   "check": "ok"
  },
  "479b2ba5fc81": {
@@ -7426,6 +7613,14 @@
   "a": "你想独享天空。如今{1}的秋季会吸引数以百计的外来飞行员。",
   "tr": "你想独享天空。如今{1}的秋季会吸引数百名外来飞行员。",
   "back": "You want the sky to yourself. Today the autumn at {1} attracts hundreds of outside pilots.",
+  "check": "ok"
+ },
+ "4ce5cdd4ceff": {
+  "en": "{1}, {2}, flying today, photos tonight",
+  "a": "{1}，{2}，今日飞行，今晚发布照片",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，今日飞行，今晚发布照片",
+  "back": "{1}, {2}, flying today, photos posted tonight",
   "check": "ok"
  },
  "4cfce3db7e4a": {
@@ -8044,6 +8239,14 @@
   "back": "Alain Zoller",
   "check": "ok"
  },
+ "54176970bfde": {
+  "en": "{1} of {2} constellations found",
+  "a": "已找到{2}个星座中的{1}个",
+  "date": "2026-12-23",
+  "tr": "已找到{2}个星座中的{1}个",
+  "back": "Found {1} of {2} constellations",
+  "check": "ok"
+ },
  "5442381aa518": {
   "en": "Long-form interviews",
   "a": "长篇访谈",
@@ -8083,6 +8286,14 @@
   "date": "2026-12-23",
   "tr": "{1}分享会",
   "back": "{1} talks",
+  "check": "ok"
+ },
+ "549348957088": {
+  "en": "Chaeden Luebberke: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Chaeden Luebberke：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Chaeden Luebberke：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Chaeden Luebberke: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "54acc2806d4d": {
@@ -8155,6 +8366,14 @@
   "date": "2026-12-23",
   "tr": "与{1}合作",
   "back": "Work with {1}",
+  "check": "ok"
+ },
+ "55425f73e69b": {
+  "en": "All {1} constellations found",
+  "a": "{1}个星座已全部找到",
+  "date": "2026-12-23",
+  "tr": "{1}个星座已全部找到",
+  "back": "All {1} constellations found",
   "check": "ok"
  },
  "5548ae4f34cb": {
@@ -8265,6 +8484,14 @@
   "back": "Sky Gods: Flying to win",
   "check": "ok"
  },
+ "55eccb82bace": {
+  "en": "Szilard Forgo: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Szilard Forgo：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Szilard Forgo：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Szilard Forgo: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "561f386ce08e": {
   "en": "<x1>Expedition Two</x1>{1}",
   "a": "<x1>第二次远征</x1>{1}",
@@ -8338,6 +8565,14 @@
   "date": "2026-12-23",
   "tr": "Pal Takats",
   "back": "Pal Takats",
+  "check": "ok"
+ },
+ "56d445142293": {
+  "en": "Rodrigo De Obeso: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Rodrigo De Obeso：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Rodrigo De Obeso：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Rodrigo De Obeso: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "56d75b537aec": {
@@ -8907,6 +9142,14 @@
   "date": "2026-12-23",
   "tr": "预约一次免费的{1}分钟通话，或发送咨询。",
   "back": "Book a free {1}-minute call, or send an enquiry.",
+  "check": "ok"
+ },
+ "5d6957f50b87": {
+  "en": "Lynsey Haynes: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Lynsey Haynes：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Lynsey Haynes：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Lynsey Haynes: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "5d7391e4069c": {
@@ -9883,6 +10126,14 @@
   "back": "Task highlights",
   "check": "ok"
  },
+ "67b6e3741283": {
+  "en": "{1}, {2}, {3} photo and the highlights film",
+  "a": "{1}，{2}，{3}张照片及精彩集锦视频",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，{3}张照片及精彩集锦视频",
+  "back": "{1}, {2}, {3} photos and a highlight video",
+  "check": "ok"
+ },
  "67db2b6f1cd0": {
   "en": "Meteorology {1}: A beginner’s Guide",
   "a": "气象学{1}：入门指南",
@@ -9982,6 +10233,22 @@
   "a": "小火烈鸟",
   "tr": "小火烈鸟",
   "back": "Lesser flamingo",
+  "check": "ok"
+ },
+ "68c46f706e70": {
+  "en": "The site as a night sky. Each star is an episode and each constellation a series. A full text index is part of this page for anyone not using the map.",
+  "a": "把整个网站呈现为一片夜空。每颗星是一集节目，每个星座是一个系列。本页还为不使用星图的读者提供完整的文字索引。",
+  "date": "2026-12-23",
+  "tr": "把整个网站呈现为一片夜空。每颗星是一集节目，每个星座是一个系列。本页还为不使用星图的读者提供完整的文字索引。",
+  "back": "The whole site presented as a night sky. Each star is an episode, each constellation a series. This page also provides a complete text index for readers who don't use the star map.",
+  "check": "ok"
+ },
+ "68ed81004a32": {
+  "en": "Celia Viermann: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Celia Viermann：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Celia Viermann：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Celia Viermann: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "68eed731dd83": {
@@ -10878,6 +11145,14 @@
   "back": "{1}, Kenya · {2}<x1>Flying north into waypoint {3}</x1>",
   "check": "ok"
  },
+ "724de9e7815e": {
+  "en": "El Geriátrico: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "El Geriátrico：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "El Geriátrico：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "El Geriátrico: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "72542bccf7d2": {
   "en": "A photo from {1} {2}",
   "a": "一张来自{1} {2}的照片",
@@ -11002,6 +11277,14 @@
   "date": "2026-12-23",
   "tr": "{2}年的{1}条比赛视频，按比赛分类，观看最多的排在前面：超级决赛任务{3}，{4}次观看。每一条都可以在这里播放。",
   "back": "{1} competition videos from {2}, grouped by competition, most watched first: Superfinal Task {3}, {4} views. Every one can be played here.",
+  "check": "ok"
+ },
+ "738b1e28615c": {
+  "en": "Magdalena Janaway: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Magdalena Janaway：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Magdalena Janaway：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Magdalena Janaway: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "738e437a9196": {
@@ -11756,6 +12039,14 @@
   "back": "Covers before, task days and after",
   "check": "ok"
  },
+ "7b5b12f4493f": {
+  "en": "The {1} km and {2} km out-and-return courses drawn to one scale: out from the start to a turnpoint at half the distance, round it, and straight back",
+  "a": "按同一比例绘制的{1} km和{2} km往返航线：从起点飞出，到全程一半处的航点，绕过航点后直接返回",
+  "date": "2026-12-23",
+  "tr": "按同一比例绘制的{1} km和{2} km往返航线：从起点飞出，到全程一半处的航点，绕过航点后直接返回",
+  "back": "{1} km and {2} km out-and-return courses drawn to the same scale: fly out from the start to a turnpoint at the halfway mark, round the turnpoint, and head straight back",
+  "check": "ok"
+ },
  "7b6c0aefc7d8": {
   "en": "Highlights every task day, live commentary and stills, as joint posts on your channels and ours.",
   "a": "每个任务日的集锦、现场解说和照片，以联合帖子的形式发布在你们和我们的频道上。",
@@ -11771,6 +12062,14 @@
   "b": "七月、八月、九月",
   "tr": "七月、八月、九月",
   "back": "July, August, September",
+  "check": "ok"
+ },
+ "7b9042d3610d": {
+  "en": "What you make, who you want to reach, and any timing I should know about.",
+  "a": "你做的是什么、想触达哪些人，以及任何我需要了解的时间安排。",
+  "date": "2026-12-23",
+  "tr": "你做的是什么、想触达哪些人，以及任何我需要了解的时间安排。",
+  "back": "What you make, who you want to reach, and any timing I need to know about.",
   "check": "ok"
  },
  "7b970c21fe9c": {
@@ -11996,6 +12295,14 @@
   "back": "About Maasai land",
   "check": "ok"
  },
+ "7dcd53dd2b2b": {
+  "en": "Monika Takáts: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Monika Takáts：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Monika Takáts：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Monika Takáts: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "7dea5fc2273d": {
   "en": "Guiding",
   "b": "带队",
@@ -12029,6 +12336,14 @@
   "a": "隐藏已打包的物品",
   "tr": "隐藏已打包的物品",
   "back": "Hide packed items",
+  "check": "ok"
+ },
+ "7e2de6274b08": {
+  "en": "Gin {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
+  "a": "Gin {1}：T1 {2}，T2 {3}，T3 {4}，T4 {5}，T6 {6}",
+  "date": "2026-12-23",
+  "tr": "Gin {1}：T1 {2}，T2 {3}，T3 {4}，T4 {5}，T6 {6}",
+  "back": "Gin {1}: T1 {2}, T2 {3}, T3 {4}, T4 {5}, T6 {6}",
   "check": "ok"
  },
  "7e3b5c9a7b93": {
@@ -12375,6 +12690,14 @@
   "date": "2026-12-23",
   "tr": "<x1></x1>日期已定",
   "back": "<x1></x1>Dates set",
+  "check": "ok"
+ },
+ "812fbcc531a3": {
+  "en": "Every conversation in the library by date and length",
+  "a": "节目库中的每一场对话，按日期和时长呈现",
+  "date": "2026-12-23",
+  "tr": "节目库中的每一场对话，按日期和时长呈现",
+  "back": "Every conversation in the episode library, shown by date and length",
   "check": "ok"
  },
  "8134bd877fa8": {
@@ -12778,6 +13101,15 @@
   "back": "Point at the name: take another look at Kenya",
   "check": "ok"
  },
+ "84caefd5fab8": {
+  "en": "Southbound, back to land",
+  "a": "向南飞行，返回降落",
+  "date": "2026-12-23",
+  "tr": "向南飞行，返航降落",
+  "tr_note": "Changed 返回降落 to 返航降落. 返航 ('fly back') is the natural pilot wording for 'back to land', and it keeps the meaning without adding a destination. 向南飞行 matches the live 向北飞行 pattern.",
+  "back": "Fly south, back to land",
+  "check": "ok"
+ },
  "84ce31606ac7": {
   "en": "Expeditions",
   "a": "探险之旅",
@@ -12875,6 +13207,14 @@
   "back": "Ivelin Kalushkov",
   "check": "ok"
  },
+ "85a2be8b9148": {
+  "en": "Places of the final top ten after each task",
+  "a": "最终前十名在每个任务后的名次",
+  "date": "2026-12-23",
+  "tr": "最终前十名在每个任务后的名次",
+  "back": "Standings of the final top ten after each task",
+  "check": "ok"
+ },
  "85b0539fda28": {
   "en": "Ear plugs<x1>Hotels can be noisy</x1>",
   "b": "耳塞<x1>酒店可能很吵</x1>",
@@ -12958,6 +13298,14 @@
   "date": "2026-12-23",
   "tr": "每个任务日",
   "back": "Every task day",
+  "check": "ok"
+ },
+ "86cf465f2b89": {
+  "en": "Bill Belcourt: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Bill Belcourt：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Bill Belcourt：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Bill Belcourt: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "86e1f3162a56": {
@@ -15458,6 +15806,14 @@
   "back": "Gear that has been superseded, recalled, recertified or discontinued",
   "check": "ok"
  },
+ "a1601607708e": {
+  "en": "The {1}",
+  "a": "{1}",
+  "date": "2026-12-23",
+  "tr": "{1}",
+  "back": "{1}",
+  "check": "ok"
+ },
  "a181f10efc45": {
   "en": "<x1>Trips for pilots who want to fly somewhere that asks something of them.</x1> Small groups, flown by people who know the sites, with the difficult parts described honestly before anyone books rather than discovered on arrival.",
   "a": "<x1>为想飞到对自己有所考验之地的飞行员打造的旅程。</x1>小团出行，由熟悉场地的人带飞，难点在任何人预订之前就如实说明，而不是到了现场才发现。",
@@ -15490,6 +15846,14 @@
   "tr": "山口向下进入 Uhl 河谷的 Barot，{1}年这里为 Shanan 水电工程修建了一座引水坝，该工程于次年投入使用，是这片山区最早的水电工程之一。Uhl 河以鳟鱼闻名。",
   "tr_note": "merged a and b, wording and Han/Latin spacing as on live pages",
   "back": "Barot, where the pass descends into the Uhl valley; in {1} a diversion dam was built here for the Shanan hydroelectric project, which went into service the following year and was one of the earliest hydroelectric projects in this mountain region. The Uhl river is known for trout.",
+  "check": "ok"
+ },
+ "a1923b15476c": {
+  "en": "{1}, {2}, cancelled, no task flown",
+  "a": "{1}，{2}，已取消，没有飞任务",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，已取消，没有飞任务",
+  "back": "{1}, {2}, canceled, no task flown",
   "check": "ok"
  },
  "a19bbc5b94bd": {
@@ -17648,6 +18012,14 @@
   "date": "2026-12-23",
   "tr": "X-Alps",
   "back": "X-Alps",
+  "check": "ok"
+ },
+ "b79014a118f3": {
+  "en": "{1}, {2}, {3} photos",
+  "a": "{1}，{2}，{3}张照片",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，{3}张照片",
+  "back": "{1}, {2}, {3} photos",
   "check": "ok"
  },
  "b79ca4ba7bec": {
@@ -20866,6 +21238,14 @@
   "back": "A paraglider flying low over the crowd at the OverOslo music festival at Grefsenkollen in {1}, with forest behind",
   "check": "ok"
  },
+ "d9524e139fcf": {
+  "en": "Pamela Diez: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Pamela Diez：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Pamela Diez：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Pamela Diez: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "d96d3c1747b2": {
   "en": "The itinerary is designed with ample flexibility, built around the best flying windows and integrated with authentic cultural experiences for when your feet are back on the ground.",
   "b": "行程设计得十分灵活，围绕最好的飞行窗口来安排，并融入地道的文化体验，等你双脚回到地面时享受。",
@@ -21713,6 +22093,14 @@
   "back": "Making the impossible look easy",
   "check": "ok"
  },
+ "e2c7395d1a26": {
+  "en": "Gin: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Gin：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Gin：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Gin: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "e2e55a0f5b9c": {
   "en": "{1}: Podcast, Knowledge Base and Guided Expeditions",
   "a": "{1}：播客、知识库与带队探险之旅",
@@ -21779,6 +22167,14 @@
   "date": "2026-12-23",
   "tr": "<x1>第一次远征</x1>{1}",
   "back": "<x1>First expedition</x1> {1}",
+  "check": "ok"
+ },
+ "e3b7c49cd2f4": {
+  "en": "Advance: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Advance：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Advance：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Advance: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "check": "ok"
  },
  "e3bb8740bb2c": {
@@ -21996,6 +22392,14 @@
   "date": "2026-12-23",
   "tr": "多数品牌避而不谈的部分",
   "back": "The part most brands avoid talking about",
+  "check": "ok"
+ },
+ "e6063886e7a2": {
+  "en": "{1}, {2}, photos coming",
+  "a": "{1}，{2}，照片即将发布",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，照片即将发布",
+  "back": "{1}, {2}, photos coming soon",
   "check": "ok"
  },
  "e610f8570e95": {
@@ -22536,6 +22940,14 @@
   "back": "How a day goes",
   "check": "ok"
  },
+ "eb1bffff20ac": {
+  "en": "Andrés Tello Alvarado: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Andrés Tello Alvarado：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Andrés Tello Alvarado：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Andrés Tello Alvarado: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "eb1de0182dc6": {
   "en": "About Triund",
   "b": "关于 Triund",
@@ -22791,6 +23203,14 @@
   "back": "Dr. Matt Wilkes",
   "check": "ok"
  },
+ "ee913e9445f2": {
+  "en": "Salvador Diaz Arriaga: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Salvador Diaz Arriaga：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Salvador Diaz Arriaga：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Salvador Diaz Arriaga: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "eeb692087d62": {
   "en": "Full name",
   "a": "姓名",
@@ -22950,6 +23370,15 @@
   "date": "2026-12-23",
   "tr": "<x1>{1}</x1>你是谁",
   "back": "<x1>{1}</x1>Who you are",
+  "check": "ok"
+ },
+ "f09e01ad1416": {
+  "en": "Could not reach the live feed right now. Every episode is in the",
+  "a": "暂时无法连接实时订阅源。每一集节目都在",
+  "date": "2026-12-23",
+  "tr": "暂时无法连接实时订阅源。每一集节目都收录在",
+  "tr_note": "Followed by the link \"节目库\" and a full stop. The old wording read \"…都在节目库。\", which sounds clipped. \"都收录在节目库。\" reads as one natural sentence and keeps the same meaning.",
+  "back": "Can't connect to the live feed right now. Every episode is in the",
   "check": "ok"
  },
  "f0a3ce2aea68": {
@@ -23320,6 +23749,14 @@
   "back": "A {1}-minute call, with no obligation and no preparation needed, is usually faster than filling in any form. Sending a message is the same.",
   "check": "ok"
  },
+ "f42d2e8fbdd8": {
+  "en": "Ozone: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "a": "Ozone：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "date": "2026-12-23",
+  "tr": "Ozone：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
+  "back": "Ozone: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
  "f44204af2184": {
   "en": "The Majestic Himalayas",
   "a": "雄伟的喜马拉雅",
@@ -23468,6 +23905,14 @@
   "date": "2026-12-23",
   "tr": "{2}赛历的{1}页面：从侧面看到的一顶橙、黄、白相间的伞翼，旁边是当月日期",
   "back": "The {1} page of the {2} calendar: an orange, yellow and white wing seen from the side, with the month's dates beside it",
+  "check": "ok"
+ },
+ "f625c41c48a0": {
+  "en": "{1}, {2}, to come",
+  "a": "{1}，{2}，尚未进行",
+  "date": "2026-12-23",
+  "tr": "{1}，{2}，尚未进行",
+  "back": "{1}, {2}, not yet held",
   "check": "ok"
  },
  "f63a0baebd1d": {
@@ -23716,6 +24161,15 @@
   "tr": "能飞多高？",
   "back": "How high can you fly?",
   "check": "ok"
+ },
+ "f824cff889aa": {
+  "en": "{1} views",
+  "a": "{1}观看次数",
+  "date": "2026-12-23",
+  "tr": "{1}观看次数",
+  "back": "{1} views",
+  "check": "ok",
+  "note_split": "copied from dc5952bc7399 (checked with the fact YouTube) when \"{1} views\" was split by kind, chat 36"
  },
  "f8276098d29e": {
   "en": "Close the player",
@@ -24359,6 +24813,14 @@
   "a": "听从主人的安排",
   "tr": "听从主人的安排",
   "back": "Follow your host's arrangements",
+  "check": "ok"
+ },
+ "ff92a0311137": {
+  "en": "Turn {1}",
+  "a": "第{1}个转弯",
+  "date": "2026-12-23",
+  "tr": "第{1}个转弯",
+  "back": "Turn {1}",
   "check": "ok"
  },
  "ffafc38c32d1": {

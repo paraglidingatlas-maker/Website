@@ -57,7 +57,7 @@ ATTRS = ("alt", "title", "aria-label", "placeholder", "aria-description", "data-
          "aria-roledescription", "label")
 META_NAMES = {"description", "og:title", "og:description", "twitter:title", "twitter:description", "og:image:alt",
               "twitter:image:alt", "apple-mobile-web-app-title"}
-SKIP_CLASSES = {"rt-m", "sl-m", "word", "nav-coords", "notranslate", "gr-fn", "gr-ln", "gr-meta", "gr-rc-n", "gr-lp"}
+SKIP_CLASSES = {"rt-m", "sl-m", "word", "nav-coords", "notranslate", "gr-fn", "gr-ln", "gr-meta", "gr-lp"}   # gr-rc-n is a sentence now (chat 36): translated
 I18N_BLOCK = re.compile(r"[ \t]*<!--i18n-->.*?<!--/i18n-->\n?", re.S)    # with its own indent, so a rebuild adds none
 
 
@@ -255,6 +255,13 @@ class Seg:
     def __init__(self, prot, tags, toks, where):
         self.prot, self.tags, self.toks, self.where = prot, tags, toks, where
         self.key = seg_key(prot)
+        # config "split_by_kind" (chat 36): one English form whose {n} is sometimes a name and sometimes a
+        # number ("{1} views": "YouTube views", "7,414 views") gets a translation for each kind of fact
+        if prot in CFG.get("split_by_kind", []) and toks:
+            self.key = seg_key(prot + "|" + ",".join(k for k, _ in toks))
+        # config "split_by_value": the kept names change the grammar ("The {1}": der Dhauladhar, l'Atlas)
+        if prot in CFG.get("split_by_value", []) and toks:
+            self.key = seg_key(prot + "|" + ",".join(v for k, v in toks if k == "keep"))
 
 
 def text_seg(raw_text, where):
@@ -440,12 +447,34 @@ def walk(src, page, visit_text, visit_attr):
             run.append(("text", t, None))
         else:
             flush()
-            out.append(visit_raw(t, page, visit_attr))
+            out.append(visit_raw(t, page, visit_attr, in_skip()))
     flush()
     return "".join(out)
 
 
-def visit_raw(t, page, visit_attr):
+def visit_raw(t, page, visit_attr, skip=False):
+    # chat 36: a chart drawn as an SVG names itself (aria-label, <title>, <desc>) and a textarea has a placeholder;
+    # both are read, so both are translated. An svg hidden from screen readers is decoration and stays as it is.
+    m = re.match(r"<(svg|textarea)\b", t, re.I)
+    if m and not skip:
+        name = m.group(1).lower()
+        head = re.match(r"<[^>]*>", t).group(0)
+        if name == "svg" and re.search(r'\saria-hidden="true"', head):
+            return t
+        if name == "textarea":
+            return translate_attrs(head, name, page, visit_attr, False) + t[len(head):]
+
+        def tag(mm):
+            return translate_attrs(mm.group(0), TAGNAME.match(mm.group(0)).group(2).lower(), page, visit_attr, False)
+
+        def tdesc(mm):
+            inner = mm.group(2)
+            if letters(html.unescape(inner)) < 2 or "<" in inner:
+                return mm.group(0)
+            r = visit_attr(" ".join(html.unescape(inner).split()), page)
+            return mm.group(0) if r is None else mm.group(1) + html.escape(r, quote=False) + mm.group(3)
+        t = re.sub(r"(<(?:title|desc)\b[^>]*>)(.*?)(</(?:title|desc)>)", tdesc, t, flags=re.S | re.I)
+        return re.sub(r"<[a-zA-Z][^>]*>", tag, t)
     # the loading screen's page name (v4_loader.py): {"k":"page","n":"Enquire"}
     m = re.match(r'(<script type="application/json" id="v4ld-c">)(.*?)(</script>)$', t, re.S)
     if m:
@@ -946,9 +975,20 @@ def js_dict(page, lang, mem):
             exact[s.prot] = rec["tr"]
         elif s.where == "_js" and not TOKEN_RX.search(s.prot):
             exact[s.prot] = rec["tr"]
-        elif s.where == "_js" or all(k in ("num", "keep") for k, _ in s.toks):
+        elif s.where == "_js":
             if [s.prot, rec["tr"]] not in pat:
                 pat.append([s.prot, rec["tr"]])
+        elif all(k == "keep" for k, _ in s.toks) or (all(k in ("num", "keep") for k, _ in s.toks)
+                                                    and any(k == "keep" for k, _ in s.toks)):
+            # chat 36: a page segment with a name in it is looked up as written, never as a pattern ("The {1}"
+            # once turned "The site as a night sky" into "Der site as a night sky")
+            en = TOKEN_RX.sub(lambda m: s.toks[int(m.group(1)) - 1][1], s.prot)
+            exact[en] = TOKEN_RX.sub(lambda m: render_tok(*s.toks[int(m.group(1)) - 1], lang), rec["tr"])
+        elif all(k == "num" for k, _ in s.toks):
+            # a number slot matches a number only ({1#}: "{1} of {2}" once took "Places of the final top ten")
+            en = TOKEN_RX.sub(lambda m: "{%s#}" % m.group(1), s.prot)
+            if [en, rec["tr"]] not in pat:
+                pat.append([en, rec["tr"]])
     pat.sort(key=lambda p: -len(p[0]))
     return {"lang": LANGS[lang]["html"], "exact": exact, "pat": pat}
 
