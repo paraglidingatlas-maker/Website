@@ -34,6 +34,8 @@ Each segment is a piece of the English page with its facts locked:
    characters, full-width punctuation (，。：), no space between Chinese and a `{n}` unless the English had
    a unit word after it.
 7. Units stay metric as in the English (km, m, m/s, h).
+8. No em-dash ("—", "——") anywhere: the site's copy check forbids it. Use a colon, a comma or parentheses
+   (Chinese: ：，（）). (Chat 37.)
 
 ## Output
 A JSON object: segment key -> translation string, for every key you were given, nothing else.

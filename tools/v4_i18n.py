@@ -477,6 +477,18 @@ def visit_raw(t, page, visit_attr, skip=False):
             r = visit_attr(" ".join(html.unescape(inner).split()), page)
             return mm.group(0) if r is None else mm.group(1) + html.escape(r, quote=False) + mm.group(3)
         t = re.sub(r"(<(?:title|desc)\b[^>]*>)(.*?)(</(?:title|desc)>)", tdesc, t, flags=re.S | re.I)
+
+        # chat 37: a diagram's own words (<text>: the knowledge-base articles' labels, often one sentence wrapped
+        # over two <text> lines); a label of facts alone ("6,000 m") gets the language's number format
+        def ttext(mm):
+            inner = mm.group(2)
+            if "<" in inner or (classes_of(mm.group(1)) & SKIP_CLASSES) or 'translate="no"' in mm.group(1):
+                return mm.group(0)
+            if letters(html.unescape(inner)) < 2:
+                return mm.group(1) + facts_only(inner) + mm.group(3)
+            r = visit_attr(" ".join(html.unescape(inner).split()), page + " (chart label)")
+            return mm.group(0) if r is None else mm.group(1) + html.escape(r, quote=False) + mm.group(3)
+        t = re.sub(r"(<text\b[^>]*>)(.*?)(</text>)", ttext, t, flags=re.S)
         return re.sub(r"<[a-zA-Z][^>]*>", tag, t)
     # chat 37: the knowledge-base pages' episode cards (episode-modal.js reads them from #kbEpisodes): the title,
     # quote, summary, series, number, date, length, chapter titles and topic names are read, so translated
@@ -1211,7 +1223,7 @@ def visible_text(src):
         blk = m.group(0)
         if re.match(r'<svg\b[^>]*\saria-hidden="true"', blk):
             continue
-        svg += re.findall(r'\saria-label="([^"]*)"', blk) + re.findall(r"(?s)<(?:title|desc)\b[^>]*>(.*?)</(?:title|desc)>", blk)
+        svg += re.findall(r'\saria-label="([^"]*)"', blk) + re.findall(r"(?s)<(?:title|desc|text)\b[^>]*>(.*?)</(?:title|desc|text)>", blk)
     b = re.sub(r"(?s)<(script|style|svg|template)\b[^>]*>.*?</\1>", " ", src)
     b = re.sub(r"(?s)<!--.*?-->", " ", b)
     attrs = " ".join(m.group(2) for m in re.finditer(r'\s(alt|title|aria-label|placeholder|content|value|data-l|data-lines)="([^"]*)"', b))
