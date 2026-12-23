@@ -814,7 +814,13 @@ def main_html():
             + '<div class="ex-stage">' + opening()
             + '<div class="ex-journey">' + year_strip() + world() + plate()
             + "".join(place(p, i) for i, p in enumerate(PLACES)) + '</div>'
-            + outro() + '</div></div>\n</main>')
+            + outro() + PHCAP + '</div></div>\n</main>')
+
+
+# On the flight the photographs at the places are drawn on the stage, and their figures (caption and Share) sit
+# unseen in their stops: this line shows the landed place's caption and Share at the photograph's corner, as the
+# still journey does (every photograph has a Share, audit 1.15); the script fills it from the stop's own figure
+PHCAP = '<p class="ex-phcap"><span></span><button type="button" class="ex-share" data-share></button></p>'
 
 
 # ---------- the long eased masks ----------
@@ -1083,6 +1089,8 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
   font-size:var(--fs-small);color:var(--white);text-shadow:0 0 2px var(--bg),0 0 8px var(--bg),0 0 18px var(--bg),0 0 30px var(--bg);}
 .ex-photo figcaption::before{content:"";width:1.4rem;height:1px;background:var(--edge-hi);}
 .ex-photo figcaption .ex-share{margin-left:.4rem;min-height:40px;}
+/* a link to a photograph (page#photo-name) in the still journey lands it under the year's bar, as a place does (audit 1.15) */
+.ex-photo[id]{scroll-margin-top:calc(var(--ex-yh) + 1rem);}
 
 /* ======== the still journey: phones, tablets, reduced motion and no script ======== */
 .ex-world{padding:clamp(3rem,9vw,5rem) var(--ex-x) 0;}
@@ -1274,6 +1282,16 @@ html.ex-fly .ex-year,html.ex-fly.v2-nav-up .ex-year{position:absolute;left:0;rig
 .ex-fly .ex-out-ph .ex-photo picture{-webkit-mask-image:@@LL_V@@,@@LL_H@@;mask-image:@@LL_V@@,@@LL_H@@;
   -webkit-mask-composite:source-in;mask-composite:intersect;}
 .ex-fly .ex-out-ph .ex-photo figcaption{bottom:var(--sp-5);}
+/* the landed place's photograph: its caption and Share at the photograph's corner, over the year (the figure itself is
+   not shown on the flight; audit 1.15) */
+.ex-phcap{display:none;}
+.ex-fly .ex-phcap{display:flex;align-items:center;gap:.6rem;position:absolute;right:var(--ex-x);bottom:calc(var(--ex-yh) + var(--sp-2));z-index:6;margin:0;
+  font-size:var(--fs-small);color:var(--white);text-shadow:0 0 2px var(--bg),0 0 8px var(--bg),0 0 18px var(--bg),0 0 30px var(--bg);
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);}
+.ex-fly .ex-phcap::before{content:"";width:1.4rem;height:1px;background:var(--edge-hi);}
+.ex-fly .ex-phcap .ex-share{margin-left:.4rem;min-height:40px;}
+.ex-fly .ex-phcap.is-on{opacity:1;transition:opacity .8s var(--ease) .05s;}
+.ex-fly .ex-phcap.is-on .ex-share{pointer-events:auto;}
 .ex-fly .ex-outro .ex-h2{font-size:min(calc(var(--fs-display) * 1.3),8vw);letter-spacing:-.045em;line-height:.95;}
 @media (max-width:1199px){.ex-fly .ex-stop:not(.ex-open,.ex-outro){width:calc(var(--ex-x) + min(36rem,45vw));}}
 /* shorter screens: the same words, closer together */
@@ -1798,6 +1816,22 @@ SCRIPT = r"""<script>
     if (i === words) return;
     words = i;
     stops.forEach(function (el) { var k = +el.getAttribute("data-i"); if (k > 0) el.classList.toggle("is-on", k === i); });
+    phcap(i);
+  }
+  /* the landed place's photograph keeps its caption and its Share (audit 1.15): read from the stop's own figure, which
+     the flight does not show; on a phone the line sits just over the stop's words (--ex-pt) */
+  var phc = stage.querySelector(".ex-phcap"), phcT = phc && phc.querySelector("span"), phcB = phc && phc.querySelector("[data-share]");
+  function phcap(i) {
+    if (!phc) return;
+    var st = i >= 2 && i <= NP + 1 ? stops[i] : null, f = st && st.querySelector(".ex-photo[id]"), b = f && f.querySelector("[data-share]");
+    if (b) {
+      var fc = f.querySelector("figcaption"), pn = st.querySelector(".ex-panel");
+      phcT.textContent = fc && fc.firstChild && fc.firstChild.nodeType === 3 ? fc.firstChild.nodeValue : "";
+      phcB.setAttribute("data-share-url", b.getAttribute("data-share-url"));
+      phcB.setAttribute("data-share-title", b.getAttribute("data-share-title"));
+      if (pn) phc.style.setProperty("--ex-pt", (st.offsetTop + pn.offsetTop) + "px");
+    }
+    phc.classList.toggle("is-on", !!b);
   }
   function setPlace(i) {
     if (i === curPlace) return;
@@ -1894,6 +1928,16 @@ SCRIPT = r"""<script>
   }
   function kick() { if (on && !raf) raf = requestAnimationFrame(frame); }
   function nearest() { var r = Math.round(P); return Math.abs(P - r) < .3 ? r : -1; }
+  /* the stop a link lands on: a place's own id, or the id of something inside a stop, as a photograph's photo-<name>
+     (page#photo-name opens on it, audit 1.15): in the flight the figures sit in their stops at no height, so a link
+     to one flies to its stop, as the chapters do */
+  function stopOf(id) {
+    try { id = decodeURIComponent(id); } catch (err) {}
+    var k = ids.indexOf(id);
+    if (k > -1) return k;
+    var el = id ? d.getElementById(id) : null, st = el && el.closest ? el.closest(".ex-stop") : null;
+    return st ? +st.getAttribute("data-i") : -1;
+  }
   function go(i, instant) {
     if (!on) return false;
     var y = Math.round(top0 + i * step);
@@ -1912,7 +1956,7 @@ SCRIPT = r"""<script>
     P = progress(); cur = camAt(P);
     render(null, 16);
     root.classList.add("ex-ready");
-    if (location.hash) { var k = ids.indexOf(location.hash.slice(1)); if (k > 0) { ensure(); go(k, true); } }
+    if (location.hash) { var k = stopOf(location.hash.slice(1)); if (k > 0) { ensure(); go(k, true); } }
     kick();
   }
   function disable() {
@@ -1937,6 +1981,10 @@ SCRIPT = r"""<script>
     else if (on) { measure(); P = progress(); cur = camAt(P); render(null, 16); }
   }
   w.addEventListener("scroll", kick, { passive: true });
+  w.addEventListener("hashchange", function () {
+    var k = on ? stopOf(location.hash.slice(1)) : -1;
+    if (k > -1) { ensure(); go(k, false); }
+  });
   w.addEventListener("resize", function () { if (on || mqWide.matches) decide(); }, { passive: true });
   if (mqWide.addEventListener) { mqWide.addEventListener("change", decide); mqRM.addEventListener("change", decide); }
   /* choosing a place (on the map, in the index, on the year, on a sky) flies there */
@@ -1944,7 +1992,7 @@ SCRIPT = r"""<script>
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     var m = !a && e.target.closest && e.target.closest(".ex-ymonths span[data-t]");
     var id = a ? a.getAttribute("href").slice(1) : m ? m.getAttribute("data-t") : "";
-    var k = ids.indexOf(id);
+    var k = stopOf(id);
     if (k < 0) return;
     if (!on) { if (m) { var el = d.getElementById(id); if (el) el.scrollIntoView({ block: "start" }); } return; }
     e.preventDefault();

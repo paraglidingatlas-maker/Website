@@ -80,6 +80,8 @@ def phone(h):
     .ex-phone .ex-pic .ex-sky-ph{width:100%;left:0!important;right:0!important;}
     .ex-phone .ex-pic.is-india{-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 62%);mask-image:linear-gradient(180deg,#000 40%,transparent 62%);}
     .ex-phone .ex-pic.is-kenya{-webkit-mask-image:linear-gradient(0deg,#000 45%,transparent 66%);mask-image:linear-gradient(0deg,#000 45%,transparent 66%);}
+    /* the landed place's caption and Share: over the photograph, just above the stop's words (audit 1.15) */
+    .ex-phone .ex-phcap{bottom:auto;top:calc(var(--ex-pt,60%) - 2.9rem);}
     </style>'''
     rep('</head>', css + '\n</head>')
     return h
