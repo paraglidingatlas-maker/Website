@@ -58,6 +58,12 @@ return '<a class="' + (a.classList.contains("v4-cal") ? "v4-live v4-cal" : "v4-l
 d.querySelector(".v4-nav .v4-wr svg").outerHTML + 'Speed Record <small>Kerio Valley, Kenya &middot; 18 Jan to 12 Feb 2028</small></a>' : "") +
 '<div class="v4-menu-foot"><a class="btn-solid" href="' + BASE + 'enquire.html"><span>Enquire Now</span></a>' +
 '<a class="btn-lines" href="' + BASE + 'sitemap.html">Sitemap</a></div>' +
+(function (dl) {
+if (!dl) return "";
+var sm = dl.querySelector("summary"), lab = sm ? (sm.getAttribute("aria-label") || "").split(":")[0].trim() : "";
+return '<nav class="v4-menu-lang" aria-label="' + esc(lab || "Language") + '"><span class="v4-menu-lab">' + esc(lab || "Language") + '</span>' +
+[].map.call(dl.querySelectorAll("li a"), function (a) { return a.outerHTML; }).join("") + '</nav>';
+})(d.querySelector(".page-wrap > nav .v4-lang")) +
 '</div>';
 d.body.appendChild(menu);
 menu.querySelector(".v4-menu-x").addEventListener("click", close);

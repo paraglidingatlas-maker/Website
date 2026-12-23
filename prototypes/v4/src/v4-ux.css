@@ -85,10 +85,8 @@ html .v2-dst.v4-trip .page-wrap :is(.kday-stop p, .kkit-gblurb, .kair-txt, .kfaq
 /* @page enquire */
 /* 4. Hold a place in context (tools/v4_ux.py): arriving with ?trip=..&when=..,
       the departure's facts under the title, the form straight after them (the
-      call box moves below it); the header's own Enquire Now is not offered on
-      the enquiry page itself. */
-body.enq .page-wrap > nav .nav-cta{display:none;}
-body.enq .page-wrap > nav .nav-toggle{margin-left:auto;}
+      call box moves below it). The header keeps its button slot here, with
+      Book a Call in place of Enquire Now (tools/v4_nav_fixed.py, audit 1.17). */
 .v4u-hold + .kit-intro{margin-top:var(--sp-4);}
 .v4u-hold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4);
   margin:var(--sp-4) 0 0;padding:var(--sp-3) 0 0;border-top:1px solid var(--edge);max-width:44rem;}

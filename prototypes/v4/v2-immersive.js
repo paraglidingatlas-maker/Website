@@ -485,14 +485,18 @@ d.head.appendChild(s);
 function mount() {
 var nav = d.querySelector(".page-wrap > nav");
 if (!nav) return;
+var b = nav.querySelector(".v4-open");
+if (!b) {
 var cta = nav.querySelector(".nav-cta");
-var b = d.createElement("button");
+b = d.createElement("button");
 b.type = "button";
 b.className = "v4-open";
 b.setAttribute("aria-expanded", "false");
+b.setAttribute("aria-label", "Search");
 b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span>';
-b.addEventListener("click", function () { open(true, b); });
 if (cta) nav.insertBefore(b, cta); else nav.appendChild(b);
+}
+b.addEventListener("click", function () { open(true, b); });
 d.addEventListener("click", function (e) {
 var s = e.target.closest && e.target.closest("[data-v4-search]");
 if (s && !failed) { e.preventDefault(); open(true, s); }

@@ -611,15 +611,21 @@
   function mount() {
     var nav = d.querySelector(".page-wrap > nav");
     if (!nav) return;
-    var cta = nav.querySelector(".nav-cta");
-    var b = d.createElement("button");
-    b.type = "button";
-    b.className = "v4-open";
-    // aria-controls comes with the menu (v4-menu.js), once it exists (the usability pass, 12)
-    b.setAttribute("aria-expanded", "false");
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span>';
+    // the header carries its Search button from the start (tools/v4_nav_fixed.py, audit 1.17), so nothing
+    // arrives late and moves the links; a page the pass has not reached still gets one here
+    var b = nav.querySelector(".v4-open");
+    if (!b) {
+      var cta = nav.querySelector(".nav-cta");
+      b = d.createElement("button");
+      b.type = "button";
+      b.className = "v4-open";
+      // aria-controls comes with the menu (v4-menu.js), once it exists (the usability pass, 12)
+      b.setAttribute("aria-expanded", "false");
+      b.setAttribute("aria-label", "Search");
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span>';
+      if (cta) nav.insertBefore(b, cta); else nav.appendChild(b);
+    }
     b.addEventListener("click", function () { open(true, b); });
-    if (cta) nav.insertBefore(b, cta); else nav.appendChild(b);
     // anything marked data-v4-search opens the search (the 404 page's button; a link to the sitemap without JS)
     d.addEventListener("click", function (e) {
       var s = e.target.closest && e.target.closest("[data-v4-search]");

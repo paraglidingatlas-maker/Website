@@ -134,6 +134,9 @@ THE ORDER, AND WHY
                            ids the A to Z links to; after v4_ux; idempotent.
      v4_nav_record         the record attempt in every header (step 40),
                            between v4:needs marks; after v4_ux; idempotent.
+     v4_nav_fixed          Search written into every header (it arrived late
+                           from v2-immersive.js and moved the links), and
+                           Enquire's own button slot (audit 1.17); idempotent.
   9. v4_search             the search files, read from the finished pages.
  10. v4_min                v2.css and the scripts, from src/.
  11. (put back)            the pages their own generators own, as they were
@@ -380,6 +383,7 @@ def main():
         run([PY, "tools/v4_encyclopedia.py", "links"])
         run([PY, "tools/v4_nav_record.py"])
         run([PY, "tools/v4_nav_live.py"])     # "Live from SRS" while a covered comp runs (owner, 9 Nov)
+        run([PY, "tools/v4_nav_fixed.py"])    # Search in every header from the start; Enquire's Book a Call (audit 1.17)
         run([PY, "tools/v4_search.py"])
         run([PY, "tools/v4_library_refresh.py"])  # its episodes, guests and counts from episode-meta.json (chat 34)
         run([PY, "tools/v4_library_live.py"])     # the immersion chat's library over library.html (28 Oct)

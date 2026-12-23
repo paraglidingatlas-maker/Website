@@ -57,10 +57,13 @@ html[lang="zh-Hans"] :is(.kit-kicker,.op-kicker){letter-spacing:.08em}
   html:not([lang="en"]) .page-wrap>nav .nav-links.v4-nav{display:none}
   html:not([lang="en"]) .page-wrap>nav .v4-lang{margin-left:auto}
 }
-/* a narrow laptop (941 to 1199px), every language: the menu is the globe alone and the links sit closer,
-   so the nav keeps the width it had before the menu came */
+/* a narrow laptop (941 to 1199px), every language: the menu is the globe alone and the links sit a little
+   closer, so the nav keeps the width it had before the menu came (the header's columns, src/v2.css 1.17, leave
+   the links their room; below 1101px they take the header's own closer spacing) */
+@media (min-width:1101px) and (max-width:1199px){
+  .page-wrap>nav:has(.v4-lang) .nav-links.v4-nav{gap:clamp(.9rem,1.9vw,1.4rem)}
+}
 @media (min-width:941px) and (max-width:1199px){
-  .page-wrap>nav:has(.v4-lang) .nav-links.v4-nav{gap:clamp(.45rem,1vw,.9rem)}
   .page-wrap>nav .v4-lang{margin-left:.35rem}
   .v4-lang summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .v4-lang summary{min-width:36px;justify-content:center;padding:0}
