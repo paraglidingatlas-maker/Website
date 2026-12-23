@@ -152,6 +152,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v2_site  # noqa: E402  (the v4:needs marks, as the switch and the search read them)
+import v4_photo_share  # noqa: E402  (the Share on the photographs, later in the build: audit 1.15)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V4 = os.path.join(ROOT, "prototypes", "v4")
@@ -681,6 +682,11 @@ def patch(src):
                   r'<script>\n/\* Count the audience figures up once.*?</script>\n<script>\n/\* Scroll fills the flight line.*?</script>\n')
 
     out = head + '<main id="v4-main">' + main + "</main>" + tail
+    if "data-share" in src.split('<main id="v4-main">', 1)[1]:
+        # The Share buttons tools/v4_photo_share.py puts on the photographs (audit 1.15) run later in the build; the
+        # band in the air is written whole here, so its photograph takes its id and its Share again, as that pass
+        # writes them (and the build's later run of it writes the same bytes).
+        out = v4_photo_share.partners(out)
 
     # ---- the checks ----
     if "—" in out:
