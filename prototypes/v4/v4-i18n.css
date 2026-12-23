@@ -51,11 +51,22 @@ html[lang="zh-Hans"] :is(.kit-kicker,.op-kicker){letter-spacing:.08em}
   html:not([lang="en"]) .page-wrap>nav .nav-links.v4-nav{gap:clamp(.5rem,1.3vw,1.4rem)}
   html:not([lang="en"]) .page-wrap>nav .v4-lang{margin-left:.5rem}
 }
-/* 941 to 1099px in a longer language: the links go into the menu (the Menu button beside Enquire, which
-   holds every one of them), as they do in every language below 941px */
-@media (min-width:941px) and (max-width:1099px){
-  html:not([lang="en"]) .page-wrap>nav .nav-links.v4-nav{display:none}
-  html:not([lang="en"]) .page-wrap>nav .v4-lang{margin-left:auto}
+/* 941 to 1119px in a longer language, and to 1219px in Spanish, the longest ("Base de conocimiento", "Reserva una
+   llamada"): the links go into the menu (Search opens it, and it holds every one of them), as they do in every
+   language below 941px. Only the links go: their place in the header's columns (src/v2.css, audit 1.17) stays,
+   empty, so the buttons keep to the right (with the whole row gone, Search sat beside the name). With the header's
+   columns the button ran past the page's edge between 1100 and 1210px: "Reserva una llamada" by up to 77px on
+   Enquire, "Consulta ahora" by 42px, "Réserver un appel" by 14px (audit 1.17 repair) */
+@media (min-width:941px) and (max-width:1119px){
+  html:not([lang="en"]) .page-wrap>nav .nav-links.v4-nav>*{display:none}
+}
+@media (min-width:941px) and (max-width:1219px){
+  html[lang="es"] .page-wrap>nav .nav-links.v4-nav>*{display:none}
+}
+/* where Speed Record takes its name again (1700px), Spanish Enquire's row was 3px too long: its links a little
+   closer for the first 20px */
+@media (min-width:1700px) and (max-width:1719px){
+  html[lang="es"] .page-wrap>nav .nav-links.v4-nav{gap:2.2rem}
 }
 /* a narrow laptop (941 to 1199px), every language: the menu is the globe alone and the links sit a little
    closer, so the nav keeps the width it had before the menu came (the header's columns, src/v2.css 1.17, leave
