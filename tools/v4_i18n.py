@@ -893,6 +893,11 @@ def relink(src, page, lang, pages_here):
                  lambda m: m.group(1) + ", ".join(" ".join([fix(c.strip().split(" ")[0])] + c.strip().split(" ")[1:])
                                                   for c in m.group(2).split(",") if c.strip()) + m.group(3), src)
     src = re.sub(r'(url\(([\"\']?))([^)\"\']+)(\2\))', lambda m: m.group(1) + fix(m.group(3)) + m.group(4), src)
+    # inline scripts that load files by a relative path (the podcast globe's lazy loader, chat 36): one level deeper too
+    file_rx = re.compile(r'(["\'])((?:\./|\.\./)+[^"\'\s<>]+\.(?:js|css|json|mp3|jpe?g|png|webp|avif|svg|woff2))\1')
+    src = re.sub(r'(<script\b(?![^>]*\ssrc=)[^>]*>)(.*?)(</script>)',
+                 lambda m: m.group(1) + file_rx.sub(lambda f: f.group(1) + fix(f.group(2)) + f.group(1), m.group(2)) + m.group(3),
+                 src, flags=re.S)
     return src
 
 
