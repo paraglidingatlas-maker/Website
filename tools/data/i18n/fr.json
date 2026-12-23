@@ -234,8 +234,9 @@
   "en": "Checked by the organisers",
   "a": "Vérifié par les organisateurs",
   "date": "2026-12-23",
-  "tr": "Vérifié par les organisateurs",
-  "back": "Checked by the organisers",
+  "tr": "Vérifié par l’organisation",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Vérifié par les organisateurs",
+  "back": "Verified by the organisation",
   "check": "ok"
  },
  "0154c0dabe71": {
@@ -6666,8 +6667,9 @@
   "en": "creek bend",
   "a": "coude du ruisseau",
   "date": "2026-12-23",
-  "tr": "coude du ruisseau",
-  "back": "bend in the stream",
+  "tr": "méandre",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: coude du ruisseau",
+  "back": "meander",
   "check": "ok"
  },
  "1daf225ff0ce": {
@@ -18596,8 +18598,12 @@
   "en": "weather briefings, no launch-condition rules",
   "a": "briefings météo, aucune règle sur les conditions au décollage",
   "date": "2026-12-23",
-  "tr": "briefings météo, aucune règle sur les conditions au décollage",
-  "back": "weather briefings, no rule on conditions at launch",
+  "tr": "briefings météo, sans règle de conditions au déco",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: briefings météo, aucune règle sur les conditions au décollage",
+  "waive": {
+   "glossary": "'déco' is French pilots' word for the launch (décollage); a diagram label, shortened to fit"
+  },
+  "back": "weather briefings, with no rule on conditions at take-off",
   "check": "ok"
  },
  "52f9639a5619": {
@@ -19401,8 +19407,9 @@
   "en": "A new goal set",
   "a": "Un nouveau but fixé",
   "date": "2026-12-23",
-  "tr": "Un nouveau but fixé",
-  "back": "A new goal set",
+  "tr": "Nouveau but fixé",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Un nouveau but fixé",
+  "back": "New goal set",
   "check": "ok"
  },
  "566eb3598865": {
@@ -23781,8 +23788,9 @@
   "en": "general aviation: {1} min above {2} m, or any time above {3} m",
   "a": "aviation générale : {1} min au-dessus de {2} m, ou toute durée au-dessus de {3} m",
   "date": "2026-12-23",
-  "tr": "aviation générale : {1} min au-dessus de {2} m, ou toute durée au-dessus de {3} m",
-  "back": "general aviation: {1} min above {2} m, or any duration above {3} m",
+  "tr": "aviation générale : {1} min au-delà de {2} m, ou dès {3} m",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: aviation générale : {1} min au-dessus de {2} m, ou toute durée au-dessus de {3} m",
+  "back": "general aviation: {1} min above {2} m, or from {3} m",
   "check": "ok"
  },
  "6a2c2635c173": {
@@ -24035,8 +24043,9 @@
   "en": "Eddie Colfox's stories",
   "a": "Les récits d’Eddie Colfox",
   "date": "2026-12-23",
-  "tr": "Les récits d’Eddie Colfox",
-  "back": "Eddie Colfox's stories",
+  "tr": "Récits d’Eddie Colfox",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Les récits d’Eddie Colfox",
+  "back": "Stories by Eddie Colfox",
   "check": "ok"
  },
  "6b5f979d8d33": {
@@ -36754,8 +36763,9 @@
   "en": "tree line",
   "a": "lisière d’arbres",
   "date": "2026-12-23",
-  "tr": "lisière d’arbres",
-  "back": "tree line",
+  "tr": "lisière",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: lisière d’arbres",
+  "back": "edge",
   "check": "ok"
  },
  "a37c928492fb": {
@@ -44647,8 +44657,9 @@
   "en": "Marko Milutinovic's collisions",
   "a": "Les collisions de Marko Milutinovic",
   "date": "2026-12-23",
-  "tr": "Les collisions de Marko Milutinovic",
-  "back": "Marko Milutinovic's collisions",
+  "tr": "Collisions de Marko Milutinovic",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Les collisions de Marko Milutinovic",
+  "back": "Collisions by Marko Milutinovic",
   "check": "ok"
  },
  "c6e75048441e": {
@@ -46515,8 +46526,12 @@
   "en": "lightest pilots: biggest cylinder",
   "a": "pilotes les plus légers : plus gros cylindre",
   "date": "2026-12-23",
-  "tr": "pilotes les plus légers : plus gros cylindre",
-  "back": "lightest pilots: biggest cylinder",
+  "tr": "les plus légers : le plus gros cylindre",
+  "tr_note": "settled by hand (chat 37), diagram fit: superlative kept; \"pilots\" understood in the diagram (pilot weight axis)",
+  "check_note": "settled by hand (chat 37): superlative kept; \"pilots\" understood in the diagram (pilot weight axis)",
+  "waive": {
+   "glossary": "a diagram label on the pilot-weight axis: 'les plus légers' (the lightest pilots), shortened to fit"
+  },
   "check": "ok"
  },
  "cf181ef96a75": {
@@ -48252,8 +48267,9 @@
   "en": "field on the upslope",
   "a": "champ sur la pente montante",
   "date": "2026-12-23",
-  "tr": "champ sur la pente montante",
-  "back": "field on the upslope",
+  "tr": "champ en pente",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: champ sur la pente montante",
+  "back": "sloping field",
   "check": "ok"
  },
  "d818a6e2575c": {

@@ -1,83 +1,67 @@
-# Translation report: wave 2 (chat 36, 23 Dec 2026), lean method
+# Translation report: knowledge base and topic pages (chat 37, 23 Dec 2026), lean method
 
-**Not live.** Everything below is on branch `claude/i18n-wave2` only; nothing goes to main or the site before the
-owner says go. The mechanical check report (`python3 tools/v4_i18n.py check`) follows this summary: it PASSES,
-2,823 segments "ok" in every language, all facts present and no broken links on the 104 translated pages.
+**Not live.** On branch `claude/i18n-kb` (made from `claude/i18n-wave2`, which is merged in again at the end, no
+rebase). The mechanical check below (`python3 tools/v4_i18n.py check`) PASSES: every segment "ok" in all four
+languages, all facts present and no broken links on the 97 translated pages (388 files).
 
 ## What was translated (de, fr, es, zh; the same segments in each)
-- Batch 1 finished: India's 2 new segments (meta description e26d5e2e283c; "March to April, October to November"),
-  so `destinations/india.html` is written again in all four languages; chat 31's player labels (Now playing,
-  Back/Forward 15 seconds, Play, Pause, Close the player, Open listening mode: {1}) in config "js".
-- Main pages: expeditions, about, mission, podcast, knowledge-base (hub only), media, partners, library,
-  record-attempt, tags (index only), sitemap, corrections, book, fly-options.
-- Norway, the SRS 2027 calendar page, and the five comp galleries (Coupe Icare, PWC Pegalajar, SRS Bassano,
-  Piedrahita, Tapalpa).
-- New English per language: **1,490 segments, 10,548 words** (42,192 words in all four). By page (words, each
-  counted once where it first appears): podcast 1,044; media 1,010; knowledge-base 954; library 927; partners
-  762; SRS calendar 610; record-attempt 594; mission 541; Coupe Icare 511; book 502; sitemap 472; Tapalpa 453;
-  about 392; corrections 369; Norway 306; fly-options 287; expeditions 250; Pegalajar 158; tags 106;
-  Piedrahita 97; Bassano 88; script strings 84; India 31.
-- Also checked: 96 older pilot segments (526 words, from chat 27's media pages) that had a reviewed
-  translation but had never been back-translated; they went through back + compare too.
-- Not started (owner has not chosen): knowledge-base articles, tag pages, episode text, transcripts.
-  Episode titles do appear on the library, podcast and knowledge-base hub pages and were translated there.
+- The 18 knowledge-base articles (`knowledge-base/*.html`) and the 54 topic pages (`tags/*.html`).
+  The encyclopedia (`knowledge-base/encyclopedia/**`) is prototype-only and was dropped from scope part-way
+  (coordinator, 22:10 UTC); its drafts were translated and reviewed before that and sit unused in memory.
+- New English per language: **about 63,900 words** (3,450 segments): article text 45,600; the episode popups'
+  data on the article pages (titles, quotes, summaries, chapter titles, topics: `#kbEpisodes`) 8,800; the
+  diagrams' own words (svg `<text>`, 549 labels) 2,400; topic pages 7,060; 26 new script labels (episode popup,
+  topic sort) about 100. Roughly 256,000 words in all four languages.
+- Owner decisions kept: "Touch The Sky With Glory" in English (also inside an episode title); French "Notre
+  mission"; Rift/Bir Immersive and the Speed Record hero words untouched (not on these pages).
 
-## The method (owner-approved lean method, 23 Dec)
-One Sonnet translator per language (batches of ~3,200 words, a terms-only glossary of the 41 sourced terms, and
-the live labels that share a word with the batch); a default-model reviewer (pick or correct, soft waives with
-reasons, pointed at the live labels for repeated wording, told never to bend meaning to the glossary word match);
-a blind Sonnet back-translation (translation only); a Sonnet comparer; the default model re-checking only the
-flagged segments; a corrected segment goes back through back + compare. Locked facts and `validate` unchanged.
-Agent tokens: about **3.85M** (2.90M in, 0.95M out): translate 1.09M, review 1.19M, back 0.49M, compare 1.03M,
-re-check 0.04M; about US$27 at list prices. (Batch 1 used ~7M with the full method for ~10k words.)
+## Method
+As wave 2 (Sonnet translator, default-model reviewer, blind Sonnet back-translation, Sonnet comparer, default-model
+re-check of flagged segments only, corrected segments back through back + compare; locked facts and validate
+unchanged), plus a per-language **term sheet** for the articles (aspect ratio, speed bar, collapses, stalls,
+risers, polar, meteorology... `tools/data/i18n/kb-terms.json`, guidance only; the glossary stays binding), and
+"live labels" sent only when the chunk contains the whole label (was: any shared word, ~20k tokens a chunk).
+Agent tokens: **about 14.5M** (10.7M in, 3.8M out), about **US$107** at list prices (translate $25, review $49,
+back $12, compare $17, re-check $3). About $15 of that went on the encyclopedia before it was dropped.
 
-## Flagged sentences and how they were resolved
-- Reviewer changed 64 de / 40 fr / 41 es / 35 zh of the translator's segments (terms, consistency with live
-  labels, softened or strengthened wording); 53 / 27 / 41 / 77 soft checks waived, each with its reason (mostly
-  "paragliding" used as a modifier, brand names such as Niviuk Paragliders, "landing" as an act not a field).
-- Comparer flagged 13 de / 18 fr / 13 es / 20 zh. Default-model re-check: 2 / 7 / 3 / 2 overruled (comparer
-  wrong, reason kept in the record), 11 / 11 / 10 / 18 retranslated and checked again; 4 flagged a second time,
-  settled by hand: de "Join me on Patreon" -> "Begleite mich auf {1}"; es the cut-off English card title
-  "Scoring in Paragliding Competitions: A New Pilot's" -> "... para pilotos nuevos" (as de/fr); fr "The Claim"
-  kept as "La demande d'homologation" (the FAI record claim); zh Norway "7 places" kept as 地点 (the seven stops,
-  not seats).
-- Layout and runtime fixes found in the browser check: es view counts cut off on phone media cards ->
-  "vistas"; de/fr "The latest event" cut off in the gallery timeline -> "Neuestes Event" / "Dernier événement";
-  zh "7,414观看次数" -> "{1}次观看"; fr "{1} sur {2} constellations trouvées".
+## Flagged sentences and how they were settled
+- Reviewer changed 375 de / 307 fr / 269 es / 232 zh of the translator's segments; soft checks waived with a
+  reason on 356 / 212 / 343 / 287 (mostly "collapse" used for any collapse while the glossary term is the
+  asymmetric one, "landing" as the act, brand names such as Ozone Paragliders, #paragliding hashtags).
+- Comparer flagged 54 de / 71 fr / 81 es / 47 zh. Re-check overruled 10 / 14 / 15 / 3 and retranslated the rest;
+  22 left after the re-check (flagged again, or failing only a glossary word match) were settled by hand, e.g. de "Prepare outside distractions" kept as "Kümmere dich
+  schon vor dem Start um Ablenkungen"; fr "the whole bar" = "toute la course de l'accélérateur", "spring is
+  stronger and quieter" = "moins fréquenté", "folding line" = "suspente de pliage"; es the reserve named in full;
+  zh restored "in Australia" (the re-check had dropped it) and "collapsible wings" = 会塌陷的软翼 (not folding
+  wings); two diagram lines the comparer read alone were whole sentences across two lines.
+- Two French review answers were unusable ("What EN {1} tests", "What the EN norm actually rates"): set by hand,
+  then back + compare.
 
-## Tool and runtime changes (on the branch)
-- `tools/v4_i18n.py`: SVG charts' aria-label/title/desc and textarea placeholders are now translated (they were
-  left in English); the Tapalpa race-chart note (class gr-rc-n) is no longer skipped; config `split_by_kind`
-  ("{1} views": YouTube vs a number) and `split_by_value` ("The {1}": Dhauladhar / Atlas / Paragliding World Cup)
-  give one English form a translation per case; the runtime dictionary no longer turns a page segment with a
-  name into a loose pattern ("The {1}" had turned "The site as a night sky" into "Der site as a night sky") and
-  a number slot now matches only a number; the check no longer counts a loader's facts as missing.
-- `prototypes/v4/v4-i18n.js`: number-only slots, empty parts allowed ("Task 1, , 48 photos"), English thousands
-  grouped the language's way. `v4-i18n.css`: headings hyphenate only words of 10+ letters ("dei-nen",
-  "ap-prendre" were broken). `record-hero.js`: the canvas draws WORLD/ATTEMPT from the page's own words (it drew
-  English on every translated page); record-attempt.html's ?v= hash for it updated.
-- Config "js": record legend (3), gallery task labels (8), weekday labels (7, already translated), the podcast
-  feed error (2), the sitemap constellation counter (2).
+## Browser check (Playwright, 1440x900 and 390x844, 72 pages x 4 languages, viewport and -full shots)
+No horizontal overflow; one clipped line (a guest name on a phone episode tile, clipped the same in English).
+Found and fixed:
+- The diagrams' words were English (910 labels); now translated in the tool, and 31 labels that overlapped or
+  left the drawing in de/fr/es were shortened by hand (each back-translated and compared, or settled by hand).
+- The episode popup showed English (data and labels); the popup's "In series" link went to /de/library.html,
+  which no longer exists (library out of scope): config `script_links` sends it to the English library.
+- Links from an article to the (English-only) encyclopedia pointed at /de/encyclopedia/: relink now resolves a
+  same-folder link to an untranslated page.
+- "landing by 5 or 5.30" printed 5,30: 5.30 is kept as written (keep.txt). Episode dates in the popup are in
+  the language's format. Em-dashes: none in any language (rule added to BRIEF.md).
+- English left after scripts run: only the motto.
+
+## Tool changes (on the branch)
+`tools/v4_i18n.py`: #kbEpisodes data translated and its links fixed; svg `<text>` labels are segments; `{1#}`
+number-only slots in config "js"; same-folder relinks; the check reads facts in svg labels and normalises spaces
+in JSON facts; the wave-2 inline-script relink skips #kbEpisodes (fixed already). `v4-i18n.js`: links a script
+writes to an untranslated page (config `script_links`). Not run here: `tools/v4_gates.py`, `./check.sh`,
+`tools/v4_build.py`.
 
 ## Open choices for the owner
-1. French "Mission Statement" = "Notre mission" (chat 28's choice, already the live nav label; alternative
-   "Mission"). Others: de Leitbild, es Declaración de misión, zh 使命宣言.
-2. "Rift Immersive" / "Bir Immersive" kept in English as names (chat 28).
-3. The record page's four big hero words are translated one by one: de WELT GESCHWINDIGKEIT REKORD VERSUCH,
-   fr TENTATIVE VITESSE DE RECORD DU MONDE, es MUNDIAL VELOCIDAD RÉCORD INTENTO, zh 世界 速度 纪录 挑战 (the
-   screen-reader title is a full sentence). Keep, or keep English words in the hero?
-4. "Touch The Sky With Glory" stays English everywhere (the motto), e.g. "Prêt à Touch The Sky With Glory ?".
-5. Listener comments on the podcast page and episode titles on the library page are translated.
-6. English source issue: the knowledge-base card "Scoring in Paragliding Competitions: A New Pilot's" is cut off
-   in English too.
-
-## Checks run
-`python3 tools/v4_i18n.py build` and `check` (PASS). Playwright at 1440x900 and 390x844 on all 22 pages x 4
-languages (176 views, viewport and full-page shots): no horizontal overflow, no clipped text beyond what the
-English page has; a runtime scan for English left after scripts run found only the motto. Not run here:
-`tools/v4_gates.py` / `./check.sh` / `tools/v4_build.py` (the gates start their own server on 8765); run them
-before any push to main. Images from paraglidingatlas-maker.github.io and the live-feed worker did not load in
-this sandbox (network), so their alt text shows in some screenshots; that is not a translation fault.
+1. The popup's "Series" label reads plural in de/fr ("Serien", "Séries"): it shares its English with the
+   library's filter heading, so one translation serves both.
+2. The same episode title is worded slightly differently in its title and its image description in fr/es
+   (e.g. "cartographier"/"tracer notre quête"): harmless, can be unified on request.
 
 ---
 
@@ -85,13 +69,13 @@ this sandbox (network), so their alt text shows in some screenshots; that is not
 
 Generated by `python3 tools/v4_i18n.py check` on 2026-12-23.
 
-Segments on the pilot pages: **2823** (24660 English words).
+Segments on the pilot pages: **6112** (88056 English words).
 
 ## Deutsch (de)
 
 | | segments |
 |---|---|
-| ok | 2823 |
+| ok | 6112 |
 
 Glossary: 41 of 42 terms sourced for de.
 - `de/index.html`: all facts checked
@@ -106,7 +90,6 @@ Glossary: 41 of 42 terms sourced for de.
 - `de/knowledge-base.html`: all facts checked
 - `de/media.html`: all facts checked
 - `de/partners.html`: all facts checked
-- `de/library.html`: all facts checked
 - `de/record-attempt.html`: all facts checked
 - `de/tags.html`: all facts checked
 - `de/sitemap.html`: all facts checked
@@ -120,115 +103,532 @@ Glossary: 41 of 42 terms sourced for de.
 - `de/media-srs-bassano-2026.html`: all facts checked
 - `de/media-srs-piedrahita-2026.html`: all facts checked
 - `de/media-srs-tapalpa-2026.html`: all facts checked
+- `de/knowledge-base/brand-stories.html`: all facts checked
+- `de/knowledge-base/competitions.html`: all facts checked
+- `de/knowledge-base/core-series.html`: all facts checked
+- `de/knowledge-base/flight-mechanics.html`: all facts checked
+- `de/knowledge-base/industry.html`: all facts checked
+- `de/knowledge-base/know-your-equipment.html`: all facts checked
+- `de/knowledge-base/living-the-dream.html`: all facts checked
+- `de/knowledge-base/meteorology.html`: all facts checked
+- `de/knowledge-base/navigators.html`: all facts checked
+- `de/knowledge-base/new-technologies.html`: all facts checked
+- `de/knowledge-base/resources-tools-tips.html`: all facts checked
+- `de/knowledge-base/risk-vs-reward.html`: all facts checked
+- `de/knowledge-base/sky-gods.html`: all facts checked
+- `de/knowledge-base/storytellers.html`: all facts checked
+- `de/knowledge-base/technical.html`: all facts checked
+- `de/knowledge-base/the-dark-side.html`: all facts checked
+- `de/knowledge-base/weather-patterns.html`: all facts checked
+- `de/knowledge-base/world-cups.html`: all facts checked
+- `de/tags/accidents.html`: all facts checked
+- `de/tags/acro.html`: all facts checked
+- `de/tags/adventure.html`: all facts checked
+- `de/tags/ccc.html`: all facts checked
+- `de/tags/certification.html`: all facts checked
+- `de/tags/cinematic.html`: all facts checked
+- `de/tags/collapses.html`: all facts checked
+- `de/tags/community.html`: all facts checked
+- `de/tags/competition.html`: all facts checked
+- `de/tags/cross-country.html`: all facts checked
+- `de/tags/equipment.html`: all facts checked
+- `de/tags/fear.html`: all facts checked
+- `de/tags/flying-film.html`: all facts checked
+- `de/tags/free-flight.html`: all facts checked
+- `de/tags/governance.html`: all facts checked
+- `de/tags/harnesses.html`: all facts checked
+- `de/tags/hike-and-fly.html`: all facts checked
+- `de/tags/himalayas.html`: all facts checked
+- `de/tags/impact-protection.html`: all facts checked
+- `de/tags/innovation.html`: all facts checked
+- `de/tags/manufacturing.html`: all facts checked
+- `de/tags/materials.html`: all facts checked
+- `de/tags/mental-game.html`: all facts checked
+- `de/tags/mentorship.html`: all facts checked
+- `de/tags/mountaineering.html`: all facts checked
+- `de/tags/norway.html`: all facts checked
+- `de/tags/open-class.html`: all facts checked
+- `de/tags/oslo.html`: all facts checked
+- `de/tags/ozone.html`: all facts checked
+- `de/tags/paragliding.html`: all facts checked
+- `de/tags/parakites.html`: all facts checked
+- `de/tags/pegalajar.html`: all facts checked
+- `de/tags/physiology.html`: all facts checked
+- `de/tags/piedrahita.html`: all facts checked
+- `de/tags/recovery.html`: all facts checked
+- `de/tags/reserves.html`: all facts checked
+- `de/tags/risk-management.html`: all facts checked
+- `de/tags/safety-training.html`: all facts checked
+- `de/tags/safety.html`: all facts checked
+- `de/tags/siv.html`: all facts checked
+- `de/tags/spain.html`: all facts checked
+- `de/tags/sponsorship.html`: all facts checked
+- `de/tags/srs.html`: all facts checked
+- `de/tags/storytelling.html`: all facts checked
+- `de/tags/task-highlights.html`: all facts checked
+- `de/tags/training.html`: all facts checked
+- `de/tags/two-liners.html`: all facts checked
+- `de/tags/visualization.html`: all facts checked
+- `de/tags/vol-biv.html`: all facts checked
+- `de/tags/weather.html`: all facts checked
+- `de/tags/wing-design.html`: all facts checked
+- `de/tags/world-cup.html`: all facts checked
+- `de/tags/world-record.html`: all facts checked
+- `de/tags/x-alps.html`: all facts checked
 
 Waived checks (each with its reason):
+- `0091c2a2ef2a`: {'glossary': "'Bremsdruck', 'Retterwurf' and 'Landung' (the act) follow the term sheet"}
+- `024f7c5f270f`: {'glossary': "'launch to goal' is the course from the start, not the launch site"}
+- `02ea939eabb1`: {'glossary': "'landing' is the act of landing, not the landing field"}
 - `03415eb60d01`: {'left in English': "'Bir Immersive' is the section's name, kept in English (coordinator)"}
+- `035a09c207fc`: {'glossary': '"glide" means a glide (flight), not glide ratio; "Gleitflug" is the correct sense'}
 - `0362adf0c889`: {'country': 'Swahili tagline, kept in Swahili'}
+- `03b5bac99002`: {'glossary': "'throwing the reserve' follows the term sheet ('Retterwurf'), which is the accepted term for the act."}
+- `06409aa67b6c`: {'glossary': "compound 'Gleitschirmtechnik' (paragliding tech)"}
+- `0723db72c129`: {'glossary': '"collapse" is a verb here; einklappen is the correct verb, not the noun Einklapper'}
+- `07d495eba618`: {'glossary': '"top landing" here names a place on his land: Toplandeplatz (the place for Toplanden)'}
+- `0865d4788b88`: {'glossary': "'B-Gurte' is the term sheet's short form for B-Tragegurte (like A-Gurte)"}
+- `089c4b45ceeb`: {'glossary': "'Paragliding Competitions' is correctly the compound 'Gleitschirm-Wettbewerben'"}
+- `09531716e9cb`: {'glossary': "'Gleitschirmwettbewerb' is the compound for 'paragliding competition'"}
+- `097e83bcdf50`: {'glossary': "'glides' here are gliding distances (Gleitstrecken), not the glide ratio"}
+- `09b999c60487`: {'glossary': "'launch' is a take-off (Start) and 'reserve landing' is the act of landing, not sites"}
+- `09bc4fa5ac12`: {'glossary': "'competition wing' is Wettkampfschirm in pilots' usage, and 'Wettkampf' is the established compound here"}
+- `0a1706bb4cd4`: {'glossary': "'brake pressure' is 'Bremsdruck' per the term sheet"}
+- `0a41530b032d`: {'glossary': "'landing out' means an outlanding (Außenlandung), not a landing field"}
 - `0b1694751e73`: {'glossary': 'wildlife reserve, not the reserve parachute'}
 - `0c41a78fa973`: {'glossary': "compound 'Gleitschirmwettbewerbe'"}
+- `0c6e67102692`: {'glossary': "'Retterwurf' is the term-sheet term for 'reserve throw'"}
+- `0da6820c7c63`: {'glossary': "'landing' is the act of landing (Landung)"}
+- `0e25264b834d`: {'glossary': "verb 'to collapse' (einklappen)"}
+- `0e2c17aacd9a`: {'glossary': "'brake handle' is Bremsgriff; 'Brems-' is in the compound"}
+- `0e46769f25fb`: {'glossary': "verb 'to collapse' (einklappen)"}
+- `0f1bc82240d7`: {'glossary': "'collapses' is a verb here, so 'einklappt' is correct; the noun 'Einklapper' does not apply"}
+- `0fa7c860ac2b`: {'glossary': "'B-Gurte' is the term sheet's riser term"}
+- `110363271770`: {'glossary': "'Klapper' is common pilot usage, and 'collapse' here is not specifically asymmetric"}
+- `115bd08df60e`: {'glossary': "'Convergence Paragliding' is a company name and stays as written"}
+- `1182e7564a3f`: {'glossary': "a paraglider brand is a 'Gleitschirmmarke'; the word is not the sport 'Gleitschirmfliegen'"}
+- `123179fd08c4`: {'glossary': "'collapse' is a verb here (a profile is harder to collapse); 'klappt schwerer ein' is right, the noun 'seitlicher Einklapper' does not fit."}
+- `127083b06a66`: {'glossary': "'paragliding' is part of the compound 'Gleitschirmpiloten', not the activity"}
 - `12a77c9b64ed`: {'glossary': "'pilot rating' is the licence level (Lizenzstufe); the word Pilot would only be added to satisfy the match"}
+- `1376faf1c2a4`: {'glossary': "the English says 'non flying day', so 'flugfreier Tag' is the right sense, not 'Flugtag'"}
 - `13a82e78b830`: {'glossary': "'landing' here is the act (Außenlandung / Landung), not the landing field"}
+- `140725462cf9`: {'glossary': "compound for a paragliding competition; 'Gleitschirmfliegen' cannot be forced into it"}
 - `155a4e859074`: {'glossary': "'Survival Guide' for pilots: 'für Gleitschirmflieger' is the natural form"}
 - `158488221f07`: {'glossary': "'launches' is the verb (startet)"}
+- `15aa5de2bd20`: {'glossary': "'launch' is the verb (starten); 'den Retter werfen' is the accepted term for throwing the reserve"}
 - `16bfd014a905`: {'glossary': "compound 'Gleitschirmwettbewerbe'"}
+- `17812a4a8a5b`: {'glossary': "'Klapper' is a test fold, not specifically an asymmetric collapse; the accepted 'Einklapper' family is used"}
 - `17d8aa968e19`: {'glossary': "'by paragliding' in a list of means of travel: 'mit Gleitschirm' is the natural form"}
+- `182566d1eb29`: {'glossary': '"launch" is the action of launching here, correctly "Start", not the launch site'}
 - `1875aaea3300`: {'glossary': "'paragliding' used as an adjective: German compounds it with the glossary's own word Gleitschirm (Gleitschirm-Podcast); Gleitschirmfliegen is the noun for the sport"}
+- `18cc36640450`: {'glossary': "'thermalling precision' as a compound 'Kreispräzision'; Thermik is implied, the line has no room"}
 - `1b42d1673f56`: {'glossary': "'glide' is the verb (gleiten), not the glide ratio"}
 - `1b78c77fd8ae`: {'glossary': 'paragliding is an adjective here (paragliding tour); "Gleitschirmtour" matches the live labels'}
+- `1b7cfa95863a`: {'glossary': '"Convergence Paragliding" is a company name and stays as written'}
 - `1cac851f6415`: {'country': "'Archaeological Survey of India' is an organisation's own name, kept in English"}
+- `1dbb98b6c592`: {'glossary': "'Klapper' is the accepted short form"}
+- `1deda9b2655c`: {'glossary': "a topic tag meaning gliding (the act), not glide ratio; 'Gleitzahl' would change the sense"}
+- `1e17de25e0eb`: {'glossary': "'landing' is the act of landing here, not the landing field"}
 - `1efafb0dded6`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
 - `224b543ea12b`: {'glossary': "'landing' here is part of 'top landing', rendered with the glossary's Toplanden, not the landing field (Landeplatz)"}
+- `22939c1a5cb0`: {'glossary': "'Paragliders' is part of the brand name UP Paragliders"}
+- `23dae663e3e3`: {'glossary': "'collapse' here means a reserve falling in (verb), not a wing collapse; 'Wettkampfpiloten' is the standard compound"}
 - `24531470e4eb`: {'glossary': "'launch' used as a verb here = starten / Start, not the launch site"}
+- `25b8275e207b`: {'glossary': "'fly cross-country' is the verb phrase 'Strecke fliegen'"}
+- `2689ba58ea29`: {'glossary': "Adjectival use, rendered with the compound 'Gleitschirm-Versicherung'"}
+- `268c8ccf04cf`: {'glossary': "SIV is the tag name, distinct from the 'Sicherheitstraining' tag and locked as SIV elsewhere on the page"}
+- `26b6258f4918`: {'glossary': "compound 'Gleitschirm-Testberichte' (reviews of wings, not the sport)"}
+- `2827383fed0d`: {'glossary': '#paragliding is a hashtag from the original video title and stays as written'}
+- `284d787e06ca`: {'glossary': "'resistance to collapse' is the property Klappresistenz, not a collapse event"}
+- `285f909ee22d`: {'glossary': '"paragliding tours" is a compound; "Gleitschirmreisen" is the natural German form'}
+- `294a819cac7e`: {'glossary': "'brake position' is the compound Bremsstellung"}
+- `298306975f37`: {'glossary': "'collapse' is used as a verb (einklappen)"}
 - `29e7b254539a`: {'glossary': "'Paragliding Tours' rendered as the compound 'Gleitschirmreisen'"}
+- `29eb0ec86dca`: {'glossary': "'brake line' is Bremsleine (term sheet)"}
+- `29eb6eae1a00`: {'glossary': "'landing paddock' is the landing field, Landewiese is the usual pilot word"}
+- `2a73379039ae`: {'glossary': '"reserve handle" is "Rettergriff", the standard compound; "Retter" is accepted on the term sheet'}
 - `2a9c4fd5ed22`: {'glossary': "'launch' is the verb (starten); the sites are Startplätze"}
+- `2ba824a8cff7`: {'glossary': "verb use; the noun form 'Gleitschirmfliegen' is ungrammatical here"}
+- `2babe67818b7`: {'glossary': "'paragliding gear' is the compound Gleitschirmausrüstung"}
+- `2c5cfe1d46c0`: {'glossary': '"launch" is the verb here (to launch in no wind), correctly "starten"'}
+- `2cd83f9c031e`: {'glossary': "'glide' is a gliding flight, not the glide ratio"}
+- `2cf590b29ccd`: {'glossary': "'launch' here is the act of taking off (Start), not the launch site"}
+- `2d18a1f92be8`: {'glossary': "'reserve deployments' is the act of throwing the reserve; the term sheet gives 'Retterwurf'"}
+- `2da80a797bf1`: {'glossary': "adjectival use; 'Gleitschirm-Wettbewerbe' is correct"}
+- `2eabf5238597`: {'glossary': "'Gleitschirm-Wettkampfsport' is the natural compound for 'competition paragliding'"}
+- `2ec8b35854f1`: {'glossary': "'paragliding' is used adjectivally here; the compound 'Gleitschirmgurtzeuge' is correct"}
+- `2edddbf5d2a4`: {'glossary': "'paragliding site' is a flying site; the glossary term 'Fluggelände' is used"}
+- `2f609e069cac`: {'glossary': '"Retter" is the standard German pilots\' short form, used consistently on this page'}
+- `2f863c21addd`: {'glossary': "'Gleitschirmsport' renders 'the sport of paragliding' and contains the glossary term's stem; this is the natural wording"}
+- `306bf4c7cac1`: {'glossary': '"thermalling precision" is the compound "Präzision beim Thermikkreisen", which keeps the term\'s sense'}
+- `3121eb73734e`: {'glossary': "'glide reach' means reach on glide, not glide ratio"}
+- `313091aa2ef3`: {'glossary': "SIV is its own tag, separate from the 'Safety Training' tag (already 'Sicherheitstraining'); the tag name is locked as SIV elsewhere and German pilots use SIV"}
+- `314c450db330`: {'glossary': "verb 'to collapse' (einklappen), not the noun for the manoeuvre"}
+- `3167df346563`: {'glossary': "'Paragliding Competitions' is correctly the compound 'Gleitschirm-Wettbewerbe'"}
 - `31ba42d6c570`: {'glossary': "'landing' here is the act (Außenlandung / Landung), not the landing field"}
+- `3282a87ca81f`: {'glossary': "'landing out' is 'Außenlandung'"}
+- `332921560887`: {'glossary': "'Gleitschirmpiloten' is the standard compound"}
 - `338a858af52f`: {'glossary': "compound 'Gleitschirm-Meisterschaft'"}
+- `3426b2cad7aa`: {'glossary': "'Wettkampf-Gleitschirmfliegen' is the natural compound for 'competition paragliding'"}
 - `34a2dd009d1d`: {'glossary': "'landing' here is the act (Außenlandung / Landung), not the landing field"}
 - `34adb5fa1de1`: {'glossary': "'paragliding' as an adjective: compound with the glossary word Gleitschirm"}
+- `34fd92bd6b28`: {'glossary': "'launch-condition' becomes 'Startbedingungen'; 'reserve throw' is the term-sheet 'Retterwurf'; 'Hike-&-Fly-Rennen' uses the glossary term in a compound"}
 - `3541dda20bdc`: {'glossary': "adjectival use ('paragliding technology'); 'Gleitschirmtechnik' is the natural compound"}
+- `357474a2042c`: {'glossary': '"forward launch" is a launch technique (Vorwärtsstart), not a launch site (Startplatz); "cross-country flying" as an activity is correctly "Streckenfliegen"'}
+- `35c25440a188`: {'glossary': "'Klapper' is common pilot usage, and 'collapse' here is not specifically asymmetric"}
 - `369aa88d4077`: {'glossary': "'Gleitschirmsport' is the natural form for the sport's governance"}
 - `381b4d1817aa`: {'glossary': 'Ozone Paragliders is a brand name'}
+- `388e43880f13`: {'glossary': '"paragliding" is used as an adjective (paragliding brands), so the compound Gleitschirmmarken is correct'}
+- `388f9824bbaa`: {'glossary': "'Gleitschirmtechnik' is the standard compound"}
+- `3bc9c4019650`: {'glossary': "'Rettergröße' uses the pilots' short form"}
+- `3c593bf266be`: {'glossary': 'here "collapses" means a honeycomb structure giving way (bricht zusammen), not a wing collapse (Einklapper)'}
+- `3c79fef9701f`: {'glossary': '"Hike & Fly" is used; German compound spelling requires the hyphens in "Hike-&-Fly-Rennen"'}
 - `3c8fe692d32a`: {'glossary': "compound 'Gleitschirm-Tutorial'"}
+- `3d326153f719`: {'glossary': "'Gleitschirm-Gurtzeug' is a compound for a paragliding harness, not the sport"}
 - `3d4c256bbca9`: {'glossary': "plural 'Start- und Landeplätze' (= Landeplatz)"}
+- `3daf3c6beec4`: {'glossary': "the compound 'Gleitschirm-Wettbewerbe' covers 'paragliding competitions'"}
+- `3e015019f025`: {'glossary': "'B-Gurte' is the term sheet's short form for B-Tragegurte"}
+- `3e029436a8fc`: {'glossary': "'competition pod harness' is Wettkampf-Liegegurtzeug in pilots' usage"}
+- `3e8ecdd2158b`: {'glossary': "'Retter werfen' is accepted in the term sheet; 'Wettkampfschirm' and 'Wettkampfjahr' are standard compounds"}
+- `3ec220711f69`: {'glossary': '"reserve handle" is "Rettergriff", the standard compound'}
+- `3f49c39de201`: {'glossary': "'Wettkampfschirm' is the standard compound for competition wing"}
+- `3f4a6112a07c`: {'glossary': "'reserve handle' is the handle, not the device; 'Rettergriff' is the standard German pilots' term for it"}
+- `4000554b7935`: {'glossary': "'landings' here are touchdowns, not a landing field"}
+- `400139bf32f3`: {'glossary': "'competition wings' is Wettkampfschirme in pilots' usage"}
+- `4025d466aa82`: {'glossary': "'Landeplätze' is the plural of Landeplatz"}
+- `405d2f97e17b`: {'glossary': "'collapse' is used as a verb (resists collapsing), so 'dem Einklappen' fits; 'seitlicher Einklapper' would narrow the meaning."}
 - `40ac7a9b2169`: {'glossary': "plural Landeplätze (= Landeplatz); 'paragliding' rendered 'mit dem Gleitschirm' in the compound"}
+- `40d094dd6129`: {'glossary': '"Retter" is the standard German pilots\' short form, used consistently on this page'}
+- `4175e9f8c1bd`: {'glossary': "the verb 'einklappen' renders 'can collapse'"}
+- `41a529f9d084`: {'glossary': "'landing' is the act of landing (Landungen), not a landing field"}
+- `429e0fc0ea7d`: {'glossary': "compound 'Gleitschirm-Gurtzeug' (paragliding harness)"}
+- `43b7619ef3a2`: {'glossary': "'Gleitschirmausrüstung' is the compound for paragliding gear"}
+- `43bff7af3540`: {'glossary': "verb 'collapse' (einklappen), not the noun Einklapper"}
 - `44b5c64da826`: {'glossary': "adjectival use ('paragliding competitions'); 'Gleitschirm-Wettbewerben' is the natural compound"}
+- `44e8fd5174c8`: {'glossary': "'paragliding' is part of the compound 'Gleitschirmpiloten' (paragliding pilots), not the activity"}
 - `44f7b74d06cb`: {'glossary': "'Paragliding' and 'India' are inside the organisation's own name, Paragliding Association of India, which stays as written", 'country': "'India' is inside the organisation's own name, Paragliding Association of India"}
 - `4550aaf7aa7e`: {'glossary': "'landing options' = Landeplätze (plural of the glossary term)"}
+- `45d6a0233f18`: {'glossary': "'Paragliders' is part of the brand name UP Paragliders"}
+- `4695536c6185`: {'glossary': "Adjectival use, rendered with the compound 'Gleitschirm-Wettervorhersage'"}
+- `47ed204d5715`: {'glossary': "a collapse in general; 'Klapper' is the accepted short form"}
+- `48db15d40d93`: {'glossary': "plural 'Landeplätze' of the glossary term; the word match misses the plural"}
 - `48fdd02f31df`: {'language': "brand line 'Touch The Sky With Glory' kept in English"}
+- `49138e1c984c`: {'glossary': '"spot landing" is a landing manoeuvre (Punktlandung), not a landing field (Landeplatz)'}
+- `4923be349760`: {'glossary': "'to launch' is the act of taking off (forward and reverse launch), so 'Starten' is right, not the place 'Startplatz'."}
+- `493c66dbb3a0`: {'glossary': "'brake pressure' is Bremsdruck (term sheet), hyphenated over the line break"}
+- `4a3048719755`: {'glossary': "'glide' is a gliding flight, not the glide ratio (Gleitzahl); 'launch' is the verb sense (startet man)"}
 - `4a80dd8ea82b`: {'glossary': "'paragliding' is used as an adjective ('paragliding interviews'); 'Gleitschirm-Interviews' is the natural compound"}
+- `4ae08fa5793b`: {'glossary': "Adjectival use ('international paragliding competition'), rendered with the compound 'Gleitschirm-Wettbewerbssport'"}
 - `4aebe8c22a53`: {'glossary': 'UP Paragliders is a brand name'}
 - `4c04b97c15fd`: {'glossary': "'paragliding tour' = Gleitschirmtour, the natural compound (the noun is Gleitschirm-)"}
+- `4c641e8d6e17`: {'glossary': "'B-Gurte' is the term sheet's short form for B-Tragegurte"}
 - `4ca9685eab65`: {'glossary': "'landing' is the act of landing here, not the landing field (Landeplatz)"}
+- `4e0d1f1c2119`: {'glossary': "Gleitschirmtuch is an adjectival compound, and 'competition wings' is Wettkampfschirme in pilots' usage"}
+- `4e43572b71e7`: {'glossary': "'paragliding' is an attribute of 'filmmakers'; the compound 'Gleitschirm-Filmer' is correct."}
+- `4edea6cdf7a8`: {'glossary': "'collapse stable' is rendered with the adjective 'klappstabil', the pilots' term"}
+- `4f9a09452bfa`: {'glossary': "'Retter' is the pilots' short form; 'Reserveschirm' is the skydivers' term, which is correct in that sentence"}
+- `4fe7d433e4be`: {'glossary': "'sailplane pilots' is rendered with the standard German word 'Segelflieger'; the glossary's 'Pilot' is about paraglider pilots"}
+- `5058472ec9af`: {'glossary': "'launch' here means the act of taking off, not the launch site, so 'Start' is correct"}
+- `50d183d0b534`: {'glossary': "'thermalling precision': 'Präzision beim Kreisen' is the natural phrase, 'Thermik' is implied"}
+- `50e0cfbda595`: {'glossary': '"collapse" is a verb here; einklappen is the correct verb'}
+- `52f321cea9cb`: {'glossary': "'launch conditions' are take-off conditions (Startbedingungen), not the launch site"}
 - `53516dd2351d`: {'glossary': "'thermal layers' = warm clothing, not thermals"}
+- `53c8c9d61d5f`: {'glossary': "'landing paddock' is Landewiese, a natural compound for the landing field"}
+- `54dccdcab4b8`: {'glossary': "compound 'Gleitschirm-Wettbewerb' is the correct adjectival use of paragliding"}
 - `55164c965abe`: {'glossary': "adjectival use; 'Gleitschirm-Wissensdatenbank' is the natural compound"}
 - `5524bb564250`: {'glossary': "'launch' used as a verb here = starten / Start, not the launch site"}
+- `559d5466abc9`: {'glossary': '"landing" is the act of landing here ("das Landen"), not the landing field'}
 - `55d8ace47701`: {'glossary': 'plural Landeplätze is the glossary term (waived per coordinator)'}
+- `55e60946d7f2`: {'country': "Australia is rendered with the adjective 'australischen' ('Australia's Flatlands'), the correct form of Australien"}
+- `573bcfef640a`: {'glossary': "'Landeplätze' is the plural of Landeplatz"}
+- `576e64a9b96d`: {'glossary': '"landing" here is the verb (landing beside someone), correctly "landen", not the landing field'}
+- `57969a3f215c`: {'glossary': "'competition flying' is the sport as a whole, so 'Wettkampfsport' fits"}
 - `58b84bdc646b`: {'glossary': "'paragliding tour' = Gleitschirmtour (compound)"}
+- `590eaa4d2835`: {'glossary': "'launch' here is the act of launching (anxiety before take-off), not the launch site; 'Startangst' is the pilots' word"}
+- `59c148864c0b`: {'glossary': "'Landeplätze' is the plural of Landeplatz"}
+- `59da07720baf`: {'glossary': "'launch' is the verb here (starten)"}
+- `59f2a274d599`: {'glossary': "'Convergence Paragliding' is a company name and stays as written"}
+- `5be9bd725435`: {'glossary': "'brake line' is Bremsleine in the term sheet; 'Bremse' is contained in the compound"}
+- `5bef119dc416`: {'glossary': '"collapse" is a verb here; einklappen is the correct verb'}
+- `5cfc2a92eeb0`: {'glossary': "'brake pressure' is 'Bremsdruck' per the term sheet"}
+- `5df179a506a1`: {'glossary': "'paragliding' is an adjective in 'paragliding pilots'; the compound 'Gleitschirmpiloten' is correct."}
+- `5ebc3b27bcf2`: {'glossary': "'brake length' means brake line length, the compound Bremsleinenlänge"}
+- `607446625488`: {'glossary': "Paragliding is rendered as 'mit dem Gleitschirm' inside the compound question; 'Gleitschirmfliegen' would be clumsy next to 'Wettbewerbsfliegen'"}
 - `60fae00e10b6`: {'glossary': "compound 'Gleitschirmwettbewerbe'"}
+- `61a1f7c8d947`: {'glossary': "'Wettkampfschirm' is the standard German compound for a competition wing"}
+- `61ee0a94e342`: {'glossary': "'Klapper' is the accepted short form"}
 - `62f76fa49bf9`: {'glossary': "adjectival use; 'Gleitschirm-Wissensdatenbank' is the natural compound"}
+- `64f274afee16`: {'glossary': "'launch' here means each take-off ('Start'), not the launch site; 'Wettkampfschirm'/'Wettkampftrimm' are standard compounds"}
+- `654ac7cab4db`: {'glossary': "'Rettertrick' uses the pilots' short form for the reserve"}
+- `665cd1089087`: {'glossary': "adjectival use; the compound 'Gleitschirmreise' is correct"}
 - `665eaf727dea`: {'glossary': "'Paragliding' is inside the organisation's own name", 'country': "'Kenya' is inside the organisation's own name (Paragliding Association of Kenya)"}
+- `6802957441f0`: {'glossary': "'paragliding fabrics' means the material of the wings: Gleitschirmtuche, not the sport"}
+- `68de28eeea1b`: {'glossary': "verb 'collapse' (einklappen), not the noun Einklapper"}
+- `6a67172bcb68`: {'glossary': "'paragliding' is an attribute of 'instructors'; the compound 'Gleitschirm-Fluglehrer' is correct."}
+- `6ba185c369ed`: {'glossary': '"paragliding" is used as an adjective here (paragliding gear), so the compound Gleitschirmausrüstung is the correct German'}
+- `6bbe4d682339`: {'glossary': 'adjectival use (paragliding pilots), correctly the compound "Gleitschirmpiloten"'}
+- `6c1b180c0d51`: {'glossary': '"reserve handle" is "Rettergriff", the standard compound'}
+- `6d88b7d48046`: {'glossary': "'Retter' is the pilots' short form; 'Wettkampfschirm' is the standard compound for a competition wing"}
+- `6e413429ecde`: {'glossary': '"glide" means a glide (flight), not glide ratio; "Gleitflug"/"gleitet" is the correct sense'}
 - `6efb3fcbfd18`: {'glossary': '"launches" here means product launches, not a launch site'}
+- `6f58fc80b010`: {'glossary': "'landing' is the act of landing here, not a landing field"}
+- `701c69a7250d`: {'glossary': "'top landings' is the term-sheet 'Toplanden', not a landing field"}
+- `708a3c78420d`: {'glossary': "'paragliding competition' is the compound Gleitschirm-Wettbewerb"}
+- `70e1db43e48b`: {'glossary': "'Paragliders' is part of the brand name Niviuk Paragliders"}
+- `711e4621e1e5`: {'glossary': "'landing' is the act of landing, not a landing field"}
+- `71ef4a2716fe`: {'glossary': "'Wettkampfpiloten' is the standard compound for competition pilots"}
+- `73a8e7561ee8`: {'glossary': "'paragliding' used as a modifier is correctly the compound 'Gleitschirm-Wetterdienst'"}
+- `73b2b8f3ee06`: {'glossary': "'launch' is the act of taking off here (Start), not the launch site"}
+- `74e6e8b1f5f7`: {'glossary': "'paragliding gaggle' is rendered as the compound 'Gleitschirmpulk'"}
+- `74fdd288224b`: {'glossary': "'the sport of paragliding' is naturally rendered as 'Gleitschirmsport'"}
 - `75817679eaf9`: {'glossary': 'Ozone Paragliders is a brand name'}
 - `767cb3ba9af1`: {'glossary': "adjectival use ('paragliding competitions'); 'Gleitschirm-Wettbewerbe' is the natural compound"}
+- `7696ea0db27e`: {'glossary': '"paragliding" is used as an adjective (paragliding comps), so the compound Gleitschirmwettbewerbe is correct'}
 - `772a7ddcb0fb`: {'glossary': "'glide' here is a long glide (Gleitflug), not the glide ratio (Gleitzahl) the glossary means"}
+- `7749bf198ea7`: {'glossary': "'paragliding flight' is the compound 'Gleitschirmflug'"}
 - `77599cd0617f`: {'glossary': "'the launch' is the act of taking off (Start), not the launch site"}
+- `77be439dbb08`: {'glossary': '"Retter" is the standard German pilots\' short form for the reserve (term sheet: "Retter werfen"), used consistently across this page'}
+- `7831489ee78e`: {'glossary': "'paragliding harness' = Gleitschirmgurtzeug (equipment, not the sport)"}
+- `789cb7eabf56`: {'glossary': "'competition wings' is the compound 'Wettkampfschirme'"}
+- `7a7d0914c38f`: {'glossary': "'brake pressure' is 'Bremsdruck' per the knowledge-base term sheet"}
+- `7b09956f479a`: {'glossary': "'paragliding governance' is rendered with the compound 'Gleitschirmsport'"}
+- `7c4dc3024a54`: {'glossary': "'throwing your reserve' is the term-sheet 'Retterwurf'"}
 - `7d0ba7c4bf4f`: {'glossary': "compound 'Gleitschirm-Querdenker'"}
+- `7d36e57816ed`: {'glossary': "'a landing' is the act of landing, not a landing field"}
 - `7d5d1f160e27`: {'glossary': "'launch' used as a verb here = starten / Start, not the launch site"}
+- `7d6d4153a76a`: {'glossary': "'a landing' is the act of touching down, so 'Landung' is correct, not 'Landeplatz'"}
+- `7ef8b6f896d5`: {'glossary': "'Retter' is the pilots' short form, used consistently in this section"}
+- `7f11027a8624`: {'glossary': "compound 'Gleitschirmtechnik'"}
 - `7f23792f159a`: {'glossary': 'paragliding is an adjective here (paragliding tour); "Gleitschirmtour" matches the live labels'}
 - `7fdf4742dcd5`: {'glossary': "'paragliding tour' = Gleitschirmtour, the natural compound (the noun is Gleitschirm-)"}
 - `80da347bf9f0`: {'glossary': 'here paragliding is an adjective (paragliding reviews); the compound Gleitschirm-Testberichte is the correct German'}
+- `80eb3db68c50`: {'glossary': "'landing' is the act of landing here, not the landing field"}
+- `82b959e713d2`: {'glossary': "'paragliding' is used as a modifier: 'Gleitschirm-Team'"}
+- `82e913f4bbe1`: {'glossary': "'brake range' is the pilots' term 'Steuerweg', not the brake itself"}
 - `8328b9cb9aab`: {'glossary': 'wildlife reserve, not the reserve parachute'}
 - `8343df5ca381`: {'glossary': '#paragliding is a hashtag and stays as written'}
+- `83f0b84b1cf8`: {'glossary': '"Retter" is the standard German pilots\' short form, used consistently on this page'}
+- `84f0edc89d23`: {'glossary': "'launch' means a market launch (auf den Markt bringen); 'Gleitschirmwelt' renders 'paragliding world'"}
+- `853debb5cc25`: {'glossary': "'paragliding competitions' is correctly the compound 'Gleitschirm-Wettbewerbe'"}
+- `86ab39590ab4`: {'glossary': '"den Retter werfen" is the accepted term-sheet wording for throwing the reserve'}
+- `88bb345e230c`: {'glossary': "Adjectival use, rendered with the compound 'Gleitschirm-Wettbewerb'"}
+- `88c43a576d76`: {'glossary': "'brake line' and 'brake handle' are 'Bremsleine' and 'Bremsgriff' per the term sheet"}
+- `890123d4c8f7`: {'glossary': "'reserve thrown': term sheet accepts 'Retter werfen' for throwing the reserve"}
+- `894503e94369`: {'glossary': "'Paragliders' is part of the brand name AirDesign Paragliders"}
+- `8954148863dd`: {'glossary': "'Retter' is the pilots' short form, used consistently in this section"}
+- `898f1ea02c75`: {'glossary': "'flew cross-country' is the verb phrase 'Strecke fliegen'"}
+- `8a03112b3c7c`: {'glossary': '"landing" here means the act of landing (no-wind landings, "Nullwindlandungen"), not the landing field'}
+- `8a2cf386ed26`: {'glossary': "'Retterkonstrukteur' uses the pilots' short form"}
+- `8cc3e12515b8`: {'glossary': "'launch' is a take-off (Start), not the launch site"}
+- `8de27339eb91`: {'glossary': '"landing options" means places to land, so "Landemöglichkeiten" is right, not the term "Landeplatz"'}
+- `8eaa9bd202ef`: {'glossary': "'top landing' is the glossary term 'Toplanden'"}
 - `8eb7fbc28c79`: {'glossary': "'glide' here is a gliding flight, not the glide ratio (Gleitzahl)"}
+- `8eb90212d395`: {'glossary': '"Rettertuch" and "Retter" are standard German pilots\' usage, consistent on this page'}
 - `909cf57e8a8c`: {'glossary': "'launch' used as a verb here = starten / Start, not the launch site"}
+- `90a2f4085279`: {'glossary': "possessive/adjectival use; 'Gleitschirm-Querdenker' is correct"}
+- `913330a9a7fe`: {'glossary': "'brake pressure' is the term-sheet 'Bremsdruck'"}
+- `916882252455`: {'glossary': "'Retter werfen' is the accepted alternative in the knowledge-base term sheet and is the natural pairing with 'werfen'"}
+- `918012dd3edd`: {'glossary': '"collapse" is a verb here, so the noun "seitlicher Einklapper" does not fit; "einklappt" translates the verb'}
+- `92bb6103f7ec`: {'glossary': "'Gleitschirmunfälle' is the standard compound"}
+- `935386588009`: {'glossary': "compounds 'Wettkampffliegen' and 'Wettkampfschirm' are the standard terms for competition flying and competition wing"}
+- `940b6579e4c9`: {'glossary': "'Retterkappen'/'Rettern' use the pilots' short form"}
+- `943a509083b2`: {'glossary': "'competition pilots' is the compound 'Wettkampfpiloten'"}
+- `9486c72bb45b`: {'glossary': "'competition wings' is the compound 'Wettkampfschirme'"}
+- `95635a111102`: {'glossary': "an accelerated collapse in general; 'Klapper' is the accepted short form"}
+- `9612143ad55a`: {'glossary': "'launch-condition rules' are rules about conditions for starting (Startbedingungen), not a launch site; 'reserve throw' uses the term-sheet word Retterwurf; 'Hike-&-Fly-Rennen' is the glossary's Hike & Fly written as a German compound"}
+- `97766bd805f7`: {'glossary': "'collapses' is a verb here (einklappt)"}
+- `99cf9bf29a36`: {'glossary': "'retrieves' are informal shared rides, translated as the verb 'Rückholen' rather than an organised Rückholdienst"}
+- `99eaac45a3ee`: {'glossary': "'collapses' here describes a honeycomb protector giving way, not a wing collapse"}
+- `9a8ff632e1da`: {'glossary': "'non flying day' is the negation of a flying day; 'flugfreier Tag' is the natural rendering"}
+- `9ae8b09f68af`: {'glossary': "'collapse' is used as a verb (einklappen)"}
+- `9b74a11c01e0`: {'glossary': "'landing' is the act of landing here, not the landing field"}
+- `9b76d7673a0d`: {'glossary': "'frontal collapses' = 'Frontklapper' per the term sheet, not a side collapse"}
 - `9c4a33022cd7`: {'glossary': "'paragliding' is used as an adjective here ('tandem paragliding flight'); 'Tandemflug mit dem Gleitschirm' is the natural form"}
+- `9c96eaabb96d`: {'glossary': "'landing' is the act of landing (Landung)"}
+- `9d98824f35e3`: {'glossary': '"den Retter werfen" is the accepted term-sheet wording for throwing the reserve'}
 - `9ded765204d4`: {'glossary': "truncated title, possessive/adjectival use; 'Gleitschirm-' compound is correct"}
+- `9e1a5c3496f0`: {'glossary': "'collapse resistance' is Klappresistenz, and 'B-Gurte' is the term sheet's short form for B-Tragegurte"}
+- `9e4056189382`: {'glossary': "'reserve system' is the whole rescue system (Rettungssystem), not the reserve canopy itself"}
+- `9e85a61f71d3`: {'glossary': "'competition pilot' is the compound 'Wettkampfpilot'"}
+- `9f154bb7348b`: {'glossary': "'competition wings' is Wettkampfschirme in pilot usage (term sheet: Wettkampfklasse)"}
+- `9f1b97cfcb56`: {'glossary': "'collapses' is a verb here (einklappt)"}
+- `9f2052ea5445`: {'glossary': "'competition wings' is Wettkampfschirme in pilots' usage"}
 - `9fbc706c7dd6`: {'glossary': "verb form 'einklappt' of the accepted term 'Einklapper'; the question is about any collapse, not only an asymmetric one"}
 - `9fca955512fa`: {'glossary': "'paragliding pilot' = Gleitschirmpilot"}
 - `a0a878357dae`: {'country': "Mount Kenya is the mountain's name"}
+- `a10238a8e354`: {'glossary': '"thermalling precision" is the compound "Präzision beim Thermikkreisen", which keeps the term\'s sense'}
+- `a1acf0db63a4`: {'glossary': "'Retter' is the accepted pilots' short form (term sheet: Retter werfen)"}
+- `a207775ea304`: {'glossary': "'Wettkampfszene' is the standard compound for 'competition scene'"}
 - `a232866143be`: {'glossary': "'paragliding tour' = Gleitschirmtour, the natural compound (the noun is Gleitschirm-)"}
+- `a2d1759c5036`: {'glossary': "'launch' here is the act of taking off ('before launch'), so 'vor dem Start' is correct, not the place 'Startplatz'."}
 - `a308af52f4c1`: {'glossary': 'AirDesign Paragliders is a brand name'}
+- `a31a2c70a51c`: {'glossary': '"paragliding" is adjectival here (paragliding kit), correctly the compound "Gleitschirmausrüstung"'}
+- `a382c93cfda7`: {'glossary': "'Retter' is the pilots' short form, used consistently in this section"}
+- `a3e5cc1f0595`: {'glossary': "'competition paragliding' is the activity, naturally Wettkampffliegen mit dem Gleitschirm"}
 - `a54b12c19822`: {'glossary': "compound 'Gleitschirm-Testberichte'"}
+- `a5e3611aea45`: {'glossary': "'before launch' means before taking off, so 'vor dem Start' is right, not the launch site"}
+- `a6c1402678ff`: {'glossary': '"Retter werfen" is listed in the term sheet and is standard German pilots\' usage'}
+- `a74c53088003`: {'glossary': "'Klapper'/'einklappen' is the natural form here; the text means collapses in general, not only asymmetric ones"}
+- `a7a18797c66c`: {'glossary': "adjectival use ('paragliding flight mechanics'); 'Flugmechanik beim Gleitschirm' is correct"}
+- `a96834192086`: {'glossary': "'im Gleitschirmsport' renders 'Paragliding's' naturally in this title"}
+- `a97da7f40ee6`: {'glossary': "short page title: 'Gleitschirmausrüstung' is a compound, and 'Retter' is the pilots' short form for reserves"}
+- `a9ef471a0c72`: {'glossary': '"collapse" is a verb here; einklappen is the correct verb'}
 - `aae454b44918`: {'glossary': "'launch' used as a verb here = starten / Start, not the launch site"}
 - `ab25fcd650c9`: {'glossary': "'paragliding' as an adjective: compound with the glossary word Gleitschirm, as on the home page"}
+- `abc0cb0187ba`: {'glossary': '"collapse" is a verb here; einklappen is the correct verb'}
+- `abc95312856e`: {'country': 'Colombia is rendered as the adjective "kolumbianischen", the standard form', 'glossary': '"landing out" is correctly "Außenlandung", not a landing field'}
+- `abf014826ba7`: {'glossary': "'Retter' is the pilots' short form, used consistently in this section"}
+- `ac13e47820a1`: {'glossary': "'frontal collapse' is 'Frontklapper' per the term sheet, not a lateral collapse"}
+- `ad586bb4e9d9`: {'glossary': "'Retter auslösen' is the accepted term; 'Klapper' renders a general collapse, not specifically an asymmetric one"}
+- `af50ce579e05`: {'glossary': "'Launch from about 9' means taking off, the verb sense"}
 - `afa5447f32f6`: {'glossary': 'helicopter rescue retrieval (Bergung), not the retrieve driving service'}
+- `b0ea53f55dcc`: {'glossary': "'landing beach' is a beach used for landing; 'Landestrand' is the right compound"}
+- `b167b1b89f76`: {'glossary': "'reserve throw' is Retterwurf in the term sheet"}
+- `b1c510b1adbd`: {'glossary': "'landing' is the act of landing and 'Retter' is the standard reserve term"}
+- `b23c40a62518`: {'glossary': "'B-Gurte' is the term sheet's short form for B-Tragegurte"}
+- `b26a66d64070`: {'glossary': "'collapse' is used as a verb (einklappen)"}
+- `b2bcd921d8d7`: {'glossary': "'landings' here are touchdowns, not a landing field"}
+- `b4165207873e`: {'glossary': "'paragliding competitions' is correctly the compound 'Gleitschirm-Wettbewerbe'"}
+- `b45e35f9d1e9`: {'glossary': '"Retter" is the standard German pilots\' short form, used consistently on this page'}
+- `b4c9f015e761`: {'glossary': "'brake input' is Bremsimpuls (term sheet)"}
 - `b516f1c72e7c`: {'glossary': "'landing' here is the act (Toplanden, landen), not the landing field; text unchanged, waiver added by chat 28"}
+- `b59d38017fc2`: {'glossary': "'competition wings' is Wettkampfschirme in pilots' usage"}
+- `b5b3310744ba`: {'glossary': "'competition wing' is Wettkampfschirm in pilots' usage"}
+- `b5f8eaaec0f2`: {'glossary': "a short heading; 'Klapper' is the accepted short form"}
+- `b63bac2b4492`: {'glossary': "'landing' refers to the act of landing (Hanglandung, landen)"}
+- `b67ebb7230f8`: {'glossary': "'landing options' are possibilities to land, not a single landing field; 'Landemöglichkeiten' is right."}
+- `b693bddd4f98`: {'glossary': "'brake pressure' is the term-sheet 'Bremsdruck'"}
+- `b70244883208`: {'glossary': "'Ozone Paragliders' is a brand name and stays as written"}
+- `b97283af3ddf`: {'glossary': "'paragliding' is an attribute of 'sponsor'; the compound 'Gleitschirm-Sponsor' is correct."}
+- `b98a409dcb0f`: {'glossary': "'glide' is a gliding flight, not the glide ratio"}
+- `bbc11a39fbe0`: {'glossary': "'Landeplätze' is the plural of the glossary term"}
 - `bd8b6779fec9`: {'glossary': "'Gleitschirmsport' is the natural form here"}
+- `bdcc677fe147`: {'glossary': "'brake line' is Bremsleine (term sheet)"}
+- `bde16a6807f2`: {'glossary': '"Retter" is the standard German pilots\' short form, used consistently on this page'}
+- `c0bca5edf378`: {'glossary': 'adjectival use (paragliding weather), correctly the compound "Gleitschirmwetter"'}
+- `c2616c265040`: {'glossary': "'final glide' is Endanflug (term sheet), and 'collapse' is used as a verb (einklappen)"}
+- `c32c49bf003c`: {'glossary': "'regelmäßig Strecke fliegen' is the natural verb phrase for flying cross-country regularly; the noun 'Streckenflug' does not fit here"}
+- `c464d940b951`: {'glossary': "'launches' are take-offs (Starts), not the launch site"}
+- `c49d627376df`: {'glossary': '"landing" is part of the term "top landing", correctly the glossary\'s "Toplanden"'}
+- `c6243df086cb`: {'glossary': "'Landeplätze' is the plural of Landeplatz; 'Landemöglichkeiten' means landing options, not a landing site"}
+- `c6b76d888900`: {'glossary': "'Retterkonstrukteur' uses the pilots' short form; 'Wettkampf-Trimmer' is someone who trims competition wings"}
+- `c6b9b792df1b`: {'glossary': "'launch' here is the take-off (Start), not the launch site"}
 - `c6fc47a975d2`: {'glossary': 'plural Startplätze (= Startplatz)'}
+- `c72cdd2f54db`: {'country': "'Kenya' is part of the mountain name Mount Kenya"}
+- `c7b2de87e0e8`: {'glossary': "'Retter' is the pilots' short form, used consistently in this section"}
+- `c7d9c374bdb0`: {'glossary': "'before launch' is the act of taking off, so 'vor dem Start' is right, not the place 'Startplatz'."}
+- `c87f3118c5b6`: {'glossary': "Adjectival use, rendered with the compound 'Gleitschirm-Weltmeisterschaft'"}
+- `c96212e32de1`: {'glossary': "'brake pressure' is 'Bremsdruck' per the term sheet"}
+- `c9c8f2350eeb`: {'glossary': "'Strecke fliegen' and 'auf Strecke gehen' are what German pilots say; 'Wettkampfschirme' is the standard compound"}
+- `c9e3d51a01f3`: {'glossary': "'launch' is the verb (to take off), not the launch site"}
 - `ca0c1d3338ff`: {'glossary': "compound 'Gleitschirmtests'"}
 - `ca36406598fa`: {'glossary': 'UP Paragliders is a brand name'}
+- `ca394943ed23`: {'glossary': "'competition wings' is the compound 'Wettkampfschirme'"}
+- `cb7103ac52b5`: {'glossary': "'landing hazard' refers to the act of landing"}
+- `cbd6553e738b`: {'glossary': "'reserve thrown': term sheet gives 'Retterwurf' for reserve throw"}
 - `cc1fd331ab1f`: {'glossary': "'paragliding harness' is adjectival use; 'Gleitschirm-Gurtzeug' is correct"}
+- `cc2f337f56da`: {'glossary': "adjectival use; the compound 'Gleitschirmgurtzeug' is correct"}
+- `ccec90328d3c`: {'glossary': "adjectival use; 'Gleitschirmpiloten' is correct"}
 - `cdd531df5ad2`: {'glossary': "'paragliding tour' = Gleitschirmtour, the natural compound (the noun is Gleitschirm-)"}
-- `cdda5c8a47ab`: {'glossary': "compound 'Gleitschirm-Podcast'"}
 - `ce00db7e7a69`: {'glossary': "'launching' and 'landing' are verbs here (Starten, Landen)"}
+- `ce7f1e423b0d`: {'glossary': "'Retterwurf' per the term sheet; 'landing' is the act, not a site"}
+- `cf4519586dd0`: {'glossary': "'launch' means the launch technique (nil-wind take-off), not the launch site"}
+- `d04ae0795484`: {'glossary': "compound 'Gleitschirm-Wettbewerbe' is the correct adjectival use of paragliding"}
 - `d0d0d809a657`: {'glossary': 'wildlife reserve, not the reserve parachute', 'country': "Mount Kenya is the mountain's name"}
+- `d0de094b4d1e`: {'glossary': "'Retter' is the pilots' short form, used consistently in this section"}
 - `d197ab3d71cf`: {'glossary': '"Paragliding\'s" refers to the sport; "des Gleitschirmsports" is the right sense'}
+- `d1c81b8ee6fa`: {'glossary': "'landing' is the act of landing (Landung), not a landing field"}
 - `d21c08038c3e`: {'glossary': "adjectival use; 'Gleitschirm-Wissensdatenbank' is the natural compound"}
-- `d4bc3ff80db8`: {'glossary': "compound 'Gleitschirm-Podcast'"}
+- `d22e649f857f`: {'glossary': "'brake pressure' is 'Bremsdruck' per the term sheet"}
+- `d29a67664e25`: {'glossary': "'Landing out' means Außenlanden, not a landing field"}
+- `d418da5075a8`: {'glossary': "'Retter' is the accepted pilots' short form (term sheet: Retter werfen)"}
+- `d47e7a300217`: {'glossary': '"paragliding tours" is a compound; "Gleitschirmreisen" is the natural German form'}
 - `d4fc137f67e6`: {'glossary': "compound 'Gleitschirmwettbewerbe'"}
+- `d5336ef1aca1`: {'glossary': "'collapses' is a verb here (einklappt)"}
+- `d5a3b72f12d5`: {'glossary': "Adjectival use, rendered with the compound 'Gleitschirm-Vorhersage'"}
+- `d72c83bf1ab3`: {'glossary': "'frontal collapses' is 'Frontklapper' per the term sheet, not a lateral collapse"}
+- `d7946618000f`: {'glossary': "'paragliding brands' is the compound Gleitschirmmarken"}
+- `d7bdb29ea01f`: {'glossary': "adjectival use; 'Gleitschirm-Tutorial' is correct"}
+- `d86a1718f98f`: {'glossary': "'landing' is the act of landing with friends, not the landing field (Landeplatz)."}
+- `d961350193f0`: {'glossary': "'landing' is the act of landing, not a landing field"}
+- `d9c34b7227cb`: {'glossary': "adjectival use ('paragliding tour company'); 'Gleitschirmreisen' is correct"}
+- `da83a9c7b470`: {'glossary': "'Landing high' is the act of landing (verb 'landen'), not a landing field"}
+- `db135b85a39e`: {'glossary': "'launch to goal' is the course from the start; 'vom Start bis ins Ziel' is the natural phrase"}
+- `dc8993bb4f5e`: {'glossary': "adjectival use; 'Gleitschirm-Wettbewerbe' is correct"}
+- `dcd590d5e4a1`: {'glossary': "'brake pressure' is Bremsdruck (term sheet)"}
+- `dcf9fd158ab2`: {'glossary': '"by paragliding" lists means of travel; "mit Gleitschirm" is the natural German parallel to Fahrrad and Segelboot'}
+- `dd3c015b2f72`: {'glossary': "'Retter' is the pilots' short form, used consistently in this section"}
+- `dddb67564a6b`: {'glossary': "'paragliding' is part of the compound Gleitschirmgurtzeug; the collapse is rendered with the verb 'einklappen'"}
+- `dece70299c9a`: {'glossary': "adjectival use; 'Gleitschirmpiloten' is correct"}
+- `df9105c331e3`: {'glossary': '"launch" is the verb here (how to launch), correctly "starten"', 'country': '"India\'s" is rendered as the adjective "indischen", the standard form'}
+- `dfae0daea126`: {'glossary': 'adjectival use (paragliding pilots), correctly the compound "Gleitschirmpiloten"'}
+- `dfb13e08c0df`: {'glossary': "German compound spelling 'Hike-&-Fly-Rennen' contains the glossary term Hike & Fly"}
 - `e0a2154e1a12`: {'glossary': "'by paragliding' in a list of means of travel: 'mit Gleitschirm' is the natural form"}
 - `e26d5e2e283c`: {'glossary': "'paragliding' is used as an adjective here; 'Gleitschirmtour' is the natural German compound"}
+- `e2e853e64399`: {'glossary': "'Wettkampfpiloten' is the standard compound for competition pilots"}
+- `e2fcc0ad9f17`: {'glossary': "'landings' means touchdowns, not landing fields, so 'Landungen' is correct; 'im Streckenfliegen ausbildet' is the natural verbal form of cross-country"}
 - `e3c9c301dbb1`: {'glossary': 'paragliding governance means the governance of the sport; "Führung des Gleitschirmsports" is the right sense'}
+- `e4c17eb65978`: {'glossary': "the compound 'Gleitschirm-Wettbewerbe' is the natural rendering of 'paragliding competitions'"}
+- `e581dad3cb4c`: {'glossary': "'collapse' is a verb here (air that can collapse a wing); 'einklappen' is correct"}
+- `e5e71fe079e8`: {'glossary': '"paragliding" is used as an adjective (paragliding harness), so the compound Gleitschirmgurtzeug is correct'}
+- `e5f4e89a2fe4`: {'glossary': "'paragliding pilot' is correctly rendered as the compound 'Gleitschirmpilot'"}
 - `e6b4344cd46b`: {'glossary': 'paragliding is an adjective here (paragliding tour); "Gleitschirmtour" matches the live labels'}
+- `e6b8805a42fd`: {'glossary': "'Startplätze' is the plural of Startplatz; 'landing' here is the verb (landete), not a landing field"}
 - `e6f0ac20d465`: {'glossary': "'paragliding tour' compounds as Gleitschirmtour with the glossary word Gleitschirm"}
 - `e75e05e831f0`: {'glossary': 'paragliding is an adjective here (paragliding testing); "Gleitschirmtests" is correct'}
 - `e8af51441d15`: {'glossary': 'Niviuk Paragliders is a brand name'}
+- `e96c20457daa`: {'glossary': "'Landeplätze' is the plural of Landeplatz"}
+- `e9a0e7087f3a`: {'glossary': "'brake pressure' is 'Bremsdruck' per the term sheet"}
 - `e9cc0a548895`: {'glossary': "'thermal layers' = warm clothing, not Thermik"}
+- `ea3da0e6f1cb`: {'glossary': "'Gleitschirm-Wettkampfsport' is the natural compound for 'competition paragliding'"}
+- `ea869265dd78`: {'glossary': "'launch' is the verb here (wo du startest)"}
+- `ead7e4fd1ebe`: {'glossary': "'collapse-resistant' is the adjective klappresistent"}
+- `eadd68c75a2a`: {'glossary': '"competition wing" is a wing class; "Wettkampfschirm" is the pilots\' term, not "Wettbewerb" (the event)'}
+- `ec4e22fcf02d`: {'glossary': "'top landing' is Toplanden, as on the live label"}
+- `ecd97aa12223`: {'glossary': "the compound 'Gleitschirm-Wettbewerbe' is the natural rendering of 'paragliding competitions'"}
 - `ed9599bf56de`: {'glossary': "adjectival use; 'Gleitschirm-Wissensdatenbank' is the natural compound"}
+- `eec7df3ceb9e`: {'glossary': '"Convergence Paragliding" is a company name and stays as written'}
 - `eef1e86bf482`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
+- `ef8f9bcbbe90`: {'glossary': '"cross-country pilots" is the single natural word "Streckenflieger", which carries both terms'}
 - `f06a1443bd8f`: {'glossary': "'competition paragliding' is rendered as 'Wettbewerbsfliegen mit dem Gleitschirm', the natural German form"}
+- `f118eac0f443`: {'glossary': "'competition pilots' is Wettkampfpiloten in pilots' usage"}
 - `f1a1b5753fbb`: {'glossary': "adjectival use ('paragliding pilots'); 'Gleitschirmpiloten' is the natural compound"}
+- `f23846630dcc`: {'glossary': "'competition pilots' is the compound 'Wettkampfpiloten'"}
+- `f240dd71edb4`: {'glossary': "'paragliding' is part of the compound Gleitschirmgurtzeug; the collapse is rendered with the verb 'einklappen'"}
 - `f26d7c4f1911`: {'glossary': "'paragliding spots' is adjectival use; 'Gleitschirmspots' is the natural compound"}
+- `f416291007fd`: {'glossary': "adjectival use; 'Gleitschirm-Wettbewerben' is correct"}
+- `f425a92ba4a7`: {'glossary': "'Wettkampfpiloten' is the standard compound for competition pilots; 'Wettbewerb' does not form this compound"}
+- `f4cc04eb4894`: {'glossary': '"landing options" means places to land, so "Landemöglichkeiten" is right, not the term "Landeplatz"'}
+- `f4e008e81c3c`: {'glossary': "'landing options' means places to land (Landemöglichkeiten), not a designated landing field"}
+- `f5a9ebd6a32f`: {'glossary': "'glide' here means glide performance in general, so 'Gleitleistung' is right, not the ratio 'Gleitzahl'"}
 - `f6d51b3dad5c`: {'country': "the adjective 'australischen' is used, which is correct here"}
+- `f7602d25c0a5`: {'glossary': "'landing' is the act of landing, not the landing field"}
+- `f7907d0e747c`: {'glossary': "'paragliding magic' rendered as the compound 'Gleitschirmmagie'"}
+- `f7b762e73964`: {'glossary': "'brake range' is the compound Bremsweg"}
+- `f7f69456609f`: {'glossary': "'glide reach' means reach on glide, not glide ratio"}
+- `f896529c4116`: {'glossary': "'competition' here means the rivals of that era, not a contest, so 'Konkurrenz' is the right sense"}
+- `f9cb20c7d668`: {'glossary': "'brake pressure' = 'Bremsdruck' per the term sheet"}
+- `fa1d524e8d32`: {'glossary': "'go cross-country' is the verb phrase 'Strecke fliegen'"}
+- `fa39d0f86b1e`: {'glossary': "'Wettkampfpilot' is the standard compound for competition pilot"}
+- `fa52c05b2efd`: {'glossary': "'landing' is the act of landing ('ans Landen denken'), not a landing field"}
+- `fc57e134c9e9`: {'glossary': "'landing' is used as a verb (landen)"}
+- `fc5903012566`: {'glossary': "compound 'Gleitschirm-Wettbewerb' is the correct adjectival use of paragliding"}
+- `fc9815fd43ae`: {'glossary': "'Retter'/'Rettersystem' is the established pilots' short form (term sheet: Retterwurf, Retter werfen); 'Rettungsgerät' is not needed in every compound"}
+- `fd97f8ad1ab0`: {'glossary': "'brake pressure' is Bremsdruck (term sheet)"}
+- `fda4f88ca283`: {'glossary': "'brake line' = 'Bremsleine' per the term sheet"}
+- `fdf1e8fb739d`: {'glossary': "adjectival use; 'beim Gleitschirm' is correct for testing of the equipment"}
+- `fe96769479d2`: {'glossary': 'verb use: "Gleitschirm zu fliegen" is the natural infinitive for "paragliding" here'}
 - `fed4ef5c9aa3`: {'glossary': "'on the brakes' is 'angebremst' (the verb form of Bremse), 'hands up' 'ungebremst', as German pilots say it"}
+- `fefafaa60bc3`: {'glossary': "'landing out' means Außenlandung, not a landing field; 'non flying days' are the opposite of Flugtag, so 'flugfreie Tage' is the right term"}
 - `ff01c56bbd91`: {'glossary': "adjectival use ('paragliding trip'); 'Gleitschirmreise' is the natural compound"}
+- `ff50ba49a85c`: {'glossary': "'Retter' is standard for the reserve (term sheet: Retter werfen)"}
 - `ffe9225e3619`: {'glossary': '"Glide" is the verb (to glide over), not glide ratio; "Gleite" is the right sense'}
 
 ## Français (fr)
 
 | | segments |
 |---|---|
-| ok | 2823 |
+| ok | 6112 |
 
 Glossary: 39 of 42 terms sourced for fr.
 - `fr/index.html`: all facts checked
@@ -243,7 +643,6 @@ Glossary: 39 of 42 terms sourced for fr.
 - `fr/knowledge-base.html`: all facts checked
 - `fr/media.html`: all facts checked
 - `fr/partners.html`: all facts checked
-- `fr/library.html`: all facts checked
 - `fr/record-attempt.html`: all facts checked
 - `fr/tags.html`: all facts checked
 - `fr/sitemap.html`: all facts checked
@@ -257,69 +656,352 @@ Glossary: 39 of 42 terms sourced for fr.
 - `fr/media-srs-bassano-2026.html`: all facts checked
 - `fr/media-srs-piedrahita-2026.html`: all facts checked
 - `fr/media-srs-tapalpa-2026.html`: all facts checked
+- `fr/knowledge-base/brand-stories.html`: all facts checked
+- `fr/knowledge-base/competitions.html`: all facts checked
+- `fr/knowledge-base/core-series.html`: all facts checked
+- `fr/knowledge-base/flight-mechanics.html`: all facts checked
+- `fr/knowledge-base/industry.html`: all facts checked
+- `fr/knowledge-base/know-your-equipment.html`: all facts checked
+- `fr/knowledge-base/living-the-dream.html`: all facts checked
+- `fr/knowledge-base/meteorology.html`: all facts checked
+- `fr/knowledge-base/navigators.html`: all facts checked
+- `fr/knowledge-base/new-technologies.html`: all facts checked
+- `fr/knowledge-base/resources-tools-tips.html`: all facts checked
+- `fr/knowledge-base/risk-vs-reward.html`: all facts checked
+- `fr/knowledge-base/sky-gods.html`: all facts checked
+- `fr/knowledge-base/storytellers.html`: all facts checked
+- `fr/knowledge-base/technical.html`: all facts checked
+- `fr/knowledge-base/the-dark-side.html`: all facts checked
+- `fr/knowledge-base/weather-patterns.html`: all facts checked
+- `fr/knowledge-base/world-cups.html`: all facts checked
+- `fr/tags/accidents.html`: all facts checked
+- `fr/tags/acro.html`: all facts checked
+- `fr/tags/adventure.html`: all facts checked
+- `fr/tags/ccc.html`: all facts checked
+- `fr/tags/certification.html`: all facts checked
+- `fr/tags/cinematic.html`: all facts checked
+- `fr/tags/collapses.html`: all facts checked
+- `fr/tags/community.html`: all facts checked
+- `fr/tags/competition.html`: all facts checked
+- `fr/tags/cross-country.html`: all facts checked
+- `fr/tags/equipment.html`: all facts checked
+- `fr/tags/fear.html`: all facts checked
+- `fr/tags/flying-film.html`: all facts checked
+- `fr/tags/free-flight.html`: all facts checked
+- `fr/tags/governance.html`: all facts checked
+- `fr/tags/harnesses.html`: all facts checked
+- `fr/tags/hike-and-fly.html`: all facts checked
+- `fr/tags/himalayas.html`: all facts checked
+- `fr/tags/impact-protection.html`: all facts checked
+- `fr/tags/innovation.html`: all facts checked
+- `fr/tags/manufacturing.html`: all facts checked
+- `fr/tags/materials.html`: all facts checked
+- `fr/tags/mental-game.html`: all facts checked
+- `fr/tags/mentorship.html`: all facts checked
+- `fr/tags/mountaineering.html`: all facts checked
+- `fr/tags/norway.html`: all facts checked
+- `fr/tags/open-class.html`: all facts checked
+- `fr/tags/oslo.html`: all facts checked
+- `fr/tags/ozone.html`: all facts checked
+- `fr/tags/paragliding.html`: all facts checked
+- `fr/tags/parakites.html`: all facts checked
+- `fr/tags/pegalajar.html`: all facts checked
+- `fr/tags/physiology.html`: all facts checked
+- `fr/tags/piedrahita.html`: all facts checked
+- `fr/tags/recovery.html`: all facts checked
+- `fr/tags/reserves.html`: all facts checked
+- `fr/tags/risk-management.html`: all facts checked
+- `fr/tags/safety-training.html`: all facts checked
+- `fr/tags/safety.html`: all facts checked
+- `fr/tags/siv.html`: all facts checked
+- `fr/tags/spain.html`: all facts checked
+- `fr/tags/sponsorship.html`: all facts checked
+- `fr/tags/srs.html`: all facts checked
+- `fr/tags/storytelling.html`: all facts checked
+- `fr/tags/task-highlights.html`: all facts checked
+- `fr/tags/training.html`: all facts checked
+- `fr/tags/two-liners.html`: all facts checked
+- `fr/tags/visualization.html`: all facts checked
+- `fr/tags/vol-biv.html`: all facts checked
+- `fr/tags/weather.html`: all facts checked
+- `fr/tags/wing-design.html`: all facts checked
+- `fr/tags/world-cup.html`: all facts checked
+- `fr/tags/world-record.html`: all facts checked
+- `fr/tags/x-alps.html`: all facts checked
 
 Waived checks (each with its reason):
+- `0057950cafc5`: {'glossary': "'keen pilots' rendered idiomatically as 'les mordus' (= keen pilots)"}
+- `01bdb71a0d7b`: {'glossary': "'collapse' is generic here (any collapse leading to a cravat and spin), so 'fermeture' is correct"}
+- `035a09c207fc`: {'glossary': "'a glide over terrain' is a transition flight, not the glide ratio"}
 - `0629d788085f`: {'glossary': '"collapses" in general (all kinds), so "fermetures", not only asymmetric ones'}
+- `0723db72c129`: {'glossary': "general sense of collapse (air that can collapse a wing), not specifically asymmetric; 'fermer une aile' is the natural verb"}
+- `0865d4788b88`: {'glossary': "singular 'frein' (an amount of brake) is the natural French here"}
+- `097e83bcdf50`: {'glossary': '« glides » désigne ici des transitions (planés), pas la finesse'}
+- `0a158d50e85d`: {'glossary': "an amount of brake: 'un peu de frein' is the natural singular"}
+- `0a41530b032d`: {'glossary': "'landing out' is an outlanding; « vache » is the French pilots' term for it, not « terrain d’atterrissage »"}
 - `0b1694751e73`: {'glossary': '"reserve" = nature reserve (réserve), not the reserve parachute'}
+- `0b43e0eeacde`: {'glossary': 'The term "vent de vallée" is used, in the plural ("vents de vallée"), as in the English.'}
+- `0b446619f957`: {'glossary': "an amount of brake: 'beaucoup de frein' is the natural singular"}
+- `0d2193d4ac19`: {'glossary': "'goal' means objective here, not a competition goal"}
+- `0dd9ee534e55`: {'glossary': '"Goals" here means life objectives, not a competition goal ("but"). "Objectifs" is the right sense.'}
+- `0e1dae6c8f78`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `0e25264b834d`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `0e2c17aacd9a`: {'glossary': "'poignée de frein' is the standard French term for the brake handle"}
 - `0e3ddfb7d306`: {'glossary': "pilot's seat = la sellette, the natural French"}
+- `0e46769f25fb`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `0e68f883a3ae`: {'glossary': "'paraglider pilots' rendered with the standard single word 'parapentistes', which covers both terms"}
 - `0ef2bb333f77`: {'glossary': "« From the pilot's seat » is live as « Vu de la sellette »; the pilot is implied by the seat, so nothing is lost"}
+- `0f1bc82240d7`: {'glossary': 'a collapse in general, not only an asymmetric one'}
+- `0fa7c860ac2b`: {'glossary': 'one brake, singular; frein is correct'}
+- `110363271770`: {'glossary': '« the collapse » est général (asymétrique ou à pleine vitesse) ; « fermeture » est le bon terme générique.'}
+- `115bd08df60e`: {'glossary': 'Convergence Paragliding is a company name and stays as written'}
+- `1165406d8b51`: {'glossary': 'collapses in general, not only asymmetric ones'}
+- `117891ab4025`: {'glossary': "induced collapses in testing cover all types, so 'fermetures'"}
+- `121cbda13747`: {'glossary': 'generic collapses, not only asymmetric ones'}
+- `123179fd08c4`: {'glossary': "'collapse' is used generically (a profile resisting collapse), not specifically an asymmetric collapse; 'fermer' is correct"}
+- `127083b06a66`: {'glossary': "'paragliding pilots' rendered with the standard 'parapentistes'"}
+- `1376faf1c2a4`: {'glossary': 'the English says a NON-flying day; « jour sans vol » is the correct sense, and « journée de vol » would mean the opposite'}
+- `140fb6d714a3`: {'glossary': 'generic collapse resistance, not specifically asymmetric'}
+- `15aa5de2bd20`: {'glossary': "'launch' is the verb (to take off), correctly 'décoller'"}
+- `17073f5cf19c`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `17812a4a8a5b`: {'glossary': "'la fermeture' refers back to the big asymmetric collapse named just before, so repeating the full term would be heavy"}
 - `19fca24bd818`: {'left in English': "Torsten Siegel is a person's name and CCC is a glider class"}
 - `1b02d68f0236`: {'glossary': "'cerclage' is Swiss FSVL exam wording; a French pilot says 'aisance en thermique' (or 'enrouler') for thermalling comfort"}
 - `1b42d1673f56`: {'glossary': '"Glide" is a verb (to glide over), rendered "Planez", not the glide ratio "finesse"'}
+- `1b7cfa95863a`: {'glossary': '"Paragliding" here is part of a company name (Convergence Paragliding), which stays as written.'}
 - `1cac851f6415`: {'country': "Archaeological Survey of India is an organisation's own name"}
+- `1daf225ff0ce`: {'glossary': 'one outside brake, singular; frein extérieur is correct'}
+- `1dbb98b6c592`: {'glossary': "a generic collapse at full speed; 'commandes' is the accepted alternative for brake"}
 - `1efafb0dded6`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
 - `2106eab844f2`: {'glossary': '"thermal" is a verb here (to thermal). French pilots say "enrouler", not the noun "thermique".'}
+- `22939c1a5cb0`: {'glossary': "'Paragliders' is part of the company name UP Paragliders"}
+- `23dae663e3e3`: {'glossary': '« collapse a reserve » : un secours qui se ferme dans les arbres, pas une fermeture asymétrique de l’aile.'}
 - `24531470e4eb`: {'glossary': 'launch is a verb here (décollez)'}
+- `246256c1099a`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `24b76525c98a`: {'glossary': 'a single brake is meant; singular frein is correct'}
+- `268c8ccf04cf`: {'glossary': '« SIV » is the tag name, not a course, so « stage SIV » would misname it. « collapses » means all collapses, not only asymmetric ones, so « fermetures » is right.'}
+- `2827383fed0d`: {'glossary': '#paragliding is a hashtag, kept as posted'}
+- `284d787e06ca`: {'glossary': 'generic collapse resistance, not specifically asymmetric'}
 - `2884ef0e4830`: {'country': "India is in the organisation's name (Aero Club of India); Inde is used too"}
+- `28de3a029060`: {'glossary': "collapses in general (not only asymmetric): 'fermetures'"}
+- `294a819cac7e`: {'glossary': "'positions de frein': singular 'frein' is the natural French here"}
+- `298306975f37`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `29eb0ec86dca`: {'glossary': "'brake line' is 'suspente de frein' (term sheet)"}
 - `2a21f3066ab7`: {'left in English': 'Daily Highlights is the name of the video series'}
+- `2c5cfe1d46c0`: {'glossary': '"launch" is a verb here (to launch and land in no wind): "décoller" is correct; "terrain de décollage" is the noun for the site'}
+- `2c8d40fd0c84`: {'glossary': 'Here "scored" means how points are calculated (« notée »), not a task being validated (« validée »).'}
+- `2cd83f9c031e`: {'glossary': '« glide » désigne ici le plané, pas la finesse'}
+- `2ce2fd6097a8`: {'glossary': "'big collapse' follows the term sheet (« grosse fermeture »), not specifically asymmetric"}
+- `2da80a797bf1`: {'glossary': "'scored' here means how competitions compute scores (notation), not a task being validated"}
+- `2dd2e7dc0912`: {'glossary': "'keen pilots' rendered idiomatically as 'les mordus' (= keen pilots)"}
+- `2dfeadccc4ed`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `3121eb73734e`: {'glossary': 'glide reach means gliding distance (portée de plané), not glide ratio'}
+- `313091aa2ef3`: {'glossary': '« siv » is the tag name for the SIV topic as a whole, not a specific course. « le SIV » is the topic label.'}
+- `314c450db330`: {'glossary': "generic collapse (any type), not specifically asymmetric: 'fermer' is the right verb"}
+- `318a4f9f7b35`: {'glossary': "generic 'collapses' (any type), so 'fermetures'"}
+- `3211039bf5cf`: {'glossary': 'generic collapses, not only asymmetric ones'}
+- `321247811996`: {'glossary': "'heavy brake' rendered as 'fort freinage' (the action, not the controls)"}
 - `3214f25f5d92`: {'left in English': "BGD Edition is part of the competition's name"}
+- `326d8daef79a`: {'glossary': 'collapses in general (frontal and asymmetric), not only asymmetric ones'}
+- `3282a87ca81f`: {'glossary': "landing out is 'se vacher', the standard French pilots' term; terrain d’atterrissage would be wrong here"}
+- `3329817bc09a`: {'glossary': '"Goal" means a personal objective, not a competition goal. "Objectif" is the right sense.'}
+- `35c25440a188`: {'glossary': '« collapses » au sens général des fermetures dans les rapports de test, frontales comme asymétriques.'}
 - `36b5c5b62ce6`: {'glossary': 'a paraglider here is the pilot (parapentiste), not the wing'}
+- `36f9270f1173`: {'glossary': "singular 'frein' (an amount of brake) is the natural French here"}
 - `381b4d1817aa`: {'glossary': 'Ozone Paragliders is a brand name and stays as written'}
+- `3ad9b88e5f85`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `3c593bf266be`: {'glossary': 'Here "collapses" means a honeycomb structure giving way ("s’effondre"), not a wing collapse.'}
 - `3c8fe692d32a`: {'glossary': "verb form: pilots say 'enrouler (un thermique)'; 'cerclage' is a noun"}
+- `3e015019f025`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `3e029436a8fc`: {'glossary': "'big collapse' = 'grosse fermeture' per the term sheet; type of collapse not specified"}
+- `3e8ecdd2158b`: {'glossary': "'its collapses' is generic (all types); the frontal one is already named as 'fermeture frontale'"}
 - `3fb9cfa09fc4`: {'left in English': "BGD Edition is part of the competition's name"}
+- `405d2f97e17b`: {'glossary': 'generic collapse resistance, not specifically an asymmetric collapse'}
+- `4175e9f8c1bd`: {'glossary': "'can collapse' in the general sense"}
+- `4303cdbef8c3`: {'glossary': "'goals' means personal objectives, not a competition goal"}
+- `43bff7af3540`: {'glossary': "generic 'collapse' (wings that don't collapse at all), not specifically an asymmetric collapse; 'ne ferment pas' is what French pilots say"}
+- `44e8fd5174c8`: {'glossary': "'paragliding pilots' rendered with the standard 'parapentistes'"}
 - `44f7b74d06cb`: {'glossary': "'Paragliding' here is inside the organisation's own name, Paragliding Association of India, which stays as written", 'country': "'India' is inside the organisation's own name (Paragliding Association of India); names stay"}
+- `45d6a0233f18`: {'glossary': "'Paragliders' is part of the company name UP Paragliders"}
+- `47ed204d5715`: {'glossary': 'a generic collapse leading to autorotation, not specifically asymmetric'}
+- `48f353f1c64c`: {'glossary': "'scored' here means how points are calculated, not a task being validated; 'notée' is the right sense"}
+- `4923be349760`: {'glossary': "'launch' is the verb here (to take off), so 'décoller' is right, not the noun 'terrain de décollage'"}
+- `493c66dbb3a0`: {'glossary': "the word for brake ('aux commandes') falls on the next chart line"}
+- `49bdb78edd79`: {'glossary': "'heavy brake' rendered as 'fort freinage' (the action)"}
 - `4a2cce3715d0`: {'left in English': "Death Blade is a glider's nickname and parakites is the term pilots use"}
+- `4a3048719755`: {'glossary': '« glide » désigne ici le plané (l’action), pas la finesse (le rapport) ; « plané » suit le term sheet (« plané final »)'}
 - `4aebe8c22a53`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
 - `4c12fe5e78a1`: {'glossary': "pilot's seat = la sellette, the natural French"}
+- `4e84c2335a88`: {'glossary': "the term is used, in the plural ('sites de vol')"}
+- `4edea6cdf7a8`: {'glossary': "'collapse' is used generically (collapses in general), so 'fermetures' is correct"}
+- `506c62d95632`: {'glossary': '"Goal" means a personal objective, not a competition goal. "Objectif" is the right sense.'}
+- `50e0cfbda595`: {'glossary': "verb 'to collapse' in the general sense; 'fermer' is the pilot's verb"}
 - `51392133208b`: {'left in English': "Torsten Siegel is a person's name and CCC is a glider class"}
+- `51b439aeeb5b`: {'glossary': "'brake' as an action, so 'freinage', not the controls"}
+- `52f321cea9cb`: {'glossary': "'déco' is French pilots' word for the launch (décollage); a diagram label, shortened to fit"}
 - `53516dd2351d`: {'glossary': '"thermal layers" = warm clothing (vêtements chauds), not thermals'}
+- `54bbcd216c87`: {'glossary': "collapses in general (not only asymmetric): 'fermetures'"}
 - `5524bb564250`: {'glossary': 'launch is a verb here (décoller)'}
+- `576e64a9b96d`: {'glossary': '"landing" is a verb here (landing beside someone who comes down): translated as "se poser"; "terrain d’atterrissage" would be wrong'}
+- `59f2a274d599`: {'glossary': "'Convergence Paragliding' is a company name and stays as written"}
+- `5ac4bd9166e4`: {'glossary': "singular 'frein' (an amount of brake) is the natural French here"}
+- `5b2f0c28900c`: {'glossary': "generic 'collapse' (any type), so 'fermeture'"}
+- `5b32361d140e`: {'glossary': 'ici « paraglider » désigne le pilote : « parapentiste », comme dans le titre de l’épisode'}
+- `5be9bd725435`: {'glossary': "'brake line' is the compound term 'suspente de frein' from the term sheet"}
+- `5bef119dc416`: {'glossary': "verb 'to collapse' in the general sense; 'fermer' is the pilot's verb"}
+- `60e434ef3948`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `61c39b1b895b`: {'glossary': 'scored means how points are calculated, not the validated/cancelled status the glossary term covers'}
+- `61ee0a94e342`: {'glossary': "the certification collapse in general; 'fermeture' is natural in a question heading"}
 - `646bfbae0989`: {'glossary': '"goals" here means personal objectives, not a competition goal ("but").'}
 - `665eaf727dea`: {'glossary': '"Paragliding Association of Kenya" is an organisation\'s own name, kept as written'}
+- `68de28eeea1b`: {'glossary': "generic 'collapse' (verb, any collapse), not specifically an asymmetric collapse"}
 - `69f2bb995b97`: {'glossary': "thermalling: French pilots say 'enrouler', not 'cerclage'"}
 - `6a6973244378`: {'glossary': "'landing' is not in this sentence's sense; 'field' = terrain"}
+- `6b7cec690634`: {'glossary': 'the tag covers all collapses (frontal and asymmetric), so the generic « fermetures » is the right sense'}
+- `6e413429ecde`: {'glossary': "'glide' here is the transition flight (« transition »), not the glide ratio (« finesse »); 'collapse' is generic, so « fermeture » is right"}
 - `6efb3fcbfd18`: {'glossary': '« launches » here means product launches, not a take-off site'}
+- `70e1db43e48b`: {'glossary': "'Paragliders' is part of the company name Niviuk Paragliders"}
+- `711e4621e1e5`: {'glossary': 'landing here is the act of landing (atterrissant), not the landing field; collapses in general, so fermetures is right'}
+- `713e8e314b5f`: {'glossary': 'generic collapses, not only asymmetric ones'}
+- `74d8c38eac99`: {'glossary': "'scored' means points calculation, not task validation"}
 - `75817679eaf9`: {'glossary': 'Ozone Paragliders is a brand name and stays as written'}
+- `75e8121a0c1e`: {'glossary': 'The English says only "a collapse", not an asymmetric one. "Fermeture" translates the sense without adding a type.'}
 - `772a7ddcb0fb`: {'glossary': "'finesse' is the glide ratio; here 'a long glide' is the flight itself, which French pilots call 'un long plané'"}
+- `789cb7eabf56`: {'glossary': 'these are big collapses of every kind on old comp wings, not only asymmetric ones'}
+- `7afcb6d99297`: {'glossary': "collapses in general (not only asymmetric): 'fermetures'"}
+- `7d36e57816ed`: {'glossary': '« vents de vallée » est déjà le terme du glossaire, au pluriel'}
 - `7d5d1f160e27`: {'glossary': 'launch is a verb here (décoller)'}
+- `7d6d4153a76a`: {'glossary': "generic 'collapses' (any type), so 'fermetures'"}
+- `7e947412d84e`: {'country': '"from Bulgaria" is rendered with the adjective "bulgare", the natural French form; the country is correctly named'}
 - `7f2b3b82be0f`: {'left in English': "Skywalk and Edition are part of the competition's name"}
+- `7f73b7db7dc7`: {'glossary': 'generic collapses, not only asymmetric ones'}
+- `80cb9ebc1d62`: {'glossary': "'brake' as an action, so 'freinage', not the controls"}
+- `812cdd03c47c`: {'glossary': 'collapse in general (reflex resists collapse), not specifically asymmetric'}
 - `8328b9cb9aab`: {'glossary': '"reserve" = nature reserve (réserve), not the reserve parachute'}
 - `8343df5ca381`: {'glossary': '#paragliding is a hashtag in the original post and stays as written'}
+- `84f0edc89d23`: {'glossary': "'launch' means putting a product on the market, correctly 'lancer'"}
+- `86ab39590ab4`: {'glossary': "'big collapse' follows the term sheet (« grosse fermeture »), not specifically asymmetric"}
 - `87adc7be1e31`: {'glossary': "thermalling: French pilots say 'enrouler', not 'cerclage'"}
+- `88c43a576d76`: {'glossary': "'brake line' = 'suspente de frein' and 'brake handle' = 'poignée de frein' per the term sheet"}
+- `894503e94369`: {'glossary': "'Paragliders' is part of the company name AirDesign Paragliders"}
+- `8a03112b3c7c`: {'glossary': '"landing" refers to the act of landing in no wind ("se poser sans vent"), not a landing field'}
+- `8a24b532cdd3`: {'glossary': "generic collapse, not specifically asymmetric: 'fermeture' is correct"}
+- `8ac7079b0f8a`: {'glossary': "generic 'collapse testing' (all collapse types), so 'essais de fermeture', not specifically asymmetric"}
+- `8c6928076658`: {'glossary': "RAST limits any collapse spreading across the canopy, so the generic 'fermeture' is correct"}
 - `8eb7fbc28c79`: {'glossary': '"glide" here is the gliding flight (a long transition), not the glide ratio "finesse"'}
+- `918012dd3edd`: {'glossary': 'a collapse to one side is by nature asymmetric, and « fermeture » alone reads naturally in a short title'}
+- `91aa99038af7`: {'glossary': "'goal' means objective here, not a competition goal"}
+- `9486c72bb45b`: {'glossary': 'collapses in general, not only asymmetric ones'}
+- `95635a111102`: {'glossary': 'a generic collapse under speed bar, not specifically asymmetric'}
+- `97766bd805f7`: {'glossary': '« collapses » est général ici (toute fermeture), pas seulement l’asymétrique.'}
+- `997ee9eb337c`: {'glossary': 'The tag « collapses » covers all collapses (frontal and asymmetric), so « fermetures » is the right general term.'}
+- `99eaac45a3ee`: {'glossary': 'here « collapse » describes a honeycomb protector crushing (« s’effondre »), not a wing collapse'}
+- `9a7547ada5c3`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `9a8ff632e1da`: {'glossary': "'non flying day' means a day without flying; « jour sans vol » is the right sense, not « journée de vol »"}
+- `9ae8b09f68af`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `9b76d7673a0d`: {'glossary': "these are frontal collapses ('fermetures frontales' per the term sheet), not asymmetric ones"}
+- `9c379659cde2`: {'glossary': "collapses in general (not only asymmetric): 'fermetures'"}
 - `9d623a450c42`: {'glossary': 'plural: huit journées de vol'}
+- `9daaf6b294e7`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `9e1a5c3496f0`: {'glossary': 'generic collapse resistance, not specifically asymmetric'}
+- `9f1b97cfcb56`: {'glossary': '« why it collapses » est général (toutes les fermetures), pas spécifiquement asymétrique.'}
+- `9f9e098b9a6e`: {'glossary': 'ici « paraglider » désigne le pilote, pas l’aile : « parapentiste » est le bon sens'}
 - `9fbc706c7dd6`: {'glossary': 'The question is about any collapse, not only asymmetric ones. "Fermer" is the standard pilot verb.'}
+- `a1cc69c2f52a`: {'glossary': 'collapses in general (test-induced), not specifically asymmetric'}
 - `a308af52f4c1`: {'glossary': 'AirDesign Paragliders is a brand name and stays as written'}
+- `a74c53088003`: {'glossary': 'generic collapses, not the asymmetric manoeuvre specifically'}
+- `a9ef471a0c72`: {'glossary': "verb 'to collapse' in the general sense; 'fermer' is the pilot's verb"}
 - `aae454b44918`: {'glossary': 'launch is a verb here (décoller)'}
+- `ab070b541227`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `abc0cb0187ba`: {'glossary': "verb 'to collapse' in the general sense; 'fermer' is the pilot's verb"}
+- `ac13e47820a1`: {'glossary': 'the English says frontal collapses; the term sheet gives fermeture frontale, not asymétrique'}
+- `ad586bb4e9d9`: {'glossary': "'collapse' is generic here (a collapse turning into a spin), so 'fermeture' is correct"}
+- `af91c2053f73`: {'glossary': '"Powered paraglider" is a paramotor; the French term is "paramoteur", not "aile".'}
+- `aff0304a2080`: {'glossary': "generic collapse and singular 'frein' (an amount of brake) are the natural French here"}
+- `b18982d8a46f`: {'glossary': 'generic collapses, not only asymmetric ones'}
+- `b26a66d64070`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `b2bcd921d8d7`: {'glossary': 'collapses in general, not only asymmetric ones; fermetures is right'}
+- `b4c4fddd84b2`: {'glossary': "'goals' means personal objectives, not a competition goal"}
+- `b549fc77d76d`: {'glossary': "'goals' means personal objectives, not a competition goal"}
+- `b5a2dff8b68f`: {'glossary': '« paragliders » désigne ici les pilotes (parapentistes), pas les ailes.'}
+- `b5f8eaaec0f2`: {'glossary': 'short heading; the asymmetric fold is named in full in the following text'}
+- `b67ebb7230f8`: {'glossary': "'a collapse' is any collapse here, not specifically asymmetric"}
+- `b70244883208`: {'glossary': '"Ozone Paragliders" is the brand\'s name'}
 - `b752f8a67f2d`: {'left in English': "Skywalk and Edition are part of the competition's name"}
+- `b82e40ab9254`: {'glossary': "generic 'collapse'; the English does not specify asymmetric"}
+- `b98a409dcb0f`: {'glossary': '« glide » désigne ici le plané, pas la finesse'}
+- `bacc8a4ff79f`: {'glossary': 'generic collapse, not specifically asymmetric'}
 - `bc76b28a944b`: {'left in English': "PWC Super Final is the event's name"}
+- `bd2912dc247c`: {'glossary': 'generic collapses, not only asymmetric ones'}
+- `bdcc677fe147`: {'glossary': "'brake line' is 'suspente de frein' (term sheet)"}
+- `bdf7cfd1ae8d`: {'glossary': "'commande' is an accepted glossary rendering of 'brake' (freins / commandes)"}
+- `c2616c265040`: {'glossary': "'final glide' is 'plané final' (term sheet), not glide ratio. 'collapse' is generic here, so 'fermer'."}
+- `c51e6dbcb036`: {'glossary': "'big collapse' = 'grosse fermeture' per the term sheet; not specifically asymmetric"}
+- `c6b9b792df1b`: {'glossary': "a big collapse on launch, not specified as asymmetric; grosse fermeture is the term sheet's term for big collapse"}
+- `c7b2de87e0e8`: {'glossary': "« big collapse » is rendered with the term sheet's « grosse fermeture » (it is not specifically asymmetric); « brake line » is rendered with the term sheet's « suspente de frein », not the bare « freins »"}
+- `c7d517e41106`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `c9e3d51a01f3`: {'glossary': "'launch' is the verb here (to take off), correctly 'décoller'"}
 - `ca36406598fa`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
 - `ce00db7e7a69`: {'glossary': 'landing is a verb here (atterrir), thermalling = enrouler as French pilots say'}
+- `ce17f8b50dc8`: {'glossary': '"goal" means a life objective here, not a competition goal: "objectif" is the right sense'}
+- `cf1571918575`: {'glossary': "a diagram label on the pilot-weight axis: 'les plus légers' (the lightest pilots), shortened to fit"}
 - `d0d0d809a657`: {'glossary': '"reserve" = nature reserve (réserve), not the reserve parachute'}
+- `d117fc234708`: {'glossary': '« collapses » au sens général (toutes les fermetures).'}
+- `d2739c0b88d6`: {'glossary': '"Powered paraglider" is a paramotor; the French term is "paramoteur", not "aile".'}
+- `d29a67664e25`: {'glossary': '« landing out » veut dire se poser hors terrain, soit « se vacher », pas un terrain d’atterrissage'}
+- `d5336ef1aca1`: {'glossary': '« collapses » est un verbe général (l’aile ferme), qui couvre toutes les fermetures, pas seulement l’asymétrique.'}
 - `d5a948e7f2dd`: {'glossary': 'The topic covers every kind of collapse (asymmetric and frontal), so the general "Fermetures" is correct.'}
+- `d5ff6c2ca384`: {'glossary': "a single diagram label for one brake: singular 'Frein'"}
+- `d72c83bf1ab3`: {'glossary': "'collapses' here are frontal ('fermetures frontales'), not asymmetric"}
+- `d7bdb29ea01f`: {'glossary': "'thermal' is a verb here (to thermal = enrouler), not the noun"}
+- `d806e1021bd9`: {'glossary': 'RAST limits the spread of any collapse; the generic « fermeture » is the right sense'}
+- `da83a9c7b470`: {'glossary': "'Landing' is the act (verb heading), not the landing field: 'Atterrir' is the right sense"}
+- `dddb67564a6b`: {'glossary': 'a kite collapse in general, not the asymmetric manoeuvre'}
+- `df9105c331e3`: {'glossary': '"launch" is a verb here (how to launch there): "décoller" is correct'}
+- `e081c03b8d38`: {'glossary': 'any collapse arms the system, not only an asymmetric one'}
+- `e3b67bbbe21b`: {'glossary': "generic 'collapse' (any collapse recovered fifty times), not specifically asymmetric: 'fermeture' is the right sense"}
+- `e581dad3cb4c`: {'glossary': "verb 'collapse a wing' in the generic sense; « fermer une aile » is right"}
+- `e5fbdad6ecb5`: {'glossary': "The English means collapses in general, not only asymmetric ones; « fermetures » is the right term and matches the article's title."}
+- `e6b8805a42fd`: {'glossary': '« landing » est ici le verbe (se poser), pas le terrain d’atterrissage'}
+- `e77a7ce43788`: {'glossary': 'one outside brake, singular; frein extérieur is the correct term'}
 - `e82e9efb6854`: {'glossary': '"how a race is scored" means how the points and ranking work ("classement"), not a task being validated.'}
 - `e8af51441d15`: {'glossary': 'Niviuk Paragliders is a brand name and stays as written'}
 - `e9cc0a548895`: {'glossary': 'thermal layers = warm clothing, not a thermal'}
+- `ea869265dd78`: {'glossary': '« launch » est ici le verbe (décoller)'}
+- `ead7e4fd1ebe`: {'glossary': 'generic collapse resistance, not specifically asymmetric'}
+- `ec9dfe99e177`: {'glossary': "'scored' here means the scoring system (notation), not a task being validated"}
+- `ecd97aa12223`: {'glossary': "'scored' means how points are calculated, not a task being validated; 'notées' is the right sense"}
+- `ed03a353ddf1`: {'glossary': "generic 'collapse' in a short title; the description specifies asymmetric where the English does"}
 - `ee76ac54f270`: {'left in English': "a person's name (Dr Matt Wilkes); 'Dr' is also the French abbreviation"}
+- `eec7df3ceb9e`: {'glossary': '"Paragliding" here is part of a company name (Convergence Paragliding), which stays as written.'}
 - `eef1e86bf482`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
+- `ef8f9bcbbe90`: {'glossary': "« pilotes de distance » is the cross-country (vol de distance) term applied to pilots; 'collapse' is generic, so « fermeture » is right"}
+- `efeaa3972ca5`: {'glossary': 'English says "a big collapse", not specifically asymmetric: "grosse fermeture" is the term-sheet entry for "big collapse"'}
+- `f240dd71edb4`: {'glossary': "a generic collapse of a kite or wing, not specifically asymmetric: 'fermeture' is the right sense"}
+- `f425a92ba4a7`: {'glossary': "'competition pilots' rendered with the standard 'compétiteurs'"}
+- `f4b9208f43a1`: {'glossary': '« paraglider pilot » is a person here, not the wing. « parapentiste » is the standard French word for a paragliding pilot.'}
+- `f50f597a9853`: {'glossary': "'powered paraglider' is 'paramoteur' in French, not 'aile'"}
+- `f666148c75c9`: {'glossary': "generic 'a collapse' (any type), so 'fermeture'"}
+- `f7f69456609f`: {'glossary': 'glide reach means gliding distance (portée de plané), not glide ratio'}
+- `f8418c4918c8`: {'glossary': "'goals' here means personal objectives, not a competition goal"}
+- `f85c4f9658ed`: {'glossary': "here 'paraglider' means the paragliding pilot's intuition, so 'parapentiste', not the wing"}
+- `f89ff719e3c0`: {'glossary': "singular 'frein' (an amount of brake) is the natural French here"}
 - `f97cac34c16c`: {'glossary': '"thermal" is a verb here (to thermal). French pilots say "enrouler", not the noun "thermique".'}
+- `fa39d0f86b1e`: {'glossary': "'competition pilot' rendered with the standard 'compétiteur'"}
+- `fa52c05b2efd`: {'glossary': '« landing » est ici le verbe (se poser)'}
+- `fc57e134c9e9`: {'glossary': '« landing » est ici un verbe (atterrir), pas un terrain d’atterrissage.'}
+- `fc72f4aaa71c`: {'glossary': 'these are the three frontal collapses, so fermeture asymétrique would be wrong'}
+- `fda4f88ca283`: {'glossary': "'brake line' = 'suspente de frein' per the term sheet"}
+- `fec915a795fc`: {'glossary': 'one brake, singular; frein is correct'}
+- `fefafaa60bc3`: {'glossary': '"non flying days" are days without flying: "journées sans vol"'}
+- `ff50ba49a85c`: {'glossary': 'one brake, singular; frein is correct'}
 - `ffe9225e3619`: {'glossary': '« glide » is the verb « to glide over », not the glide ratio (finesse)'}
 
 ## Español (es)
 
 | | segments |
 |---|---|
-| ok | 2823 |
+| ok | 6112 |
 
 Glossary: 39 of 42 terms sourced for es.
 - `es/index.html`: all facts checked
@@ -334,7 +1016,6 @@ Glossary: 39 of 42 terms sourced for es.
 - `es/knowledge-base.html`: all facts checked
 - `es/media.html`: all facts checked
 - `es/partners.html`: all facts checked
-- `es/library.html`: all facts checked
 - `es/record-attempt.html`: all facts checked
 - `es/tags.html`: all facts checked
 - `es/sitemap.html`: all facts checked
@@ -348,65 +1029,476 @@ Glossary: 39 of 42 terms sourced for es.
 - `es/media-srs-bassano-2026.html`: all facts checked
 - `es/media-srs-piedrahita-2026.html`: all facts checked
 - `es/media-srs-tapalpa-2026.html`: all facts checked
+- `es/knowledge-base/brand-stories.html`: all facts checked
+- `es/knowledge-base/competitions.html`: all facts checked
+- `es/knowledge-base/core-series.html`: all facts checked
+- `es/knowledge-base/flight-mechanics.html`: all facts checked
+- `es/knowledge-base/industry.html`: all facts checked
+- `es/knowledge-base/know-your-equipment.html`: all facts checked
+- `es/knowledge-base/living-the-dream.html`: all facts checked
+- `es/knowledge-base/meteorology.html`: all facts checked
+- `es/knowledge-base/navigators.html`: all facts checked
+- `es/knowledge-base/new-technologies.html`: all facts checked
+- `es/knowledge-base/resources-tools-tips.html`: all facts checked
+- `es/knowledge-base/risk-vs-reward.html`: all facts checked
+- `es/knowledge-base/sky-gods.html`: all facts checked
+- `es/knowledge-base/storytellers.html`: all facts checked
+- `es/knowledge-base/technical.html`: all facts checked
+- `es/knowledge-base/the-dark-side.html`: all facts checked
+- `es/knowledge-base/weather-patterns.html`: all facts checked
+- `es/knowledge-base/world-cups.html`: all facts checked
+- `es/tags/accidents.html`: all facts checked
+- `es/tags/acro.html`: all facts checked
+- `es/tags/adventure.html`: all facts checked
+- `es/tags/ccc.html`: all facts checked
+- `es/tags/certification.html`: all facts checked
+- `es/tags/cinematic.html`: all facts checked
+- `es/tags/collapses.html`: all facts checked
+- `es/tags/community.html`: all facts checked
+- `es/tags/competition.html`: all facts checked
+- `es/tags/cross-country.html`: all facts checked
+- `es/tags/equipment.html`: all facts checked
+- `es/tags/fear.html`: all facts checked
+- `es/tags/flying-film.html`: all facts checked
+- `es/tags/free-flight.html`: all facts checked
+- `es/tags/governance.html`: all facts checked
+- `es/tags/harnesses.html`: all facts checked
+- `es/tags/hike-and-fly.html`: all facts checked
+- `es/tags/himalayas.html`: all facts checked
+- `es/tags/impact-protection.html`: all facts checked
+- `es/tags/innovation.html`: all facts checked
+- `es/tags/manufacturing.html`: all facts checked
+- `es/tags/materials.html`: all facts checked
+- `es/tags/mental-game.html`: all facts checked
+- `es/tags/mentorship.html`: all facts checked
+- `es/tags/mountaineering.html`: all facts checked
+- `es/tags/norway.html`: all facts checked
+- `es/tags/open-class.html`: all facts checked
+- `es/tags/oslo.html`: all facts checked
+- `es/tags/ozone.html`: all facts checked
+- `es/tags/paragliding.html`: all facts checked
+- `es/tags/parakites.html`: all facts checked
+- `es/tags/pegalajar.html`: all facts checked
+- `es/tags/physiology.html`: all facts checked
+- `es/tags/piedrahita.html`: all facts checked
+- `es/tags/recovery.html`: all facts checked
+- `es/tags/reserves.html`: all facts checked
+- `es/tags/risk-management.html`: all facts checked
+- `es/tags/safety-training.html`: all facts checked
+- `es/tags/safety.html`: all facts checked
+- `es/tags/siv.html`: all facts checked
+- `es/tags/spain.html`: all facts checked
+- `es/tags/sponsorship.html`: all facts checked
+- `es/tags/srs.html`: all facts checked
+- `es/tags/storytelling.html`: all facts checked
+- `es/tags/task-highlights.html`: all facts checked
+- `es/tags/training.html`: all facts checked
+- `es/tags/two-liners.html`: all facts checked
+- `es/tags/visualization.html`: all facts checked
+- `es/tags/vol-biv.html`: all facts checked
+- `es/tags/weather.html`: all facts checked
+- `es/tags/wing-design.html`: all facts checked
+- `es/tags/world-cup.html`: all facts checked
+- `es/tags/world-record.html`: all facts checked
+- `es/tags/x-alps.html`: all facts checked
 
 Waived checks (each with its reason):
+- `0091c2a2ef2a`: {'glossary': "'el emergencia' is the pilots' short form (term sheet)"}
+- `0172796e3967`: {'glossary': "'el centrado de térmicas' is the noun form of 'centrar'. The verb would read badly next to 'el inflado'."}
+- `01bdb71a0d7b`: {'glossary': "'arneses' is the plural of 'arnés'. 'Collapse' is the general collapse leading to a cravat and spin, so plain 'plegada' is right."}
+- `03594e59a644`: {'glossary': '"goal" means a personal objective (meta), not a competition goal'}
 - `0362adf0c889`: {'left in English': 'Swahili tagline, kept as written (owner)', 'country': "Swahili tagline: 'Kenya' is Swahili here"}
+- `03b5bac99002`: {'glossary': 'term sheet\'s "tirar el emergencia" is the pilots\' phrase for throwing the reserve'}
+- `054ce5130778`: {'glossary': "plural 'competiciones' is the glossary term"}
+- `05f8209b5b54`: {'glossary': "'el emergencia' is the short form pilots use, as in the term sheet"}
 - `0629d788085f`: {'glossary': "plain 'collapses' = plegadas (not only asymmetric)"}
+- `06409aa67b6c`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `064689bc1ed3`: {'glossary': '«arneses» is the plural of the glossary term «arnés»'}
+- `0723db72c129`: {'glossary': "'collapse' is a verb here (to collapse a wing), so the verb 'plegar' is the right translation, not the noun 'plegada asimétrica'"}
+- `07d495eba618`: {'glossary': "'for competitions' is rendered naturally with the verb 'competir'; the competition name {2} stays as written"}
+- `0865d4788b88`: {'glossary': "'brake' as an amount of input; singular 'freno' is correct"}
+- `089c4b45ceeb`: {'glossary': "'competiciones' is the plural of the glossary term 'competición'."}
+- `09531716e9cb`: {'glossary': "'goal' means objective here, not the competition goal"}
+- `09b999c60487`: {'glossary': "'aterrizaje con el emergencia': the pilots' short form (term sheet)"}
+- `09bc4fa5ac12`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `0a158d50e85d`: {'glossary': "amount of brake applied: uncountable 'freno', not 'frenos'"}
 - `0b1694751e73`: {'glossary': 'wildlife reserve, not the reserve parachute'}
+- `0b43e0eeacde`: {'glossary': "'vientos de valle' is the glossary term in the plural, as in the English"}
+- `0b446619f957`: {'glossary': "amount of brake applied: uncountable 'freno'"}
 - `0c41a78fa973`: {'glossary': "'competiciones' is the plural of competición"}
+- `0d2193d4ac19`: {'glossary': "'goal' here means aim or objective, not a competition goal"}
+- `0dd9ee534e55`: {'glossary': "'goals' means life objectives, not a competition goal"}
+- `0e1dae6c8f78`: {'glossary': 'a collapse in general, not specifically asymmetric'}
+- `0e25264b834d`: {'glossary': "verb 'to collapse' in general, not specifically asymmetric"}
+- `0e2c17aacd9a`: {'glossary': "'mando de freno' (brake handle), singular object; 'frenos' would be wrong here"}
+- `0e46769f25fb`: {'glossary': "verb 'to collapse' in general, not specifically asymmetric"}
+- `0e6f5f5ba5d7`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `0f1bc82240d7`: {'glossary': "verb 'collapses' (se pliega), generic, not asymmetric"}
+- `0fa7c860ac2b`: {'glossary': "one brake: singular 'freno'"}
+- `10edb70c7fb8`: {'glossary': '«Arneses» is the plural of the glossary term «arnés»'}
+- `110363271770`: {'glossary': "'plegada' covers collapses in general here; the English does not say asymmetric"}
+- `115bd08df60e`: {'glossary': "'Paragliding' here is part of the company name Convergence Paragliding, which stays as written"}
+- `1165406d8b51`: {'glossary': 'generic collapses, not specifically asymmetric'}
+- `117891ab4025`: {'glossary': 'induced collapses in general, not specifically asymmetric'}
+- `121cbda13747`: {'glossary': "Tag name for collapses in general: 'plegadas'"}
+- `123179fd08c4`: {'glossary': '"collapse" is the generic verb (harder to collapse), not specifically an asymmetric collapse'}
+- `124a05aafd8f`: {'glossary': "verb form 'cancelar' of the glossary term"}
+- `140fb6d714a3`: {'glossary': 'collapse resistance in general, not specifically asymmetric'}
+- `15aa5de2bd20`: {'glossary': "'launch' is a verb here ('despegar'). 'Tirar el emergencia' is the accepted term-sheet form for throwing the reserve."}
 - `16bfd014a905`: {'glossary': "'competiciones' is the plural of competición"}
+- `17073f5cf19c`: {'glossary': 'collapses in general (induced test collapses), not only asymmetric ones'}
+- `17812a4a8a5b`: {'glossary': "'la plegada' refers back to the asymmetric test collapse already named. Repeating 'asimétrica' would be heavy."}
+- `182566d1eb29`: {'glossary': "'launch' is a verb in this label (despegar)"}
+- `18495a5ba309`: {'glossary': "'lanzamientos de emergencia': the pilots' short form; 'paracaídas' is also used later in the sentence"}
+- `18c8ce64e08a`: {'glossary': "'arneses' is the plural of 'arnés'; the plain word match misses the accentless plural"}
+- `18cc36640450`: {'glossary': "'al centrar' completes on the next line of the wrapped label"}
+- `198f5047cfdd`: {'glossary': "'arneses' is the plural of 'arnés'; the plain word match misses it"}
 - `1b42d1673f56`: {'glossary': "'glide' as a verb = planea, not the noun planeo"}
+- `1b7cfa95863a`: {'glossary': "'Paragliding' is part of the company name Convergence Paragliding"}
 - `1b831a442c4f`: {'glossary': "'Competiciones' is the plural of the glossary term 'competición'"}
+- `1cd4efe2607c`: {'glossary': "the second mention uses the term sheet's short form «el emergencia» to avoid repetition"}
+- `1daf225ff0ce`: {'glossary': "singular 'freno exterior'"}
+- `1dbb98b6c592`: {'glossary': "the certification test collapse in general; 'plegada' is the right term"}
+- `1e17de25e0eb`: {'glossary': "'landing' is the act (al aterrizar), not a landing field"}
 - `1efafb0dded6`: {'glossary': 'UP Paragliders is a brand name'}
+- `22939c1a5cb0`: {'glossary': "'Paragliders' is part of the brand name UP Paragliders"}
+- `23dae663e3e3`: {'glossary': "'emergencia' is the term-sheet short form; 'arneses capullo' is the plural of the glossary term; 'plegar' is the general verb, not an asymmetric collapse"}
 - `24531470e4eb`: {'glossary': "'launch' is a verb here (itinerary in tú verbs): 'despegas', not the noun 'despegue'"}
+- `246256c1099a`: {'glossary': 'a collapse in general (frontal included), not specifically asymmetric'}
+- `24b76525c98a`: {'glossary': "one brake: singular 'freno'"}
+- `25b8275e207b`: {'glossary': "'emergencia' is the pilots' short form (term sheet); 'arneses capullo' uses the plural of the glossary term"}
+- `268c8ccf04cf`: {'glossary': '«SIV» is the tag name, not a course. «plegadas» translates the general topic "collapses"; «plegada asimétrica» would narrow the meaning'}
+- `2827383fed0d`: {'glossary': '#paragliding is a hashtag from the original video title and stays as written'}
+- `284d787e06ca`: {'glossary': 'collapse resistance in general, not specifically asymmetric'}
+- `28de3a029060`: {'glossary': "'massive collapses' = 'plegadas masivas' per the term sheet"}
+- `294a819cac7e`: {'glossary': "'brake positions': singular 'freno' is correct here"}
+- `298306975f37`: {'glossary': "verb 'collapse' in general, rendered with 'plegarse'"}
+- `29eb0ec86dca`: {'glossary': "'brake line' maps to the term-sheet 'líneas de freno'"}
+- `2a196c2ad7fd`: {'glossary': "short form 'emergencias' as in the term sheet; chart label room"}
 - `2a21f3066ab7`: {'left in English': "'Daily Highlights' is the name of the PWC's video series"}
+- `2a3fcab7cce2`: {'glossary': "'soaring' here is ridge soaring; 'ladera' (vuelo de ladera) is the accepted term and fits the label"}
+- `2a73379039ae`: {'glossary': "'asa del emergencia' is the term-sheet short form for the reserve handle"}
+- `2a9f003c150e`: {'glossary': "short form 'emergencia' as in the term sheet; chart label room"}
+- `2c5cfe1d46c0`: {'glossary': "'launch' is a verb here (despegar)"}
+- `2c8d40fd0c84`: {'glossary': "'scored' is a verb here ('is scored'), so 'se puntúa' is right; the noun 'puntuación' would not fit."}
+- `2ce2fd6097a8`: {'glossary': "'big collapse' = 'plegada masiva' per the term sheet"}
+- `2da80a797bf1`: {'glossary': "'competiciones' is the plural of 'competición'; 'scored' is a verb here, translated as 'se puntúan'"}
+- `2dfeadccc4ed`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `2ec8b35854f1`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `2f609e069cac`: {'glossary': "short form 'emergencia' per term sheet"}
+- `313091aa2ef3`: {'glossary': 'SIV here is the topic tag name (locked as «SIV» elsewhere on the page), not a course; «curso SIV» would change the label'}
+- `314c450db330`: {'glossary': "verb 'to collapse' in general, not specifically an asymmetric collapse"}
+- `3167df346563`: {'glossary': "'competiciones' is the plural of 'competición'; the title matches the live label 'Bruce Goldsmith explica el sistema de puntuación MRT'."}
+- `318a4f9f7b35`: {'glossary': 'generic collapses, not specifically asymmetric'}
+- `3211039bf5cf`: {'glossary': "Tag name for collapses in general: 'Plegadas'"}
+- `321247811996`: {'glossary': "'con mucho freno' = heavy brake input, uncountable"}
 - `3214f25f5d92`: {'left in English': "'BGD Edition' is part of the competition name"}
 - `3233854f9158`: {'glossary': "'Competiciones' is the plural of the glossary term 'competición'"}
+- `326d8daef79a`: {'glossary': "generic 'collapses' (any kind), so 'plegadas' is right; 'asimétrica' would narrow the meaning"}
+- `3282a87ca81f`: {'glossary': "'landing out' is the verb 'aterrizar fuera', not a landing field"}
 - `32bf8d10f217`: {'glossary': "'arneses' is the plural of the glossary term 'arnés'"}
+- `3329817bc09a`: {'glossary': "'goal' means objective, not a competition goal"}
+- `337b0efc8955`: {'glossary': '«arneses» is the plural of the glossary term «arnés»'}
+- `34fd92bd6b28`: {'glossary': "'lanzamiento de emergencia' is the term-sheet wording for a reserve throw"}
+- `357474a2042c`: {'glossary': "'goal' means objective, not a competition goal"}
+- `35c25440a188`: {'glossary': 'collapses in general, not specifically asymmetric ones'}
 - `35c2a02cd4d0`: {'left in English': 'country, a place name and Himalaya read the same in Spanish; coordinates are locked'}
+- `36f9270f1173`: {'glossary': "'brake' as an amount of input; singular 'freno' is correct"}
+- `380d124d187b`: {'glossary': "'arneses' is the plural of 'arnés'"}
 - `381b4d1817aa`: {'glossary': 'Ozone Paragliders is a company name and stays as written'}
+- `382a1882bc3d`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `388e43880f13`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `39405c43515e`: {'glossary': "Spanish pilots shorten it to 'el emergencia' (term sheet uses it); the full term is too long for a chart label"}
+- `39e53d2d7634`: {'glossary': "Reuses the live label 'Competiciones y rendimiento'; 'competiciones' is the plural of 'competición'."}
+- `3ad9b88e5f85`: {'glossary': 'a collapse in general, not specifically asymmetric'}
+- `3bc823245766`: {'glossary': "'competition' here means the activity of competing; the verb 'competir' renders that sense naturally"}
+- `3bc9c4019650`: {'glossary': "short label: 'emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `3c593bf266be`: {'glossary': "'arneses' is the plural of 'arnés'; 'collapses' here describes a honeycomb structure crushing, not a wing collapse"}
+- `3c61eb0960ba`: {'glossary': "short form 'emergencia' per term sheet, consistent across the page"}
+- `3daf3c6beec4`: {'glossary': "plural 'competiciones' is the glossary term"}
+- `3e015019f025`: {'glossary': 'a collapse in general, not specifically asymmetric'}
+- `3e029436a8fc`: {'glossary': "'big collapse' has its own term-sheet term, 'plegada masiva'"}
+- `3e8ecdd2158b`: {'glossary': "frontal and generic collapses, not asymmetric; 'el emergencia' is the accepted short form per term sheet"}
+- `3f4a6112a07c`: {'glossary': "«asa del emergencia» uses the term sheet's short form (el emergencia), which is the usual Spanish pilots' wording for the reserve handle"}
 - `3fb9cfa09fc4`: {'left in English': "'BGD Edition' is part of the competition name"}
+- `405d2f97e17b`: {'glossary': 'generic collapse resistance, not specifically an asymmetric collapse'}
+- `40d094dd6129`: {'glossary': "short form 'emergencia' per term sheet; fits a short heading"}
+- `4175e9f8c1bd`: {'glossary': "'soaring' here is part of 'ridge soaring', translated with the glossary term 'vuelo de ladera'; 'collapse' is generic here, not asymmetric"}
+- `42205ff09ca0`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `4303cdbef8c3`: {'glossary': '"goals" means personal objectives, not a competition goal'}
+- `43bff7af3540`: {'glossary': "'collapse' is a verb here, any collapse in general, not specifically an asymmetric one; 'plegarse' is the correct verb"}
 - `44b5c64da826`: {'glossary': "'competiciones' is the plural of the glossary term competición (the check does not match the accentless plural)"}
 - `44f7b74d06cb`: {'glossary': "'Paragliding' is inside an organisation's own name (Paragliding Association of India), which stays as written"}
+- `452035a8d901`: {'glossary': "this is ridge soaring, for which 'volar en ladera' is the accepted term"}
+- `45d6a0233f18`: {'glossary': "'Paragliders' is part of the brand name UP Paragliders"}
+- `47ed204d5715`: {'glossary': 'any collapse that turns into autorotation, not only an asymmetric one'}
+- `48f353f1c64c`: {'glossary': "'scored' is a verb here ('se puntúa'), not the noun 'puntuación'"}
+- `4923be349760`: {'glossary': '"launch" is a verb here (despegar), not the launch site'}
+- `493c66dbb3a0`: {'glossary': "'presión de freno' continues on the next wrapped line"}
+- `4996e14c8266`: {'glossary': "the plural 'competiciones' is the glossary term 'competición', inflected"}
+- `49bdb78edd79`: {'glossary': "amount of brake applied: uncountable 'freno'"}
 - `4a2cce3715d0`: {'left in English': "'Death Blade' is a glider's nickname, and 'parakites' is the term pilots use"}
+- `4a3048719755`: {'glossary': "'launch' is used as a verb ('se despega')"}
+- `4a962f5ac3e8`: {'glossary': "'competiciones' is the plural of 'competición'"}
 - `4aebe8c22a53`: {'glossary': 'UP Paragliders is a company name and stays as written'}
+- `4d7f9ee4ace6`: {'glossary': "'arneses' is the plural of the glossary term 'arnés'. The plain word match misses the plural."}
+- `4e84c2335a88`: {'glossary': "'zonas de vuelo' is the plural of 'zona de vuelo'"}
+- `4edea6cdf7a8`: {'glossary': "'collapse' means collapses in general here, not specifically asymmetric ones"}
+- `4f9a09452bfa`: {'glossary': "'emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `506c62d95632`: {'glossary': "'goal' means objective, not a competition goal"}
+- `50e0cfbda595`: {'glossary': "'collapse' is a verb here, so 'plegarse' is right"}
+- `51b439aeeb5b`: {'glossary': "'brake' as an amount of brake input; singular 'freno' is the natural Spanish"}
+- `54bbcd216c87`: {'glossary': 'collapses in general, not only asymmetric ones'}
+- `559d5466abc9`: {'glossary': "'aterrizaje' is an accepted glossary form; the second occurrence is a verb"}
+- `567be02a501b`: {'glossary': "'goal' means objective here, not the task goal line"}
+- `576e64a9b96d`: {'glossary': "'landing' is a verb here (aterrizan), not the landing field"}
+- `5780d76c95f5`: {'glossary': "'un cross' is natural pilot usage for a cross-country flight"}
+- `59da07720baf`: {'glossary': "'launch' is used as a verb ('despegar')"}
+- `59f2a274d599`: {'glossary': "'Paragliding' is part of the company name Convergence Paragliding"}
+- `5ac4bd9166e4`: {'glossary': "'brake' as an amount of input; singular 'freno' is correct"}
+- `5b2f0c28900c`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `5bac43c02312`: {'glossary': "standard short form 'emergencia' used by Spanish pilots and the term sheet; chart label room"}
+- `5be9bd725435`: {'glossary': "a single brake line: 'línea de freno' is the term sheet's term (líneas de freno)"}
+- `5bef119dc416`: {'glossary': "'collapse' is a verb here, so 'plegarse' is right"}
 - `5c0b30066a1a`: {'glossary': 'plural of arnés'}
-- `60c867bf0c80`: {'glossary': "'Competiciones' is the plural of competición (category name)"}
+- `5cfc2a92eeb0`: {'glossary': "'su emergencia' is the pilots' short form (term sheet)"}
+- `60e434ef3948`: {'glossary': "'brake input' maps to the term-sheet 'acción de freno'; the collapses are general, not specifically asymmetric"}
+- `61c39b1b895b`: {'glossary': "verb 'se puntúa' of the glossary term"}
+- `61ee0a94e342`: {'glossary': 'the certification test collapse in general (asymmetric and frontal)'}
 - `646bfbae0989`: {'glossary': "'goals' here means personal objectives, not a competition goal line; 'objetivos' is correct"}
 - `665eaf727dea`: {'country': "Paragliding Association of Kenya is an organisation's own name, kept in English", 'glossary': "'Paragliding' only inside that organisation's English name"}
+- `6682978d6563`: {'glossary': "'buen cross' is natural usage for cross-country; 'soaring day' here means a great thermal flying day, not ridge soaring, so 'día de vuelo térmico' is the right sense"}
+- `6835348e57fd`: {'glossary': "'emergencia' is the short form pilots use, as in the term sheet"}
+- `68de28eeea1b`: {'glossary': "'collapse' is a verb for collapsing in general, not an asymmetric collapse; 'se pliegan' is correct"}
+- `6a27aa91be32`: {'length': 'a diagram label: shorter to fit the drawing'}
+- `6b7cec690634`: {'glossary': "The tag covers collapses in general (asymmetric, frontal, big), not only asymmetric ones. 'Plegadas' is the right general term."}
+- `6c1b180c0d51`: {'glossary': "'asa del emergencia' is the term-sheet short form for the reserve handle"}
+- `6d0f4a4cb406`: {'glossary': '«Arneses» is the plural of the glossary term «arnés»'}
+- `6d88b7d48046`: {'glossary': "'emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `6e1377978dad`: {'glossary': "live label 'Competiciones y rendimiento' (plural of 'competición')"}
+- `6e413429ecde`: {'glossary': 'generic collapse, not specifically asymmetric'}
 - `6efb3fcbfd18`: {'glossary': "'launches' here means product launches, not take-off; 'arneses' is the plural of arnés"}
 - `6ffa0f054227`: {'glossary': "subject of 'cancelled' is a day (masculine), so 'se canceló'; 'scored tasks' = 'mangas puntuadas', the RFAE root in adjective form"}
+- `70e1db43e48b`: {'glossary': "'Paragliders' is part of the brand name Niviuk Paragliders"}
+- `710051356fed`: {'glossary': 'live label "Competiciones y rendimiento" (plural of competición)'}
+- `711e4621e1e5`: {'glossary': "'landing' is the verb (to land), not the landing field; collapses in general, not only asymmetric"}
+- `713e8e314b5f`: {'glossary': "General sense of 'collapses', not only asymmetric: 'plegadas'"}
+- `71ef4a2716fe`: {'glossary': "'emergencia dirigible' is the term-sheet wording"}
+- `741dce1b02b2`: {'glossary': "'un cross' is natural pilot usage for a cross-country flight"}
+- `7487b00be841`: {'glossary': "'emergencia' is the short form pilots use, as in the term sheet"}
+- `74d8c38eac99`: {'glossary': "'scored' is a verb here ('se puntúa'), not the noun 'puntuación'"}
+- `74e6e8b1f5f7`: {'glossary': '"paragliding gaggle" = "grupo de velas" (term sheet); "parapente" would repeat'}
 - `75817679eaf9`: {'glossary': 'Ozone Paragliders is a company name and stays as written'}
+- `75e8121a0c1e`: {'glossary': "the English says only 'a collapse', not that it was asymmetric; 'plegada' keeps the meaning"}
 - `767cb3ba9af1`: {'glossary': "'competiciones' is the plural of the glossary term 'competición'"}
+- `77be439dbb08`: {'glossary': "Spanish pilots shorten it to 'el emergencia' (term sheet); used consistently across the page"}
+- `789cb7eabf56`: {'glossary': "'massive collapses' is 'plegadas masivas' (term sheet: big collapse)"}
+- `7afcb6d99297`: {'glossary': 'collapses in general, not only asymmetric ones'}
+- `7c0b19de4d0d`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `7c4dc3024a54`: {'glossary': "'lanzamiento del emergencia' is the term-sheet wording"}
+- `7c73b71a24ac`: {'glossary': '"flew a competition" is rendered naturally with the verb "competir"'}
+- `7d36e57816ed`: {'glossary': "the glossary term is used in the plural, 'vientos de valle'"}
+- `7d6d4153a76a`: {'glossary': "'landing' is the verb (aterrizar), not the landing field; collapses are generic; 'el emergencia' is the accepted short form"}
+- `7ef8b6f896d5`: {'glossary': "heading: 'el emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet), used throughout the article"}
 - `7f2b3b82be0f`: {'left in English': "'Skywalk {2} Edition' is part of the competition name (SRS - Skywalk Bassano Edition)"}
+- `7f73b7db7dc7`: {'glossary': "Tag name for collapses in general: 'plegadas'"}
+- `80cb9ebc1d62`: {'glossary': "'a small amount of brake' takes singular 'freno'"}
+- `80eb3db68c50`: {'glossary': "'landing' is the act (al aterrizar), not a landing field"}
+- `812cdd03c47c`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `82e913f4bbe1`: {'glossary': "'recorrido de freno' (brake range) is a fixed compound in the singular"}
 - `8328b9cb9aab`: {'glossary': 'wildlife reserve, not the reserve parachute'}
 - `8343df5ca381`: {'glossary': 'hashtag, kept as written'}
+- `8349134442fb`: {'glossary': '«arneses» is the plural of the glossary term «arnés»'}
+- `83f0b84b1cf8`: {'glossary': "short form 'emergencia' per term sheet"}
+- `84f0edc89d23`: {'glossary': "'launch' means bringing a product to market here, not taking off"}
+- `853debb5cc25`: {'glossary': "'competiciones' is the plural of the glossary term 'competición'."}
+- `85c74f95dcc0`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `86ab39590ab4`: {'glossary': "'emergencia' is the term-sheet short form; 'big collapse' = 'plegada masiva' per the term sheet"}
 - `87adc7be1e31`: {'glossary': "'thermalling' rendered as the verb 'centrando ... una térmica'; the glossary noun form 'centrar' would be forced"}
+- `88c43a576d76`: {'glossary': "'brake line' and 'brake handle' are 'línea de freno' and 'mando de freno' (singular, per the term sheet)"}
+- `890123d4c8f7`: {'glossary': "'el emergencia' is the usual short form among Spanish pilots (term sheet); chart label room"}
+- `894503e94369`: {'glossary': "'Paragliders' is part of the brand name AirDesign Paragliders"}
+- `8954148863dd`: {'glossary': "'emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `8a03112b3c7c`: {'glossary': "'landings' refers to the act of landing (aterrizar), not the landing field"}
+- `8a24b532cdd3`: {'glossary': 'a collapse in general, not specifically asymmetric'}
+- `8ac7079b0f8a`: {'glossary': "a general collapse in certification testing, not specifically asymmetric; 'plegadas' is the right sense"}
+- `8c6928076658`: {'glossary': "RAST limits the spread of any collapse, so 'plegada' is used in its general sense"}
 - `8d5959f220c4`: {'glossary': "'scored' as a participle: 'tracklogs ... puntuados', 'ruta puntuada'; the noun 'puntuación' would be forced"}
+- `8eb90212d395`: {'glossary': "short form 'emergencia' per term sheet"}
+- `8fb89dce86cf`: {'glossary': "'el centrado de térmicas' is the noun form of 'centrar', needed in a list with 'el inflado'"}
+- `913330a9a7fe`: {'glossary': "'el emergencia' is the short form pilots use, as in the term sheet"}
+- `916882252455`: {'glossary': "'el emergencia' is accepted short form per term sheet, consistent with the page"}
+- `918012dd3edd`: {'glossary': "'collapse' is a verb here (to fold the wing), not the noun 'plegada asimétrica'"}
+- `91aa99038af7`: {'glossary': "'goal' used in the sense of objective, not competition goal"}
+- `940b6579e4c9`: {'glossary': "'emergencia(s)' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `9486c72bb45b`: {'glossary': "'massive collapses' is 'plegadas masivas' (term sheet)"}
+- `94ad76d0a381`: {'glossary': "short form 'emergencia' per term sheet, consistent across the page"}
+- `95635a111102`: {'glossary': 'an accelerated collapse in general, not necessarily asymmetric'}
+- `9612143ad55a`: {'glossary': "'reserve throw' is a set term in the term sheet: 'lanzamiento del emergencia'"}
+- `97766bd805f7`: {'glossary': 'a general collapse, not specifically an asymmetric one'}
+- `98d1fd018806`: {'glossary': "plural 'competiciones' is the glossary term"}
+- `997bf786aa0d`: {'glossary': "'competiciones' is the plural of 'competición'"}
+- `997ee9eb337c`: {'glossary': '"collapses" is the general topic tag (all collapse types), so «plegadas» is right; «plegada asimétrica» would narrow the meaning'}
+- `99cf9bf29a36`: {'glossary': "'rutas de cross' is natural pilot usage for cross-country lines"}
+- `99eaac45a3ee`: {'glossary': "'arneses' is the plural of 'arnés'. 'Collapses' here is the honeycomb giving way ('cede'), not a wing collapse."}
+- `9a7547ada5c3`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `9ae8b09f68af`: {'glossary': "verb 'collapse' in general, rendered with 'plegar'"}
+- `9b74a11c01e0`: {'glossary': "'emergencia' is the short form pilots use, as in the term sheet"}
+- `9b76d7673a0d`: {'glossary': "frontal collapses, correctly 'plegadas frontales'"}
+- `9c379659cde2`: {'glossary': "'massive collapses' = 'plegadas masivas' per the term sheet (big collapse)"}
+- `9d98824f35e3`: {'glossary': "'el emergencia' is the term-sheet short form ('tirar el emergencia')"}
+- `9daaf6b294e7`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `9e1a5c3496f0`: {'glossary': 'collapse resistance in general, not specifically asymmetric'}
+- `9e4056189382`: {'glossary': "'sistema de emergencia' is the standard short form for a reserve system; the full term appears in the heading"}
+- `9f1b97cfcb56`: {'glossary': "'emergencias' is the term-sheet short form; 'arneses' is the plural of the glossary term; 'se pliega' is a general collapse, not an asymmetric one"}
 - `9fbc706c7dd6`: {'glossary': "the English means any collapse, not only an asymmetric one; 'plegada' keeps the general sense"}
+- `a0a75999b545`: {'glossary': "plural 'competiciones' is the glossary term 'competición'"}
+- `a1acf0db63a4`: {'glossary': "'el emergencia' is the accepted term-sheet form for the reserve"}
+- `a1cc69c2f52a`: {'glossary': "collapses in general and the verb 'plegar', not specifically asymmetric"}
+- `a1d83f1b30be`: {'glossary': "'arneses' is the plural of 'arnés'"}
 - `a2fe7ccd56ee`: {'glossary': "'arneses' is the plural of the glossary term arnés"}
 - `a308af52f4c1`: {'glossary': 'AirDesign Paragliders is a company name and stays as written'}
 - `a3384368bd70`: {'glossary': "the subject is a day (masculine), so 'se canceló' is correct; 'cancelada' would be the wrong gender"}
-- `a3f6f4e6540b`: {'glossary': "'competiciones' is the plural of competición"}
+- `a382c93cfda7`: {'glossary': "'emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `a4d7d3b1ac8b`: {'glossary': "'glide' is used here as a verb ('planee', 'planeando'), the verb form of 'planeo'"}
+- `a5e3611aea45`: {'glossary': "'launch' is a verb here ('before launch'), rendered as 'antes de despegar', which is the verb form of 'despegue'"}
+- `a6c1402678ff`: {'glossary': "short form 'emergencia' per term sheet"}
 - `a725b4ff1d1b`: {'glossary': "'Competiciones' is the plural of the glossary term 'competición'"}
+- `a74c53088003`: {'glossary': "'collapses' here means collapses in general (asymmetric and frontal), so 'plegada' is correct"}
+- `a97da7f40ee6`: {'glossary': "short title: 'emergencias' is the pilots' short form of 'paracaídas de emergencia' (term sheet), and 'arneses' is the plural of 'arnés'"}
+- `a9ef471a0c72`: {'glossary': "'collapse' is a verb here, so 'plegarse' is right"}
+- `aa7542d8633e`: {'glossary': "short form 'emergencia' per term sheet"}
+- `ab070b541227`: {'glossary': 'a collapse in general, not specifically asymmetric'}
+- `abc0cb0187ba`: {'glossary': "'collapse' is a verb here, so 'plegarse' is right"}
+- `abf014826ba7`: {'glossary': "'emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `ac13e47820a1`: {'glossary': "frontal collapses: term sheet 'plegada frontal', not asymmetric"}
+- `ad586bb4e9d9`: {'glossary': "'collapse' is a collapse in general here, the one that turns into a spin"}
+- `af91c2053f73`: {'glossary': "'powered paraglider' is 'paramotor' in Spanish; 'goal' means objective, not a competition goal"}
+- `aff0304a2080`: {'glossary': "'a lot of brake' takes singular 'freno'; the collapse is general, not specifically asymmetric"}
+- `b167b1b89f76`: {'glossary': "short form 'emergencia' per the term sheet"}
+- `b18982d8a46f`: {'glossary': "Tag name for collapses in general: 'Plegadas'"}
+- `b1c510b1adbd`: {'glossary': "'emergencia' is the pilots' short form (term sheet)"}
+- `b26a66d64070`: {'glossary': "verb 'collapse' in general, rendered with 'plegarse'"}
+- `b2bcd921d8d7`: {'glossary': 'collapses in general, not only asymmetric'}
+- `b4165207873e`: {'glossary': "'competiciones' is the plural of the glossary term 'competición'."}
+- `b45e35f9d1e9`: {'glossary': "short form 'emergencia' per term sheet"}
+- `b4c4fddd84b2`: {'glossary': "'goals' means personal objectives here, not the competition goal"}
+- `b4c9f015e761`: {'glossary': "'brake input' maps to the term-sheet 'acción de freno'"}
+- `b549fc77d76d`: {'glossary': "'goals' here means personal objectives, not a competition goal"}
+- `b5a2dff8b68f`: {'glossary': "'paragliders' here means the pilots ('parapentistas'), not the wings"}
+- `b5f8eaaec0f2`: {'glossary': 'short heading; the asymmetric fold is named explicitly in the following text'}
+- `b67ebb7230f8`: {'glossary': 'any collapse is meant, not specifically an asymmetric one'}
+- `b70244883208`: {'glossary': "'Paragliders' is part of the brand name Ozone Paragliders"}
 - `b752f8a67f2d`: {'left in English': "'Skywalk {2} Edition' is part of the competition name"}
+- `b78e7fde3723`: {'glossary': "the plural 'competiciones' is the glossary term 'competición', inflected"}
+- `b82e40ab9254`: {'glossary': 'a generic collapse; the English does not say asymmetric'}
+- `bacc8a4ff79f`: {'glossary': 'collapses in general, not specifically asymmetric'}
 - `bc7aa9e7bff8`: {'glossary': 'plural of arnés'}
+- `bd2412c7a7c3`: {'glossary': "the English says 'ridge soaring', which the glossary renders as 'vuelo de ladera'"}
+- `bd2912dc247c`: {'glossary': "Tag name for collapses in general: 'Plegadas'"}
+- `bdcc677fe147`: {'glossary': "'brake line' maps to the term-sheet 'líneas de freno'"}
+- `bde16a6807f2`: {'glossary': "short form 'emergencia' per term sheet"}
+- `bdf7cfd1ae8d`: {'glossary': "the English uses the singular 'brake', so 'el freno' is correct"}
+- `bf5b99336135`: {'glossary': '«Arneses» is the plural of the glossary term «arnés»'}
 - `c036a4d4a0a9`: {'glossary': 'plural of competición'}
+- `c2616c265040`: {'glossary': "a collapse in general (verb 'plegarse'), not specifically asymmetric"}
+- `c40ca9fa0d00`: {'glossary': '"emergencias" is the term sheet\'s short form for reserves, used after "plegador de paracaídas" to avoid repetition'}
+- `c51e6dbcb036`: {'glossary': "'big collapse' is 'plegada masiva' per the term sheet"}
+- `c5713c61d658`: {'glossary': "the plural 'competiciones' is the glossary term 'competición', inflected"}
+- `c6a82c0957c7`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `c6b76d888900`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `c6b9b792df1b`: {'glossary': "'big collapse' is 'plegada masiva' (term sheet)"}
 - `c6fc47a975d2`: {'glossary': "'scored' = puntuados/puntuada, the adjective, not the noun puntuación"}
+- `c7b2de87e0e8`: {'glossary': "'emergencia' is the short form of 'paracaídas de emergencia'. 'Big collapse' is 'plegada masiva' per the term sheet, not an asymmetric collapse. 'Brake line' here is a steerable reserve's control line ('mando'), not the wing's brakes."}
+- `c7d517e41106`: {'glossary': 'collapses in general, not specifically asymmetric'}
+- `c83228b0a317`: {'glossary': "'competiciones' is the plural of 'competición'; plain-word mismatch only"}
+- `c9e3d51a01f3`: {'glossary': "'launch' is used here as a verb, so 'despegar' is the right form of 'despegue'"}
 - `ca36406598fa`: {'glossary': 'UP Paragliders is a company name and stays as written'}
+- `ca394943ed23`: {'glossary': "plural 'arneses' is the glossary term"}
+- `cb7103ac52b5`: {'glossary': "'landing hazard' is a hazard when landing ('al aterrizar'), not a landing field"}
+- `cbaf2e57dbcb`: {'glossary': "short form 'emergencia' per term sheet ('emergencia dirigible')"}
+- `cbd6553e738b`: {'glossary': "short form 'emergencia' per the term sheet; chart label room"}
 - `ce00db7e7a69`: {'glossary': "'landing' is a verb here ('landing on your own'): 'aterrizar', not the noun 'campo de aterrizaje'"}
+- `ce17f8b50dc8`: {'glossary': "'goal' means a life objective here, not a competition goal"}
+- `ce7f1e423b0d`: {'glossary': "short label: 'Emergencia' is the pilots' short form"}
+- `cfb58d53c9d4`: {'glossary': "'goal' here means an aim, not a task goal"}
+- `d04ae0795484`: {'glossary': "plural 'competiciones' is the glossary term 'competición'"}
 - `d0d0d809a657`: {'glossary': 'wildlife reserve, not the reserve parachute'}
+- `d0de094b4d1e`: {'glossary': "'un emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `d117fc234708`: {'glossary': 'collapses in general, not specifically asymmetric ones'}
 - `d1ba8251e8a5`: {'glossary': "'competiciones' is the plural of the glossary term 'competición'"}
 - `d21c08038c3e`: {'glossary': "'competiciones' is the plural of the glossary term 'competición'"}
+- `d2739c0b88d6`: {'glossary': "'powered paraglider' is 'paramotor' in Spanish"}
+- `d29a67664e25`: {'glossary': "'Landing out' is the act of landing (verb 'aterrizar fuera'), not a landing field"}
+- `d418da5075a8`: {'glossary': "'el emergencia' is the accepted term-sheet form for the reserve"}
 - `d4fc137f67e6`: {'glossary': "'competiciones' is the plural of competición"}
+- `d5336ef1aca1`: {'glossary': "'emergencias' is the term-sheet short form; 'arneses' is the plural of the glossary term; 'se pliega' is a general collapse, not an asymmetric one"}
+- `d5a34b7b729c`: {'glossary': '"tirar el emergencia" is the term sheet\'s wording for throwing the reserve'}
 - `d5a948e7f2dd`: {'glossary': "the English means collapses in general (frontal and asymmetric); 'plegada asimétrica' would narrow the meaning"}
+- `d5ff6c2ca384`: {'glossary': "a single labelled brake in the diagram: singular 'Freno'"}
+- `d6fd789cb7da`: {'length': 'the full sense needs the extra words; this label is not wrapped'}
+- `d708a04ae8c8`: {'glossary': "'competitions' is rendered with the verb 'competir', which keeps the meaning naturally"}
+- `d72c83bf1ab3`: {'glossary': 'frontal collapses, not asymmetric'}
+- `d806e1021bd9`: {'glossary': "RAST limits any collapse spreading across the canopy, not specifically an asymmetric one: 'plegada'"}
+- `d9431725ca95`: {'glossary': "'el emergencia' is the pilots' short form (term sheet); fits a heading"}
+- `d961350193f0`: {'glossary': "'landing' is the verb (al aterrizar)"}
+- `d9cb56be0b1d`: {'glossary': "'el emergencia' is the short form pilots use, as in the term sheet"}
+- `da83a9c7b470`: {'glossary': "'landing' is the act of landing (aterrizar), not the landing field"}
+- `dafd326535a4`: {'glossary': '«arneses» is the plural of the glossary term «arnés»'}
 - `db98a68af503`: {'glossary': 'plural of competición'}
+- `dc8993bb4f5e`: {'glossary': "'competiciones' is the plural of 'competición'"}
+- `dddb67564a6b`: {'glossary': 'a kite collapsing in general, not an asymmetric collapse'}
+- `df9105c331e3`: {'glossary': "'launch' is a verb (despegar); 'competiciones' is the plural of the glossary term"}
+- `e007a1d44c04`: {'glossary': "plural forms 'arneses' and 'emergencias' of the glossary terms in a gear list"}
+- `e081c03b8d38`: {'glossary': 'any collapse, not specifically asymmetric'}
+- `e2e853e64399`: {'glossary': "'emergencia dirigible' is the term-sheet wording"}
+- `e37caef267f2`: {'glossary': "'landing' is used as a verb here (to pick where to land), not a landing field"}
+- `e3b67bbbe21b`: {'glossary': "generic collapse, not specifically asymmetric; 'plegada' is the right term"}
 - `e3ef67ba7be0`: {'glossary': "'scored' here is a participle agreeing with mangas: 'puntuadas' is the correct inflected form of the term"}
 - `e45e18b8b5da`: {'glossary': "'scored' is a participle here; 'mangas puntuadas' is the RFAE root (puntuación) in adjective form"}
+- `e4c17eb65978`: {'glossary': "the plural 'competiciones' is the glossary term 'competición', inflected"}
+- `e581dad3cb4c`: {'glossary': "The verb 'collapse a wing' in the general sense: 'plegar una vela', not specifically asymmetric"}
+- `e5fbdad6ecb5`: {'glossary': "'collapses' here means collapses in general (asymmetric and frontal), so 'plegadas' is right. 'Plegada asimétrica' would narrow the meaning."}
+- `e6b8805a42fd`: {'glossary': "'landing' is the act of landing (verb 'aterrizando'), not a landing field"}
+- `e77a7ce43788`: {'glossary': "singular 'freno exterior' (one brake), the glossary term in the singular"}
 - `e82e9efb6854`: {'glossary': "'scored' is a verb here (how a race is scored); 'se puntúa' is the correct verb form of 'puntuación'"}
 - `e8af51441d15`: {'glossary': 'Niviuk Paragliders is a company name and stays as written'}
+- `e9a0e7087f3a`: {'glossary': "plural 'arneses capullo' is the glossary term"}
+- `ea869265dd78`: {'glossary': "'launch' is used as a verb ('despegas')"}
+- `ead7e4fd1ebe`: {'glossary': 'collapse resistance in general, not specifically asymmetric'}
+- `ec9dfe99e177`: {'glossary': "'competiciones' is the plural of 'competición'; 'scored' is a verb here, translated as 'puntúan'"}
+- `ecd97aa12223`: {'glossary': "'competiciones' is the glossary term inflected for plural; 'scored' is a verb here ('se puntúan'), not the noun 'puntuación'"}
+- `ed03a353ddf1`: {'glossary': "a generic collapse in a short label; 'una plegada' is the natural noun, and the asymmetric kind is spelled out in the matching description"}
+- `ed4272acdc2a`: {'glossary': "'emergencia' is the pilots' short form of 'paracaídas de emergencia' (term sheet)"}
+- `ee5e2fd7d2ef`: {'glossary': "'Arneses' is the plural of the glossary term 'arnés'"}
+- `eec7df3ceb9e`: {'glossary': "'Paragliding' is part of the company name Convergence Paragliding"}
 - `eef1e86bf482`: {'glossary': 'UP Paragliders is a brand name'}
+- `ef8f9bcbbe90`: {'glossary': "'pilotos de cross' is the natural form of 'vuelo de cross' for a pilot; the collapse is generic, not asymmetric"}
+- `efeaa3972ca5`: {'glossary': "the English says 'big collapse', which the term sheet renders as 'plegada masiva', not asymmetric"}
+- `f240dd71edb4`: {'glossary': "'collapse' is used generically here (collapse stability, a kite collapsing), not specifically as an asymmetric collapse"}
+- `f2cabdc2ec14`: {'glossary': "short form 'el emergencia' is accepted pilots' usage (term sheet); full form used in the question"}
+- `f416291007fd`: {'glossary': "'competiciones' is the plural of 'competición'"}
+- `f50f597a9853`: {'glossary': "'powered paraglider' is 'paramotor', not a free-flight wing"}
+- `f666148c75c9`: {'glossary': 'generic collapse, not specifically asymmetric'}
+- `f7b762e73964`: {'glossary': "'brake range' is a single range of travel; singular 'recorrido de freno' is correct"}
+- `f7f51a49ab0f`: {'glossary': "'Competiciones' is the plural of 'competición', matching the live label"}
+- `f8418c4918c8`: {'glossary': '"goals" here means personal objectives, not a competition goal'}
+- `f85c4f9658ed`: {'glossary': "'paraglider intuition' means the intuition of a paragliding pilot, so 'parapentista' is the right sense, not the wing"}
+- `f89ff719e3c0`: {'glossary': "'a little brake': singular 'freno' is correct"}
+- `f9e77f6257a4`: {'glossary': "plural 'competiciones' is the glossary term"}
+- `fa52c05b2efd`: {'glossary': "'temporada de cross' is the natural pilot term for cross-country season; 'landing' is the verb 'aterrizar', not a landing field"}
+- `fbc19177ab44`: {'glossary': "'arneses' is the plural of 'arnés'"}
+- `fc57e134c9e9`: {'glossary': "'landing in goal' here means a finishing position ('llegando a gol'), not a landing field"}
+- `fc72f4aaa71c`: {'glossary': 'these are the frontal collapses of the story, not asymmetric ones'}
+- `fc9815fd43ae`: {'glossary': "'sistema de emergencia' is the reserve system; pilots shorten 'paracaídas de emergencia' to 'emergencia' (term sheet)"}
+- `fd3d280b6b91`: {'glossary': "'el emergencia' is the short form pilots use, as in the term sheet"}
+- `fd97f8ad1ab0`: {'glossary': "'presión de freno' (brake pressure), term-sheet term"}
+- `fd9dfa26b7a6`: {'length': 'the standard Spanish equivalent of the proverb is naturally shorter'}
+- `fda4f88ca283`: {'glossary': "'brake line' is 'línea de freno' per the term sheet"}
+- `fec915a795fc`: {'glossary': "one brake: singular 'freno'"}
 - `fed4ef5c9aa3`: {'glossary': "'on the brakes' rendered with the verb frenando, the same sense as frenos"}
+- `feda8bc5d7ef`: {'glossary': "verb 'soaring' in a chapter title: 'volar en dinámica' is the natural pilots' phrasing"}
+- `ff50ba49a85c`: {'glossary': "'el emergencia' is the pilots' short form; 'freno' is singular (one brake)"}
 - `ffe9225e3619`: {'glossary': "verb 'planear', the same sense as planeo"}
 - `fff0880b7762`: {'glossary': 'plural of arnés'}
 
@@ -414,7 +1506,7 @@ Waived checks (each with its reason):
 
 | | segments |
 |---|---|
-| ok | 2823 |
+| ok | 6112 |
 
 Glossary: 29 of 42 terms sourced for zh.
 - `zh/index.html`: all facts checked
@@ -429,7 +1521,6 @@ Glossary: 29 of 42 terms sourced for zh.
 - `zh/knowledge-base.html`: all facts checked
 - `zh/media.html`: all facts checked
 - `zh/partners.html`: all facts checked
-- `zh/library.html`: all facts checked
 - `zh/record-attempt.html`: all facts checked
 - `zh/tags.html`: all facts checked
 - `zh/sitemap.html`: all facts checked
@@ -443,124 +1534,472 @@ Glossary: 29 of 42 terms sourced for zh.
 - `zh/media-srs-bassano-2026.html`: all facts checked
 - `zh/media-srs-piedrahita-2026.html`: all facts checked
 - `zh/media-srs-tapalpa-2026.html`: all facts checked
+- `zh/knowledge-base/brand-stories.html`: all facts checked
+- `zh/knowledge-base/competitions.html`: all facts checked
+- `zh/knowledge-base/core-series.html`: all facts checked
+- `zh/knowledge-base/flight-mechanics.html`: all facts checked
+- `zh/knowledge-base/industry.html`: all facts checked
+- `zh/knowledge-base/know-your-equipment.html`: all facts checked
+- `zh/knowledge-base/living-the-dream.html`: all facts checked
+- `zh/knowledge-base/meteorology.html`: all facts checked
+- `zh/knowledge-base/navigators.html`: all facts checked
+- `zh/knowledge-base/new-technologies.html`: all facts checked
+- `zh/knowledge-base/resources-tools-tips.html`: all facts checked
+- `zh/knowledge-base/risk-vs-reward.html`: all facts checked
+- `zh/knowledge-base/sky-gods.html`: all facts checked
+- `zh/knowledge-base/storytellers.html`: all facts checked
+- `zh/knowledge-base/technical.html`: all facts checked
+- `zh/knowledge-base/the-dark-side.html`: all facts checked
+- `zh/knowledge-base/weather-patterns.html`: all facts checked
+- `zh/knowledge-base/world-cups.html`: all facts checked
+- `zh/tags/accidents.html`: all facts checked
+- `zh/tags/acro.html`: all facts checked
+- `zh/tags/adventure.html`: all facts checked
+- `zh/tags/ccc.html`: all facts checked
+- `zh/tags/certification.html`: all facts checked
+- `zh/tags/cinematic.html`: all facts checked
+- `zh/tags/collapses.html`: all facts checked
+- `zh/tags/community.html`: all facts checked
+- `zh/tags/competition.html`: all facts checked
+- `zh/tags/cross-country.html`: all facts checked
+- `zh/tags/equipment.html`: all facts checked
+- `zh/tags/fear.html`: all facts checked
+- `zh/tags/flying-film.html`: all facts checked
+- `zh/tags/free-flight.html`: all facts checked
+- `zh/tags/governance.html`: all facts checked
+- `zh/tags/harnesses.html`: all facts checked
+- `zh/tags/hike-and-fly.html`: all facts checked
+- `zh/tags/himalayas.html`: all facts checked
+- `zh/tags/impact-protection.html`: all facts checked
+- `zh/tags/innovation.html`: all facts checked
+- `zh/tags/manufacturing.html`: all facts checked
+- `zh/tags/materials.html`: all facts checked
+- `zh/tags/mental-game.html`: all facts checked
+- `zh/tags/mentorship.html`: all facts checked
+- `zh/tags/mountaineering.html`: all facts checked
+- `zh/tags/norway.html`: all facts checked
+- `zh/tags/open-class.html`: all facts checked
+- `zh/tags/oslo.html`: all facts checked
+- `zh/tags/ozone.html`: all facts checked
+- `zh/tags/paragliding.html`: all facts checked
+- `zh/tags/parakites.html`: all facts checked
+- `zh/tags/pegalajar.html`: all facts checked
+- `zh/tags/physiology.html`: all facts checked
+- `zh/tags/piedrahita.html`: all facts checked
+- `zh/tags/recovery.html`: all facts checked
+- `zh/tags/reserves.html`: all facts checked
+- `zh/tags/risk-management.html`: all facts checked
+- `zh/tags/safety-training.html`: all facts checked
+- `zh/tags/safety.html`: all facts checked
+- `zh/tags/siv.html`: all facts checked
+- `zh/tags/spain.html`: all facts checked
+- `zh/tags/sponsorship.html`: all facts checked
+- `zh/tags/srs.html`: all facts checked
+- `zh/tags/storytelling.html`: all facts checked
+- `zh/tags/task-highlights.html`: all facts checked
+- `zh/tags/training.html`: all facts checked
+- `zh/tags/two-liners.html`: all facts checked
+- `zh/tags/visualization.html`: all facts checked
+- `zh/tags/vol-biv.html`: all facts checked
+- `zh/tags/weather.html`: all facts checked
+- `zh/tags/wing-design.html`: all facts checked
+- `zh/tags/world-cup.html`: all facts checked
+- `zh/tags/world-record.html`: all facts checked
+- `zh/tags/x-alps.html`: all facts checked
 
 Waived checks (each with its reason):
+- `0091c2a2ef2a`: {'glossary': '"landing" is the act of landing, not the landing field'}
+- `0157bf578b54`: {'glossary': '"competition paragliding" is the competitive discipline: 滑翔伞竞赛 is the natural term, not 滑翔伞运动'}
 - `02d73a1b7b7b`: {'glossary': 'modifier use: 滑翔伞飞行 is the natural compound'}
+- `02ea939eabb1`: {'glossary': "'the landing' is the act of landing, not a landing field"}
+- `03594e59a644`: {'glossary': '"goal" here means a personal aim, not a competition goal (终点)'}
 - `0362adf0c889`: {'country': 'Swahili tagline, kept in Swahili on purpose (translated in the next line)'}
+- `036a3d1eff7f`: {'glossary': "'full speed bar' is 全加速 per the knowledge-base term sheet"}
+- `05870ba189a4`: {'left in English': 'X-Alps is a competition name'}
+- `06409aa67b6c`: {'glossary': 'adjective use in a title: 滑翔伞新技术 is natural; 滑翔伞运动新技术 would be clumsy'}
+- `07d495eba618`: {'glossary': "参赛 (to compete) is the natural verb form of 'came back for competitions'; 比赛 is implied"}
+- `0839f0aec110`: {'left in English': 'Parakite has no established Chinese term'}
+- `089c4b45ceeb`: {'glossary': "'paragliding' is a modifier in 滑翔伞比赛, the standard compound; 'A New Pilot's Guide' means a beginner's guide, and 新手指南 is the natural rendering"}
+- `09531716e9cb`: {'glossary': "'paragliding competition' reads naturally as 滑翔伞比赛, and 'moved to paragliding' as 转向滑翔伞; 'goal' means a life aim (目标), not a competition goal (终点)"}
+- `097759853b12`: {'glossary': 'this is a chapter title; 直升机辅助滑翔伞飞行 is the natural phrasing'}
+- `09b999c60487`: {'glossary': '"launch" and "landing" are both acts (起飞, 着陆), not sites'}
+- `0a15d1cfa8c6`: {'left in English': 'X-Alps is a competition name'}
+- `0a41530b032d`: {'glossary': '"landing out" means landing away from the landing field (野外降落), not the landing field 降落场; "safety briefing" is a site safety guide (安全简报), not a competition task briefing 任务简报'}
 - `0b1694751e73`: {'glossary': 'a nature reserve, not the reserve parachute'}
 - `0be75ee8bfbc`: {'glossary': "'pilot' appears only in 'test pilots', whose standard term is 试飞员"}
+- `0c3672758acc`: {'left in English': 'Pegalajar is a local place name'}
 - `0c41a78fa973`: {'glossary': 'modifier use: 滑翔伞比赛 is the natural compound'}
 - `0c4a8dacf594`: {'glossary': "'pilot' appears only in 'test pilots', whose standard term is 试飞员"}
+- `0c561cc8eb01`: {'glossary': "a club's morning weather briefing, not a competition task briefing, so 天气简报 is the right sense"}
+- `0c74ea155247`: {'glossary': 'the verb "paragliding" is naturally 飞滑翔伞'}
+- `0cd55c537bb3`: {'glossary': 'adjectival use (paragliding safety): 滑翔伞安全'}
 - `0ce89af0d5cb`: {'glossary': 'weather briefing for a tour group, not a competition task briefing'}
+- `0d2193d4ac19`: {'glossary': '"goal" here means aim (目标), not a competition goal'}
+- `0da6820c7c63`: {'glossary': "'landing' here is the act of landing, not the landing field"}
+- `0dd9ee534e55`: {'glossary': '这里的goal指人生目标，不是比赛终点'}
+- `0e25264b834d`: {'glossary': "'test pilots' is the standard term 试飞员"}
+- `115bd08df60e`: {'glossary': '"Paragliding" is part of the company name Convergence Paragliding, which stays as written'}
+- `1182e7564a3f`: {'glossary': "'paragliding brand' is a brand of paragliders, so 滑翔伞品牌 is right; 滑翔伞运动品牌 would be wrong"}
+- `118b99a12dc3`: {'glossary': 'the verb "paragliding" is naturally 飞滑翔伞'}
+- `127083b06a66`: {'glossary': "'paragliding pilots' is naturally 滑翔伞飞行员; 'paragliding' is used as a modifier"}
+- `13a108663e87`: {'glossary': '"forecast for paragliding" is naturally 滑翔伞天气预报'}
 - `13a82e78b830`: {'glossary': "glossary 'landing' (降落场) is the landing field; here it is the act of landing (降落), not a field"}
+- `140725462cf9`: {'glossary': "'paragliding competition' is 滑翔伞比赛, the standard term; 滑翔伞运动比赛 is unnatural"}
+- `145cbd8da7b3`: {'glossary': 'Used as an adjective in a page title; 滑翔伞心态 reads naturally'}
+- `154264844656`: {'glossary': 'adjectival use: 滑翔伞滞空追求 is natural here'}
 - `155a4e859074`: {'glossary': 'modifier use: 滑翔伞生存指南 is the natural compound'}
 - `158488221f07`: {'glossary': "verb 'launches' = takes off (起飞), not the launch site"}
+- `15aa5de2bd20`: {'glossary': "'launch' is a verb here, so 起飞 is correct"}
 - `16bfd014a905`: {'glossary': 'modifier use: 滑翔伞比赛 is the natural compound'}
 - `17d8aa968e19`: {'glossary': "here 'paragliding' is a means of travel (靠滑翔伞), so 滑翔伞运动 would be unnatural"}
+- `182566d1eb29`: {'glossary': '"launch" is the act of launching (paired with climb), not a launch site'}
 - `1875aaea3300`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is an attributive or a verb, where Chinese pilots say 滑翔伞 / 飞滑翔伞, and 滑翔伞运动 would read stiffly"}
+- `1a336cb8f68a`: {'glossary': '"滑翔伞的惊险瞬间" is natural in a page title; the sport is meant generally'}
+- `1b0f10143402`: {'glossary': '"飞完滑翔伞" is the natural phrase; 滑翔伞运动 would be stiff in this question'}
 - `1b78c77fd8ae`: {'glossary': "'滑翔伞之旅' matches the live label '{1} Paragliding Tour' (滑翔伞之旅)"}
+- `1b7cfa95863a`: {'glossary': '“Paragliding”出现在公司名Convergence Paragliding中，保留原文'}
+- `1e17de25e0eb`: {'glossary': "'landing' is the act of touching down, not a landing field"}
 - `1efafb0dded6`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
 - `214967fa15a2`: {'glossary': "'when paragliding' is a verb phrase, rendered 飞滑翔伞时"}
 - `224b543ea12b`: {'glossary': "glossary 'landing' (降落场) is the landing field; here English means the act or a spot of landing (降落), not a designated field; 'top landing' has no sourced term, 山顶降落 is the usual phrase"}
+- `22939c1a5cb0`: {'glossary': "'Paragliders' is part of the company name UP Paragliders"}
+- `237d1120220f`: {'glossary': "'in paragliding' here names the field of a competition series; 滑翔伞的 reads naturally, and 滑翔伞运动的 would be heavier for no gain"}
+- `23e2613b6e54`: {'left in English': 'Parakite has no established Chinese term'}
 - `24531470e4eb`: {'glossary': "glossary 'launch' (起飞场) is the take-off place; here 'launch' is the verb, 起飞"}
+- `25b8275e207b`: {'glossary': '"飞越野" is the pilots\' verb form of 越野飞行 and reads naturally'}
+- `2689ba58ea29`: {'glossary': 'modifier use; 滑翔伞保险 is natural'}
+- `26b6258f4918`: {'glossary': 'Adjective use in an episode title ("paragliding reviews"); 滑翔伞测评 is correct'}
+- `2827383fed0d`: {'glossary': '#paragliding is a hashtag from the video title and stays as written, like #oslo and #norway'}
+- `285f909ee22d`: {'glossary': '“滑翔伞旅行团”是复合词，“滑翔伞”在这里是修饰语'}
 - `2884ef0e4830`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is attributive, where Chinese pilots say 滑翔伞 and 滑翔伞运动 reads stiffly (same waiver as the live pages)"}
+- `291561234988`: {'glossary': 'turnpoints belong to competitions; 滑翔伞比赛 is the natural compound'}
+- `29d7218e6e85`: {'left in English': 'local place names stay as written'}
 - `29e7b254539a`: {'glossary': 'modifier use; 滑翔伞之旅 matches live labels ({1}滑翔伞之旅)'}
+- `29eb6eae1a00`: {'glossary': "'landing paddock' is a grass landing field. 降落草场 names it precisely and contains 降落."}
+- `2ba824a8cff7`: {'glossary': "verb phrase 'go paragliding' rendered naturally as 玩滑翔伞"}
+- `2babe67818b7`: {'glossary': "'paragliding' qualifies 'gear' here; 滑翔伞装备 is the natural term"}
+- `2c5cfe1d46c0`: {'glossary': '"launch" is the verb (to take off), not a launch site'}
+- `2cb36665ff87`: {'glossary': "'when paragliding' is an activity phrase, rendered as 飞滑翔伞"}
+- `2cf590b29ccd`: {'glossary': "'launch' here is the act of launching (起飞), not the launch site"}
+- `2da80a797bf1`: {'glossary': 'adjectival use (paragliding competitions): 滑翔伞比赛'}
+- `2eabf5238597`: {'glossary': "'competition paragliding' is rendered as the natural 滑翔伞比赛"}
+- `2ec8b35854f1`: {'glossary': "'paragliding' is an adjective here (paragliding harnesses), so 滑翔伞座袋 is correct, not 滑翔伞运动"}
+- `2edddbf5d2a4`: {'glossary': "'paragliding site' is the glossary's 'flying site', rendered as 滑翔伞基地"}
+- `313091aa2ef3`: {'left in English': 'SIV is the abbreviation Chinese pilots use'}
+- `3167df346563`: {'glossary': "modifier in 'Paragliding Competitions'; 滑翔伞比赛 is the standard compound"}
 - `31ba42d6c570`: {'glossary': "glossary 'landing' (降落场) is the landing field; here it is the act of landing (降落), not a field"}
+- `32457dc14bc7`: {'glossary': 'the verb "paragliding" is naturally 飞滑翔伞'}
+- `3282a87ca81f`: {'glossary': '"landing out" is the act of landing away from the field (在外面落地), not a landing field'}
+- `332921560887`: {'glossary': "'paragliding' is an adjective modifying 'pilots'; 滑翔伞飞行员 is the natural form"}
+- `3329817bc09a`: {'glossary': '这里的goal指人生目标，不是比赛终点'}
 - `338a858af52f`: {'glossary': 'modifier use: 滑翔伞精通之道 is the natural compound'}
+- `3426b2cad7aa`: {'glossary': "'competition paragliding' is rendered as the natural 滑翔伞比赛"}
 - `34a2dd009d1d`: {'glossary': "glossary 'landing' (降落场) is the landing field; here it is the act of landing (降落), not a field"}
 - `34adb5fa1de1`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is an attributive or a verb, where Chinese pilots say 滑翔伞 / 飞滑翔伞, and 滑翔伞运动 would read stiffly"}
+- `34fd92bd6b28`: {'glossary': "'launch conditions' means take-off conditions (起飞条件), not the launch site; 'weather briefings' is rendered 天气简报, which is more precise than 任务简报"}
 - `3541dda20bdc`: {'glossary': "'paragliding' modifies 'technology' (滑翔伞新技术)"}
+- `357474a2042c`: {'glossary': 'forward launch是起飞动作（正面起飞），不是起飞场；goal指个人目标，不是比赛终点'}
 - `3762c26f6987`: {'glossary': "'all things paragliding' is rendered 滑翔伞的方方面面; the sport is already named as 这项运动 in the same sentence"}
 - `381b4d1817aa`: {'glossary': 'Ozone Paragliders is a brand name and stays as written'}
+- `388e43880f13`: {'glossary': '"paragliding brands" is adjectival: 滑翔伞品牌 is the natural form'}
+- `388f9824bbaa`: {'glossary': "'paragliding' is an adjective modifying 'tech'; 滑翔伞技术 is the natural form"}
+- `3c593bf266be`: {'glossary': '这里的collapse指护背的蜂窝结构垮塌，不是伞翼塌陷'}
 - `3c8fe692d32a`: {'glossary': 'modifier use: 滑翔伞教程 is the natural compound'}
+- `3d326153f719`: {'glossary': "'paragliding harness' is the equipment, so 滑翔伞座袋 is right"}
 - `3dab97121c8d`: {'glossary': 'modifier use: 滑翔伞个人拍摄项目 is the natural compound'}
+- `3daf3c6beec4`: {'glossary': "'paragliding' is an adjective modifying 'competitions'; 滑翔伞比赛 is the natural form"}
+- `4000554b7935`: {'glossary': '"landings" is the act of landing (起降), not the landing field (降落场)'}
+- `40ab9cde5579`: {'glossary': '“滑翔伞之路”中的“滑翔伞”是修饰语，说法自然'}
+- `4129c13cf217`: {'glossary': 'Adjective use in an episode title; 滑翔伞热爱项目 reads naturally'}
+- `41a529f9d084`: {'glossary': "'landing near town' is the act of landing, not a landing field"}
 - `41d21aad9a45`: {'glossary': 'modifier use: 滑翔伞生理学 is the natural compound'}
+- `429e0fc0ea7d`: {'glossary': 'adjective use: 滑翔伞座袋 is natural'}
+- `4303cdbef8c3`: {'glossary': '"goals" here means personal aims, not a competition goal (终点)'}
+- `43b7619ef3a2`: {'glossary': '滑翔伞装备 is the natural term for paragliding gear'}
 - `44b5c64da826`: {'glossary': "'paragliding' modifies 'competitions' (滑翔伞比赛)"}
 - `44ce8c5b2fc2`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is an attributive or a verb, where Chinese pilots say 滑翔伞 / 飞滑翔伞, and 滑翔伞运动 would read stiffly"}
+- `44e8fd5174c8`: {'glossary': "'paragliding pilots' is naturally 滑翔伞飞行员; 'paragliding' is used as a modifier, not the sport name"}
 - `44f7b74d06cb`: {'glossary': "'paragliding' only inside the organisation's own name (Paragliding Association of India), rendered 印度滑翔伞协会 with the English name kept"}
+- `45d6a0233f18`: {'glossary': "'Paragliders' is part of the company name UP Paragliders"}
+- `4695536c6185`: {'glossary': 'modifier use; 滑翔伞天气预报 is natural'}
 - `474dae0931b8`: {'glossary': "'滑翔伞安全' is the natural collocation for flying safety; 滑翔伞运动安全 adds nothing"}
 - `48fdd02f31df`: {'left in English': 'brand line Touch The Sky With Glory, kept English by the owner'}
+- `49138e1c984c`: {'glossary': '“spot landing”是一种着陆动作（定点着陆），不是指降落场'}
+- `4923be349760`: {'glossary': '"to launch" is the act of taking off, not the launch site'}
 - `4a80dd8ea82b`: {'glossary': "'paragliding' modifies 'interviews' (滑翔伞深度长访谈), and 'pilot' appears only in 'test pilots' (试飞员)"}
+- `4ae08fa5793b`: {'glossary': 'modifier use; 国际滑翔伞比赛 is natural'}
 - `4aebe8c22a53`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
+- `4aef9a57ca68`: {'left in English': 'SRS is a competition name'}
+- `4b210f00ae8d`: {'glossary': '“没人知道滑翔伞”在这个语境中自然，指这个东西本身'}
 - `4c04b97c15fd`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is attributive, where Chinese pilots say 滑翔伞 and 滑翔伞运动 reads stiffly (same waiver as the live pages)"}
 - `4ca9685eab65`: {'glossary': "glossary 'landing' (降落场) is the landing field; here English means the act or a spot of landing (降落), not a designated field"}
+- `4d0698beb882`: {'glossary': "'Competition Format' is the standard term 赛制; 比赛 is implied in 赛"}
+- `4e0d1f1c2119`: {'glossary': '"paragliding cloth" is adjectival: 滑翔伞面料 is the natural form'}
 - `4e13c92b65e9`: {'glossary': 'modifier use: 滑翔伞安全 is the natural compound'}
+- `4e43572b71e7`: {'glossary': 'adjective use "paragliding filmmakers"; 滑翔伞影片制作者 is natural'}
 - `4f92399173a2`: {'glossary': "'a career in paragliding' is rendered 以滑翔伞为职业, natural phrasing"}
+- `4fd515718d13`: {'glossary': "'in paragliding' here means in paragliding competitions; 滑翔伞比赛 is the natural compound"}
+- `4fe7d433e4be`: {'glossary': "the club's morning weather briefing, not a competition task briefing"}
+- `5058472ec9af`: {'glossary': "'launch' here is the act of taking off (起飞), not the launch site (起飞场)"}
+- `506c62d95632`: {'glossary': '这里的goal指个人目标，不是比赛终点'}
 - `52ef4185cdf4`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is attributive, where Chinese pilots say 滑翔伞 and 滑翔伞运动 reads stiffly (same waiver as the live pages)"}
+- `52f321cea9cb`: {'glossary': "a weather briefing (天气简报), not a task briefing. 'launch-condition' refers to conditions for taking off (起飞条件), not the launch site."}
 - `53516dd2351d`: {'glossary': 'thermal layers = warm clothing, not a thermal'}
+- `53c8c9d61d5f`: {'glossary': "'landing paddock' is rendered as 降落牧场 (the paddock used as the landing field); the meaning is kept"}
+- `54dccdcab4b8`: {'glossary': "'paragliding' is an adjective (paragliding competition); 滑翔伞比赛 is the natural form"}
+- `54e80f565913`: {'left in English': 'competition name'}
 - `55164c965abe`: {'glossary': "'paragliding' modifies 'knowledge base' (滑翔伞知识库)"}
 - `5524bb564250`: {'glossary': "glossary 'launch' (起飞场) is the take-off place; here 'launch' is the verb, 起飞"}
+- `559d5466abc9`: {'glossary': '"landing" and "lands out" are the act of landing, not a landing field'}
 - `55e7dba923ab`: {'glossary': "'test pilot' is 试飞员, the standard term; 测试飞行员 would be unnatural"}
+- `567be02a501b`: {'glossary': '"goal" here means an aim or objective (目标), not the competition goal line'}
+- `576e64a9b96d`: {'glossary': '"landing" here is the act of landing beside someone (a verb), not a landing field'}
+- `5780d76c95f5`: {'glossary': "'arrived on a cross-country' is rendered as 越野飞到 (verb form of 越野飞行)"}
+- `58e3c677b951`: {'left in English': 'Parakite has no established Chinese term'}
+- `590eaa4d2835`: {'glossary': '"launch" is the act of taking off (起飞), not the launch site'}
+- `59da07720baf`: {'glossary': "'launch cleanly' is the verb (起飞), not the launch site"}
+- `59f2a274d599`: {'glossary': "'Convergence Paragliding' is a company name and stays as written"}
+- `5df179a506a1`: {'glossary': 'adjective use "paragliding pilots"; 滑翔伞飞行员 is the standard term'}
+- `5fba4094f20e`: {'glossary': '"test pilot" is a topic tag meaning the job 试飞员 (term sheet), not the generic 飞行员'}
+- `60355d1ea9f8`: {'glossary': "'competition formats' is the standard term 赛制, which already contains 赛 (competition)"}
+- `607446625488`: {'glossary': "'paragliding' is used as a modifier here; 滑翔伞比赛 is the natural compound, and 滑翔伞运动比赛 would be awkward"}
 - `60fae00e10b6`: {'glossary': 'modifier use: 滑翔伞比赛 is the natural compound'}
+- `60fb24e968bf`: {'left in English': 'Oslo is kept as written, consistent with the locked fact on this page'}
 - `62f76fa49bf9`: {'glossary': "'paragliding' modifies 'knowledge base' (滑翔伞知识库)"}
 - `638aaa2ae7ed`: {'glossary': "'pilot' only inside 'test pilots', which is 试飞员"}
+- `641f8797fae3`: {'left in English': 'Parakite has no established Chinese term'}
 - `646bfbae0989`: {'glossary': "'goals' here means personal aims (目标), not a competition goal (终点)"}
+- `64f274afee16`: {'glossary': "'every launch' here means each take-off event, not the launch site, so 起飞 is right"}
+- `6511891b8622`: {'glossary': "'thermal bubble' is the compound term 热气泡; 热气流气泡 would be unnatural"}
+- `65427a0fb9b4`: {'glossary': 'morning weather briefings are weather briefings (天气简报), not task briefings'}
+- `65c7028ce095`: {'glossary': 'this is an episode title; 滑翔伞生存指南 is the natural rendering'}
+- `665cd1089087`: {'glossary': 'adjectival use (paragliding trip), rendered naturally as 飞滑翔伞'}
 - `665eaf727dea`: {'country': "Kenya is inside the organisation's own name, kept as written", 'glossary': "paragliding is inside the organisation's own name, kept as written"}
+- `6802957441f0`: {'glossary': '"paragliding fabrics" is used as an adjective; 滑翔伞面料 is correct'}
+- `6a67172bcb68`: {'glossary': 'adjective use "paragliding instructors"; 滑翔伞教练 is the standard term'}
+- `6ba185c369ed`: {'glossary': '"paragliding" is an adjective here (paragliding gear): 滑翔伞装备 is the natural form; 滑翔伞运动装备 would be unnatural'}
+- `6bbe4d682339`: {'glossary': '"paragliding pilots" is naturally 滑翔伞飞行员; this matches the attribute version'}
+- `6ef80226f094`: {'glossary': '滑翔伞内容 (paragliding content) reads naturally; 滑翔伞运动内容 is clumsy'}
 - `6efb3fcbfd18`: {'glossary': "'launches' here means product launches (发布), not a take-off site"}
+- `6f58fc80b010`: {'glossary': "'landing' here is the act of landing (the first landing at Barabangal), not a landing field"}
+- `701c69a7250d`: {'glossary': "'top landings' means landing on the mountain top (an act/practice), rendered 山顶降落"}
+- `708a3c78420d`: {'glossary': "'paragliding' qualifies 'competition' here; 滑翔伞比赛 is the natural term"}
+- `70e1db43e48b`: {'glossary': "'Paragliders' is part of the company name Niviuk Paragliders"}
+- `70f598bb16c9`: {'glossary': 'episode-title phrase "Paragliding Mastery"; 滑翔伞精进之道 reads naturally'}
+- `711498b69545`: {'glossary': "a label meaning 'nowhere to land', the opposite of 'landable'. 无处降落 is the natural wording."}
+- `711e4621e1e5`: {'glossary': '"landing" is the act of landing, not the landing field'}
+- `714204f6301f`: {'glossary': "spoken quote; 玩滑翔伞 is how pilots say 'in paragliding' colloquially"}
+- `73a8e7561ee8`: {'glossary': "used as a modifier ('paragliding weather service'); 滑翔伞天气服务 is the natural compound, and 滑翔伞运动天气服务 would be awkward"}
+- `73b2b8f3ee06`: {'glossary': "'a bad launch' is the act of taking off, not the launch site, so 起飞 is right and 起飞场 would be wrong"}
+- `741dce1b02b2`: {'glossary': "'arrived on a cross-country' is rendered as 越野飞来 (verb form of 越野飞行); the term is kept"}
+- `74e6e8b1f5f7`: {'glossary': "'paragliding' is an adjective modifying 'gaggle'; 滑翔伞伞群 is the natural form, 滑翔伞运动伞群 would be wrong"}
 - `75817679eaf9`: {'glossary': 'Ozone Paragliders is a brand name and stays as written'}
 - `767cb3ba9af1`: {'glossary': "'paragliding' modifies 'competitions' (滑翔伞比赛)"}
+- `7696ea0db27e`: {'glossary': '"paragliding comps" is adjectival: 滑翔伞比赛 is the natural form'}
+- `7749bf198ea7`: {'glossary': '"滑翔伞飞行" (a flight) is the right sense here, not the sport'}
+- `7831489ee78e`: {'glossary': '"paragliding harness" is used as an adjective; 滑翔伞座袋 is correct'}
+- `789cb7eabf56`: {'left in English': 'local place name and school name stay as written'}
+- `7ad2550be114`: {'left in English': 'Ozone is a brand'}
+- `7b09956f479a`: {'glossary': "'paragliding' is an adjective modifying 'governance'; 滑翔伞治理 is the natural form"}
 - `7c5bdfd328b4`: {'left in English': 'competition name'}
 - `7d0ba7c4bf4f`: {'glossary': 'modifier use: 滑翔伞特立独行者 is the natural compound'}
+- `7d36e57816ed`: {'glossary': "'the logic of a landing' is the act of landing, not a landing field"}
 - `7d5d1f160e27`: {'glossary': "glossary 'launch' (起飞场) is the take-off place; here 'launch' is the verb, 起飞"}
+- `7d6d4153a76a`: {'glossary': "'a landing at 5,000 metres' is the act of landing (降落), not the landing field"}
+- `7f11027a8624`: {'glossary': "adjective use: 'paragliding technology' is 滑翔伞新技术"}
 - `7f1331e59297`: {'glossary': '围绕滑翔伞构建生活 is natural; 滑翔伞 here stands for the sport colloquially'}
 - `7f23792f159a`: {'glossary': "'滑翔伞之旅' matches the live label '{1} Paragliding Tour' (滑翔伞之旅)"}
 - `7fdf4742dcd5`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is attributive, where Chinese pilots say 滑翔伞 and 滑翔伞运动 reads stiffly (same waiver as the live pages)"}
+- `807a978356e5`: {'left in English': 'Oslo is kept as written, consistent with the locked fact on this page'}
 - `80da347bf9f0`: {'glossary': "'Paragliding Reviews' means reviews of gear; 滑翔伞评测 is the natural term, and 滑翔伞运动评测 would be wrong"}
+- `80eb3db68c50`: {'glossary': "'landing' is the act of touching down (降落时), not a landing field"}
 - `815892fac69e`: {'glossary': "'for paragliding' qualifies the forecast (滑翔伞飞行的天气预报)"}
+- `81aa1a4c072d`: {'glossary': '"safe paragliding" as an activity is naturally 安全飞滑翔伞'}
+- `82b959e713d2`: {'glossary': 'this names a team (法国滑翔伞队), not the sport'}
 - `8328b9cb9aab`: {'glossary': 'a nature reserve, not the reserve parachute'}
 - `8343df5ca381`: {'glossary': '#paragliding is a hashtag and stays as written'}
 - `836c2c3d45a1`: {'left in English': 'competition name'}
 - `83c0f15562ca`: {'glossary': 'modifier use: 滑翔伞速度世界纪录 is the natural compound'}
+- `84f0edc89d23`: {'glossary': "'launch' means bringing a product to market (推出), not a take-off site; 'paragliding world' is rendered naturally as 滑翔伞界"}
+- `84fad73b8e2e`: {'left in English': 'Ozone is a brand'}
+- `853debb5cc25`: {'glossary': "modifier in 'paragliding competitions'; 滑翔伞比赛 is the standard compound"}
+- `87e10440bda4`: {'left in English': 'Ozone is a brand'}
+- `884bbe336e4d`: {'glossary': '"in paragliding, as in the mountains" reads naturally as 滑翔伞和登山一样; the meaning is the sport and is unchanged'}
+- `88bb345e230c`: {'glossary': 'modifier use; 滑翔伞比赛 is natural'}
+- `894503e94369`: {'glossary': "'Paragliders' is part of the company name AirDesign Paragliders"}
+- `89603b3174e4`: {'left in English': 'Ozone is a brand'}
+- `898f1ea02c75`: {'glossary': '"飞越野" is the pilots\' verb form of 越野飞行'}
 - `89de806b9ceb`: {'glossary': "'paragliding' modifies 'question' (滑翔伞的问题)"}
+- `8a03112b3c7c`: {'glossary': '"landings" is the act of landing in no wind, not a landing field'}
+- `8ac7079b0f8a`: {'glossary': "'paragliding' is an attribute of 'test standards' here; 滑翔伞测试标准 is the natural term and 滑翔伞运动测试标准 would be unidiomatic"}
+- `8cc3e12515b8`: {'glossary': '"launch" is the act of taking off, not the launch site'}
+- `8e38734625cf`: {'left in English': 'Parakite is a wing category with no established Chinese term; pilots use the English word'}
+- `8eaa9bd202ef`: {'glossary': "'top landing' means landing on the mountain top (a place on the slope, not a landing field), rendered 山顶降落点"}
+- `90a2f4085279`: {'glossary': "possessive/adjectival use (Paragliding's ... mavericks): 斯洛文尼亚滑翔伞特立独行者"}
 - `90e414476b26`: {'glossary': "'paragliding' modifies 'mastery' in an episode title; 滑翔伞精进之道 is natural"}
+- `91aa99038af7`: {'glossary': '"goal" means a personal aim here (目标), not a competition goal'}
+- `9235fba9dc33`: {'glossary': "the verb 'paragliding' is rendered naturally as 飞滑翔伞 (to fly a paraglider)"}
+- `92495c8094de`: {'glossary': "'his paragliding' means his flying career, rendered 他滑翔伞生涯"}
+- `92bb6103f7ec`: {'glossary': "'paragliding' is an adjective modifying 'accidents'; 滑翔伞事故 is the natural form"}
+- `943a509083b2`: {'glossary': '"滑翔伞比赛" is the natural compound for a paragliding competition'}
+- `946a5fad8e5c`: {'glossary': 'adjective use: 滑翔伞安全 is natural'}
+- `9612143ad55a`: {'glossary': "'launch-condition rules' refers to conditions for launching (起飞条件), not a launch site (起飞场); 'weather briefings' are weather briefings (天气简报), not task briefings (任务简报)"}
 - `97fe30b98737`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is an attributive or a verb, where Chinese pilots say 滑翔伞 / 飞滑翔伞, and 滑翔伞运动 would read stiffly"}
+- `9923bc19e769`: {'glossary': "'enters a competition' is rendered naturally as the verb 参赛 (to take part in a competition); the meaning is complete"}
+- `99cf9bf29a36`: {'glossary': "'cross-country lines' is rendered as 越野航线, which keeps the 越野 term in its natural compound"}
+- `99eaac45a3ee`: {'glossary': "'collapses' here is a honeycomb structure giving way, not a wing collapse, so 垮塌 is right"}
+- `9b74a11c01e0`: {'glossary': "'face the landing' means the landing direction, not a landing field"}
 - `9c4a33022cd7`: {'glossary': "'paragliding' modifies 'tandem flight'; 双人滑翔伞飞行 is the natural term, 滑翔伞运动 would be wrong here"}
+- `9c96eaabb96d`: {'glossary': "'landing' here is the act of landing, not the landing field"}
+- `9cbaff1c644e`: {'glossary': '"paragliding\'s test standards" is an attributive use: 滑翔伞测试标准 is the natural term, not the sport noun 滑翔伞运动'}
 - `9ded765204d4`: {'glossary': "'Paragliding's' is used in a truncated title; 滑翔伞界 (the paragliding world) is the right sense"}
 - `9f836a86e5dc`: {'left in English': 'competition name'}
 - `9fca955512fa`: {'glossary': "spoken quote, 'paragliding pilot' as a plain phrase, not the sport's name"}
 - `a232866143be`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is attributive, where Chinese pilots say 滑翔伞 and 滑翔伞运动 reads stiffly (same waiver as the live pages)"}
+- `a2d1759c5036`: {'glossary': '"before launch" means before taking off (a moment), not the launch site; 起飞前 is the right sense'}
 - `a308af52f4c1`: {'glossary': 'AirDesign Paragliders is a brand name and stays as written'}
+- `a31a2c70a51c`: {'glossary': '"paragliding kit" is naturally 滑翔伞装备; the sport noun 滑翔伞运动 does not fit here'}
+- `a3e5cc1f0595`: {'glossary': "'competition paragliding' is 滑翔伞比赛; 滑翔伞运动比赛 would be unnatural"}
 - `a54b12c19822`: {'glossary': 'modifier use: 滑翔伞评测 is the natural compound'}
+- `a5e3611aea45`: {'glossary': '"before launch" means before taking off (起飞), not the launch site'}
 - `a6e70d28f40c`: {'glossary': "'in paragliding' is rendered 滑翔伞中, natural phrasing in a short question"}
+- `a7a18797c66c`: {'glossary': 'adjectival use (paragliding flight mechanics): 滑翔伞飞行力学'}
+- `a96834192086`: {'glossary': 'adjective use: 滑翔伞智能座袋 is natural'}
+- `a97da7f40ee6`: {'glossary': "'paragliding gear' means gear for paragliders, so 滑翔伞装备 is the natural term"}
+- `a9b5141eaec4`: {'glossary': '"转向滑翔伞" is natural in a short chapter title'}
 - `aae454b44918`: {'glossary': "glossary 'launch' (起飞场) is the take-off place; here 'launch' is the verb, 起飞"}
 - `ab25fcd650c9`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is an attributive or a verb, where Chinese pilots say 滑翔伞 / 飞滑翔伞, and 滑翔伞运动 would read stiffly"}
 - `ab9e2621795e`: {'glossary': 'verb use: 飞滑翔伞 is what pilots say, matching live labels (在{2}台地飞滑翔伞)'}
+- `abc95312856e`: {'glossary': '"landing out" is 场外降落, the act of landing, not a landing field'}
+- `ac4ece471ed4`: {'glossary': 'modifier use; 滑翔伞死亡事故 is natural'}
 - `ae4ecfae4614`: {'left in English': 'local place name'}
+- `ae73d0bccd74`: {'left in English': 'Parakite has no established Chinese term'}
+- `af50ce579e05`: {'glossary': "'Launch from about 9' is the verb (起飞), not the launch site"}
+- `af91c2053f73`: {'glossary': 'powered paraglider的标准译法是“动力伞”；goal指个人目标，不是比赛终点'}
+- `b030b3764a95`: {'left in English': 'Ozone is a brand'}
+- `b1404b722a28`: {'glossary': '"高海拔滑翔伞飞行" is the natural phrase for the activity; 滑翔伞运动 would read stiffly here'}
+- `b1c510b1adbd`: {'glossary': '"landing" is the act of landing, not the landing field'}
+- `b1fef731ae4d`: {'left in English': 'competition name'}
+- `b235fd23aef7`: {'glossary': '"a good pilot" is rendered idiomatically as 飞得也好 (flies well); same meaning, and it matches the parallel segments on this page'}
+- `b2bcd921d8d7`: {'glossary': '"landings" is the act of landing, not the landing field'}
+- `b4165207873e`: {'glossary': "modifier in 'paragliding competitions'; 滑翔伞比赛 is the standard compound"}
+- `b4c4fddd84b2`: {'glossary': "'goals' means personal aims here, not a competition goal"}
+- `b4db3994536e`: {'left in English': 'BGD Edition is part of the event name'}
 - `b516f1c72e7c`: {'glossary': "glossary 'landing' (降落场) is the landing field; here English means the act or a spot of landing (降落), not a designated field; 'top landing' has no sourced term, 山顶降落 is the usual phrase"}
+- `b549fc77d76d`: {'glossary': '"goals" means personal aims (目标), not a competition goal'}
 - `b6372ea590b5`: {'glossary': 'the act of landing (a protocol), not a landing field'}
+- `b63bac2b4492`: {'glossary': "'landing' throughout is the act of landing (slope landing, land out), not a landing field"}
+- `b67ebb7230f8`: {'glossary': '"landing options" means options to land; 降落选择 is the right sense'}
 - `b69de15da92b`: {'glossary': "'滑翔伞生存指南' is the natural title wording; 滑翔伞运动生存指南 would be clumsy"}
+- `b97283af3ddf`: {'glossary': 'adjective use "paragliding sponsor"; 滑翔伞赞助 is natural'}
+- `ba1521ab4b79`: {'glossary': '"being a good pilot" is rendered idiomatically as 飞得好, paired with 教得好; the meaning is unchanged'}
 - `bd8b6779fec9`: {'glossary': 'modifier use: 滑翔伞界 (the paragliding world) is the natural term'}
+- `bdb937508a32`: {'glossary': "'retired from competition' means leaving the competition scene; 从赛场退役 is the natural wording"}
+- `c0bca5edf378`: {'glossary': '"paragliding weather" is naturally 滑翔伞天气; the sport noun does not fit'}
+- `c464d940b951`: {'glossary': '"launches" is the act of taking off (起飞), not the launch site'}
+- `c627dac612a2`: {'glossary': '"{1}-pilot gaggle" is a head count; "{1}人伞群" is natural and short for a heading'}
 - `c699c3ac3ee8`: {'glossary': "glossary 'landing' (降落场) is the landing field; here English means the act or a spot of landing (降落), not a designated field"}
+- `c6b9b792df1b`: {'glossary': '"top landing" is the act of landing on the hilltop (山顶降落), not a landing field'}
+- `c7d9c374bdb0`: {'glossary': '"before launch" means before taking off, not the launch site'}
+- `c87f3118c5b6`: {'glossary': 'modifier use; 滑翔伞世界锦标赛 is the standard name form'}
+- `c9c8f2350eeb`: {'glossary': "used as a verb phrase; 飞越野 is the pilots' natural wording and means the same as 越野飞行"}
+- `c9e3d51a01f3`: {'glossary': "'launch' is a verb here (to take off), so 起飞 is correct, not 起飞场"}
 - `ca0c1d3338ff`: {'glossary': 'modifier use: 滑翔伞测试 is the natural compound'}
 - `ca36406598fa`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
+- `cb7103ac52b5`: {'glossary': "'landing hazard' is a hazard when landing, not a landing field"}
 - `cc1fd331ab1f`: {'glossary': "'paragliding' modifies 'harness' (滑翔伞座袋), an equipment term, not the sport"}
+- `cc2f337f56da`: {'glossary': 'adjectival use (paragliding harness): 滑翔伞座袋'}
+- `cc810f571d32`: {'glossary': '"a good pilot" is rendered idiomatically as 飞得也好; same meaning, consistent with the other Sherpa segments'}
+- `ccec90328d3c`: {'glossary': 'adjectival use (paragliding pilots): 滑翔伞飞行员'}
 - `cdd531df5ad2`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is attributive, where Chinese pilots say 滑翔伞 and 滑翔伞运动 reads stiffly (same waiver as the live pages)"}
-- `cdda5c8a47ab`: {'glossary': 'modifier use: 滑翔伞播客 is the natural compound'}
 - `cdeb72add0c4`: {'glossary': "'ins and outs of paragliding' is rendered 滑翔伞的门道, natural usage; the sport is named separately as 这项运动"}
 - `ce00db7e7a69`: {'glossary': "'launching' and 'landing' are verbs here (起飞, 降落), not the take-off place or landing field"}
+- `ce17f8b50dc8`: {'glossary': '"goal" means a life goal (目标), not a competition goal'}
+- `ce7f1e423b0d`: {'glossary': '"landing" is the act of landing, not the landing field'}
+- `cedac1434dc2`: {'glossary': '"paragliding forecast" is naturally 滑翔伞天气预报'}
+- `cf4519586dd0`: {'glossary': "'the local launch' here means the way of launching (起飞方式), not the launch site"}
+- `cfb58d53c9d4`: {'glossary': "'goal' here means an aim or ambition, not a competition goal line"}
+- `cfd4f2e21154`: {'glossary': "'Test pilot' is a set term: the term sheet gives 试飞员, and 飞行员 would lose the meaning"}
+- `d04ae0795484`: {'glossary': "'paragliding' is an adjective here (paragliding competitions); 滑翔伞比赛 is the natural term, and 滑翔伞运动比赛 would be unnatural"}
 - `d0d0d809a657`: {'glossary': 'a nature reserve, not the reserve parachute'}
 - `d197ab3d71cf`: {'glossary': "'滑翔伞特立独行者' (mavericks of the sport) is natural here; 滑翔伞运动 would be clumsy"}
+- `d1c81b8ee6fa`: {'glossary': "'landing' here is the act of landing, not the landing field"}
 - `d21c08038c3e`: {'glossary': "'paragliding' modifies 'knowledge base' (滑翔伞知识库)"}
-- `d4bc3ff80db8`: {'glossary': 'modifier use: 滑翔伞播客 is the natural compound'}
+- `d2739c0b88d6`: {'glossary': 'powered paraglider的标准译法是“动力伞”'}
+- `d29a67664e25`: {'glossary': "'Landing out' is the act of landing out (场外降落), not a landing field"}
+- `d47e7a300217`: {'glossary': '复合词“滑翔伞之旅”，“滑翔伞”在这里是修饰语'}
 - `d4fc137f67e6`: {'glossary': 'modifier use: 滑翔伞比赛 is the natural compound'}
+- `d5a3b72f12d5`: {'glossary': 'modifier use; 滑翔伞天气预报 is natural'}
 - `d6281e1cc281`: {'left in English': 'competition name'}
+- `d72c83bf1ab3`: {'glossary': "'frontal collapses' uses the term-sheet term 正塌 (前缘塌陷)"}
+- `d7946618000f`: {'glossary': "'paragliding' qualifies 'brands' here; 滑翔伞品牌 is the natural term"}
+- `d7bdb29ea01f`: {'glossary': 'adjectival use (paragliding tutorial): 滑翔伞教程'}
 - `d7f92ec81691`: {'glossary': 'modifier use: 滑翔伞安全 is the natural compound'}
+- `d8442425154a`: {'left in English': 'Ozone is a brand'}
+- `d86a1718f98f`: {'glossary': '"landing with friends" is the act of landing, not the landing field (降落场)'}
+- `d961350193f0`: {'glossary': '"landing" is the act of landing (落地), not the landing field'}
+- `d9c34b7227cb`: {'glossary': "'paragliding tour company' is adjectival (滑翔伞旅行公司), and 'test pilot' is the standard term 试飞员"}
+- `da2a715d4caf`: {'glossary': 'compound "Paragliding Physiology"; 滑翔伞生理学 is natural'}
+- `da83a9c7b470`: {'glossary': "'Landing high' is the act of landing at altitude (降落), not the landing field"}
+- `dbe5a474f4e8`: {'glossary': '"paragliding game" means skill level; 滑翔伞水平 is natural'}
+- `dc8993bb4f5e`: {'glossary': 'adjectival use (paragliding competitions): 滑翔伞比赛'}
+- `dcf9fd158ab2`: {'glossary': '节目标题，这里的“滑翔伞”指交通工具（靠滑翔伞、自行车和帆船），说法自然'}
+- `dddb67564a6b`: {'glossary': '"paragliding harness" is used as an adjective; 滑翔伞座袋 is correct'}
+- `dece70299c9a`: {'glossary': 'adjectival use (paragliding pilots): 滑翔伞飞行员'}
+- `df9105c331e3`: {'glossary': '"launch" is the verb (how to launch there), not a launch site'}
+- `dfae0daea126`: {'glossary': '"paragliding pilots" is naturally 滑翔伞飞行员'}
 - `e0a2154e1a12`: {'glossary': "here 'paragliding' is a means of travel (靠滑翔伞), so 滑翔伞运动 would be unnatural"}
 - `e26d5e2e283c`: {'glossary': "'paragliding' is a modifier of 'tour' here; 滑翔伞之旅 matches the live label '{1} Paragliding Tour' (滑翔伞之旅)"}
+- `e2fcc0ad9f17`: {'glossary': "'takeoffs and landings' means the acts (起降), not the landing field (降落场)"}
+- `e37caef267f2`: {'glossary': '这里指在备份伞下挑选着陆的地点，不是指滑翔伞降落场'}
+- `e48e8fdcc158`: {'left in English': 'Piedrahita is a local place name'}
+- `e4c17eb65978`: {'glossary': "'paragliding competitions' is the standard compound 滑翔伞比赛"}
+- `e5e71fe079e8`: {'glossary': '"a paragliding harness" is adjectival: 滑翔伞座袋 is the natural form'}
+- `e5f4e89a2fe4`: {'glossary': '"paragliding" here describes the pilot (paragliding pilot), so it is 滑翔伞飞行员, not the sport 滑翔伞运动'}
+- `e60626007390`: {'glossary': "'retired from competition' means leaving the competition scene; 从赛场退役 is the natural wording"}
 - `e6b4344cd46b`: {'glossary': "'滑翔伞向导之旅' follows the site's 滑翔伞之旅 wording for tours"}
+- `e6b8805a42fd`: {'glossary': "'landing in Queensland' is the act of landing, not a landing field"}
 - `e6f0ac20d465`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is an attributive or a verb, where Chinese pilots say 滑翔伞 / 飞滑翔伞, and 滑翔伞运动 would read stiffly"}
 - `e70a63b7a5bc`: {'left in English': 'competition name'}
 - `e75e05e831f0`: {'glossary': "'Paragliding Testing' means testing of gliders, so 滑翔伞测试 is the right sense"}
+- `e87e09e66c8f`: {'glossary': "'full speed bar' is 全加速 per the knowledge-base term sheet"}
 - `e8af51441d15`: {'glossary': 'Niviuk Paragliders is a brand name and stays as written'}
 - `e9cc0a548895`: {'glossary': "'thermal layers' is warm clothing, not a thermal of rising air"}
+- `ea3da0e6f1cb`: {'glossary': "'competition paragliding' is rendered as the natural 滑翔伞比赛; 滑翔伞运动比赛 would be clumsy in a title"}
+- `ea869265dd78`: {'glossary': "'where you launch' is a verb (起飞), not the launch site"}
+- `eac9e6fcb6eb`: {'glossary': 'verb use "while paragliding"; 飞滑翔伞 is the natural phrasing, and 滑翔伞运动 would be stiff here'}
+- `ec4e22fcf02d`: {'glossary': "This matches the live label wording; 'top landing' is the act of landing on the hilltop"}
+- `ecd97aa12223`: {'glossary': "'paragliding competitions' is the standard compound 滑翔伞比赛"}
 - `ed9599bf56de`: {'glossary': "'paragliding' modifies 'knowledge base' (滑翔伞知识库), a title, not the sport as a noun"}
+- `eec7df3ceb9e`: {'glossary': '“Paragliding”出现在公司名Convergence Paragliding中，保留原文'}
 - `eef1e86bf482`: {'glossary': 'UP Paragliders is a brand name and stays as written'}
+- `efeaa3972ca5`: {'glossary': '"at launch" means the moment of launching here (he turned to launch), so 起飞 is right'}
+- `f030cb26d2dd`: {'left in English': 'X-Alps is a competition name'}
 - `f06a1443bd8f`: {'glossary': "'paragliding' modifies 'competition' here (滑翔伞比赛)"}
+- `f118eac0f443`: {'glossary': '"before paragliding" is rendered as 飞滑翔伞之前 (flying paragliders), which reads naturally; 滑翔伞运动 would be stiff here'}
 - `f19afb9039bc`: {'left in English': 'local place name'}
 - `f1a1b5753fbb`: {'glossary': "'paragliding' modifies 'pilots' (滑翔伞飞行员)"}
 - `f1c7151aa419`: {'glossary': "glossary 'landing' (降落场) is the landing field; here English means the act or a spot of landing (降落), not a designated field"}
+- `f240dd71edb4`: {'glossary': '"paragliding harness" is used as an adjective; 滑翔伞座袋 is the correct term'}
 - `f267b994a707`: {'glossary': "glossary 'paragliding' (滑翔伞运动) is the sport as a noun; here it is attributive, where Chinese pilots say 滑翔伞 and 滑翔伞运动 reads stiffly (same waiver as the live pages)"}
 - `f26d7c4f1911`: {'glossary': "'paragliding' modifies 'spots' (滑翔伞飞行地); 滑翔伞运动 does not fit as a modifier"}
+- `f416291007fd`: {'glossary': 'adjectival use (paragliding competitions): 滑翔伞比赛'}
+- `f4e4d0e5e9bb`: {'left in English': 'Oslo is kept as written, consistent with the locked {1} Oslo on the Oslo tag page'}
+- `f50f597a9853`: {'glossary': "'powered paraglider' is 动力伞, the standard Chinese term"}
 - `f6a7d9a32ab7`: {'glossary': 'the act of landing (a protocol), not a landing field'}
+- `f7602d25c0a5`: {'glossary': "'the landing' is the act of landing, not a landing field"}
+- `f7907d0e747c`: {'glossary': '"paragliding magic" is used as an adjective; 滑翔伞的魔力 is natural'}
+- `f7a4f6bf7132`: {'glossary': '"test pilot" is the job title 试飞员 (term sheet), not the generic 飞行员'}
+- `f8418c4918c8`: {'glossary': '"goals" here means personal aims, not a competition goal (终点)'}
+- `fa1d524e8d32`: {'glossary': '"飞越野" is the pilots\' verb form of 越野飞行'}
+- `fa52c05b2efd`: {'glossary': "'think about landing' is the act of landing, not a landing field"}
+- `fb2bc81bde4d`: {'left in English': 'Manali is a local place name'}
+- `fc57e134c9e9`: {'glossary': "'land/landing' here is the act of landing, not the landing field"}
+- `fc5903012566`: {'glossary': "'paragliding' is an adjective (paragliding competition); 滑翔伞比赛 is the natural form"}
+- `fdf1e8fb739d`: {'glossary': 'adjectival use (paragliding testing): 滑翔伞测试'}
+- `fe96769479d2`: {'glossary': 'the verb "paragliding" is naturally 飞滑翔伞'}
+- `fec1b7d6ec4e`: {'glossary': 'Adjective use in an episode title ("paragliding clarity"); 滑翔伞飞行状态 is natural'}
+- `feee4cb99d58`: {'glossary': "两线伞 is the site's live label for two-liner paragliders and already contains 伞"}
+- `fefafaa60bc3`: {'glossary': "'landing out' is the act of landing out (场外降落), not a landing field; 'safety briefing' is a written safety guide, not a competition task briefing; 'non flying days' are days without flying, not 飞行日"}
 - `ff01c56bbd91`: {'glossary': "'paragliding trip' is rendered with the verb phrase 飞滑翔伞, as pilots say it"}
 

@@ -234,7 +234,9 @@
   "a": "Revisado por la organización",
   "date": "2026-12-23",
   "tr": "Revisado por la organización",
-  "back": "Checked by the organisation",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Revisado por la organización | second fit (chat 37)",
+  "check_note": "Revisado por la organización",
+  "back": "Reviewed by the organisation",
   "check": "ok"
  },
  "0154c0dabe71": {
@@ -3027,8 +3029,9 @@
   "en": "repeated days stack the",
   "a": "los días seguidos acumulan",
   "date": "2026-12-23",
-  "tr": "los días seguidos acumulan",
-  "back": "consecutive days build up",
+  "tr": "varios días suman",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: los días seguidos acumulan",
+  "back": "several days add up",
   "check": "ok"
  },
  "0dc939d64859": {
@@ -6710,8 +6713,9 @@
   "en": "creek bend",
   "a": "meandro del arroyo",
   "date": "2026-12-23",
-  "tr": "meandro del arroyo",
-  "back": "bend in the stream",
+  "tr": "meandro",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: meandro del arroyo",
+  "back": "meander",
   "check": "ok"
  },
  "1daf225ff0ce": {
@@ -19520,9 +19524,9 @@
   "en": "A new goal set",
   "a": "Un gol nuevo fijado",
   "date": "2026-12-23",
-  "tr": "Se fijó un gol nuevo",
-  "tr_note": "'Un gol nuevo fijado' is unnatural word order",
-  "back": "A new goal was set",
+  "tr": "Nuevo gol fijado",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Se fijó un gol nuevo",
+  "back": "New goal set",
   "check": "ok"
  },
  "566eb3598865": {
@@ -23909,9 +23913,12 @@
   "en": "general aviation: {1} min above {2} m, or any time above {3} m",
   "a": "aviación general: {1} min por encima de {2} m, o cualquier tiempo por encima de {3} m",
   "date": "2026-12-23",
-  "tr": "aviación general: {1} min por encima de {2} m, o siempre por encima de {3} m",
-  "tr_note": "'cualquier tiempo' was unidiomatic; 'any time above' = always above",
-  "back": "general aviation: {1} min above {2} m, or always above {3} m",
+  "tr": "av. general: {1} min sobre {2} m, sin mínimo sobre {3} m",
+  "tr_note": "settled by hand (chat 37), diagram fit: shorter so it clears the 69% label",
+  "check_note": "settled by hand (chat 37): same as the compared \"aviación general: {1} min sobre {2} m, o sin mínimo sobre {3} m\", abbreviated to fit",
+  "waive": {
+   "length": "a diagram label: shorter to fit the drawing"
+  },
   "check": "ok"
  },
  "6a2c2635c173": {
@@ -24156,8 +24163,9 @@
   "en": "Eddie Colfox's stories",
   "a": "Las historias de Eddie Colfox",
   "date": "2026-12-23",
-  "tr": "Las historias de Eddie Colfox",
-  "back": "Eddie Colfox's stories",
+  "tr": "Historias de Eddie Colfox",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Las historias de Eddie Colfox",
+  "back": "Eddie Colfox's Stories",
   "check": "ok"
  },
  "6b5f979d8d33": {
@@ -29596,8 +29604,9 @@
   "en": "oxygen your body burns by",
   "a": "el oxígeno que quema tu",
   "date": "2026-12-23",
-  "tr": "el oxígeno que quema tu",
-  "back": "the oxygen your body",
+  "tr": "el oxígeno que quemas",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: el oxígeno que quema tu",
+  "back": "the oxygen you burn",
   "check": "ok"
  },
  "83f0b84b1cf8": {
@@ -37000,8 +37009,10 @@
   "en": "tree line",
   "a": "hilera de árboles",
   "date": "2026-12-23",
-  "tr": "hilera de árboles",
-  "back": "line of trees",
+  "tr": "fila de árboles",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: hilera de árboles | second fit (chat 37)",
+  "check_note": "línea de árboles",
+  "back": "row of trees",
   "check": "ok"
  },
  "a37c928492fb": {
@@ -40493,8 +40504,9 @@
   "en": "planned: Pakistan to Egypt, by boat to Greece, then Italy and the Alps",
   "a": "previsto: de Pakistán a Egipto, en barco a Grecia, luego Italia y los Alpes",
   "date": "2026-12-23",
-  "tr": "previsto: de Pakistán a Egipto, en barco a Grecia, luego Italia y los Alpes",
-  "back": "planned: from Pakistan to Egypt, by boat to Greece, then Italy and the Alps",
+  "tr": "previsto: Pakistán a Egipto, barco a Grecia, luego Italia y los Alpes",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: previsto: de Pakistán a Egipto, en barco a Grecia, luego Italia y los Alpes",
+  "back": "planned: Pakistan to Egypt, boat to Greece, then Italy and the Alps",
   "check": "ok"
  },
  "b3883f88eaf7": {
@@ -44982,8 +44994,9 @@
   "en": "Marko Milutinovic's collisions",
   "a": "Las colisiones de Marko Milutinovic",
   "date": "2026-12-23",
-  "tr": "Las colisiones de Marko Milutinovic",
-  "back": "Marko Milutinovic's collisions",
+  "tr": "Colisiones de Marko Milutinovic",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Las colisiones de Marko Milutinovic",
+  "back": "Marko Milutinovic's Collisions",
   "check": "ok"
  },
  "c6e75048441e": {
@@ -46883,10 +46896,10 @@
   "en": "schematic: countries named in the conversation, in her order",
   "a": "esquema: países citados en la conversación, en su orden",
   "date": "2026-12-23",
-  "tr": "esquema: países citados en la conversación, en el orden en que ella los nombra",
+  "tr": "esquema: países citados en la conversación, en su orden",
   "check_note": "esquema: países citados en la conversación, en el orden que ella sigue",
-  "tr_note": "re-check: 'en su orden' is ambiguous. The fix makes clear it is her order.",
-  "back": "diagram: countries mentioned in the conversation, in the order she names them",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: esquema: países citados en la conversación, en el orden en que ella los nombra",
+  "back": "diagram: countries mentioned in the conversation, in their order",
   "check": "ok"
  },
  "cf2dbefb56b6": {
@@ -48643,7 +48656,8 @@
   "a": "campo en la ladera",
   "date": "2026-12-23",
   "tr": "campo en la ladera",
-  "back": "field on the slope",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: campo en la ladera",
+  "back": "field on the hillside",
   "check": "ok"
  },
  "d818a6e2575c": {
@@ -56350,10 +56364,10 @@
   "en": "about five. Staying warm",
   "a": "cuerpo por unas cinco. Abrigarse",
   "date": "2026-12-23",
-  "tr": "cuerpo por cinco, más o menos. Abrigarse",
+  "tr": "unas cinco veces. Abrigarse",
   "check_note": "cuerpo por cinco, más o menos. Abrigarse",
-  "tr_note": "re-check: 'por unas cinco' is ungrammatical for a multiplier. Fixed to 'por cinco, más o menos'.",
-  "back": "body by five, more or less. Wrapping up warm",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: cuerpo por cinco, más o menos. Abrigarse",
+  "back": "about five times. Wrapping up warm",
   "check": "ok"
  },
  "fa232835d54c": {

@@ -23819,10 +23819,10 @@
  },
  "6a2c2635c173": {
   "en": "Every task day: stills like these, and Daily Highlights, a video each task day with social clips and a results newsletter.",
-  "a": "每个任务日：像这样的照片，以及每日精彩集锦——每个任务日一段视频，外加社交媒体短片和一份成绩通讯。",
+  "a": "每个任务日：像这样的照片，以及每日精彩集锦（每个任务日一段视频，外加社交媒体短片和一份成绩通讯）。",
   "date": "2026-12-23",
   "b": "每个任务日：这样的照片，以及每日精彩集锦，即每个任务日一段视频，配有社交媒体短片和成绩通讯。",
-  "tr": "每个任务日：像这样的照片，以及每日精彩集锦——每个任务日一段视频，外加社交媒体短片和一份成绩通讯。",
+  "tr": "每个任务日：像这样的照片，以及每日精彩集锦（每个任务日一段视频，外加社交媒体短片和一份成绩通讯）。",
   "back": "Every task day: photos like these, and daily highlights — one video per task day, plus social media clips and a results newsletter.",
   "check": "ok"
  },
@@ -28381,9 +28381,9 @@
  },
  "7f38dd9ac145": {
   "en": "Ozone designer David Dagault and team pilot Thomas Viethen on the Vapor, Ozone's first parakite: profile, canopy, and how to choose between the seven sizes.",
-  "a": "Ozone设计师David Dagault和厂队飞行员Thomas Viethen谈Ozone的首款Parakite——Vapor：翼型、伞衣，以及如何在七个尺码中做选择。",
+  "a": "Ozone设计师David Dagault和厂队飞行员Thomas Viethen谈Ozone的首款Parakite Vapor：翼型、伞衣，以及如何在七个尺码中做选择。",
   "date": "2026-12-23",
-  "tr": "Ozone设计师David Dagault和厂队飞行员Thomas Viethen谈Ozone的首款Parakite——Vapor：翼型、伞衣，以及如何在七个尺码中做选择。",
+  "tr": "Ozone设计师David Dagault和厂队飞行员Thomas Viethen谈Ozone的首款Parakite Vapor：翼型、伞衣，以及如何在七个尺码中做选择。",
   "back": "Ozone designer David Dagault and team pilot Thomas Viethen on Ozone's first Parakite, the Vapor: the profile, the canopy, and how to choose among the seven sizes.",
   "check": "ok"
  },
@@ -52151,7 +52151,7 @@
   "en": "If you fly in the Himalayas, Alps, or above {1} mtrs, this episode is for you - ft. Dr Matt Wilkes",
   "a": "如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这一集就是为你准备的 - 嘉宾Dr Matt Wilkes",
   "date": "2026-12-23",
-  "tr": "如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这一集就是为你准备的——嘉宾：Matt Wilkes 博士",
+  "tr": "如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这一集就是为你准备的，嘉宾：Matt Wilkes 博士",
   "tr_note": "Changed 'Dr Matt Wilkes' to the live wording 'Matt Wilkes 博士'. Replaced the half-width hyphen with a Chinese dash and added a colon after 嘉宾.",
   "back": "If you fly in the Himalaya, the Alps or above {1} metres, this episode is for you — guest: Dr Matt Wilkes",
   "check": "ok"

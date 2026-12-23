@@ -972,6 +972,12 @@ def relink(src, page, lang, pages_here):
                     tg["page"] = f[len(pre):] if f.startswith(pre) else f
         return m.group(1) + json.dumps(eps, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + m.group(3)
     src = re.sub(r'(<script type="application/json" id="kbEpisodes">)(.*?)(</script>)', kb, src, flags=re.S)
+    # inline scripts that load files by a relative path (the podcast globe's lazy loader, chat 36): one level deeper too
+    # (not the episode cards' JSON, whose links kb() has fixed already, chat 37)
+    file_rx = re.compile(r'(["\'])((?:\./|\.\./)+[^"\'\s<>]+\.(?:js|css|json|mp3|jpe?g|png|webp|avif|svg|woff2))\1')
+    src = re.sub(r'(<script\b(?![^>]*\ssrc=)(?![^>]*\sid="kbEpisodes")[^>]*>)(.*?)(</script>)',
+                 lambda m: m.group(1) + file_rx.sub(lambda f: f.group(1) + fix(f.group(2)) + f.group(1), m.group(2)) + m.group(3),
+                 src, flags=re.S)
     return src
 
 
@@ -1125,7 +1131,15 @@ def build_page(page, lang, avail_by_page, mem):
     out = re.sub(r'("url"\s*:\s*")%s(")' % re.escape(eng), lambda m: m.group(1) + canon + m.group(2), out)
     out = re.sub(r'("inLanguage"\s*:\s*")en(?:-[A-Z]{2})?(")', lambda m: m.group(1) + L["hreflang"] + m.group(2), out)
     out = add_marks(out, page, lang, avail_by_page[page])
-    d = json.dumps(js_dict(page, lang, mem), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    jd = js_dict(page, lang, mem)
+    # chat 37: links the page's scripts write (config "script_links": episode-modal.js writes ../library.html) to
+    # a page that is not written in this language go to the English page; v4-i18n.js swaps them as they appear
+    here = os.path.dirname(page)
+    links = {os.path.relpath(t, here or ".").replace(os.sep, "/"): os.path.relpath(t, os.path.join(L["dir"], here)).replace(os.sep, "/")
+             for t in CFG.get("script_links", []) if t not in here_pages}
+    if links:
+        jd["links"] = links
+    d = json.dumps(jd, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     out = out.replace("<!--/i18n-->\n</head>", '<script type="application/json" id="v4-i18n-d">%s</script>\n'
                       '<script src="%s../v4-i18n.js?v=%s"></script>\n<!--/i18n-->\n</head>'
                       % (d, up(page), hashlib.sha1(open(os.path.join(V4, "v4-i18n.js"), "rb").read()).hexdigest()[:8]), 1)

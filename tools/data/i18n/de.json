@@ -234,8 +234,9 @@
   "en": "Checked by the organisers",
   "a": "Von den Veranstaltern geprüft",
   "date": "2026-12-23",
-  "tr": "Von den Veranstaltern geprüft",
-  "back": "Checked by the organisers",
+  "tr": "Vom Veranstalter geprüft",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Von den Veranstaltern geprüft",
+  "back": "Checked by the organiser",
   "check": "ok"
  },
  "0154c0dabe71": {
@@ -8799,8 +8800,10 @@
   "en": "the whole setup",
   "a": "die ganze Ausrüstung",
   "date": "2026-12-23",
-  "tr": "die ganze Ausrüstung",
-  "back": "the whole kit",
+  "tr": "das ganze Setup",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: die ganze Ausrüstung | second fit (chat 37)",
+  "check_note": "das gesamte Setup",
+  "back": "the whole setup",
   "check": "ok"
  },
  "27c10c9690f2": {
@@ -19548,8 +19551,9 @@
   "en": "A new goal set",
   "a": "Ein neues Ziel gesetzt",
   "date": "2026-12-23",
-  "tr": "Ein neues Ziel gesetzt",
-  "back": "A new goal set",
+  "tr": "Neues Ziel gesetzt",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Ein neues Ziel gesetzt",
+  "back": "New goal set",
   "check": "ok"
  },
  "566eb3598865": {
@@ -23940,9 +23944,9 @@
   "en": "general aviation: {1} min above {2} m, or any time above {3} m",
   "a": "allgemeine Luftfahrt: {1} min über {2} m, oder jederzeit über {3} m",
   "date": "2026-12-23",
-  "tr": "allgemeine Luftfahrt: {1} min über {2} m oder jederzeit über {3} m",
-  "tr_note": "no comma before 'oder' in German",
-  "back": "general aviation: {1} min above {2} m or at any time above {3} m",
+  "tr": "allg. Luftfahrt: {1} min über {2} m, über {3} m sofort",
+  "tr_note": "settled by hand (chat 37), diagram fit: \"any time above\" = from the first minute above that height: \"sofort\"",
+  "check_note": "settled by hand (chat 37): \"any time above\" = from the first minute above that height: \"sofort\"",
   "check": "ok"
  },
  "6a2c2635c173": {
@@ -29099,8 +29103,10 @@
   "en": "The venue moved to Castelo",
   "a": "Der Austragungsort wechselte nach Castelo",
   "date": "2026-12-23",
-  "tr": "Der Austragungsort wechselte nach Castelo",
-  "back": "The venue moved to Castelo",
+  "tr": "Neuer Austragungsort: Castelo",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: Der Austragungsort wechselte nach Castelo | second fit (chat 37)",
+  "check_note": "Neuer Austragungsort: Castelo",
+  "back": "New venue: Castelo",
   "check": "ok"
  },
  "817c6f0e2518": {
@@ -40577,8 +40583,9 @@
   "en": "planned: Pakistan to Egypt, by boat to Greece, then Italy and the Alps",
   "a": "geplant: von Pakistan nach Ägypten, per Boot nach Griechenland, dann Italien und die Alpen",
   "date": "2026-12-23",
-  "tr": "geplant: von Pakistan nach Ägypten, per Boot nach Griechenland, dann Italien und die Alpen",
-  "back": "planned: from Pakistan to Egypt, by boat to Greece, then Italy and the Alps",
+  "tr": "geplant: Pakistan, Ägypten, Schiff nach Griechenland, Italien, Alpen",
+  "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: geplant: von Pakistan nach Ägypten, per Boot nach Griechenland, dann Italien und die Alpen",
+  "back": "planned: Pakistan, Egypt, ship to Greece, Italy, Alps",
   "check": "ok"
  },
  "b3883f88eaf7": {
@@ -47003,8 +47010,9 @@
   "en": "schematic: countries named in the conversation, in her order",
   "a": "schematisch: im Gespräch genannte Länder, in ihrer Reihenfolge",
   "date": "2026-12-23",
-  "tr": "schematisch: im Gespräch genannte Länder, in ihrer Reihenfolge",
-  "back": "schematic: countries mentioned in the conversation, in their order",
+  "tr": "schematisch: Länder in der Reihenfolge, wie sie sie nennt",
+  "tr_note": "settled by hand (chat 37), diagram fit: her order kept: the countries in the order she names them",
+  "check_note": "settled by hand (chat 37): her order kept: the countries in the order she names them",
   "check": "ok"
  },
  "cf2dbefb56b6": {
@@ -48747,9 +48755,9 @@
   "en": "field on the upslope",
   "a": "Feld am Aufwärtshang",
   "date": "2026-12-23",
-  "tr": "Feld am ansteigenden Hang",
-  "tr_note": "'Aufwärtshang' is not idiomatic German",
-  "back": "Field on the rising slope",
+  "tr": "Feld hangaufwärts",
+  "tr_note": "settled by hand (chat 37), diagram fit: a diagram label beside the field drawn on the rising slope; \"hangaufwärts\" places it there",
+  "check_note": "settled by hand (chat 37): a diagram label beside the field drawn on the rising slope; \"hangaufwärts\" places it there",
   "check": "ok"
  },
  "d818a6e2575c": {
