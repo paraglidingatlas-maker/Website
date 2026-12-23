@@ -3281,6 +3281,8 @@ html body .kit-card .kit-card-media{border-radius:6px 6px 0 0;}
 @media (min-width:941px) and (max-width:979px){ html .page-wrap > nav .v4-nav a{padding-left:.3rem;padding-right:.3rem;} }
 /* the button at the header's right edge slants inward from its top corner, so it never pokes past the edge */
 html .page-wrap > nav .nav-cta{transform-origin:100% 0;}
+/* Search opens the menu's search, a script's work: without script it is not offered (the sitemap is in the footer) */
+@media (scripting:none){ html .page-wrap > nav .v4-open{display:none;} }
 /* phone and tablet: the name at the left, the buttons together at the right (the language menu and Search used to
    float in the gap between, each with a share of it); and the menu button, made by nav-menu.js a moment after the
    page arrives, has its place kept until then (Enquire used to slide 44 to 57px left when it came) */
