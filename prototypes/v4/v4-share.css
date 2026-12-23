@@ -30,3 +30,14 @@
   .v4sh-in{border-radius:16px;padding-bottom:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){.v4sh-in{animation:none}}
+
+/* where the button sits (audit 1.15): at the end of a photo's caption (.v4sh-cap), or over the photo's corner on a
+   small dark glass when the photo has no caption (.v4sh-ph; its block holds the picture and is positioned) */
+.v4sh-cap{display:flex;width:max-content;margin:.35rem 0 0 -.2rem}
+.v4sh-ph{position:absolute;right:.75rem;bottom:.75rem;z-index:3;min-height:40px;padding:0 .85rem;border-radius:999px;
+  background:rgba(20,21,25,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(246,244,244,.18)}
+.v4sh-ph:hover{color:var(--white,#f6f4f4);background:rgba(20,21,25,.78)}
+/* Partners' opening photograph lies behind its words: its Share sits at the photo's top right, under the header */
+.pw-hero>.pw-hero-share{top:7rem;bottom:auto;right:var(--edge-x,var(--gutter))}
+/* OverOslo fades out at its foot (audit 1.10): its Share sits at the top right, where the photograph is whole */
+.pw-air-photo>.pw-air-share{top:14%;bottom:auto}

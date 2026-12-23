@@ -134,6 +134,10 @@ THE ORDER, AND WHY
                            ids the A to Z links to; after v4_ux; idempotent.
      v4_nav_record         the record attempt in every header (step 40),
                            between v4:needs marks; after v4_ux; idempotent.
+     v4_photo_share        a Share button on the photographs the galleries
+                           and breakers do not reach (India's cards and
+                           pictures, Norway's films, About, Partners; audit
+                           1.15), after v4_breakers; idempotent.
      v4_nav_fixed          Search written into every header (it arrived late
                            from v2-immersive.js and moved the links), and
                            Enquire's own button slot (audit 1.17); idempotent.
@@ -389,6 +393,7 @@ def main():
         run([PY, "tools/v4_library_live.py"])     # the immersion chat's library over library.html (28 Oct)
         run([PY, "tools/v4_footer.py"])     # the shorter footer (28 Oct)
         run([PY, "tools/v4_breakers.py"])   # one photograph between two sections on the long pages (29 Oct)
+        run([PY, "tools/v4_photo_share.py"])  # Share on India's, Norway's, About's and Partners' photos (audit 1.15)
         run([PY, "tools/v4_loader.py"])     # the loading screen, on a slow load only (28 Oct)
         run([PY, "tools/v4_min.py"])
 

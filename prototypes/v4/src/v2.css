@@ -3146,6 +3146,10 @@ body:has(.v2-origin) .cta-band .cta-card{background-image:url("img/dust-soft.web
 .v4br-l{position:absolute;z-index:1;left:var(--edge-x,var(--gutter));bottom:12%;margin:0;max-width:16ch;font-family:var(--font-display,Poppins,sans-serif);font-weight:600;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.15;color:#f6f4f4;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45);}
 .v4br-p{position:absolute;z-index:1;right:var(--edge-x,var(--gutter));bottom:12%;font-size:.72rem;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,244,244,.75);text-shadow:0 1px 8px rgba(0,0,0,.5);}
 @media (max-width:760px){ .v4br{height:70vh;min-height:360px;} .v4br-l{left:var(--gutter);bottom:16%;max-width:12ch;} .v4br-p{left:var(--gutter);right:auto;bottom:9%;} }
+/* its Share button (audit 1.15), in the corner opposite the line: on the photograph, under the top's fade */
+html .v4br .v4br-share{position:absolute;z-index:1;top:19%;right:var(--edge-x,var(--gutter));color:rgba(246,244,244,.88);text-shadow:0 1px 8px rgba(0,0,0,.5);}
+html .v4br .v4br-share:hover{color:var(--orange);}
+@media (max-width:760px){ html .v4br .v4br-share{right:var(--gutter);top:17%;} }
 @media print{ .v4br{display:none;} }/* nav at laptop widths (site audit 14 Nov): Speed Record and Live keep to their icons up to 1149px, and the link row
    tightens just above the menu button's breakpoint, so Enquire Now is never cut off and nothing scrolls sideways */
 @media (max-width:1149px){.page-wrap>nav .v4-nav a.v4-wr,.page-wrap>nav .v4-nav a.v4-live{font-size:0;gap:0}}

@@ -226,9 +226,19 @@ STYLE = '''<style>
 .nw-dates .kdates-grid{grid-template-columns:1fr}
 .nw-films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:clamp(.8rem,2vw,1.2rem)}
 .nw-film{display:flex;flex-direction:column;gap:.6rem;color:var(--white);text-decoration:none}
-.nw-film img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.nw-film img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
 .nw-film span{font-family:var(--font-display);font-weight:600;line-height:1.3}
 .nw-film:hover span{color:var(--orange)}
+/* each film: the site's play mark on its still (the YouTube-style rounded rectangle, never round) and its Share
+   under the title (tools/v4_photo_share.py; audit 1.15) */
+.nw-film-w{display:flex;flex-direction:column}
+.nw-film-pic{position:relative;display:block}
+.nw-play{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;
+  background:rgba(20,21,25,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);
+  transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.nw-play svg{display:block;width:18px;height:18px;margin-left:2px;fill:currentColor}
+.nw-film:hover .nw-play,.nw-film:focus-visible .nw-play{background:#f00;box-shadow:0 6px 26px rgba(255,0,0,.4);transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.nw-play{transition:none}.nw-film:hover .nw-play,.nw-film:focus-visible .nw-play{transform:none}}
 @media (max-width:640px){.nw-hero .nw-credit{left:var(--gutter);right:var(--gutter);top:6.4rem;bottom:auto}}
 </style>
 '''
