@@ -1057,6 +1057,8 @@ CSS = r"""
 .wr-offer-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,6vw,6rem);align-items:end;}
 /* photographs of people: crisp frames with a hairline edge (never half dissolved), graded to the page's light */
 .wr-offer-pic{position:relative;margin:0;aspect-ratio:4/3;overflow:clip;outline:1px solid var(--line);outline-offset:-1px;}
+/* the Kerio plate's Share (audit 1.15), on the photograph above its fade, at the page's right edge */
+.wr-plate-img>.wr-plate-share{bottom:22%;right:var(--edge-x,var(--gutter));}
 .wr-tiers{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-5);}
 .wr-tier{position:relative;padding:var(--sp-4);border-top:1px solid var(--edge-hi);}
 .wr-tier.is-lead{border-top:2px solid var(--orange);}
@@ -1458,8 +1460,8 @@ def place():
     <h2 class="wr-cut" id="wr-kerio-h"><span>Kerio</span> <span>Valley</span></h2>
     <p class="wr-lede">The base of my <a class="wr-u" href="destinations/kenya.html">Kenya expeditions</a>, and the site where the world speed records are chased.</p>
   </div>
-  <figure class="wr-plate">
-    <div class="wr-plate-img"><div class="wr-par"><picture><source media="(max-width: 560px)" srcset=\"""" + IMG["kerio_p"][0] + """.webp" type="image/webp"><source srcset=\"""" + IMG["kerio"][0] + """.webp" type="image/webp"><img src=\"""" + IMG["kerio"][0] + """.jpg" width="1152" height="768" alt="Paragliding at Kerio Valley, Kenya" loading="lazy" decoding="async"></picture></div></div>
+  <figure class="wr-plate" id="photo-kerio-valley">
+    <div class="wr-plate-img"><div class="wr-par"><picture><source media="(max-width: 560px)" srcset=\"""" + IMG["kerio_p"][0] + """.webp" type="image/webp"><source srcset=\"""" + IMG["kerio"][0] + """.webp" type="image/webp"><img src=\"""" + IMG["kerio"][0] + """.jpg" width="1152" height="768" alt="Paragliding at Kerio Valley, Kenya" loading="lazy" decoding="async"></picture></div><button type="button" class="v4sh-ph wr-plate-share" data-share data-share-url="#photo-kerio-valley" data-share-title="The Kerio Valley, Kenya"></button></div>
     <dl class="wr-facts">
       <div><dt>Where</dt><dd>0.72&deg;N 35.65&deg;E</dd></div>
       <div><dt>Season</dt><dd>December to March</dd></div>
@@ -1526,7 +1528,7 @@ def audience():
       <h2 class="wr-h2" id="wr-aud-h">""" + kin("Who Flies It With You") + """</h2>
       <p class="wr-lede">Podcast, YouTube and a newsletter about four times a month.</p>
     </div>
-    <figure class="wr-portrait">""" + pic("aninder") + """<figcaption>Aninder Singh</figcaption></figure>
+    <figure class="wr-portrait" id="photo-partners-aninder">""" + pic("aninder") + """<figcaption>Aninder Singh<button type="button" class="v4sh-cap" data-share data-share-url="#photo-partners-aninder" data-share-title="Aninder Singh"></button></figcaption></figure>
     <dl class="wr-stats">
       <div><dt>Podcast streams</dt><dd>100,000+</dd></div>
       <div><dt>Countries reached</dt><dd>130+</dd></div>
@@ -1549,7 +1551,7 @@ def offer():
         <h2 class="wr-h2" id="wr-offer-h">""" + kin("Put Your Name On The Attempt") + """</h2>
         <p class="wr-lede">Prices in the media kit, on request. Every sponsorship is <a class="wr-u" href="safety-and-disclosure.html">clearly marked as sponsored</a>.</p>
       </div>
-      <figure class="wr-offer-pic">""" + pic("icare") + """</figure>
+      <figure class="wr-offer-pic" id="photo-partners-coupe-icare-wide">""" + pic("icare") + """<button type="button" class="v4sh-ph" data-share data-share-url="#photo-partners-coupe-icare-wide" data-share-title="Meeting the people who build the gear, Coupe Icare"></button></figure>
     </div>
     <div class="wr-tiers">
       <article class="wr-tier is-lead">

@@ -624,10 +624,17 @@ def picture(ph, cls="ex-photo", lazy=True, fetch=False, cap=None, phone="(max-wi
     p = ph.get("p")
     small = ('<source media="%s" srcset="%s.webp" type="image/webp"><source media="%s" srcset="%s.jpg">'
              % (phone, p[0], phone, p[0])) if p and phone else ""
-    fc = ('<figcaption>%s</figcaption>' % esc(cap)) if cap else ""
-    return ('<figure class="%s"><picture>%s<source srcset="%s.webp" type="image/webp">'
+    # a photograph with a caption has its Share at the caption's end (the owner's rule: every photo has one; audit
+    # 1.15), and the id photo-<name>, so expeditions#photo-<name> opens on it; the skies of the opening are its
+    # art-directed backgrounds and have none
+    pid = "photo-" + os.path.basename(ph["base"])
+    share = ('<button type="button" class="ex-share" data-share data-share-url="#%s" data-share-title="%s"></button>'
+             % (pid, esc(cap + ": " + ph["alt"]))) if cap else ""
+    fc = ('<figcaption>%s%s</figcaption>' % (esc(cap), share)) if cap else ""
+    fid = ' id="%s"' % pid if cap else ""
+    return ('<figure class="%s"%s><picture>%s<source srcset="%s.webp" type="image/webp">'
             '<img src="%s.jpg" width="%d" height="%d" alt="%s"%s></picture>%s</figure>'
-            % (cls, small, ph["base"], ph["base"], ph["w"], ph["h"], esc(ph["alt"]), att, fc))
+            % (cls, fid, small, ph["base"], ph["base"], ph["w"], ph["h"], esc(ph["alt"]), att, fc))
 
 
 def opening():
@@ -1075,6 +1082,7 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
 .ex-photo figcaption{position:absolute;right:var(--ex-x);bottom:var(--sp-2);display:flex;align-items:center;gap:.6rem;
   font-size:var(--fs-small);color:var(--white);text-shadow:0 0 2px var(--bg),0 0 8px var(--bg),0 0 18px var(--bg),0 0 30px var(--bg);}
 .ex-photo figcaption::before{content:"";width:1.4rem;height:1px;background:var(--edge-hi);}
+.ex-photo figcaption .ex-share{margin-left:.4rem;min-height:40px;}
 
 /* ======== the still journey: phones, tablets, reduced motion and no script ======== */
 .ex-world{padding:clamp(3rem,9vw,5rem) var(--ex-x) 0;}

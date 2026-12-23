@@ -327,6 +327,8 @@
 .wr-offer-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,6vw,6rem);align-items:end;}
 /* photographs of people: crisp frames with a hairline edge (never half dissolved), graded to the page's light */
 .wr-offer-pic{position:relative;margin:0;aspect-ratio:4/3;overflow:clip;outline:1px solid var(--line);outline-offset:-1px;}
+/* the Kerio plate's Share (audit 1.15), on the photograph above its fade, at the page's right edge */
+.wr-plate-img>.wr-plate-share{bottom:22%;right:var(--edge-x,var(--gutter));}
 .wr-tiers{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-5);}
 .wr-tier{position:relative;padding:var(--sp-4);border-top:1px solid var(--edge-hi);}
 .wr-tier.is-lead{border-top:2px solid var(--orange);}
@@ -612,6 +614,7 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="img/app-180.png">
 <script defer src="pwa.js?v=7c836a4a"></script><!-- /app -->
+<!--v4u-share--><link rel="stylesheet" href="v4-share.css?v=7613169e"><script defer src="v4-share.js?v=c0345dba"></script><!--/v4u-share-->
 </head>
 <body data-v2="pg">
 
@@ -764,8 +767,8 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
     <h2 class="wr-cut" id="wr-kerio-h"><span>Kerio</span> <span>Valley</span></h2>
     <p class="wr-lede">The base of my <a class="wr-u" href="destinations/kenya.html">Kenya expeditions</a>, and the site where the world speed records are chased.</p>
   </div>
-  <figure class="wr-plate">
-    <div class="wr-plate-img"><div class="wr-par"><picture><source media="(max-width: 560px)" srcset="img/hero/kenya-kerio-valley-p.webp" type="image/webp"><source srcset="../../assets/destinations/kenya/hero/kerio-valley.webp" type="image/webp"><img src="../../assets/destinations/kenya/hero/kerio-valley.jpg" width="1152" height="768" alt="Paragliding at Kerio Valley, Kenya" loading="lazy" decoding="async"></picture></div></div>
+  <figure class="wr-plate" id="photo-kerio-valley">
+    <div class="wr-plate-img"><div class="wr-par"><picture><source media="(max-width: 560px)" srcset="img/hero/kenya-kerio-valley-p.webp" type="image/webp"><source srcset="../../assets/destinations/kenya/hero/kerio-valley.webp" type="image/webp"><img src="../../assets/destinations/kenya/hero/kerio-valley.jpg" width="1152" height="768" alt="Paragliding at Kerio Valley, Kenya" loading="lazy" decoding="async"></picture></div><button type="button" class="v4sh-ph wr-plate-share" data-share data-share-url="#photo-kerio-valley" data-share-title="The Kerio Valley, Kenya"></button></div>
     <dl class="wr-facts">
       <div><dt>Where</dt><dd>0.72&deg;N 35.65&deg;E</dd></div>
       <div><dt>Season</dt><dd>December to March</dd></div>
@@ -815,7 +818,7 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
       <h2 class="wr-h2" id="wr-aud-h">Who Flies It With You</h2>
       <p class="wr-lede">Podcast, YouTube and a newsletter about four times a month.</p>
     </div>
-    <figure class="wr-portrait"><picture><source srcset="../../assets/images/partners-aninder.webp" type="image/webp"><img src="../../assets/images/partners-aninder.jpg" width="720" height="900" alt="Aninder Singh" loading="lazy" decoding="async"></picture><figcaption>Aninder Singh</figcaption></figure>
+    <figure class="wr-portrait" id="photo-partners-aninder"><picture><source srcset="../../assets/images/partners-aninder.webp" type="image/webp"><img src="../../assets/images/partners-aninder.jpg" width="720" height="900" alt="Aninder Singh" loading="lazy" decoding="async"></picture><figcaption>Aninder Singh<button type="button" class="v4sh-cap" data-share data-share-url="#photo-partners-aninder" data-share-title="Aninder Singh"></button></figcaption></figure>
     <dl class="wr-stats">
       <div><dt>Podcast streams</dt><dd>100,000+</dd></div>
       <div><dt>Countries reached</dt><dd>130+</dd></div>
@@ -834,7 +837,7 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
         <h2 class="wr-h2" id="wr-offer-h">Put Your Name On The Attempt</h2>
         <p class="wr-lede">Prices in the media kit, on request. Every sponsorship is <a class="wr-u" href="safety-and-disclosure.html">clearly marked as sponsored</a>.</p>
       </div>
-      <figure class="wr-offer-pic"><picture><source srcset="../../assets/images/partners-coupe-icare-wide.webp" type="image/webp"><img src="../../assets/images/partners-coupe-icare-wide.jpg" width="1920" height="1372" alt="Aninder shaking hands with a brand representative at a harness test stand, camera in hand, at Coupe Icare" loading="lazy" decoding="async"></picture></figure>
+      <figure class="wr-offer-pic" id="photo-partners-coupe-icare-wide"><picture><source srcset="../../assets/images/partners-coupe-icare-wide.webp" type="image/webp"><img src="../../assets/images/partners-coupe-icare-wide.jpg" width="1920" height="1372" alt="Aninder shaking hands with a brand representative at a harness test stand, camera in hand, at Coupe Icare" loading="lazy" decoding="async"></picture><button type="button" class="v4sh-ph" data-share data-share-url="#photo-partners-coupe-icare-wide" data-share-title="Meeting the people who build the gear, Coupe Icare"></button></figure>
     </div>
     <div class="wr-tiers">
       <article class="wr-tier is-lead">
