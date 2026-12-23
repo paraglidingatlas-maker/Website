@@ -45,6 +45,7 @@ import html as H
 import math
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V4 = os.path.join(ROOT, "prototypes", "v4")
@@ -140,10 +141,11 @@ POD_OLD = ('<div class="kit-hero-media">\n    <picture><source srcset="../../ass
 def podcast_voices():
     import json
     meta = json.load(open(os.path.join(ROOT, "episode-meta.json"), encoding="utf-8"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import v4_guests     # one name per guest, the library's own map (audit 22 Dec 2026, 2.7)
     names, seen = [], set()
     for m in sorted(meta, key=lambda m: m.get("published") or "", reverse=True):
-        for g in re.split(r"\s*(?:&| and |,)\s*", m.get("guest") or ""):
-            g = g.strip()
+        for g in v4_guests.names(m.get("guest")):
             if g and g != "Aninder Singh" and g.lower() not in seen:
                 seen.add(g.lower())
                 names.append(g)

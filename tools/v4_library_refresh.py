@@ -41,8 +41,10 @@ REC = os.path.join(ROOT, "tools", "data", "library-stills.json")
 STILLS = os.path.join(V4, "img", "library", "stills")
 HOST = "Aninder Singh"
 # one person under two names (owner, 17 Dec 2026: Heli Schrempf and Helmut Schrempf are the same person): the
-# library lists them once, under the name on the right; written into the data ("ga") so a press finds both
-ALIAS = {"Heli Schrempf": "Helmut Schrempf"}
+# library lists them once, under the name on the right; written into the data ("ga") so a press finds both. The
+# map is shared with the podcast's wall of names (tools/v4_guests.py; audit 22 Dec 2026, 2.7)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from v4_guests import ALIAS, names as guest_names  # noqa: E402
 E = lambda t: html.escape(t, quote=True)  # noqa: E731
 STOP = set("a an and the of to in on for with by at from is are was be it its this that as or but not you your we our i "
            "my me he she they them their his her what how why when who which do does did can will just so if about into "
@@ -247,7 +249,7 @@ def guest_list(eps):
     for e in eps:
         if not e["g"] or not e["i"]:
             continue
-        for n in [ALIAS.get(p.strip(), p.strip()) for p in e["g"].split("&")]:
+        for n in guest_names(e["g"]):     # one name per guest; Finsterwalder & Charly is one, not two (2.7)
             k = fold(n)          # one person spelt two ways (Beni Kälin, Beni Kalin): one guest, the accented spelling
             if k not in spell or (n != k and spell[k] == k) or sum(1 for c in n if ord(c) > 127) > sum(1 for c in spell[k] if ord(c) > 127):
                 spell[k] = n
