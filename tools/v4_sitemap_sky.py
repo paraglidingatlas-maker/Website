@@ -176,30 +176,138 @@ PATCHES = [
     # the ground is written into the page (ground() below): keep it
     ("    ground.innerHTML = h + '</div>';\n",
      "    if (!ground.querySelector('.sky-g')) ground.innerHTML = h + '</div>';\n"),
-    # the whole sky on the page's edges (audit 22 Dec 2026, 1.9, sitemap-1): on a wide screen the sky is framed to the
-    # right of the knowledge base's altitude scale, which stands on the logo's edge; on a phone the first region's name
-    # (CORE SERIES, cut by the screen's right edge) is brought inside the page's edge
+    # the whole sky on the page's edges, framed by its words as well as its stars (audit 22 Dec 2026, 1.9 and its
+    # repair, sitemap-1). The first version framed only the world's box: on a tablet the sky (at the old floor, k 0.3)
+    # was wider than the room right of the altitude scale, so Meteorology, Weather Patterns and Know Your Equipment
+    # were cut by the right edge and Navigators sat on the scale's words; on a phone Industry and Storytellers were cut,
+    # and Core Series sat under the zoom. Now:
+    #   - wide (760px and up): every name, at the size it is drawn, fits between the scale (plus a gap) and the screen's
+    #     width less the page's edge, and between the title and the marks above and the buttons and the zoom below
+    #     (measured: on a 1366 by 768 laptop the last row's names sat on the buttons' line), centred there. Where that needs the sky smaller
+    #     than the old floor, it is drawn smaller and its names a little larger (lsAt), never cut, and the zoom-out
+    #     button can reach that size again;
+    #   - narrow (a phone, where the sky is wider than the screen and moves with the finger): the sky, its names
+    #     included, fits between the marks and the zoom above and the buttons below, starts on the page's left edge,
+    #     and is drawn at the largest size (down to four fifths of that) at which no name it shows is cut by the right
+    #     edge or left in its margin (the glass's two edges fade, MARKS_CSS, wholly clear in the outer third of the
+    #     margin: a name there is not seen, and none meets a hard edge); turning the names on frames it again if the
+    #     sky has not been moved;
+    #   - the frame is taken again once the fonts are in, if nobody has moved the sky.
     ("""    camT.x = narrow ? vw / 2 / camT.k : W / 2;
     camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
   }
 """, """    camT.x = narrow ? vw / 2 / camT.k : W / 2;
     camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
-    var sc = narrow ? null : root.querySelector('.sky-alt-sc');
-    if (sc && sc.offsetWidth) {
-      var lr = sc.getBoundingClientRect().right - view.getBoundingClientRect().left + 24;
-      camT.k = Math.max(0.3, Math.min((vw - 60 - lr) / W, (vh - top - bottom) / H));
-      camT.x = W / 2 - (lr / 2) / camT.k;
-      camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
-    }
-    if (narrow && regions[0]) {
-      var lt = regions[0].g.querySelector('.sky-region-name'), lw = 0;
-      try { lw = lt.getBBox().width; } catch (e) {}
-      var ls = Math.max(1, Math.min(1.5, 0.62 / camT.k)), gut = Math.min(64, Math.max(24, vw * 0.05));
-      var over = (regions[0].cx - camT.x) * camT.k + vw / 2 + lw / 2 * ls * camT.k - (vw - gut);
-      if (over > 0) camT.x += over / camT.k;
-    }
+    fitWords(top, bottom);
   }
+  var kMin = 0.3, fitAt = null;
+  function lsAt(k) { return Math.max(1, Math.min(Math.max(1.5, 0.41 / k), 1.9, 0.62 / k)); }
+  function ssAt(k) { return Math.max(1, Math.min(2.4, 0.95 / k)); }
+  function atFit() { return fitAt && Math.abs(cam.x - fitAt.x) < 1 && Math.abs(cam.y - fitAt.y) < 1 && Math.abs(cam.k - fitAt.k) < 1e-3; }
+  function wordsOf(all) {
+    var out = [], named = all || root.classList.contains('is-named');
+    function add(t, ox, oy) {
+      var b = null;
+      try { b = t.getBBox(); } catch (e) {}
+      if (b && b.width) out.push({ ox: ox, oy: oy, x0: b.x, x1: b.x + b.width, y0: b.y, y1: b.y + b.height });
+    }
+    regions.forEach(function (r) { add(r.g.querySelector('.sky-region-name'), r.cx, r.y); });
+    cons.forEach(function (c) {
+      if (!named && !c.found) return;
+      [].forEach.call(c.nameEl.querySelectorAll('text'), function (t) { add(t, c.x, c.y + c.size / 2 + 34); });
+    });
+    return out;
+  }
+  function artOf() {
+    return cons.map(function (c) {
+      var b = null, s = c.size / 120;
+      try { b = c.art.getBBox(); } catch (e) {}
+      if (!b || !b.width) b = { x: 0, y: 0, width: 120, height: 120 };
+      return [c.x + (b.x - 60) * s, c.x + (b.x + b.width - 60) * s, c.y + (b.y - 60) * s, c.y + (b.y + b.height - 60) * s];
+    });
+  }
+  function boxAt(k, words, art) {
+    var ls = lsAt(k), p = 5 * ssAt(k), o = { L: 1e9, R: -1e9, T: 1e9, B: -1e9 };
+    art.forEach(function (a) { o.L = Math.min(o.L, a[0] - p); o.R = Math.max(o.R, a[1] + p); o.T = Math.min(o.T, a[2] - p); o.B = Math.max(o.B, a[3] + p); });
+    words.forEach(function (w) {
+      o.L = Math.min(o.L, w.ox + w.x0 * ls); o.R = Math.max(o.R, w.ox + w.x1 * ls);
+      o.T = Math.min(o.T, w.oy + w.y0 * ls); o.B = Math.max(o.B, w.oy + w.y1 * ls);
+    });
+    return o;
+  }
+  function fitWords(top, bottom) {
+    var vr = view.getBoundingClientRect();
+    if (!vr.width || !regions.length) return;
+    var probe = document.createElement('i');
+    probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--edge-x)';
+    root.appendChild(probe);
+    var ex = probe.offsetWidth || 24;
+    root.removeChild(probe);
+    var art = artOf(), A = ex, Z = vw - ex, words, lo = 0.12, hi, kk, b, i;
+    if (!narrow) {
+      var sc = root.querySelector('.sky-alt-sc'), t1 = top, b1 = vh - bottom;
+      if (sc && sc.offsetWidth) A = sc.getBoundingClientRect().right - vr.left + 24;
+      ['.sky-hud', '.sky-mk'].forEach(function (s) {
+        var e = root.querySelector(s);
+        if (e && e.offsetWidth) t1 = Math.max(t1, e.getBoundingClientRect().bottom - vr.top + 24);
+      });
+      ['.sky-actions', '.sky-ctrl'].forEach(function (s) {
+        var e = root.querySelector(s);
+        if (e && e.offsetWidth) b1 = Math.min(b1, e.getBoundingClientRect().top - vr.top - 16);
+      });
+      words = wordsOf(true);
+      hi = 2.2;
+      for (i = 0; i < 30; i++) {
+        kk = (lo + hi) / 2; b = boxAt(kk, words, art);
+        if ((b.R - b.L) * kk <= Z - A && (b.B - b.T) * kk <= b1 - t1) lo = kk; else hi = kk;
+      }
+      kk = lo; b = boxAt(kk, words, art);
+      camT.k = kk;
+      camT.x = (b.L + b.R) / 2 - ((A + Z) / 2 - vw / 2) / kk;
+      camT.y = (b.T + b.B) / 2 - ((t1 + b1) / 2 - vh / 2) / kk;
+    } else {
+      var t2 = 0, b2 = vh, best = null;
+      ['.sky-mk', '.sky-ctrl'].forEach(function (s) {
+        var e = root.querySelector(s);
+        if (e && e.offsetWidth) t2 = Math.max(t2, e.getBoundingClientRect().bottom - vr.top + 12);
+      });
+      var ac = root.querySelector('.sky-actions');
+      if (ac && ac.offsetWidth) b2 = Math.min(b2, ac.getBoundingClientRect().top - vr.top - 12);
+      words = wordsOf(false);
+      hi = 2.2;
+      for (i = 0; i < 30; i++) { kk = (lo + hi) / 2; b = boxAt(kk, words, art); if ((b.B - b.T) * kk <= b2 - t2) lo = kk; else hi = kk; }
+      for (kk = lo; kk >= lo * 0.8; kk *= 0.99) {
+        b = boxAt(kk, words, art);
+        var ls = lsAt(kk), xIn = b.L + (Z - A) / kk, xGone = b.L + (vw - ex / 3 - A) / kk, worst = 0;
+        words.forEach(function (w) {
+          var a = w.ox + w.x0 * ls, e = w.ox + w.x1 * ls;
+          if (e > xIn && a < xGone) worst = Math.max(worst, (Math.min(e, xGone) - Math.max(a, xIn)) * kk + (e > xGone ? 1000 : 0));
+        });
+        if (!best || worst < best.worst - 0.5) best = { k: kk, b: b, worst: worst };
+        if (!worst) break;
+      }
+      kk = best.k; b = best.b;
+      camT.k = kk;
+      camT.x = b.L + (vw / 2 - A) / kk;
+      camT.y = (b.T + b.B) / 2 - ((t2 + b2) / 2 - vh / 2) / kk;
+    }
+    kMin = Math.min(0.3, kk);
+    fitAt = { x: camT.x, y: camT.y, k: camT.k };
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (atFit()) { fitAll(); go(true); } });
 """),
+    # the names' size as drawn, the one the frame above reckons with (lsAt: below k 0.27, only reached now that a tablet's
+    # whole sky is framed smaller than the old floor, the names shrink less, up to 1.9 times, never into a neighbour)
+    ("    var ss = Math.max(1, Math.min(2.4, 0.95 / cam.k)), ls = Math.max(1, Math.min(1.5, 0.62 / cam.k));\n",
+     "    var ss = ssAt(cam.k), ls = lsAt(cam.k);\n"),
+    # the zoom reaches the whole sky's frame again, wherever that is
+    ("    k = Math.max(0.3, Math.min(2.2, k));\n", "    k = Math.max(kMin, Math.min(2.2, k));\n"),
+    ("    camT.k = Math.max(0.3, Math.min(2.2, cam.k * (b.dataset.z === 'in' ? 1.35 : 1 / 1.35)));\n",
+     "    camT.k = Math.max(kMin, Math.min(2.2, cam.k * (b.dataset.z === 'in' ? 1.35 : 1 / 1.35)));\n"),
+    # on a phone the names change the frame: turning them on or off frames the sky again, if nobody has moved it
+    ("      b.textContent = on ? 'Hide the names again' : 'Name every constellation';\n",
+     "      b.textContent = on ? 'Hide the names again' : 'Name every constellation';\n"
+     "      if (narrow && atFit()) { fitAll(); go(); }\n"),
     # no motion behind words being read (audit 22 Dec 2026, 1.11, sitemap-5): a shooting star starts under the page's
     # title and intro (.sky-hud, over the top left of the sky on tablets and wider), with room for its tail, and keeps
     # clear of the altitude scale's labels on the left edge
@@ -341,7 +449,9 @@ MARKS_CSS = (
     ".sky-mk a:is(:hover,:focus-visible) .sky-atlas-o{transform:scale(1.1) rotate(-8deg)}"
     ".sky-mk a:is(:hover,:focus-visible) b,.sky-hz a:is(:hover,:focus-visible) b,.sky-alt-sc a:is(:hover,:focus-visible) b{color:var(--orange)}"
     # the knowledge base's levels, an altitude scale up the left edge
-    ".sky-alt-sc{position:absolute;z-index:4;left:var(--edge-x);top:30%;bottom:16%}"
+    # (its top and foot keep clear of the title and the buttons on a laptop's short screen, 1366 by 768: "Knowledge Base"
+    # sat on "0 of 13 constellations found" and "Core series" on the buttons' top line; audit 22 Dec 2026, 1.9 repair)
+    ".sky-alt-sc{position:absolute;z-index:4;left:var(--edge-x);top:max(30%,15rem);bottom:max(16%,7.25rem)}"
     ".sky-alt-sc ol{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:0 0 0 .8rem;"
     "border-left:1px solid var(--edge-hi);margin:0;list-style:none}"
     ".sky-alt-sc li{position:relative}.sky-alt-sc li::before{content:\"\";position:absolute;left:-.8rem;top:.55rem;width:.5rem;height:1px;background:var(--edge-hi)}"
@@ -386,6 +496,12 @@ MARKS_CSS = (
     ".sky-st li{left:var(--xs)!important;top:var(--ys)!important}"
     ".sky-hz .sky-hz-k{left:var(--edge-x);bottom:104px;transform:none}}"
     "@media (prefers-reduced-motion:reduce){.sky-moon-o,.sky-atlas-o,.sky-pl .o,.sky-st i{transition:none}}"
+    # a phone's sky is wider than the screen and moves with the finger: its two edges fade over the page's margin, so a
+    # constellation or a name further on never meets a hard edge (audit 22 Dec 2026, 1.9 repair; .is-narrow is the
+    # script's own switch, the same as its frame's)
+    ".sky.is-narrow .sky-svg{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--edge-x) / 3),#000 var(--edge-x),"
+    "#000 calc(100% - var(--edge-x)),transparent calc(100% - var(--edge-x) / 3));mask-image:linear-gradient(90deg,"
+    "transparent calc(var(--edge-x) / 3),#000 var(--edge-x),#000 calc(100% - var(--edge-x)),transparent calc(100% - var(--edge-x) / 3))}"
 )
 
 

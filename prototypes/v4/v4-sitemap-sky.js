@@ -225,21 +225,103 @@
     camT.k = Math.max(0.3, k);
     camT.x = narrow ? vw / 2 / camT.k : W / 2;
     camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
-    var sc = narrow ? null : root.querySelector('.sky-alt-sc');
-    if (sc && sc.offsetWidth) {
-      var lr = sc.getBoundingClientRect().right - view.getBoundingClientRect().left + 24;
-      camT.k = Math.max(0.3, Math.min((vw - 60 - lr) / W, (vh - top - bottom) / H));
-      camT.x = W / 2 - (lr / 2) / camT.k;
-      camT.y = H / 2 - ((top - bottom) / 2) / camT.k;
-    }
-    if (narrow && regions[0]) {
-      var lt = regions[0].g.querySelector('.sky-region-name'), lw = 0;
-      try { lw = lt.getBBox().width; } catch (e) {}
-      var ls = Math.max(1, Math.min(1.5, 0.62 / camT.k)), gut = Math.min(64, Math.max(24, vw * 0.05));
-      var over = (regions[0].cx - camT.x) * camT.k + vw / 2 + lw / 2 * ls * camT.k - (vw - gut);
-      if (over > 0) camT.x += over / camT.k;
-    }
+    fitWords(top, bottom);
   }
+  var kMin = 0.3, fitAt = null;
+  function lsAt(k) { return Math.max(1, Math.min(Math.max(1.5, 0.41 / k), 1.9, 0.62 / k)); }
+  function ssAt(k) { return Math.max(1, Math.min(2.4, 0.95 / k)); }
+  function atFit() { return fitAt && Math.abs(cam.x - fitAt.x) < 1 && Math.abs(cam.y - fitAt.y) < 1 && Math.abs(cam.k - fitAt.k) < 1e-3; }
+  function wordsOf(all) {
+    var out = [], named = all || root.classList.contains('is-named');
+    function add(t, ox, oy) {
+      var b = null;
+      try { b = t.getBBox(); } catch (e) {}
+      if (b && b.width) out.push({ ox: ox, oy: oy, x0: b.x, x1: b.x + b.width, y0: b.y, y1: b.y + b.height });
+    }
+    regions.forEach(function (r) { add(r.g.querySelector('.sky-region-name'), r.cx, r.y); });
+    cons.forEach(function (c) {
+      if (!named && !c.found) return;
+      [].forEach.call(c.nameEl.querySelectorAll('text'), function (t) { add(t, c.x, c.y + c.size / 2 + 34); });
+    });
+    return out;
+  }
+  function artOf() {
+    return cons.map(function (c) {
+      var b = null, s = c.size / 120;
+      try { b = c.art.getBBox(); } catch (e) {}
+      if (!b || !b.width) b = { x: 0, y: 0, width: 120, height: 120 };
+      return [c.x + (b.x - 60) * s, c.x + (b.x + b.width - 60) * s, c.y + (b.y - 60) * s, c.y + (b.y + b.height - 60) * s];
+    });
+  }
+  function boxAt(k, words, art) {
+    var ls = lsAt(k), p = 5 * ssAt(k), o = { L: 1e9, R: -1e9, T: 1e9, B: -1e9 };
+    art.forEach(function (a) { o.L = Math.min(o.L, a[0] - p); o.R = Math.max(o.R, a[1] + p); o.T = Math.min(o.T, a[2] - p); o.B = Math.max(o.B, a[3] + p); });
+    words.forEach(function (w) {
+      o.L = Math.min(o.L, w.ox + w.x0 * ls); o.R = Math.max(o.R, w.ox + w.x1 * ls);
+      o.T = Math.min(o.T, w.oy + w.y0 * ls); o.B = Math.max(o.B, w.oy + w.y1 * ls);
+    });
+    return o;
+  }
+  function fitWords(top, bottom) {
+    var vr = view.getBoundingClientRect();
+    if (!vr.width || !regions.length) return;
+    var probe = document.createElement('i');
+    probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--edge-x)';
+    root.appendChild(probe);
+    var ex = probe.offsetWidth || 24;
+    root.removeChild(probe);
+    var art = artOf(), A = ex, Z = vw - ex, words, lo = 0.12, hi, kk, b, i;
+    if (!narrow) {
+      var sc = root.querySelector('.sky-alt-sc'), t1 = top, b1 = vh - bottom;
+      if (sc && sc.offsetWidth) A = sc.getBoundingClientRect().right - vr.left + 24;
+      ['.sky-hud', '.sky-mk'].forEach(function (s) {
+        var e = root.querySelector(s);
+        if (e && e.offsetWidth) t1 = Math.max(t1, e.getBoundingClientRect().bottom - vr.top + 24);
+      });
+      ['.sky-actions', '.sky-ctrl'].forEach(function (s) {
+        var e = root.querySelector(s);
+        if (e && e.offsetWidth) b1 = Math.min(b1, e.getBoundingClientRect().top - vr.top - 16);
+      });
+      words = wordsOf(true);
+      hi = 2.2;
+      for (i = 0; i < 30; i++) {
+        kk = (lo + hi) / 2; b = boxAt(kk, words, art);
+        if ((b.R - b.L) * kk <= Z - A && (b.B - b.T) * kk <= b1 - t1) lo = kk; else hi = kk;
+      }
+      kk = lo; b = boxAt(kk, words, art);
+      camT.k = kk;
+      camT.x = (b.L + b.R) / 2 - ((A + Z) / 2 - vw / 2) / kk;
+      camT.y = (b.T + b.B) / 2 - ((t1 + b1) / 2 - vh / 2) / kk;
+    } else {
+      var t2 = 0, b2 = vh, best = null;
+      ['.sky-mk', '.sky-ctrl'].forEach(function (s) {
+        var e = root.querySelector(s);
+        if (e && e.offsetWidth) t2 = Math.max(t2, e.getBoundingClientRect().bottom - vr.top + 12);
+      });
+      var ac = root.querySelector('.sky-actions');
+      if (ac && ac.offsetWidth) b2 = Math.min(b2, ac.getBoundingClientRect().top - vr.top - 12);
+      words = wordsOf(false);
+      hi = 2.2;
+      for (i = 0; i < 30; i++) { kk = (lo + hi) / 2; b = boxAt(kk, words, art); if ((b.B - b.T) * kk <= b2 - t2) lo = kk; else hi = kk; }
+      for (kk = lo; kk >= lo * 0.8; kk *= 0.99) {
+        b = boxAt(kk, words, art);
+        var ls = lsAt(kk), xIn = b.L + (Z - A) / kk, xGone = b.L + (vw - ex / 3 - A) / kk, worst = 0;
+        words.forEach(function (w) {
+          var a = w.ox + w.x0 * ls, e = w.ox + w.x1 * ls;
+          if (e > xIn && a < xGone) worst = Math.max(worst, (Math.min(e, xGone) - Math.max(a, xIn)) * kk + (e > xGone ? 1000 : 0));
+        });
+        if (!best || worst < best.worst - 0.5) best = { k: kk, b: b, worst: worst };
+        if (!worst) break;
+      }
+      kk = best.k; b = best.b;
+      camT.k = kk;
+      camT.x = b.L + (vw / 2 - A) / kk;
+      camT.y = (b.T + b.B) / 2 - ((t2 + b2) / 2 - vh / 2) / kk;
+    }
+    kMin = Math.min(0.3, kk);
+    fitAt = { x: camT.x, y: camT.y, k: camT.k };
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (atFit()) { fitAll(); go(true); } });
   function frameCon(c) {
     var pad = narrow ? 40 : 150, top = narrow ? 30 : 130, bottom = narrow ? 190 : 90;
     var k = Math.min((vw - pad * 2 - (narrow ? 0 : 280)) / (c.size + 40), (vh - top - bottom) / (c.size + 90), 1.5);
@@ -254,7 +336,7 @@
     world.setAttribute('transform', 'translate(' + (vw / 2 - cam.x * cam.k).toFixed(2) + ',' + (vh / 2 - cam.y * cam.k).toFixed(2) + ') scale(' + cam.k.toFixed(4) + ')');
     /* Stars and names shrink less than the sky does, so they stay readable
        when the whole of it is in view. */
-    var ss = Math.max(1, Math.min(2.4, 0.95 / cam.k)), ls = Math.max(1, Math.min(1.5, 0.62 / cam.k));
+    var ss = ssAt(cam.k), ls = lsAt(cam.k);
     if (ss !== world._ss) { world.style.setProperty('--ss', ss.toFixed(3)); world.style.setProperty('--ls', ls.toFixed(3)); world._ss = ss; }
     sky(now);
     if (shoot) {
@@ -428,7 +510,7 @@
     return null;
   }
   function zoomAt(px, py, k) {
-    k = Math.max(0.3, Math.min(2.2, k));
+    k = Math.max(kMin, Math.min(2.2, k));
     var wx = cam.x + (px - vw / 2) / cam.k, wy = cam.y + (py - vh / 2) / cam.k;
     cam.k = k; cam.x = wx - (px - vw / 2) / k; cam.y = wy - (py - vh / 2) / k;
     clampCam(cam);
@@ -526,7 +608,7 @@
     var b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.z === 'reset') { hideCard(); hideList(); fitAll(); go(); return; }
-    camT.k = Math.max(0.3, Math.min(2.2, cam.k * (b.dataset.z === 'in' ? 1.35 : 1 / 1.35)));
+    camT.k = Math.max(kMin, Math.min(2.2, cam.k * (b.dataset.z === 'in' ? 1.35 : 1 / 1.35)));
     camT.x = cam.x; camT.y = cam.y; clampCam(camT); go();
   });
   root.querySelector('.sky-actions').addEventListener('click', function (e) {
@@ -543,6 +625,7 @@
       var on = !root.classList.contains('is-named');
       root.classList.toggle('is-named', on);
       b.textContent = on ? 'Hide the names again' : 'Name every constellation';
+      if (narrow && atFit()) { fitAll(); go(); }
     } else if (b.dataset.a === 'again') {
       try { window.localStorage.removeItem(KEY); } catch (err) {}
       cons.forEach(function (c) { c.found = false; c.g.classList.remove('is-found'); });
