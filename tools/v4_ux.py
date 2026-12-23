@@ -252,6 +252,21 @@ HOLD_BOX = """<div class="v4u-hold" id="v4uHold" hidden>
     """
 
 
+def enquire_trips(src):
+    """Enquire's destinations from the trip data (audit 22 Dec 2026, 2.2: Norway was missing): every place of
+    tools/v4_expeditions.py PLACES, in its order, under its name (or "opt"), so a trip added there is offered here and
+    ?trip=<its id> picks it (the page's own script matches the start of an option's text). "Not sure yet" stays first
+    and Media coverage last."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import v4_expeditions as X
+    opts = "".join("\n            <option>%s</option>" % html.escape(p.get("opt", p["name"]), quote=False) for p in X.PLACES)
+    m = re.search(r'(<select id="trip" name="trip">\s*<option>Not sure yet, help me choose</option>)(.*?)(\n\s*<option value="media">)',
+                  src, re.S)
+    if not m:
+        raise SystemExit("v4_ux: Enquire's destination list is not where it was")
+    return src[:m.end(1)] + opts + src[m.start(3):]
+
+
 def enquire_hold(src, trips):
     """4. "Hold a place" in context: the departure's facts at the top, the form on screen one."""
     import json
@@ -1300,6 +1315,7 @@ def page(rel, src):
     if rel == "tags.html":
         src = topics_page(src)
     if rel == "enquire.html":
+        src = enquire_trips(src)
         src = enquire_hold(src, hold_data())
     if rel == "index.html":
         src = home_flyby_weight(src)

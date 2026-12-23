@@ -121,6 +121,11 @@ Facts, each from the site (nothing here is new):
     0.72°N · 35.65°E; "Starting from US$2,100"; pilot rating IPPI 2 or
     equivalent; season December to March; thermals 4 to 6 m/s at the midday
     peaks;
+  - destinations/norway.html (tools/v4_norway.py; audit 22 Dec 2026, 2.2):
+    Oslo to Lofoten, 7 to 17 June 2027 (owner, 16 Dec 2026), 11 days, its
+    tag line, the Oslo coordinates of its header; group, price and rating are
+    the owner's to give, so its card shows only what is known and "More
+    details to follow", and its row says "Price to follow";
   - the call: the home page's free 30-minute call (the site's calendar link)
     and the enquiry page.
   Level: the home page's skill meter (India 4 of 5, Kenya 2 of 5) is left
@@ -180,12 +185,13 @@ OUT = os.path.join(V4, "expeditions.html")
 WORLD = os.path.join(ROOT, "prototypes", "workspace", "atlas", "data", "world.json")
 
 TITLE = "Expeditions"
-DESC = ("Five places to fly with Paragliding Atlas, on one map and one year: Kerio Valley in Kenya, Panchgani "
-        "and Bir Billing in India with dates set, Kazakhstan and Peru planned for 2027.")
+DESC = ("Six places to fly with Paragliding Atlas, on one map and one year: Kerio Valley in Kenya, Panchgani "
+        "and Bir Billing in India and Oslo to Lofoten in Norway with dates set, Kazakhstan and Peru planned for 2027.")
 URL = "https://paraglidingatlas.com/expeditions.html"
 OG_IMG = "https://paraglidingatlas.com/assets/destinations/india/hero/snowline.jpg"
 CALL = "https://calendar.app.google/HaJMYuiomt5Db9eh8"
-MAX_WORDS = 450          # 400 for four places; Panchgani, a fifth, adds its card and its row (chat 11)
+MAX_WORDS = 500          # 400 for four places; Panchgani, a fifth, adds its card and its row (chat 11); Norway,
+                         # a sixth, its card and its row too (audit 22 Dec 2026, 2.2)
 
 A = "../../assets/"
 
@@ -320,7 +326,10 @@ MIN_AREA = 6.0     # islands smaller than this (square units, a few pixels at th
 NEAR_DEG = 22      # except within this many degrees of a place, where the camera comes close
 
 # ---------- the places, in the order they fly ----------
+# (also Enquire's list of destinations, tools/v4_ux.py enquire_trips: each id is the ?trip= that picks it, "opt" the
+# name it is offered under when the place's name alone would be unclear)
 TBD = "[to supply]"      # the owner's fact still to come: shown as the site's to-supply mark
+WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}   # counts in words
 
 
 def val(v):
@@ -352,14 +361,14 @@ PLACES = [
          deps=[(2028, 2, 14, 21)], season=None, pick="Feb",
          facts=[("Length", "8 days"), ("Group", TBD), ("Price", TBD), ("Rating", TBD),
                 ("Season", "November to March")],
-         ix=("8 days", "Price " + TBD),
+         ix=("8 days", "Price to follow"),         # not "Price Coming soon" (audit 2.9, as the bar in 2.3)
          book=("Hold a place", "enquire.html?trip=panchgani"), more=("The full trip", "destinations/panchgani.html"),
          photo=dict(base="img/panchgani/launch-ridge", w=1440, h=959,      # the owner's, 27 Oct (no credit needed)
                     p=("img/hero/panchgani-launch-ridge-p", 640, 960),
                     alt="Paragliders above a dry ridge, the hazy tablelands beyond",
                     cap="Panchgani", pos=(.4, .45)),
          near=7.0),
-    dict(id="india", n="03", name="India", region="Bir Billing, Himalaya", country="India",
+    dict(id="india", n="03", name="India", opt="India (Bir Billing)", region="Bir Billing, Himalaya", country="India",
          lon=76.72, lat=32.05, co="32.05°N · 76.72°E", status="set",
          line="Big Mountain Flying is built for autonomous pilots who want the Himalaya at its most approachable.",
          dates=["15 to 24 Mar 2027", "25 Mar to 3 Apr 2027", "21 to 30 Oct 2027", "3 to 12 Nov 2027"], state="Guaranteed to run",
@@ -383,7 +392,20 @@ PLACES = [
          ix=("10 days", "From €2,100"),
          book=("Register interest", "enquire.html?trip=kazakhstan"), more=None, photo=None,
          near=11.0),
-    dict(id="peru", n="05", name="Peru", region="Lima and the Andes", country="Peru",
+    # Norway (audit 22 Dec 2026, 2.2): every fact from destinations/norway.html (tools/v4_norway.py): its dates
+    # (owner, 16 Dec 2026), length, line and the Oslo coordinates in its header; the dates are set, so it flies with
+    # the set places, and its group, price and rating are the owner's to give. No photograph at its stop until the
+    # owner's Norway photographs come (Round 4): its plate is the map, as the planned two have
+    dict(id="norway", n="05", name="Norway", region="Oslo to Lofoten", country="Norway",
+         lon=10.75, lat=59.91, co="59.91°N · 10.75°E", status="set",
+         line="Seven places in one June, from Oslo to the Lofoten islands, under the longest days of the year.",
+         dates=["7 to 17 Jun 2027"], state="Dates set",
+         deps=[(2027, 6, 7, 17)], season=None, pick="Jun",
+         facts=[("Length", "11 days"), ("Group", TBD), ("Price", TBD), ("Rating", TBD)],
+         ix=("11 days", "Price to follow"),
+         book=("Hold a place", "enquire.html?trip=norway"), more=("The full trip", "destinations/norway.html"),
+         photo=None, near=7.0),
+    dict(id="peru", n="06", name="Peru", region="Lima and the Andes", country="Peru",
          lon=-77.04, lat=-12.05, co="", status="planned",
          line="Soar The Land Of The Incas",
          dates=[], state="", deps=[(2027, 11, 1, 30)], season=None, pick="Nov", lab="l", when="November 2027",
@@ -648,8 +670,10 @@ def opening():
     return ('<header class="ex-stop ex-open is-on" data-i="0">'
             '<div class="ex-sky">%s</div>'
             '<div class="ex-panel"><p class="ex-kicker">Expeditions</p><h1 class="ex-h1">Choose Your Sky</h1>'
-            '<p class="ex-lead">Three with dates set, two being planned. Small groups, fixed dates. '
-            'Prices are per pilot.</p></div>%s</header>' % (pics, halves))
+            '<p class="ex-lead">%s with dates set, %s being planned. Small groups, fixed dates. '
+            'Prices are per pilot.</p></div>%s</header>'
+            % (pics, WORD[sum(p["status"] == "set" for p in PLACES)].capitalize(),
+               WORD[sum(p["status"] == "planned" for p in PLACES)], halves))
 
 
 def frac(y, m, day, end=False):
@@ -668,6 +692,7 @@ def dep_end(y, m, d0, d1):
 
 def year_strip():
     links, bars, seasons = [], [], []
+    slots = {}          # labels that start in the same month share one slot, side by side (Kazakhstan and Norway, June)
     for i, p in enumerate(PLACES):
         x0 = frac(*p["deps"][0][:3])
         x1 = frac(*dep_end(*p["deps"][-1]), end=True)
@@ -679,8 +704,17 @@ def year_strip():
             lab, x1 = lab[0], frac(*lab[1], end=True)
         right = lab == "r" or (lab != "l" and x1 > 0.9)
         anchor = ("right:calc(%.3f%% + .6rem)" % ((1 - x1) * 100)) if right else ("left:%.3f%%" % (x0 * 100))
-        links.append('<li style="%s"><a href="#%s" data-i="%d"><b>%s</b> <span class="ex-mo">%s</span></a></li>'
-                     % (anchor, p["id"], i + 2, esc(p["name"]), esc(p["pick"])))
+        a = ('<a href="#%s" data-i="%d"><b>%s</b> <span class="ex-mo">%s</span></a>'
+             % (p["id"], i + 2, esc(p["name"]), esc(p["pick"])))
+        month = (p["deps"][0][0], p["deps"][0][1])
+        if not right and month in slots and links[slots[month]][2] > x0 - 1.0 / NMONTHS:
+            k = slots[month]                      # one slot, at the earlier start: the earlier name first
+            links[k] = (links[k][0], links[k][1] + a, min(links[k][2], x0)) if links[k][2] <= x0 else \
+                       ("left:%.3f%%" % (x0 * 100), a + links[k][1], x0)
+        else:
+            if not right:
+                slots[month] = len(links)
+            links.append((anchor, a, x0))
         for (y, m, d0, d1) in p["deps"]:
             s, e = frac(y, m, d0), frac(*dep_end(y, m, d0, d1), end=True)
             bars.append('<i class="ex-ybar%s" data-t="%s" style="left:%.3f%%;width:%.3f%%"></i>'
@@ -698,11 +732,13 @@ def year_strip():
         who = [p["id"] for p in PLACES if any(dy == y and dm == m for (dy, dm, _, _) in p["deps"])]
         months.append('<span%s%s><b>%s</b><i>%s</i></span>'
                       % (' class="is-y"' if m == 1 else "", (' data-t="%s"' % who[0]) if who else "", name, name[0]))
-    return ('<nav class="ex-year" aria-label="The five expeditions, by place and month"><div class="ex-year-in">'
+    return ('<nav class="ex-year" aria-label="The %s expeditions, by place and month"><div class="ex-year-in">'
             '<div class="ex-yline" aria-hidden="true">%s%s</div>'
             '<div class="ex-ymonths" aria-hidden="true">%s</div>'
             '<ol class="ex-yplaces">%s</ol></div></nav>'
-            % ("".join(seasons), "".join(bars), "".join(months), "".join(links)))
+            % (WORD[len(PLACES)], "".join(seasons), "".join(bars), "".join(months),
+               "".join('<li style="%s"%s>%s</li>' % (st, ' class="is-two"' if a.count("<a ") > 1 else "", a)
+                       for st, a, _ in links)))
 
 
 def world():
@@ -722,9 +758,9 @@ def world():
 
 def plate():
     pins = "".join(pin(p, i) for i, p in enumerate(PLACES))
-    return ('<figure class="ex-plate" aria-label="Map of the five places and the route between them">%s'
+    return ('<figure class="ex-plate" aria-label="Map of the %s places and the route between them">%s'
             '<canvas class="ex-gl" aria-hidden="true"></canvas><canvas class="ex-air" aria-hidden="true"></canvas>'
-            '<div class="ex-pins">%s</div></figure>' % (map_svg(), pins))
+            '<div class="ex-pins">%s</div></figure>' % (WORD[len(PLACES)], map_svg(), pins))
 
 
 def inset(p):
@@ -753,7 +789,14 @@ def place(p, i):
                 % ("".join('<span>%s</span>' % esc(d) for d in one_year(p["dates"])), esc(p["state"])))
     else:
         when = ""
-    facts = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), val(v)) for k, v in p["facts"])
+    # only the facts we have; a fact still to come is not shown as a gap (it read "Coming soon" beside its label,
+    # and as a bare "Coming soon" on a phone): one quiet line says more follows (audit 22 Dec 2026, 2.9)
+    known = [(k, v) for k, v in p["facts"] if TBD not in v]
+    facts = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), val(v)) for k, v in known)
+    if len(known) < len(p["facts"]):
+        facts_more = '<p class="ex-tbd">More details to follow</p>'
+    else:
+        facts_more = ""
     acts = ('<a class="btn-solid ex-book" href="%s"><span>%s<span class="ex-vh"> for %s</span></span></a>'
             % (p["book"][1], esc(p["book"][0]), esc(p["name"])))
     if p["more"]:
@@ -768,12 +811,12 @@ def place(p, i):
             '<p class="ex-label"><span>%s</span> %s</p>'
             '<h2 class="ex-name" id="%s-h" style="--ex-fit:%s">%s</h2>'
             '%s<p class="ex-line">%s</p>'
-            '%s<dl class="ex-facts">%s</dl>'
+            '%s<dl class="ex-facts">%s</dl>%s'
             '<div class="ex-acts">%s</div>'
             '</div></article>'
             % (p["status"], p["id"], i + 2, p["id"], media, p["n"], esc(p["region"]), p["id"], fit_name(p["name"]),
                esc(p["name"]), ('<p class="ex-co">%s</p>' % esc(p["co"])) if p["co"] else "",
-               esc(p["line"]), when, facts, acts))
+               esc(p["line"]), when, facts, facts_more, acts))
 
 
 def outro():
@@ -953,6 +996,7 @@ CSS = r"""
 .ex-facts div{padding:.7rem 0;border-top:1px solid var(--line);min-width:0;}
 .ex-facts dd{margin:.3rem 0 0;font-size:var(--fs-body-s);line-height:1.4;color:var(--white);font-variant-numeric:tabular-nums;}
 .is-planned .ex-facts{margin-top:var(--sp-4);}
+.ex-tbd{margin:.5rem 0 0;font-size:var(--fs-small);line-height:1.4;color:var(--ex-dim);}
 .ex-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);margin:var(--sp-4) 0 0;}
 .ex-acts .btn-solid{min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;margin:0 0 0 .35rem;}
 .ex-more{position:relative;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-size:var(--fs-body-s);font-weight:600;color:var(--white);text-decoration:none;
@@ -1024,6 +1068,7 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
 .ex-ymonths i{display:none;font-style:normal;}
 .ex-yplaces{list-style:none;padding:0;}
 .ex-yplaces li{position:absolute;top:0;}
+.ex-yplaces li.is-two{display:flex;gap:1.1rem;}
 .ex-yplaces a{display:flex;align-items:baseline;gap:.55rem;box-sizing:border-box;min-width:44px;height:var(--ex-yh);padding-top:14px;text-decoration:none;white-space:nowrap;}
 .ex-yplaces b{font:600 var(--fs-body-s)/1.2 var(--font-display);color:var(--gray-light);transition:color .5s var(--ease);}
 .ex-mo{font-size:var(--fs-small);color:var(--gray-light);font-variant-numeric:tabular-nums;}
@@ -1155,6 +1200,11 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
   .ex-ymonths b{display:none;}
   .ex-ymonths i{display:inline;}
   .ex-yplaces b{font-size:var(--fs-small);}
+  /* two names in one month (Kazakhstan and Norway, June): one above the other over their month, so the summer
+     keeps its room for Peru on a phone's line (audit 2.2) */
+  .ex-yplaces li.is-two{flex-direction:column;gap:2px;top:3px;}
+  .ex-yplaces li.is-two a{height:auto;min-height:15px;padding-top:0;}
+  .ex-yplaces li.is-two b{line-height:1.1;}
 }
 @media (max-width:479px){
   /* five names on a phone's line: Kazakhstan and India, a few weeks apart, need the smaller size (chat 11) */

@@ -180,7 +180,7 @@ SITES
       </div>
       <div class="kdates-card-r">
         <p class="kdates-price"><span>Price</span><b class="v2-tbd">[to supply]</b></p>
-        <a href="../enquire.html?trip=norway&amp;when=June+2027" class="btn-solid" data-hover><span>Hold a place</span></a>
+        <a href="../enquire.html?trip=norway&amp;when=7+to+17+June+2027" class="btn-solid" data-hover><span>Hold a place</span></a>
       </div>
     </article>
   </div>
