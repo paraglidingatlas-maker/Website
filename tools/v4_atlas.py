@@ -591,9 +591,12 @@ def page(shell, src_dir):
     """The Atlas page, in the frame of the A to Z's v4 twin (shell): its head's tail, nav and footer."""
     d = data(src_dir)
     n_eps, n_qs = len(d["eps"]), len(d["qs"])
+    # the pins are the conversations with a place in globe.js, not all of them (audit 2.1): "78 of the 86"
+    import v4_counts
+    n_all = v4_counts.conversations()
     title = "The Atlas: Every Story And Answer On A Globe | Paragliding Atlas"
-    desc = ("The %d conversations on the Paragliding Atlas podcast, each pinned where its story comes from, "
-            "with the %d questions they answer and the encyclopedia's answers in depth." % (n_eps, n_qs))
+    desc = ("%d of the %d conversations on the Paragliding Atlas podcast, each pinned where its story comes from, "
+            "with the %d questions they answer and the encyclopedia's answers in depth." % (n_eps, n_all, n_qs))
     url = "https://paraglidingatlas.com/knowledge-base/encyclopedia/atlas.html"
     head, body = shell.split("</head>", 1)
     tail = head[head.index('<link rel="icon"'):]
@@ -636,7 +639,7 @@ def page(shell, src_dir):
         '<a href="index.html">Encyclopedia</a> / The Atlas</p>'
         '<span class="atl-k">Encyclopedia &middot; The Atlas</span>'
         '<h1 class="atl-title" id="atlT">Every Story, <em>Every Answer</em></h1>'
-        '<p class="atl-lead">The %d conversations on the show, each pinned where its story comes from, and the %d '
+        '<p class="atl-lead">%d of the show&#x27;s %d conversations, each pinned where its story comes from, and the %d '
         'questions they answer. Turn the globe and choose a pin, or start from a question.</p></div>'
         '<div class="atl-globe" tabindex="0" aria-label="The globe of the show&#x27;s conversations: drag or use the arrow keys '
         'to turn it. Every pin is also in the list under it."><canvas aria-hidden="true"></canvas>'
@@ -653,7 +656,7 @@ def page(shell, src_dir):
         '<p>The same conversations, nearest to Oslo first, with the questions each place&#x27;s conversations answer.</p>'
         '<ul class="atl-places">%s</ul></section>'
         '</div>\n'
-        % (n_eps, n_qs, qs, "".join(lst)))
+        % (n_eps, n_all, n_qs, qs, "".join(lst)))
     data_tag = '<script type="application/json" id="atlasData">%s</script>\n<script>%s</script>\n' % (blob, JS)
     end = end.replace("</body>", data_tag + "</body>", 1)
     return head + "</head>" + body[:a] + main + end

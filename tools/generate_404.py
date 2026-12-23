@@ -17,7 +17,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import site_config as cfg
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import v4_counts  # noqa: E402  (the one episode count, from episode-meta.json: audit 2.1)
+
 tpl = open(os.path.join(ROOT, "templates", "404-template.html"), encoding="utf-8").read()
-out = tpl.replace("{{BASEPATH}}", cfg.PATH)
+out = tpl.replace("{{BASEPATH}}", cfg.PATH).replace("{{EPISODES}}", str(v4_counts.episodes()))
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(out)
 print("404.html written with base path %s" % cfg.PATH)

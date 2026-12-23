@@ -38,6 +38,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V4 = os.path.join(ROOT, "prototypes", "v4")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import v4_counts  # noqa: E402  (the podcast's count, from episode-meta.json)
 SHELL = os.path.join(V4, "about.html")
 CALL = "https://calendar.app.google/HaJMYuiomt5Db9eh8"
 WA = "https://wa.me/4796757456"
@@ -531,7 +533,7 @@ def reach():
             <dl class="e-base"><div><dt>YouTube subscribers</dt><dd>2.28K <small>(16 Dec 2026)</small></dd></div><div><dt>YouTube views</dt><dd>322,216 <small>all videos</small></dd></div></dl>
           </div>
         </div>
-        <p class="e-pod">The podcast: 86 episodes, listened to in 136 countries.</p>
+        <p class="e-pod">The podcast: %(episodes)d episodes, listened to in 136 countries.</p>
       </div>
       <figure class="e-season" aria-labelledby="e-season-t">
         <figcaption class="e-season-h"><b id="e-season-t">The 2026 season</b><span>Views on YouTube, %(counted)s</span></figcaption>
@@ -543,7 +545,8 @@ def reach():
   </div>
 </section>''' % dict(b16=src(BAND, 1600), bss=srcset(BAND), balt="%s, SRS Piedrahita 2026" % E(PH[BAND][3]), total=n(TOTAL),
                      counted=COUNTED, rv=n(k), ln=ln, tbd=TBD, months=months, marks="".join(marks), rows="".join(rows),
-                     l0=LINE[0].isoformat(), l1=LINE[1].isoformat(), nv=NV)
+                     l0=LINE[0].isoformat(), l1=LINE[1].isoformat(), nv=NV,
+                     episodes=v4_counts.episodes())     # from episode-meta.json (tools/v4_counts.py, audit 2.1)
 
 
 def proof():

@@ -65,7 +65,10 @@ def owner_fixed(text):
     if S.IS_V2 or not os.path.exists(fp):
         return text
     F = json.load(open(fp, encoding="utf-8"))
-    for x, y in F["episode_count"]["replace"] + F.get("india_2027", {}).get("replace", []):
+    import v4_counts     # the owner's 86 is the count the data gives on each build (tools/v4_counts.py, audit 2.1)
+    n = str(v4_counts.conversations())
+    pairs = [(x, y.replace(str(F["episode_count"]["value"]), n)) for x, y in F["episode_count"]["replace"]]
+    for x, y in pairs + F.get("india_2027", {}).get("replace", []):
         text = text.replace(html.escape(x, quote=False), html.escape(y, quote=False)).replace(x, y)
     return text
 

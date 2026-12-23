@@ -539,8 +539,10 @@ def facts(rel, src):
     """The owner's facts (tools/data/v4_facts.json): the episode count, the planned trips' length, group
     and price, an episode's missing summary. Only what the owner gave; the rest stays [to supply]."""
     F = facts_data()
+    import v4_counts      # the owner's 86 is the count the data gives (tools/v4_counts.py, audit 2.1)
+    n = str(v4_counts.conversations())
     for a, b in F["episode_count"]["replace"]:
-        src = src.replace(a, b)
+        src = src.replace(a, b.replace(str(F["episode_count"]["value"]), n))
     tbd = '<i class="v2-tbd">[to supply]</i>'
     for trip, t in F["trips"].items():
         # the departures table: Length, Group, Price cells of this trip's row

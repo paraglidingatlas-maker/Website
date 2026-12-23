@@ -136,6 +136,12 @@ THE ORDER, AND WHY
                            in the knowledge base's topic pages' text (audit
                            2.12); after the passes that write them;
                            idempotent.
+     v4_counts fill        every count a page states (episodes,
+                           conversations, topics, the knowledge base's
+                           topics and pop-ups, the Atlas's pins), from
+                           episode-meta.json and the pages' own lists
+                           (audit 2.1); after the passes that write them;
+                           idempotent.
      v4_nav_record         the record attempt in every header (step 40),
                            between v4:needs marks; after v4_ux; idempotent.
      v4_photo_share        a Share button on the photographs the galleries
@@ -390,6 +396,7 @@ def main():
         run([PY, "tools/v4_polish.py"])
         run([PY, "tools/v4_encyclopedia.py", "links"])
         run([PY, "tools/v4_nbsp.py"])     # a number and its unit never part, on the topic pages (audit 2.12)
+        run([PY, "tools/v4_counts.py", "fill"])     # one count per thing counted, from episode-meta.json (audit 2.1)
         run([PY, "tools/v4_nav_record.py"])
         run([PY, "tools/v4_nav_live.py"])     # "Live from SRS" while a covered comp runs (owner, 9 Nov)
         run([PY, "tools/v4_nav_fixed.py"])    # Search in every header from the start; Enquire's Book a Call (audit 1.17)

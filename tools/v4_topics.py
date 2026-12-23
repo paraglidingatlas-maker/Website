@@ -6,7 +6,11 @@ per quarter from the dated episodes its own page lists (data-date on each
 li.tg-ep). Episodes without a date are left out, so nothing is estimated. The
 same reading as the chart on each topic page, at the size of a tile.
 
-    python3 tools/v4_topics.py      # rewrites the traces in prototypes/v4/tags.html (idempotent)
+Each tile's number is the conversations its own page lists, and every topic page has its tile (audit
+22 Dec 2026, 2.1: the tiles said Competition 28 while its page lists 30, and four topic pages, Parakites,
+Recovery, Sponsorship and Vol Biv, had none); the tiles stay in order of that number, most first.
+
+    python3 tools/v4_topics.py      # rewrites the tiles and their traces in prototypes/v4/tags.html (idempotent)
 """
 import os
 import re
@@ -23,6 +27,32 @@ def f(v):
 def quarter(d):
     y, m = int(d[:4]), int(d[5:7])
     return y * 4 + (m - 1) // 3
+
+
+def listed(slug):
+    """The conversations a topic page lists (its li.tg-ep), and the topic's name (its h1)."""
+    s = open(os.path.join(V4, "tags", slug + ".html"), encoding="utf-8").read()
+    h1 = re.search(r'<h1><span class="tg-hash">#</span>(.*?)</h1>', s, re.S)
+    return len(re.findall(r'<li class="tg-ep[^"]*"', s)), (h1.group(1).strip() if h1 else slug)
+
+
+def tiles(s):
+    """Every topic page's tile, its number from its page; most first (ties keep their order, a new tile after them)."""
+    i = s.index('<div class="tg-cloud" id="tgCloud">\n') + len('<div class="tg-cloud" id="tgCloud">\n')
+    j = s.index("</div>", i)
+    have = re.findall(r'  (<a class="tg-tile" href="tags/([a-z0-9-]+)\.html">.*?</a>)\n', s[i:j], re.S)
+    pages = sorted(f[:-5] for f in os.listdir(os.path.join(V4, "tags")) if f.endswith(".html"))
+    out = []
+    for a, t in have:
+        if t in pages:
+            out.append((listed(t)[0], a))
+    for t in pages:
+        if t not in [x for _, x in have]:
+            n, name = listed(t)
+            out.append((n, '<a class="tg-tile" href="tags/%s.html"><span class="tg-hash">#</span>%s<em>%d</em></a>' % (t, name, n)))
+    out = [(n, re.sub(r"<em>\d+</em></a>$", "<em>%d</em></a>" % n, a)) for n, a in out]
+    out.sort(key=lambda x: -x[0])
+    return s[:i] + "".join("  %s\n" % a for _, a in out) + s[j:], len(out)
 
 
 def dates(slug):
@@ -65,8 +95,9 @@ def main():
     p = os.path.join(V4, "tags.html")
     s = open(p, encoding="utf-8").read()
     s = re.sub(r'<svg class="tg-spark".*?</svg>', "", s, flags=re.S)
-    tiles = re.findall(r'<a class="tg-tile" href="tags/([^"]+)\.html">', s)
-    per = {t: [quarter(d) for d in dates(t)] for t in tiles}
+    s, n_tiles = tiles(s)
+    have = re.findall(r'<a class="tg-tile" href="tags/([^"]+)\.html">', s)
+    per = {t: [quarter(d) for d in dates(t)] for t in have}
     allq = [q for v in per.values() for q in v]
     q0, q1 = min(allq), max(allq)
     top = max(max([v.count(q) for q in set(v)] or [1]) for v in per.values())
@@ -81,7 +112,8 @@ def main():
         return m.group(0) + spark(qs, q0, q1, top)
     s = re.sub(r'<a class="tg-tile" href="tags/([^"]+)\.html">', put, s)
     open(p, "w", encoding="utf-8").write(s)
-    print("v4 topics: %d traces, quarters %d-Q%d to %d-Q%d, highest quarter %d" % (n, q0 // 4, q0 % 4 + 1, q1 // 4, q1 % 4 + 1, top))
+    print("v4 topics: %d tiles, %d traces, quarters %d-Q%d to %d-Q%d, highest quarter %d"
+          % (n_tiles, n, q0 // 4, q0 % 4 + 1, q1 // 4, q1 % 4 + 1, top))
 
 
 if __name__ == "__main__":

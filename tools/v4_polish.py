@@ -1067,11 +1067,11 @@ ABOUT_INDIA = ('<picture><source srcset="../../assets/images/himalayas-1.webp" t
 
 
 def feed_count():
-    """The episode count is the RSS feed's (owner, 21 Oct 2026: "whatever the RSS feed shows, it's the correct count"):
-    the episodes in episode-meta.json that went out on the feed (a publish date); the YouTube-only videos have none."""
-    import json
-    # owner, 17 Nov 2026: the count is 86 (the library's), kept in tools/data/v4_facts.json
-    return json.load(open(os.path.join(ROOT, "tools", "data", "v4_facts.json"), encoding="utf-8"))["episode_count"]["value"]
+    """The episode count (owner, 17 Nov 2026: 86, then the library's; tools/data/v4_facts.json): the conversations as
+    tools/v4_counts.py counts them from episode-meta.json, the one count every page states (audit 2.1); today the
+    numbered episodes, 86."""
+    import v4_counts
+    return v4_counts.conversations()
 
 
 def words(n):
@@ -1085,8 +1085,11 @@ def words(n):
 
 
 def episode_count(rel, html):
-    """Pages that counted every episode page (93, with the YouTube-only videos) give the feed's count."""
-    n = feed_count()
+    """Pages that counted every episode page (93, with the YouTube-only videos) give the feed's count: the sitemap
+    its numbered episodes, Mission its conversations (tools/v4_counts.py, which tools/v4_build.py runs again after
+    the passes, fills both)."""
+    import v4_counts
+    n = v4_counts.episodes() if rel == "sitemap.html" else feed_count()
     if rel == "sitemap.html":
         html = re.sub(r"(13 series &middot; )\d+( episodes)", lambda m: m.group(1) + str(n) + m.group(2), html)
         html = re.sub(r'("sub": "13 series, )\d+( episodes")', lambda m: m.group(1) + str(n) + m.group(2), html)

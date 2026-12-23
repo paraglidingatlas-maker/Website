@@ -355,6 +355,11 @@ def build():
                         jsonld=jsonld, root="../", body=body, sortver=_sortver()))
 
     # ---- the index ----
+    # the conversations, counted as every page of the site counts them (tools/v4_counts.py, audit 2.1)
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import v4_counts
+    keep = set(v4_counts.conversation_slugs())
+    conv = [e for e in meta if e["slug"] in keep]
     groups = defaultdict(list)
     for t in sorted(by_tag, key=lambda x: -len(by_tag[x])):
         groups["all"].append(t)
@@ -377,9 +382,9 @@ def build():
             '</header>\n\n<div class="tg-cloud">\n%s</div>\n\n'
             '<p class="tg-back"><a href="library.html">Full episode library</a> &middot; '
             '<a href="knowledge-base.html">Knowledge base</a></p>\n'
-            % (len(by_tag), len(meta),
-               "Every episode carries a full transcript" if transcripts(meta) == len(meta)
-               else "%d of them carry a full transcript" % transcripts(meta), cards))
+            % (len(by_tag), len(conv),
+               "Every episode carries a full transcript" if transcripts(conv) == len(conv)
+               else "%d of them carry a full transcript" % transcripts(conv), cards))
     open(os.path.join(ROOT, "tags.html"), "w", encoding="utf-8").write(
         HEAD.format(title="Topics | Paragliding Atlas", desc=esc(desc), ogtitle="Topics",
                     base=BASE, path="tags.html", jsonld=jsonld, root="", body=body, sortver=_sortver()))
