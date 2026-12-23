@@ -3270,6 +3270,9 @@ html .cd-v2 .cd-summary,html .cd-v2 .cd-rail .cd-chap.active{border-left-color:t
   background-image:linear-gradient(180deg,var(--orange),color-mix(in srgb,var(--orange) 0%,transparent) 95%);
   background-repeat:no-repeat;background-position:left top;background-origin:border-box;}
 html .cd-v2 .cd-summary{background-size:3px 100%;}
+/* an episode whose transcript is still to come (audit 2.4): one quiet line under the summary, no Chapters rail,
+   no "Full Transcript" heading over an absence (generate_chapter_deck.py transcript_block_html) */
+html .cd-v2 .cd-tnone{margin:0 0 2.5rem;color:var(--gray-light);font-size:var(--fs-small);line-height:1.6;}
 html .cd-v2 .cd-rail .cd-chap.active{background-size:2px 100%;}
 html .cd-v2 .cd-quote{position:relative;border-left-color:transparent;padding-left:3rem;}
 html .cd-v2 .cd-quote::before{content:"\201C";position:absolute;left:0;top:-.08em;font-family:var(--font-display);font-weight:700;

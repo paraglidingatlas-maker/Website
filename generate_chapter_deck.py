@@ -296,7 +296,7 @@ def transcript_expected(meta):
     return meta.get("transcript_expected", True) is not False
 
 
-def rail_block_html(meta, chapters):
+def rail_block_html(meta, chapters, has_transcript=True):
     """The sticky Chapters rail. Rendered EMPTY, never removed.
 
     `.cd-main` is a three column grid, 250px / 1fr / 290px, and grid children
@@ -308,8 +308,12 @@ def rail_block_html(meta, chapters):
     cinematics this returns the same empty <aside>, holding its column open, with
     no heading and no list inside it. Every other element keeps its exact
     position. Do not "tidy" this into a return of "".
+
+    The same empty aside on a conversation whose transcript has not arrived yet
+    (has_transcript False): a Chapters rail saying "No transcript for this
+    episode yet" promised what the page does not have (audit 22 Dec 2026, 2.4).
     """
-    if not transcript_expected(meta):
+    if not transcript_expected(meta) or not has_transcript:
         return '    <aside class="cd-rail"></aside>\n'
     return ('    <aside class="cd-rail" aria-label="Episode chapters">\n'
             '      <p class="cd-rail-title">Chapters</p>\n'
@@ -317,7 +321,7 @@ def rail_block_html(meta, chapters):
             '    </aside>\n' % render_rail(chapters))
 
 
-def transcript_block_html(meta, transcript_html):
+def transcript_block_html(meta, transcript_html, has_transcript=True):
     """The Full Transcript heading and body, or nothing.
 
     Guarded: if an episode is flagged as having no transcript expected but a
@@ -334,6 +338,10 @@ def transcript_block_html(meta, transcript_html):
                 "but has a transcript file or chapters. Dropping the section "
                 "would hide real content. Remove the flag." % meta.get("slug", "?"))
         return ""
+    if not has_transcript:
+        # a conversation whose transcript is still to come: one quiet line, no "Full Transcript" heading over an
+        # absence (audit 22 Dec 2026, 2.4)
+        return '      <p class="cd-tnone">Transcript coming soon. Listen in the player above.</p>\n'
     return ('      <p class="cd-sec-head">Full Transcript</p>\n'
             '%s\n' % transcript_html)
 
@@ -1024,7 +1032,8 @@ def build(meta, cues, chapters):
     # "Full transcript" is a claim about the page. On the 13 reels and
     # cinematics there is no transcript and no rail, so the label was left over
     # describing something that is not there. User asked for it gone, 2026-09-11.
-    if transcript_expected(meta):
+    # Nor on a conversation whose transcript has not arrived yet (audit 22 Dec 2026, 2.4: six episodes).
+    if transcript_expected(meta) and paras:
         submeta.append("<span>Full transcript</span>")
     submeta_html = '<span class="cd-dot"></span>'.join(submeta)
 
@@ -1050,13 +1059,13 @@ def build(meta, cues, chapters):
         og_image=esc(meta.get("artwork") or
                      ("https://i.ytimg.com/vi/%s/maxresdefault.jpg" % vid if vid
                       else cfg.url("assets/images/hero.jpg"))),
-        rail_block=rail_block_html(meta, chapters_with_content(paras, chapters)),
+        rail_block=rail_block_html(meta, chapters_with_content(paras, chapters), bool(paras)),
         summary=esc(meta.get("summary", "")),
         transcript_block=transcript_block_html(
             meta,
             wrap_transcript(render_transcript(paras, chapters_with_content(paras, chapters),
                                               meta.get("speakers", {})),
-                            words, bool(paras), meta)),
+                            words, bool(paras), meta), bool(paras)),
         tag_pulse=(" tag-pulse"
                    if TAG_PULSE_ON == "all" or meta["slug"] in TAG_PULSE_ON
                    else ""),
