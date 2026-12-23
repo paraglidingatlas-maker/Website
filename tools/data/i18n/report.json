@@ -1,33 +1,29 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-23",
  "langs": {
   "de": {
    "counts": {
-    "ok": 1236,
-    "missing": 2
+    "ok": 2823
    },
-   "problems": 2
+   "problems": 0
   },
   "fr": {
    "counts": {
-    "ok": 1236,
-    "missing": 2
+    "ok": 2823
    },
-   "problems": 2
+   "problems": 0
   },
   "es": {
    "counts": {
-    "ok": 1236,
-    "missing": 2
+    "ok": 2823
    },
-   "problems": 2
+   "problems": 0
   },
   "zh": {
    "counts": {
-    "ok": 1236,
-    "missing": 2
+    "ok": 2823
    },
-   "problems": 2
+   "problems": 0
   }
  }
 }
