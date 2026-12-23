@@ -296,6 +296,8 @@ def shell(title, desc, canon, og_img, name, main, enquire=None):
     # A4: the About page's polish (a count-up on its hero figures, the trips' tilt) is not for these pages
     s, k = re.subn(r'<!--v4p:polish-->.*?<!--/v4p:polish-->\n?', "", s, count=1, flags=re.S)
     assert k == 1, "the About page's polish block has moved"
+    # the About page's own Share files (tools/v4_photo_share.py, audit 1.15) go: these pages link their own, below
+    s = re.sub(r'<!--v4u-share-->.*?<!--/v4u-share-->\n?', "", s, count=1, flags=re.S)
     ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": "https://paraglidingatlas.com/%s#webpage" % canon,
           "name": title, "url": "https://paraglidingatlas.com/" + canon, "description": desc,
           "isPartOf": {"@id": "https://paraglidingatlas.com/#website"}, "publisher": {"@id": "https://paraglidingatlas.com/#organization"},

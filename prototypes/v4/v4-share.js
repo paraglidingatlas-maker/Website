@@ -6,6 +6,7 @@
    link), or else the page itself. The title: data-share-title, or the block's heading, or the page's title. */
 (function (w, d) {
   "use strict";
+  if (w.v4Share) return;   // linked twice (a page's own link and its shell's): one copy runs, so one press shares once
   var YT = "https://www.youtube.com/watch?v=";
   var ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6.2 6.3 10 2.5l3.8 3.8M4 10.5V16a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 16v-5.5"/></svg>';
   var pop, last;
