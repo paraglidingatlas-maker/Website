@@ -1695,6 +1695,9 @@ html .v4-tg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr
 
 .v4-feat-row{padding:0 var(--edge-x) var(--sp-4);}
 .v4-feat-row .kit-in{max-width:none;}
+/* the featured three are not listed again under themselves (audit 2.11): marked is-feat by tools/v4_pass.py, they
+   stay in the list's HTML for search engines, the sort and the topics' traces, and only leave the screen */
+.tg-list .tg-ep.is-feat{display:none;}
 .v4-feat-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--sp-3);}
 .v4-feat{position:relative;display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:inherit;}
 .v4-feat-art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--card);}

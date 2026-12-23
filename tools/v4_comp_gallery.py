@@ -595,6 +595,9 @@ def render(comp):
     facts = "".join("<span>%s</span>" % f for f in c["facts"])
     films, fdata, cue = c.get("films", {}), {}, ""
     tps, secs, info = [], [], []
+    # the days called off, as the loop below marks them (no photos, no film of their own, a reason given)
+    off = {k for k, (t, _, r) in enumerate(ds)
+           if not r and t in c.get("cancelled", {}) and not (c.get("landing") and t in films and filled(films[t]))}
     for i, (task, lab, rows) in enumerate(ds):
         date = dates.get(task, "")
         short, full, dm = nice(date) if date else ("", "", "")
@@ -664,13 +667,20 @@ def render(comp):
                     '<div data-s="soon"><p class="gf-wait-t">%s</p><p>%s. Photos land here on the evening of the task.</p></div>'
                     '<a class="gf-latest" href="#" data-latest hidden>See the latest photos <i aria-hidden="true">&rarr;</i></a></div>'
                     % (lab, ", " + short if short else "", lab, " was on " + short if short else " has flown", E(on), lab))
+        # previous and next skip the days called off (they keep their place in the task line); after the last day
+        # flown, the next step is the podium when the page has one (audit 22 Dec 2026, 2.11: Task 6's "Next leg"
+        # led to a cancelled Task 7)
         nav = []
-        if i > 0:
-            nav.append('<a class="gf-df-p" href="#%s" data-go="%d"><i aria-hidden="true">&larr;</i> %s</a>' % (sid(ds[i - 1][0]), i - 1, ds[i - 1][1]))
-        if i < N - 1:
-            nd = dates.get(ds[i + 1][0], "")
+        pi = next((k for k in range(i - 1, -1, -1) if k not in off), None)
+        ni = next((k for k in range(i + 1, N) if k not in off), None)
+        if pi is not None:
+            nav.append('<a class="gf-df-p" href="#%s" data-go="%d"><i aria-hidden="true">&larr;</i> %s</a>' % (sid(ds[pi][0]), pi, ds[pi][1]))
+        if ni is not None:
+            nd = dates.get(ds[ni][0], "")
             nav.append('<a class="gf-df-n" href="#%s" data-go="%d">Next leg: %s%s <i aria-hidden="true">&rarr;</i></a>'
-                       % (sid(ds[i + 1][0]), i + 1, ds[i + 1][1], ", " + nice(nd)[0] if nd else ""))
+                       % (sid(ds[ni][0]), ni, ds[ni][1], ", " + nice(nd)[0] if nd else ""))
+        elif c.get("results"):
+            nav.append('<a class="gf-df-n" href="#results">Next: The Podium <i aria-hidden="true">&darr;</i></a>')
         fb = film_band(comp, task, fm) if fm else ""
         secs.append('<section class="gf-day" id="%s" data-i="%d" data-date="%s"%s aria-labelledby="gf-h-%d">%s%s%s%s%s</section>'
                     % (sid(task), i, date, ' data-film-only data-state="film"' if filmday else ' data-cancel data-state="cancelled"' if why else "", i + 1, head, fb, vb, body, '<nav class="gf-df" aria-label="Other tasks">%s</nav>' % "".join(nav) if nav else ""))

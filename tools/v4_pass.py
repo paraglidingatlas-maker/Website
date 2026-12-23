@@ -274,6 +274,23 @@ def topic_page(rel, src):
     return src
 
 
+def topic_feat_marks(src):
+    """The three newest lead as the featured row; the list under them leaves them out (audit 22 Dec 2026, 2.11: each
+    showed twice, one above the other). They stay in the list's HTML, marked is-feat and hidden by src/v2.css, so
+    every conversation is still in the served page, the topics' traces (tools/v4_topics.py) still count them, and
+    the sort (tags-sort.js) moves them with the rest. Idempotent."""
+    row = re.search(r'<section class="v4-feat-row".*?</section>', src, re.S)
+    if not row:
+        return src
+    feat = set(re.findall(r'<a class="v4-feat" href="([^"]+)"', row.group(0)))
+
+    def mark(m):
+        if "is-feat" in m.group(1) or m.group(3) not in feat:
+            return m.group(0)
+        return '<li class="%s is-feat"%s' % (m.group(1), m.group(2)) + m.group(0)[m.end(2) - m.start(0):]
+    return re.sub(r'<li class="(tg-ep[^"]*)"([^>]*>\s*<a class="tg-ep-link" href="([^"]+)")', mark, src)
+
+
 # "Fly it yourself" (step 5): an episode whose place is within reach of a trip
 # links to it. The trips' places and next dates as the site states them.
 TRIPS = [("India", "Bir Billing", (32.04, 76.72), "15 to 24 Mar 2027", "destinations/india.html"),
@@ -592,7 +609,7 @@ def main(args):
         if rel.startswith("destinations/"):
             out = trip_dials(trip_paths(out))
         if rel.startswith("tags/"):
-            t = topic_page(rel, out)
+            t = topic_feat_marks(topic_page(rel, out))
             n["topics"] += t != out
             out = t
         if rel.startswith("knowledge-base/"):
