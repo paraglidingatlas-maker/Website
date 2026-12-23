@@ -129,7 +129,9 @@ def site_edge(css):
             # line (its column takes its own width), and the note beside the trip's button breaks before "6 places",
             # not before a lone last word
             "@media (max-width:559px){#held .trip{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}"
-            "#held .t-go small{text-wrap:pretty}")
+            "#held .t-go small{text-wrap:pretty}"
+            # a figure and its unit stay on one line in every language ("2 400 m" in French broke at 390px; audit 2.12)
+            "#held .trip dd b{white-space:nowrap}")
     return css
 
 

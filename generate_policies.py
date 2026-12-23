@@ -156,7 +156,7 @@ HEAD = """<!DOCTYPE html>
 
 TERMS = """
 <h2 id="who">1. Who we are</h2>
-<p>Paragliding Atlas is a paragliding travel and media company registered in Norway. Organisasjonsnummer 937116934, Olav Troviks Vei M 68, Oslo, Norway. In these terms "we", "us" and "our" mean Paragliding Atlas, and "you" means the person making a booking and every participant named on it.</p>
+<p>Paragliding Atlas is a paragliding travel and media company registered in Norway. Organisasjonsnummer 937116934, Olav Troviks Vei M 68, Oslo, Norway. In these terms “we”, “us” and “our” mean Paragliding Atlas, and “you” means the person making a booking and every participant named on it.</p>
 <p>These terms apply to guided paragliding trips we organise. They do not restrict any right you have under Norwegian or EU consumer law that cannot be restricted by agreement.</p>
 
 <h2 id="package">2. Package travel rights</h2>
@@ -169,7 +169,7 @@ TERMS = """
 <ul>
   <li>A <strong>deposit is due with your registration materials</strong> and secures your place.</li>
   <li>The <strong>full balance is due 120 days before departure</strong>.</li>
-  <li>If the balance has not reached us by that 120 day deadline, you risk forfeiting your funds and your place on the tour.</li>
+  <li>If the balance has not reached us by that 120-day deadline, you risk forfeiting your funds and your place on the tour.</li>
 </ul>
 <p>You may pay by any lawful means. If you send money by electronic bank transfer you are responsible for the transfer fees, so that we receive the full amount shown on your invoice, in the currency shown on your invoice.</p>
 
@@ -223,7 +223,7 @@ TERMS = """
 <p><strong>Minimum requirement.</strong> Unless the trip page states otherwise, you need an IPPI 2, APPI or equivalent national rating, and you must be able to launch yourself and land out on your own. Tell us honestly about your experience, recency and fitness when you book. We may refuse or end participation if we judge, at our sole discretion, that a participant is not safe to fly with the group, is unfit, or is affecting the safety or enjoyment of others. Where we do that for good reason, no refund is due.</p>
 
 <h2 id="insurance">8. Insurance is mandatory</h2>
-<p>You must hold travel and accident insurance that covers paragliding as an activity, at the altitudes flown on the trip, and that includes helicopter search and rescue, mountain rescue, medical treatment and repatriation. Cover that excludes air sports is not sufficient, and a policy that covers "adventure sports" generally often excludes paragliding, so read the wording.</p>
+<p>You must hold travel and accident insurance that covers paragliding as an activity, at the altitudes flown on the trip, and that includes helicopter search and rescue, mountain rescue, medical treatment and repatriation. Cover that excludes air sports is not sufficient, and a policy that covers “adventure sports” generally often excludes paragliding, so read the wording.</p>
 <p>We may ask for proof of cover before departure and may refuse participation without it. You remain responsible for rescue and medical costs your policy does not meet.</p>
 
 <h2 id="liability">9. Our responsibility to you</h2>
@@ -243,7 +243,7 @@ TERMS = """
 
 <h2 id="complaints">12. If something goes wrong</h2>
 <p>Tell your guide at the time, so we have the chance to fix it while you are still on the trip. If it cannot be resolved there, write to us at <a href="mailto:aninder@paraglidingatlas.com">aninder@paraglidingatlas.com</a> and we will reply within a reasonable time.</p>
-<p>If we cannot settle it between us, you can bring the matter to the Norwegian Package Travel Complaints Board, Pakkereisenemnda. If you live elsewhere in the EEA you may also use the European Commission's online dispute resolution platform, and you keep the right to bring proceedings in the courts of the country where you live.</p>
+<p>If we cannot settle it between us, you can bring the matter to the Norwegian Package Travel Complaints Board, Pakkereisenemnda. If you live elsewhere in the EEA you may also use the European Commission’s online dispute resolution platform, and you keep the right to bring proceedings in the courts of the country where you live.</p>
 
 <h2 id="data">13. Your personal data</h2>
 <p>How we handle your data is set out in our <a href="privacy-policy.html">Privacy Policy</a>. In short, we collect what we need to run your booking and to keep you safe on the trip, including emergency contact and relevant medical information, and we do not sell it to anyone.</p>
@@ -290,15 +290,15 @@ PRIVACY = """
 <p>Health information is a special category of data under the GDPR. We ask for it only where it genuinely affects your safety in the air or a rescue, we keep it to the people who need it, and we delete it after the trip unless you ask us to keep it for a future booking.</p>
 
 <h2 id="third">4. Who else is involved</h2>
-<p>These are the third parties whose infrastructure this site actually uses. We have checked this list against the site's own code rather than assuming it.</p>
+<p>These are the third parties whose infrastructure this site actually uses. We have checked this list against the site’s own code rather than assuming it.</p>
 <div class="pol-tablewrap">
 <table>
 <tr><th>Service</th><th>What it does</th><th>What reaches them</th></tr>
 <tr><td>GitHub Pages (Microsoft)</td><td>Hosts the site</td><td>IP address and request details, in server logs</td></tr>
 <tr><td>YouTube, in privacy enhanced mode</td><td>Episode video players</td><td>IP address for the thumbnail. Nothing further unless you press play</td></tr>
 <tr><td>Cloudflare Workers</td><td>Fetches the podcast feed so the episode library can show durations</td><td>IP address of the request</td></tr>
-<tr><td>Google Calendar and WhatsApp</td><td>Only if you click "Book a Call" or the WhatsApp link</td><td>Whatever those services collect once you arrive there</td></tr>
-<tr><td>Typeform</td><td>Runs the correction report form, and only if you click "Report it here" on the Corrections page</td><td>Whatever you type into that form, plus your IP address and request details</td></tr>
+<tr><td>Google Calendar and WhatsApp</td><td>Only if you click “Book a Call” or the WhatsApp link</td><td>Whatever those services collect once you arrive there</td></tr>
+<tr><td>Typeform</td><td>Runs the correction report form, and only if you click “Report it here” on the Corrections page</td><td>Whatever you type into that form, plus your IP address and request details</td></tr>
 </table>
 </div>
 <p>The correction form is not part of this site. It is hosted by Typeform, which contracts through TYPEFORM, S.L. in Barcelona, Spain. Its data processing terms also name affiliated companies in the United States, the United Kingdom and Germany, so we will not tell you that a correction you submit stays inside the EEA, because we have not verified that it does. If you would rather not use it, email the correction to us instead and it reaches the same person.</p>
@@ -313,14 +313,14 @@ PRIVACY = """
 </ul>
 
 <h2 id="transfers">6. Transfers outside the EEA</h2>
-<p>Some of the providers above are based in the United States. Where personal data is transferred outside the EEA, we rely on the European Commission's Standard Contractual Clauses and, where it applies, the EU-US Data Privacy Framework.</p>
+<p>Some of the providers above are based in the United States. Where personal data is transferred outside the EEA, we rely on the European Commission’s Standard Contractual Clauses and, where it applies, the EU-US Data Privacy Framework.</p>
 
 <h2 id="rights">7. Your rights</h2>
 <p>Under the GDPR you can ask us to give you a copy of your data, correct it, delete it, restrict how we use it, or send it to you in a portable format. You can object to processing based on legitimate interests, and you can withdraw consent at any time without affecting what we did before you withdrew it.</p>
 <p>Email <a href="mailto:aninder@paraglidingatlas.com">aninder@paraglidingatlas.com</a> and we will respond within one month. If you are not satisfied, you can complain to the Norwegian Data Protection Authority, Datatilsynet, or to the supervisory authority in the EEA country where you live.</p>
 
 <h2 id="security">8. Security</h2>
-<p>The site is served over HTTPS. Booking correspondence is held in business email and cloud storage accounts protected by two factor authentication, and is shared only with the people running your trip.</p>
+<p>The site is served over HTTPS. Booking correspondence is held in business email and cloud storage accounts protected by two-factor authentication, and is shared only with the people running your trip.</p>
 
 <h2 id="children">9. Children</h2>
 <p>This site is not aimed at children, and we do not knowingly collect data from anyone under 16. Participants under 18 need the consent of a parent or guardian, who must also provide the emergency contact and medical information.</p>
@@ -337,14 +337,14 @@ PRIVACY = """
 COOKIES = """
 <div class="pol-note">
 <p><strong>This site does not set any cookies of its own, and there is no cookie banner because there is nothing to consent to on arrival.</strong></p>
-<p>We checked the site's own code before writing this rather than describing a typical setup. There is no analytics, no advertising tag, no consent management platform, and no code anywhere on the site that writes a cookie or uses browser storage.</p>
+<p>We checked the site’s own code before writing this rather than describing a typical setup. There is no analytics, no advertising tag, no consent management platform, and no code anywhere on the site that writes a cookie or uses browser storage.</p>
 </div>
 
 <h2 id="what">1. What a cookie is</h2>
 <p>A cookie is a small file a website asks your browser to store, so it can recognise the same browser later, either for the length of one visit, a session cookie, or across visits, a persistent cookie. They are ordinary and often useful. We simply do not need any.</p>
 
 <h2 id="ours">2. Cookies we set</h2>
-<p>None. You can confirm this yourself: open your browser's developer tools, look at the storage or application tab, and load any page on this site.</p>
+<p>None. You can confirm this yourself: open your browser’s developer tools, look at the storage or application tab, and load any page on this site.</p>
 
 <h2 id="third">3. Third party requests, and when a cookie could appear</h2>
 <p>Although we set nothing, a couple of pages load something from another company, and those requests reveal your IP address to them in the same way visiting their site would. One of them can set a cookie, but only if you choose to interact with it. The typefaces and the animation libraries used to come from content networks and are now served from this site, so they are no longer on this list.</p>
@@ -514,12 +514,12 @@ AGREEMENT = """
 <p><em>To complete: licence type and number, issuing body, total airtime, hours in the last 12 months, wing make, model and EN class, year of manufacture, date of last inspection.</em></p>
 
 <h2 id="equipment">4. My equipment</h2>
-<p>I confirm that my wing, harness and reserve are airworthy, within their service life, and inspected and repacked in line with the manufacturer's guidance. I understand that my equipment is my responsibility throughout the trip, and that I am responsible for anything Paragliding Atlas lends me beyond fair wear and tear.</p>
+<p>I confirm that my wing, harness and reserve are airworthy, within their service life, and inspected and repacked in line with the manufacturer’s guidance. I understand that my equipment is my responsibility throughout the trip, and that I am responsible for anything Paragliding Atlas lends me beyond fair wear and tear.</p>
 <p>I will carry a 2m radio on the frequencies the trip uses, and I understand that a radio is for coordination and not a substitute for my own judgement.</p>
 
 <h2 id="insurance">5. My insurance</h2>
 <p>I confirm that I hold travel and accident insurance valid for paragliding, at the altitudes flown on this trip, covering search and rescue including helicopter, mountain rescue, medical treatment and repatriation.</p>
-<p>I understand that a policy covering "adventure sports" often excludes air sports, that I have checked the wording rather than assumed, and that I remain responsible for any rescue or medical cost my policy does not meet.</p>
+<p>I understand that a policy covering “adventure sports” often excludes air sports, that I have checked the wording rather than assumed, and that I remain responsible for any rescue or medical cost my policy does not meet.</p>
 <p><em>To complete: insurer, policy number, 24 hour emergency number, confirmation that paragliding is covered.</em></p>
 
 <h2 id="health">6. Health and emergency contact</h2>

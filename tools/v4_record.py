@@ -995,9 +995,10 @@ CSS = r"""
 .wr-facts div{padding-top:var(--sp-2);border-top:1px solid var(--edge-hi);}
 .wr-facts dt{font-family:var(--font-mono);font-size:var(--fs-micro);color:var(--gray-light);}
 .wr-facts dd{margin:.45rem 0 0;font-size:var(--fs-body);line-height:1.35;color:var(--white);}
-.wr-vario{display:block;width:100%;max-width:14rem;height:auto;margin:.7rem 0 0;overflow:visible;}
+.wr-vario{display:block;width:100%;max-width:15.5rem;height:auto;margin:.7rem 0 0;overflow:visible;}
 .wr-vario .v-base,.wr-vario .v-tk{stroke:var(--gray-light);stroke-width:1;}
 .wr-vario .v-n{fill:var(--gray-light);font-family:var(--font-mono);font-size:11px;text-anchor:middle;}
+.wr-vario .v-u{text-anchor:start;}
 .wr-vario .v-pk{fill:var(--orange);}
 .wr-vario .v-rr{fill:url(#wrHatch);stroke:var(--orange);stroke-width:1;}
 .wr-vario .v-ht{stroke:var(--orange);stroke-width:1.4;}
@@ -1449,7 +1450,8 @@ def vario_svg():
             p.append('<text class="v-n" x="%.1f" y="%d">%d</text>' % (x, y + 20, v))
     p.append('<rect class="v-pk" x="%.1f" y="%d" width="%.1f" height="9"/>' % (x0 + 4 * u, y - 4.5, 2 * u))
     p.append('<rect class="v-rr" x="%.1f" y="%d" width="%.1f" height="9"/>' % (x0 + 6 * u, y - 4.5, u))
-    return '<svg class="wr-vario" viewBox="0 0 230 40" aria-hidden="true" focusable="false">%s</svg>' % "".join(p)
+    p.append('<text class="v-n v-u" x="%d" y="%d">m/s</text>' % (x1 + 8, y + 4))     # the axis's unit (audit 2.12)
+    return '<svg class="wr-vario" viewBox="0 0 256 40" aria-hidden="true" focusable="false">%s</svg>' % "".join(p)
 
 
 def place():
@@ -1465,7 +1467,7 @@ def place():
     <dl class="wr-facts">
       <div><dt>Where</dt><dd>0.72&deg;N 35.65&deg;E</dd></div>
       <div><dt>Season</dt><dd>December to March</dd></div>
-      <div><dt>Thermals</dt><dd>4 to 6 m/s at the midday peaks, rare surges 6 to 7""" + vario_svg() + """</dd></div>
+      <div><dt>Thermals</dt><dd>4&nbsp;to&nbsp;6&nbsp;m/s at the midday peaks, rare surges 6&nbsp;to&nbsp;7""" + vario_svg() + """</dd></div>
       <div><dt>Flights</dt><dd>2 to 7 hours over the Rift Valley</dd></div>
     </dl>
   </figure>

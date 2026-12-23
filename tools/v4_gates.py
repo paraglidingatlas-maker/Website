@@ -128,6 +128,11 @@ def gates():
         g, _ = run("shares", "python3 tools/v4_shares.py", r"SHARES: 0 photographs")
         good &= g
     good &= one_footer()
+    # UK spelling in the site's own words (audit 22 Dec 2026, 2.12), both lanes (files only, about 2 s):
+    # tools/v4_uk_spelling.py lists what it leaves out and why (transcripts, quotations, names written so by
+    # their owners, the topic tags' names)
+    g, _ = run("uk-spelling", "python3 tools/v4_uk_spelling.py", r"UK SPELLING: 0 words")
+    good &= g
     g, _ = run("v4-switch", "python3 tools/v2_switch.py --site v4 --dry-run", r"\| 0 FAIL")
     good &= g
     # v2-static retired (owner, 9 Dec 2026: "yes" to dropping the v2 check): prototypes/v2 is not built or

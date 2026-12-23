@@ -159,7 +159,7 @@ COMPS = {
     # the films came out; facts only from the films' YouTube titles and descriptions (FILMS below), dates of the
     # festival from those descriptions ("Coupe Icare, 53rd edition, 15-20 September 2026")
     "icare": dict(page="media-coupe-icare-2026.html", folder=None, title="Coupe Icare 2026", full="Coupe Icare 2026",
-                  kicker="53rd Coupe Icare &middot; Saint-Hilaire-du-Touvet, France", season="icare", landing=True,
+                  kicker="53rd Coupe Icare &middot; <span class=\"v4-nw\">Saint-Hilaire-du-Touvet</span>, France", season="icare", landing=True,
                   event=("Coupe Icare", "https://www.coupe-icare.org/"),
                   desc="Coupe Icare 2026, Saint-Hilaire-du-Touvet, France, 15 to 20 Sep 2026: seven stand films, the new "
                        "gear from Ozone, Gin Gliders, FLARE, Advance, Woody Valley and BGD. Films by Aninder Singh, Paragliding Atlas.",

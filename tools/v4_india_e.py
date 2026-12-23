@@ -86,7 +86,7 @@ PHOTO_AT = {"Kangra valley": "B46", "The Dhauladhar": "B10", "Billing launch": "
 # the legs of the path -> the chapter (route card) lit while it runs
 LEG_CHAPTER = [0, 1, 1, 2, 3]
 # the places pinned, in priority order, with their label
-PINS = [("D01", "Billing launch"), ("A01", "Bir landing"), ("B23", "Dharamsala"), ("B38", "360"), ("B22", "Triund"),
+PINS = [("D01", "Billing launch"), ("A01", "Bir landing"), ("B23", "Dharamshala"), ("B38", "360"), ("B22", "Triund"),
         ("B46", "Palampur"), ("B07", "Waldo peak"), ("B09", "Mills peak"), ("B10", "Big face"),
         ("T01", "Mandi"), ("T02", "Kangra"), ("T03", "Kullu"), ("T04", "Jogindernagar"), ("T05", "Manali"), ("T06", "Chamba"),
         ("B19", "Chamunda Devi temple"), ("B40", "Barot pass"), ("B36", "Mandi ridge"), ("B47", "Baijnath"), ("B29", "Chauntra monastery"), ("B06", "Thatwal Thati"),

@@ -121,7 +121,7 @@ CSS = r"""
 .nx-cd .nx-up,.nx-card.is-next .nx-cd .nx-next{display:inline}.nx-cd .nx-next,.nx-card.is-next .nx-cd .nx-up{display:none}
 .nx-fx{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0 24px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.18)}
 .nx-fx dt{font:600 .62rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:6px}
-.nx-fx dd{margin:0;font:500 1rem/1.3 var(--font-body)}
+.nx-fx dd{margin:0;font:500 1rem/1.3 var(--font-body);white-space:nowrap}
 .nx-fx .v2-tbd{color:rgba(255,255,255,.72)}
 .nx-act{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .nx-btn{display:inline-block;padding:14px 26px;background:var(--orange);color:#141519;font:600 .95rem/1 var(--font-body);white-space:nowrap;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:filter .2s}

@@ -132,6 +132,10 @@ THE ORDER, AND WHY
      v4_encyclopedia links the ways into the encyclopedia (step 47): the
                            knowledge base page, Flight Mechanics and the FAQ
                            ids the A to Z links to; after v4_ux; idempotent.
+     v4_nbsp               a no-break space between a number and its unit
+                           in the knowledge base's topic pages' text (audit
+                           2.12); after the passes that write them;
+                           idempotent.
      v4_nav_record         the record attempt in every header (step 40),
                            between v4:needs marks; after v4_ux; idempotent.
      v4_photo_share        a Share button on the photographs the galleries
@@ -385,6 +389,7 @@ def main():
         run([PY, "tools/v4_sitemap_sky.py"])
         run([PY, "tools/v4_polish.py"])
         run([PY, "tools/v4_encyclopedia.py", "links"])
+        run([PY, "tools/v4_nbsp.py"])     # a number and its unit never part, on the topic pages (audit 2.12)
         run([PY, "tools/v4_nav_record.py"])
         run([PY, "tools/v4_nav_live.py"])     # "Live from SRS" while a covered comp runs (owner, 9 Nov)
         run([PY, "tools/v4_nav_fixed.py"])    # Search in every header from the start; Enquire's Book a Call (audit 1.17)
