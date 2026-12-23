@@ -41,9 +41,13 @@
 .pw-hero>.pw-hero-share{top:7rem;bottom:auto;right:var(--edge-x,var(--gutter))}
 /* OverOslo fades out at its foot (audit 1.10): its Share sits at the top right, where the photograph is whole */
 .pw-air-photo>.pw-air-share{top:14%;bottom:auto}
-/* the podcast host's portrait fades out at its edges: its Share sits under it, centred like the portrait, and the
-   words keep their column beside both */
+/* the podcast host's portrait fades out at its edges (a mask on its own block, so its Share follows the block): the
+   Share is laid over the portrait's lower right, on his shoulder where the picture is still whole, on the same small
+   glass as About's and Partners' (under the portrait it floated alone between the sections; audit 1.15 repair). It
+   shares the portrait's cell; its offsets are shares of the portrait's own width (--host-w: on a phone or tablet the
+   portrait is at most 380px, centred in its column) */
 .v2-host-grid>.v2-host-photo{grid-column:1;grid-row:1}
-.v2-host-grid>.v2-host-share{grid-column:1;grid-row:2;justify-self:center;margin:.2rem 0 0}
-.v2-host-grid>.v2-host-copy{grid-column:2;grid-row:1 / span 2}
-@media (max-width:820px){.v2-host-grid>.v2-host-share{margin:-.6rem 0 0}.v2-host-grid>.v2-host-copy{grid-column:1;grid-row:3}}
+.v2-host-grid>.v2-host-share{grid-column:1;grid-row:1;align-self:end;justify-self:end;position:relative;right:auto;bottom:auto;z-index:2;
+  margin:0 calc((100% - min(100%,var(--host-w,100%))) / 2 + min(100%,var(--host-w,100%)) * .15) calc(min(100%,var(--host-w,100%)) * .2) 0}
+.v2-host-grid>.v2-host-copy{grid-column:2;grid-row:1}
+@media (max-width:820px){.v2-host-grid{--host-w:380px}.v2-host-grid>.v2-host-copy{grid-column:1;grid-row:2}}

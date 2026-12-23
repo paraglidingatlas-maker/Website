@@ -168,8 +168,13 @@ def partners(src):
 
 
 def podcast(src):
-    # the host's portrait fades out at its edges (a vignette): its Share goes under it, not on it
-    return after_block(src, r'<div class="v2-host-photo"[^>]*>', "v4sh-cap v2-host-share",
+    # the host's portrait fades out at its edges (a vignette, a mask on its own block, which would fade a button inside
+    # it too): its Share follows the block and is laid over the portrait's lower right by v4-share.css, on the small
+    # dark glass About and Partners use (under the portrait it floated alone between the sections; audit 1.15 repair).
+    # The first version's button, under the portrait, goes.
+    src = re.sub(r'(<div class="v2-host-photo"[^>]*>.*?</picture></div>)<button type="button" class="v4sh-cap v2-host-share"'
+                 r' data-share[^>]*></button>', r"\1", src, count=1, flags=re.S)
+    return after_block(src, r'<div class="v2-host-photo"[^>]*>', "v4sh-ph v2-host-share",
                        title="Aninder Singh, host of the Paragliding Atlas podcast")
 
 
