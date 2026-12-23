@@ -92,6 +92,11 @@ def twin(name, encarta=True):
     src = open(os.path.join(SRC, name), encoding="utf-8").read()
     head, body = src.split("</head>", 1)
     head = head.replace('<head><meta name="robots" content="noindex,nofollow">', "<head>", 1)
+    # the "Next" band's 220px fade to the solid ground ended in a straight line across the page's glow, an orange band
+    # above the footer's ridge; it went from the knowledge base's topic pages in audit 1.10 (knowledge-1), and the
+    # review copy still has it, so it goes here (audit 22 Dec 2026, 1.10 repair)
+    head = re.sub(r"\.k-next::before\{[^}]*\}", "/* .k-next::before, a 220px fade to the solid ground, is gone: it ended in a "
+                  "straight line across the page's glow, above the footer's ridge (audit 22 Dec 2026, 1.10, knowledge-1) */", head)
     if "<!-- site-schema -->" not in head:
         # the mark the page passes write their blocks before (v4_polish: the knowledge base's polish); the review
         # copy's answer pages carry their own structured data and no mark

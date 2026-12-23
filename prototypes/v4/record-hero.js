@@ -687,6 +687,10 @@ function frame(now) {
   $('read').style.opacity = flyA; $('leg').style.opacity = flyA; $('warpT').style.opacity = flyA * seg(warpPos, .1, .4);
   $('warpM').style.transform = `scaleX(${warp.toFixed(3)})`;
   { const a = seg(eE, .3, .85); $('srend').style.opacity = a; $('srend').classList.toggle('is-on', a > .5); $('credit').style.opacity = a; }
+  // the hand-off to the sky below (record-hero.css, audit 1.10 repair): the photograph's foot fades over its last 28vh as
+  // the visitor scrolls through the last frame, read from the scroll itself (uT, not the spring's uS), so the fade is
+  // whole by the time the stage starts to scroll away, however quick the scroll, and runs the same both ways
+  { const fb = ss(seg(uT, U_FLY + A.hand * .25, U_END)); stage.style.setProperty('--srh-fb', (fb * 28).toFixed(2) + 'vh'); stage.classList.toggle('is-fb', fb > 0); }
   $('veil').style.background = eE > 0 ? `linear-gradient(180deg,rgba(10,12,16,.4) 0%,rgba(10,12,16,0) 22%,rgba(10,12,16,0) ${lerp(56, 40, eE)}%,rgba(10,12,16,${lerp(.6, .82, eE).toFixed(2)}) 100%)` : '';
   $('vig').style.opacity = clamp(warp * .9);
   if (PATH) {

@@ -509,7 +509,7 @@ setTimeout(show,500)})();</script><!--/v4ld-->
   #episodes::before{content:"";position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(180deg,var(--bg) 0%,rgba(20,21,25,0) 100%);pointer-events:none;}
   #episodes > *{position:relative;}
   .k-next{position:relative;}
-  .k-next::before{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(0deg,var(--bg) 0%,rgba(20,21,25,0) 100%);pointer-events:none;}
+  /* .k-next::before, a 220px fade to the solid ground, is gone: it ended in a straight line across the page's glow, above the footer's ridge (audit 22 Dec 2026, 1.10, knowledge-1) */
   .k-next .nx{position:relative;}
   /* diagrams dissolve into the canvas: the grid shows through their background */
   .bf-media img,.band-draw img{mix-blend-mode:lighten;}
