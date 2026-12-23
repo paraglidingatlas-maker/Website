@@ -843,7 +843,9 @@ def season_foot(cur):
     up = {u["key"] for u in M.UPCOMING}          # a comp's own dates: UPCOMING's, or a SEASON row's "span"
     own = [e["nick"] for e in S if e["key"] in up or any(x["comp"] == e["key"] and "span" in x for x in M.SEASON)]
     other = [e["nick"] for e in S if e["nick"] not in own]
-    note = ('<p class="ev-rows-f">Dates on the line: %s the comps&#x27; own; %s the days the films and broadcasts came out.</p>' % (" and ".join(own), " and ".join(other))) if other else ""
+    # in plain words, with room above it (audit 2.10); the bars themselves are Round 5's (5.8)
+    note = ('<p class="ev-rows-f">The short bars under each row mark the competition days for %s, and the days the films and '
+            'broadcasts came out for %s.</p>' % (" and ".join(own), " and ".join(other))) if other else ""
     return ('<section class="ev-foot" aria-labelledby="ev-foot-t"><div class="ev-foot-in">'
             '<h2 id="ev-foot-t" class="ev-foot-h">The 2026 Season</h2>'
             '<ol class="ev-rows">%s</ol>%s<p class="ev-rows-m"><a href="media.html#reach">The season on the Media page %s</a></p></div></section>\n'

@@ -117,17 +117,10 @@ def page():
     have = [(k, p) for k, p in enumerate(PAGES) if ready(p[0])]
     wait = [(k, p) for k, p in enumerate(PAGES) if not ready(p[0])]
     assert have and have[0][0] == 0, "the cover is missing from " + IMG
-    months = [p[2] for k, p in have if k]
-    # "January to August" when the finished months run on without a gap, else each by name
-    run = all(a[0] + 1 == b[0] for a, b in zip(have, have[1:]))
-    here = ("%s to %s" % (months[0], months[-1]) if run and len(months) > 1 else ", ".join(months)) if months else ""
+    # (no progress line under the intro: "The cover and January to August are here..." was a note for the owner while
+    # the pages were being made, not for a visitor; the months still on their way have their own list. Audit 2.10.)
     soon = [p[2] for _, p in wait]
     soon_run = ("%s to %s" if len(soon) > 2 else "%s and %s") % (soon[0], soon[-1]) if len(soon) > 1 else (soon[0] if soon else "")
-    if wait:
-        status = "The cover and %s are here. %s %s on %s way." % (here, soon_run, "are" if len(soon) > 1 else "is",
-                                                               "their" if len(soon) > 1 else "its")
-    else:
-        status = "The cover and all twelve months are here."
     rail = "".join('<li><a href="#%s">%s</a></li>' % (p[1], "Cover" if not k else p[2][:3]) if ready(p[0]) else
                    '<li><span title="%s: on its way">%s</span></li>' % (p[2], p[2][:3]) for k, p in enumerate(PAGES))
     sheets = "\n".join(sheet(k, *p) for k, p in have)
@@ -174,7 +167,6 @@ def page():
       <span class="kit-kicker">Sports-Class Racing Series &middot; Download</span>
       <h1>SRS 2027 Race Calendar</h1>
       <p class="kit-intro">The five rounds of the 2027 season, month by month, on photographs from SRS Tapalpa 2026. Download %(what)s, or put the rounds in your own calendar.</p>
-      <p class="cal-status">%(status)s</p>
       <div class="cal-cta">
         <a class="btn-solid" href="%(ics)s" download="srs-2027.ics" data-hover><span>Add to Calendar</span></a>
 %(pdf)s        <a class="btn-lines" href="#cover" data-hover>See the Pages</a>
@@ -224,7 +216,7 @@ def page():
   <button class="cal-lb-x" type="button" aria-label="Close the page"></button>
 </dialog>
 </div>
-''' % dict(pdf=pdf, pdf_note=pdf_note, what=what, n=len(have), c_small=c_small, c_big=c_big, status=status, ics=IMG + "srs-2027.ics", w=W, h=H, rail=rail,
+''' % dict(pdf=pdf, pdf_note=pdf_note, what=what, n=len(have), c_small=c_small, c_big=c_big, ics=IMG + "srs-2027.ics", w=W, h=H, rail=rail,
            sheets=sheets, coming=coming, rounds=rounds, srs=SRS, read=READ)
     desc = ("The SRS 2027 race calendar by Paragliding Atlas: the five rounds of the Sports-Class Racing Series, month by "
             "month, on photographs from SRS Tapalpa 2026. Download each page, or add the rounds to your calendar.")

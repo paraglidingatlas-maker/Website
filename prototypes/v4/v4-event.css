@@ -153,7 +153,7 @@ a.ev-row-go::after{content:"";position:absolute;inset:0;z-index:1}   /* the whol
 .ev-row-go:hover i,.ev-row-go:focus-visible i{transform:translateX(4px)}
 .ev-row-go.is-here{color:var(--orange);font-weight:500}
 .ev-row.is-here{background:linear-gradient(90deg,rgba(255,117,23,.06),transparent 60%)}
-.ev-rows-f{margin-top:var(--sp-2);font-size:var(--fs-micro);color:var(--gray);max-width:46rem}
+.ev-foot .ev-rows-f{margin-top:var(--sp-3);font-size:var(--fs-micro);line-height:1.6;color:var(--gray);max-width:46rem}
 .ev-rows-m{margin-top:.4rem;font-size:var(--fs-small)}
 .ev-rows-m a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--gray-light);text-decoration:none}
 .ev-rows-m a:hover,.ev-rows-m a:focus-visible{color:var(--white)}

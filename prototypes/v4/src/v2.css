@@ -3040,9 +3040,6 @@ html .tm-cards{left:var(--edge-x);width:min(26rem,calc(100% - 2 * var(--edge-x))
 @media (max-width:760px){
   :root{--fs-micro:.75rem;}
   html .footer-listen-label{font-size:12px;}
-  /* 22. (the topic pages) the sort note under a topic's list, made by
-     tags-sort.js; the other labels are in each page's own rule (src/v4-ux.css) */
-  html body .tg-sort-note{font-size:var(--fs-micro);}
 }
 
 
@@ -3281,15 +3278,13 @@ html .nx-rows .sl-row>a:hover,html .nx-rows .sl-row.is-on>a{box-shadow:none;bord
   background:color-mix(in srgb,var(--orange) 9%,transparent);}
 /* ORANGE BAR, THE OTHER PLACES (owner, 16 Dec 2026, chat 33 picking sheet: 1A 2C 3C 4B 5D 6A). About facts and the
    Mission verse: the fading bar. Kenya Swahili line, Panchgani quote and the Kenya pilot quotes: the quote mark.
-   SRS calendar status: a soft wash. Encyclopedia intro: no bar. Widths stay as transparent borders so nothing moves. */
+   (The SRS calendar's status line, a soft wash here, is gone: audit 2.10.) Encyclopedia intro: no bar. Widths stay as transparent borders so nothing moves. */
 html body .v2-facts li,html body .pol-verse{border-left-color:transparent;
   background-image:linear-gradient(180deg,var(--orange),color-mix(in srgb,var(--orange) 0%,transparent) 95%);
   background-repeat:no-repeat;background-position:left top;background-origin:border-box;background-size:3px 100%;}
 html:not(.v4-calm) body .dst-swahili,html body .pg-quote,html:not(.v4-calm) body .etq-quote{position:relative;border-left-color:transparent;padding-left:3rem;}
 html:not(.v4-calm) body .dst-swahili::before,html body .pg-quote::before,html:not(.v4-calm) body .etq-quote::before{content:"\201C";position:absolute;left:0;top:-.08em;
   font-family:var(--font-display);font-weight:700;font-size:3.4rem;line-height:1;color:var(--orange);opacity:.7;pointer-events:none;}
-html body .cal-status{border-left-color:transparent;background-color:color-mix(in srgb,var(--orange) 9%,transparent);border-radius:6px;
-  padding:.45rem .9rem;}
 html body .a-lede{border-left-color:transparent;}
 /* Trip and kit cards (owner, 16 Dec 2026): no top-left bracket on hover, only the bottom-right one; the photo takes
    the card's 6px top corners so no square corner sticks out. */

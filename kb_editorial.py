@@ -401,7 +401,7 @@ EDITORIAL = {
                         ('Related',
                          'meteorology.html',
                          'Meteorology',
-                         'The air that makes the thermals in band 04'),
+                         'The air that makes the thermals in Reading The Air'),
                         ('Ask',
                          'mailto:aninder@paraglidingatlas.com?subject=Flight%20Mechanics%20question',
                          'A question we did not answer?',
