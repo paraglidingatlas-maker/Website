@@ -4,6 +4,58 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 37 starts here (23 Dec 2026, from chat 36)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 38) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**New standing rule (owner, 23 Dec): before and after for every visual change.** Laptop and phone screenshots,
+before and after, in the artifact "Site changes: before and after" (https://claude.ai/artifact/SZyM1DHu3df413MzzEFEYe),
+taken with tools/v4_change_log.py; steps in docs/before-after.md. Give the owner the link with each change. Round 1
+is already in it (entry `round-1`, 20 pages). Copy this rule into every handover.
+
+**Other rules unchanged:** nothing invented ([to supply]); one build at a time; no pushes 02:30-08:00 UTC; a live
+link and the time taken after each push; no model names in commits (Co-Authored-By: Claude <noreply@anthropic.com>
+plus the Claude-Session line); never a newsletter without the owner's yes; quick lane for small changes; never a
+stray server on 8765; NO messages to other chats just to announce a push (owner, 20 Dec); never rebase or
+force-push. The owner wants to compare a preview side by side before anything goes live.
+
+**Still running in chat 36 when this was written (it relays the results to you in one message when they finish):**
+1. Rounds 2-10 of docs/v4-audit-plan-2026-12-22.md, only the parts that need no owner input: a workflow (one
+   builder per round, three skeptics, repairs) committing to `claude/chat36` (round 1 is there too, NOT live:
+   the owner called round 1's preview "quite shit" because it looked almost the same; the visible work is in
+   rounds 3, 4, 6 and the bigger moves). Chat 36 pushes the branch when the workflow ends.
+2. Knowledge-base translation: the 18 KB articles then the 54 topic pages in de/fr/es/zh (owner's yes, ~US$125),
+   lean method, branch `claude/i18n-kb`. Encyclopedia skipped (prototype-only drafts).
+
+**Your job once chat 36's message arrives:**
+- Rounds: merge origin/main into claude/chat36 (no rebase), full build (./build.sh && python3 tools/v4_build.py),
+  python3 tools/v4_gates.py (expected noise: live-untouched dateModified, audit sitemap lastmod), copy back built
+  ?v= changes and commit; before/after entries per round in the artifact (before = origin/main, after = the built
+  branch; the pages each round touched); refresh the side-by-side preview at
+  https://paraglidingatlas-maker.github.io/Misc/site-preview/ (repo paraglidingatlas-maker/misc, folder
+  site-preview: the switched site, every page noindex; see its README); then ask the owner. Nothing goes live
+  without the owner's yes.
+- KB translation: check the agent's report (tools/data/i18n/report.md on claude/i18n-kb), screenshots for the owner,
+  then full build + gates + push on the owner's go, as chat 36 did for the main pages (see below).
+
+**Translations, live since 23 Dec 22:19 UTC** (de/fr/es/zh): home, Enquire, the four trip pages, Expeditions, About,
+Mission, Podcast, KB front page, Media, Partners, Speed Record (its four big opening words stay English, class
+srh-word), Topics index, Sitemap, Corrections, SRS 2027 calendar, the 5 event galleries. Held back: Library (the
+live library is published from library-live.html, a newer design; translate THAT page next, config "pages" must not
+list library.html until then), Book and Fly Options (not live in English; tools/v2_site.py proto_only now keeps a
+translated page prototype-only while its English page is). Lean method cost: ~3.85M agent tokens (~US$27) for
+~10.5k words per language. Remaining optional: episode pages ~25k words (~US$65); transcripts (~US$2,600, advised
+against). Legal pages stay English by design.
+
+**Owner questions still open:** round 1 preview (broken or just too similar?); which bigger moves first (section 3
+of the audit plan); air effect on Meteorology (preview only, needs a yes); round-1 owner items (fold name "What
+we'll cover on the call", language-switcher policy, Speed Record short labels). Owner said the home page font
+looked different on their PC: nothing changed in fonts since 11 Sep; asked for a screenshot, none yet.
+
 ## Chat 36 progress (20-22 Dec 2026)
 - **22 Dec: scroll feel SWITCHED OFF (owner: "glitchy, revert it").** Home back exactly as before 20 Dec; build step
   and v4_min entries removed; tools/v4_scroll.py + src/v4-scroll.* kept for a later try. Do not re-enable without
