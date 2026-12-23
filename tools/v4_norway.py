@@ -7,7 +7,7 @@ booking bar, the dst-* and kdates/kfaq classes) around this page's own body. Run
 
     python3 tools/v4_norway.py && python3 tools/v4_build.py
 
-Every fact is the owner's (June, the seven places) or plain geography (which region each place is in). The dates,
+Every fact is the owner's (June, the seven places; the dates, 7 to 17 June 2027, owner 16 Dec 2026) or plain geography (which region each place is in). The dates,
 length, price, pilot rating, group size, the route between the places and what the price covers are the owner's to
 supply and show as [to supply]. The hero is the owner's Lofoten photo (img/norway/lofoten, 9 Dec 2026). Idempotent: a second run writes the same bytes.
 """
@@ -27,7 +27,7 @@ FILM = "../episodes/art-of-flight-in-norwegian-skies.html"
 
 TITLE = "Norway: A June Paragliding Tour, Oslo to Lofoten | Paragliding Atlas"
 OG_TITLE = "Norway: A June Paragliding Tour, Oslo to Lofoten"
-DESC = ("A guided paragliding tour of Norway in June 2027: Oslo, Grefsen, Hvittingfoss, Vågå, Voss, Loen and "
+DESC = ("A guided paragliding tour of Norway, 7 to 17 June 2027: Oslo, Grefsen, Hvittingfoss, Vågå, Voss, Loen and "
         "the Lofoten islands.")
 
 # the seven places, the owner's; each line is plain geography only
@@ -142,8 +142,8 @@ BODY = '''<header class="khero nw-hero">
   <div class="dst-spec-grid">
     <div class="dst-spec-item"><span class="l">Country</span><span class="v">Norway</span></div>
     <div class="dst-spec-item"><span class="l">Month</span><span class="v">June 2027</span></div>
-    <div class="dst-spec-item"><span class="l">Dates</span><span class="v">TBD</span></div>
-    <div class="dst-spec-item"><span class="l">Duration</span><span class="v">TBD</span></div>
+    <div class="dst-spec-item"><span class="l">Dates</span><span class="v">7 to 17 Jun 2027</span></div>
+    <div class="dst-spec-item"><span class="l">Duration</span><span class="v">11 days</span></div>
     <div class="dst-spec-item"><span class="l">Places</span><span class="v">7</span></div>
     <div class="dst-spec-item"><span class="l">Pilot rating</span><span class="v">TBD</span></div>
     <div class="dst-spec-item"><span class="l">Group</span><span class="v">TBD</span></div>
@@ -168,14 +168,14 @@ SITES
   <div class="dst-head">
     <span class="kicker">Season Package</span>
     <h2>A June Across Norway</h2>
-    <p>One departure in June 2027. The exact dates follow.</p>
+    <p>One departure, 7 to 17 June 2027.</p>
   </div>
   <div class="kdates-grid">
     <article class="kdates-card">
       <div class="kdates-card-l">
         <span class="kdates-n">01</span>
         <h3>Norway Tour</h3>
-        <p class="kdates-when">June 2027 &middot; dates TBD</p>
+        <p class="kdates-when">7 to 17 June 2027 &middot; 11 days</p>
         <p class="kdates-meta">Oslo to Lofoten &middot; 7 places</p>
       </div>
       <div class="kdates-card-r">
@@ -264,7 +264,8 @@ def build():
                   r"\1https://paraglidingatlas.com/assets/v4/img/norway/lofoten.jpg\2", head, count=1)
     head = head.replace("https://paraglidingatlas.com/destinations/kenya.html", URL)
     trip = {"@context": "https://schema.org", "@type": "TouristTrip", "name": "Norway Paragliding Tour",
-            "description": "A guided paragliding tour of Norway in June 2027, from Oslo to the Lofoten islands.",
+            "description": "A guided paragliding tour of Norway, 7 to 17 June 2027, from Oslo to the Lofoten islands.",
+            "subTrip": [{"@type": "TouristTrip", "name": "Norway Tour", "departureTime": "2027-06-07", "arrivalTime": "2027-06-17"}],
             "itinerary": {"@type": "ItemList", "itemListElement": [
                 {"@type": "ListItem", "position": i, "item": {"@type": "Place", "name": n}} for i, (n, _) in enumerate(SITES, 1)]},
             "provider": {"@type": "Organization", "name": "Paragliding Atlas", "url": "https://paraglidingatlas.com/"}}
@@ -279,7 +280,7 @@ def build():
     trust = re.search(r'<aside class="v4t-trust".*?</aside>', rest, re.S).group(0)
     tail = rest[rest.index('<section class="cta-band" id="enquire">'):]
     tail = re.sub(r'<span class="n">.*?</span><span class="w">.*?</span></span></div>',
-                  '<span class="n"><small>From</small> %s</span><span class="w"><span>June 2027</span> &middot; '
+                  '<span class="n"><small>From</small> %s</span><span class="w"><span>7 to 17 June 2027</span> &middot; '
                   '<span>Oslo to Lofoten</span></span></div>' % TBD, tail, count=1, flags=re.S)
     for marker in ("/* Hero. Five photographs", "/* Overview prototype.", "/* Packing kit:", "/* Flying Etiquette:"):
         i = tail.index(marker)

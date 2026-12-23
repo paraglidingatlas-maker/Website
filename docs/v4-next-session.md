@@ -4,6 +4,301 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 36 progress (20-22 Dec 2026)
+- **22 Dec: scroll feel SWITCHED OFF (owner: "glitchy, revert it").** Home back exactly as before 20 Dec; build step
+  and v4_min entries removed; tools/v4_scroll.py + src/v4-scroll.* kept for a later try. Do not re-enable without
+  the owner's yes. Lenis (smooth wheel) is the likely cause; reveals/orange line could be tried without it.
+- **Owner's rule (20 Dec): never message chats 25 or 29 (or any other chat) before a push.** Messaging wakes a
+  long chat and costs more than the push. Complete silence: just `git fetch` + merge origin/main right before
+  every push, which is what keeps two chats from overwriting each other. Drop "tell chats 25 and 29" everywhere.
+- **Scroll feel LIVE on the home page (en, de, es, fr) since 20 Dec 06:27 UTC** (owner allowed a push inside the
+  02:30-08:00 window that once). tools/v4_scroll.py (build step after v4_loader) marks the home and links
+  v4-scroll.css, lib/lenis.min.js, v4-scroll.js (v4_min serves src/v4-scroll.*). The hero keeps the native scroll;
+  Lenis smooths the wheel only below it. The orange lead on each section rule glides right with the scroll, softens
+  and fades (owner's idea). zh keeps the old home (quick lane restores the committed zh). Preview tool still works.
+- Owner still to say: what looked "erratic" in the hero (device?), and the page-changes verdict (iPhone Safari).
+- Build noise: ./build.sh re-dates the old live pages (dateModified); v4_gates "live-untouched" FAILs on that
+  alone. Leave those files out of the commit; the deploy rebuilds them.
+
+## Chat 36 starts here (17 Dec 2026, from chat 35)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 37) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat36` from `claude/chat35`; merge origin/main first; never rebase or force. Rules as in
+chat 35 below (nothing invented, one build at a time, NO messages to chats 25/29 (owner, 20 Dec), no pushes
+02:30-08:00 UTC, a link after each push, no model IDs in commits (Co-Authored-By: Claude, no model name), never a
+newsletter without the owner's yes, quick lane for small changes, never a stray server on 8765).
+
+**Page changes (chat 35, owner 17 Dec: "flicker has gotten worse ... should be immersive and smooth ... site
+wide").** Plan and reasons: docs/v4-transitions-plan.md. Four pieces of code drove the same page change and fought.
+Now ONE place: styles.css "PAGE CHANGES": the new page solid under the old, the old fades out on top (.38s), the new
+settles 1.02 -> 1 (.7s), mix-blend normal; named pictures: the old stays on top until it lands
+(pga-hand-over), one-sided names arrive with no fade. v2.css direction moves removed; v2-arrive no longer blurs;
+v2-immersive.js no longer names pictures on click (script.js does, only for a link holding its own on-screen
+picture, and sets sessionStorage pga-grow); v2-immersive.js (in the head, so before the first picture is taken)
+unnames .cd-player on pagereveal unless pga-grow is this episode. NEVER animate ::view-transition-*(root) anywhere
+else. Test harness used (frames at 25 fps, laptop + phone): a Playwright script that clicks episode card, episode
+text link, home -> episode, home -> destination, menu link, then ffmpeg + brightness per frame (no frame darker
+than both pages) and contact sheets. Not testable here: Safari/iPhone: ask the owner to try on their phone.
+
+**Scroll-feel preview (chat 35): https://claude.ai/artifact/DqcNRRncFWEQ3vmuGcWujz** (owner to try on laptop and
+phone; roll out only on their yes). Built by tools/v4_scroll_preview.py OUT_DIR from prototypes/v4/index.html +
+lib/lenis.min.js (lenis 1.3.4, MIT) + src/v4-scroll.css + src/v4-scroll.js (Lenis lerp .085, touch native, anchors
+-70, stopped while a menu/dialog/episode card is open; one IntersectionObserver: .rv text 36px rise 1.2s, .rv-line
+headings by clip-path (parent observed), .rv-img wipe inset(12% 0 0 0) with .rv-zoom scale 1.14 -> 1, count-ups
+[data-count] 1.8s; 2px orange progress line; pinned header logo .84 after 60px; html.sp-js only, reduced motion =
+none). Tested 1440x900 and 390x844: no sideways scroll, CLS 0.001, no errors. The booking call (.v4-call) keeps its
+own arrival. To roll out: add the two files + lenis to the home (or site-wide) through the build, not by hand.
+
+## Chat 35 starts here (17 Dec 2026, from chat 34)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 36) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat35` from `claude/chat34`; merge origin/main first; never rebase or force. Rules as
+before (nothing invented: [to supply]; one build at a time; tell chat 25 session_018Da7i8zPtHufNaTNd97Qik and chat
+29 session_018Da7i8f9zcFTF92MPPAuQT before a push to main; no pushes 02:30-08:00 UTC; a paraglidingatlas.com link
+after each push; no model IDs in commits; never send a newsletter without the owner's yes). PUSH SPEED: style-only
+or one-line text -> tools/quick_lane.sh (about 80 s, then 2 min to live); bigger -> fresh worktree, ./build.sh,
+python3 tools/v4_build.py, keep sitemap.xml and the zh wording, ./check.sh, python3 tools/v4_gates.py (about 16 min
+in all). Tell the owner the time. **Lesson (chat 34):** never leave a test web server on port 8765 (the checks
+start their own there); a stray one made every page FAIL and cost a 10-minute rerun.
+
+**Live by chat 34 (17 Dec):**
+- Coupe Icare 2026 page https://paraglidingatlas.com/media-coupe-icare-2026 (tools/v4_comp_gallery.py, key
+  "icare": the films-only layout, stops = brand stands, no season strip; FILMS and LINES hold the 7 films' facts from
+  the playlist feed youtube.com/feeds/videos.xml?playlist_id=PLcTqPkskL4t8, read 16 Dec; festival 15-20 Sep 2026 from
+  the video descriptions). Linked from media.html's e-more row.
+- The Library (https://paraglidingatlas.com/library) is now written from episode-meta.json on every build by
+  tools/v4_library_refresh.py (run in v4_build.py before v4_library_live.py; `--check` shows what would change; it
+  reproduces the old page exactly when nothing is new). 92 conversations, 74 guests incl. the host (each guest of a
+  two-guest episode listed; accents merged; ALIAS: Heli Schrempf = Helmut Schrempf, owner 17 Dec); guests with only
+  title artwork get initials. Stills for new episodes: python3 tools/library_stills.py --raw <dir of
+  <video_id>.jpg maxresdefault thumbnails> --missing (needs opencv-python-headless<5; uses the artwork when there is
+  no video). Chandelier's video has no maxresdefault on YouTube (still made from hqdefault; his page's og:image is
+  that 404ing URL; the owner was told a custom thumbnail would fix both). Frantisek Pavlousek's only episode is in
+  the Films band, so he is not in the guests.
+- Page-change flicker fixed (src/v2.css IMMERSION keyframes: the old page no longer fades and nothing blurs; the
+  new page fades in over it). Owner saw it on desktop and phone; ask them to confirm it is gone.
+
+**NEXT JOB (owner's yes, 17 Dec): a scroll-feel PREVIEW on the home page only**, from the spec the owner pasted
+(premium event-venue feel: slow, heavy, cinematic, calm). Chat 34 agreed with the owner to take: Lenis smooth wheel
+scroll (lerp .085, touch native, anchors offset -70, lenis.stop() while the menu/modal is open, native fallback);
+one easing cubic-bezier(.16,1,.3,1) with long durations; one IntersectionObserver for reveals (.rv text 36px rise
+1.2s; .rv-line headings by clip-path, observe the parent; .rv-img photo wipe inset(12% 0 0 0) -> 0 and the image
+1.14 -> 1.001; --d stagger; count-ups 1.8s ease-out-quart); a 2px progress line at the top in the site's ORANGE (not
+gold); the header shrinking after 60px; animate only transform/opacity/clip-path; prefers-reduced-motion = none of
+it; content visible without JS (.js class on html). Pinned horizontal gallery: only where a gallery fits, later.
+SKIP: custom cursor, hero parallax (owner turned parallax off 4 Oct, "one motion language"), a new intro loader (the
+site has one, v4ld). Mind the existing motion (view transitions, src/v2-immersive.js: the header that hides on
+scroll, drawings that draw in) so it reads calmer, not busier. Build it as a separate preview page (not on the live
+home), give the owner a link to try on laptop and phone, test 1440x900 and 390x844 (no sideways scroll, no layout
+shift), and roll out only on their yes.
+
+**Waiting on the owner (unchanged):** translations decisions (reminder 23 Dec); booking-worker.js GBP 1,100 for 2026
+dates; Kenya still advertised; the 18 v2 topic copies (A/B/C); admin quick-links page; offline-mode fix; audit
+backlog; wallpapers. Not asked for: the 5 SRS Bassano live streams and 48 Shorts.
+
+## Chat 34 starts here (16 Dec 2026, from chat 33)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 35) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat34` from `claude/chat33`; merge origin/main first; never rebase or force. Rules as in
+chat 33 below (nothing invented, tell chats 25 and 29 before a push to main, no pushes 02:30-08:00 UTC, link after
+each push, no model IDs in commits, never send a newsletter without the owner's yes).
+
+**PUSH SPEED, the owner's top complaint.** Owner said yes (16 Dec) to: (a) a QUICK LANE for style-only or one-line
+text pushes and (b) batching, one push per round. Chat 33 broke (a) once by running ./check.sh (its step 3 is the
+slow browser smoke test): 11 minutes, the owner was rightly angry. Now: run `tools/quick_lane.sh` (fresh worktree,
+build, v4_gates.py --quick, keeps sitemap.xml and the zh date wording; about 75 s), commit in the worktree it
+prints, fast-forward your branch, push to main. Do NOT run ./check.sh for small changes. Bigger changes (new pages,
+scripts, layout) still get every check. Tell the owner the time it took after each push. Rule also in
+.claude/CLAUDE.md. The live site takes a few minutes after a push; live CSS is at /assets/v4/v2.css?v=<hash>.
+
+**Live by chat 33 (16 Dec):**
+- Orange bar, the other places (owner picked from the sheet https://claude.ai/artifact/CsFadDZjqzA7wWEZzTpAZ2:
+  1A 2C 3C 4B 5D 6A): fading bar on About facts (.v2-facts li) and the Mission verse (.pol-verse); quote mark on
+  the Kenya Swahili line (.dst-swahili), the Panchgani quote (.pg-quote) and the Kenya pilot quotes (.etq-quote,
+  owner agreed they follow the Panchgani pick; off in v4-calm mode); soft wash on the SRS calendar status
+  (.cal-status); no bar on encyclopedia intros (.a-lede). src/v2.css "ORANGE BAR, THE OTHER PLACES". "KB open
+  questions" from chat 32's list could not be found on the site; ask the owner where it is if it comes up.
+- About trip cards (.kit-card, only on about.html): no top-left orange bracket on hover, bottom-right stays; the
+  photo (.kit-card-media) takes the card's 6px top corners (pushed d4811804; check it live and tell the owner).
+
+**Also live by chat 33 (16 Dec, 7c0dcb7f, live 22:49 UTC):** six new episodes the site was missing, found by
+comparing the podcast feed (anchor.fm, now allowed in the environment, as is transcript-files.spotifycdn.com) and
+the channel's YouTube feed with episode-meta.json: Inside BGD (Ep 81, Brand Stories), Tom de Dorlodot (82, Living
+the Dream), Miguel Gutierrez in Tapalpa (83, Navigators), Torsten Siegel (84, Know Your Equipment), Jean-Baptiste
+Chandelier (85, Storytellers), Sebastian Ospina (86, World Cups). Series: the owner's yes. Summaries from the show
+notes; Chandelier and Ospina have Spotify transcripts and chapters at real timestamps (src "claude", ** review);
+Torsten's chapters are the owner's own from YouTube; related = 3 newest in the same series. How to add an episode:
+entry in episode-meta.json + library-data.js (top, renumber order) + youtube_video_ids.json (insert as text, the
+file is PowerShell-formatted) + transcripts/<slug>.vtt if any + mp3-map.json (run tools/build_mp3_map.py, then keep
+the committed entries and add only the new ones, spotify links as creators.spotify.com/pod/profile/); then build,
+and DELETE the v4 tag twins that v2_check --site v4 flags (their counts changed) and run v4_build.py again.
+YouTube watch pages are blocked here (they redirect to google.com); the channel tabs and
+youtube.com/feeds/videos.xml?channel_id=... work. Apple links for the new episodes are null (Apple not reachable).
+
+**NEXT JOB (owner's yes, 16 Dec): a new Media page "Coupe Icare 2026"** for the 7 stand videos only on YouTube:
+JWjflaqqJgo BGD Tiki Bar stand; F-8IC3EvunE Woody Valley Naima & ASROC; BpqAo9MPjuI Advance (tandem, Iota 2,
+harnesses); -MWS6anBzGU FLARE LINE 2 speedflying parakite (Tobias Biechl); eVaWHITnJAg Gin Gliders stand;
+4yAUDspQjRo Ozone, Russell Ogden on Black Sheep and the Vapor; ZsJ5kMAr8U4 Ozone Vapor, David Dagault (19 to 25 Sep
+2026; playlist link in the Tom de Dorlodot show notes). The SRS pages are photo galleries (tools/v4_comp_gallery.py);
+this one is videos only, so it needs its own simple layout in the Media page's style (tools/v4_media.py: video
+cards .md-play, Share buttons per CLAUDE.md, YouTube-style play button) and a link from media.html. Facts only from
+the video titles and descriptions; anything else [to supply]. Tell chat 25 (it owns the Tapalpa media page).
+Also unchecked: the 5 SRS Bassano live streams and 48 Shorts are not on the site; the owner has not asked for them.
+
+**Waiting on the owner (unchanged from chat 32):** translations decisions (section "Translations, handed from chat
+28"; reminder fires 23 Dec); booking-worker.js charges GBP 1,100 for 2026 dates; Kenya still advertised though not
+running; the 18 v2 topic copies (A/B/C); admin quick-links page; offline-mode fix; audit backlog; wallpapers.
+
+## Chat 33 starts here (16 Dec 2026, from chat 32)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 34) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**The repository is `website` (/home/user/website), never V3.** Chat 32 was opened on V3 (a frozen pre-v4 copy) by
+mistake. **Environment:** "Paragliding Atlas website" has a setup script (fonttools contourpy matplotlib scipy babel
+brotli playwright==1.63.0, unshallow) so the build runs first time; network limited to paraglidingatlas.com, YouTube
+and GitHub plus package registries. If a host you need is refused, propose adding it (update_environment).
+
+**Branch:** start `claude/chat33` from `claude/chat32` (main merged in, b7685769). Merge origin/main first; never
+rebase or force. Rules as before: nothing invented ([to supply]); one build at a time; before a push to main: fresh
+worktree, ./build.sh, python3 tools/v4_build.py, ./check.sh, python3 tools/v4_gates.py (only live-untouched and the
+sitemap lastmod audit may FAIL); tell chat 25 (session_018Da7i8zPtHufNaTNd97Qik) and chat 29
+(session_018Da7i8f9zcFTF92MPPAuQT); no pushes 02:30-08:00 UTC; give the owner a paraglidingatlas.com link after each
+push; no model IDs in commits; never send/schedule/test-send a newsletter without the owner's explicit yes.
+
+**Owner is frustrated by slow pushes ("breaks my rhythm").** Chat 32's runs were slow because the machine lacked
+packages (now fixed by the environment) and because it built twice. Ask once, early, and then act:
+- (2) a quick lane for CSS/one-line text pushes (build + fast checks, skip the browser smoke checks) — owner's call,
+  it relaxes their every-push-every-check rule;
+- (3) batching: collect the owner's yeses and push once per round.
+Speak plainly, keep updates short, do not narrate tooling.
+
+**Build lesson (16 Dec):** a newer babel writes Chinese date ranges as "2月1日 – 12日" instead of "2月1日至12日";
+if zh/index.html (or another language page) changes wording only for that reason, keep the committed wording and
+change only the ?v= hashes. Keep the committed sitemap.xml (only lastmod moves with the clock).
+
+**Live by chat 32 (16 Dec, b7685769):** the owner's orange-bar picks (fading bar on .cd-summary and .cd-chap.active,
+a quote mark on .cd-quote, a soft wash on the home departures lane; src/v2.css "ORANGE BAR PICKS"); the Media page's
+YouTube numbers (2.28K subscribers as YouTube rounds them, 322,216 views) from tools/v4_youtube_counts.py, and a
+weekly scheduled task (Mondays 10:41 UTC, trig_01MZTAthe6ELxLDbeWfD8BdN, fresh session each run) that updates and
+pushes them on its own (owner: "without asking for any permission"; rule in .claude/CLAUDE.md). vidIQ has no credits.
+The site's rounded corners (chat 31) were checked live: all done, the circled items square.
+
+**Waiting on the owner:**
+1. Orange bar, the other places (About facts, Kenya Swahili line, Panchgani and Kenya quotes, SRS calendar status,
+   encyclopedia intros, KB open questions, Mission verse; mockups docs/owner/table-mockups/bars-other-places-*.png).
+   The owner wants to mix and match; chat 32 recommended a rule: quotes/verses get the quote mark, everything else the
+   fading bar, the soft wash only on things you point at. Not answered yet; build when they say.
+2. Translations decisions (section "Translations, handed from chat 28" below; reminder fires 23 Dec).
+3. docs/booking/booking-worker.js charges GBP 1,100 for 2026 dates; Kenya still advertised though not running;
+   the 18 v2 topic copies (options A/B/C); admin quick-links page; offline-mode fix; audit backlog; wallpapers.
+Closed by the owner: French price stays "€1 300"; the Norway hero video is dropped ("forget it"; YouTube refused the
+download from the cloud machine).
+
+## Chat 32 starts here (16 Dec 2026, from chat 31)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; the next free number is 33 unless another chat took it), and give
+the owner its link. If create_session is refused, give the owner the prompt to paste.
+
+**Branch:** start `claude/chat32` from `claude/chat31` (it holds this handover and main). Merge origin/main first,
+never rebase or force. Run `git fetch --unshallow origin` once if the clone is shallow (see below). The rules in
+`docs/v4-plan.md` and the chat-31 notes below still hold: nothing invented ([to supply]), one build at a time, before
+any push to main run ./build.sh then python3 tools/v4_build.py in a fresh git worktree, then check.sh and
+python3 tools/v4_gates.py (only live-untouched and the sitemap lastmod audit may FAIL), copy the build output back,
+never force-push, no pushes to main 02:30-08:00 UTC, give the owner a paraglidingatlas.com link after each push.
+Other website chats to tell before a push to main: chat 25 (session_018Da7i8zPtHufNaTNd97Qik) Tapalpa, chat 29
+(session_018Da7i8f9zcFTF92MPPAuQT) the SRS calendar. Chat 28 is closed: translations are now yours (section below).
+
+**Live by the end of chat 31 (14 to 16 Dec):** tour dates (India spring first, Kenya/Panchgani 2028), the speed
+record window 2028, the home departures (next-departure card + season chart), the player that stays (Media Session
+15 s skips, frame over the page while it plays), rounded corners on the episode pages (side boxes 8px, episode cards
+6px), the India price EUR 1,300 (structured data EUR/1300; v4_facts.json maps the old "£1,100"), and, in the last
+push, rounded corners across the site plus the Norway dates (7 to 17 June 2027, 11 days; rating, group and price
+stay [to supply]). Corners: picture frames and cards 8px (About cards and the home listen frame 6px), buttons, tags,
+chips and fields 6px, all in src/v2.css ("ROUNDED CORNERS ACROSS THE SITE"). The owner kept square on purpose:
+podcast video cards, listener quotes, trip date cards, record partner tiers and course switch, the enquire talk
+panel, policy notes (docs/owner/table-mockups/square-kept.png has chat 31's note on each).
+
+**Waiting on the owner:**
+1. The orange left bar: the owner AGREED with chat 31's picks but said "don't push them yet": fading bar on the
+   episode summary (.cd-summary) and the chapter playing (.cd-chap.active), a large soft quote mark on pull-quotes
+   (.cd-quote), a soft wash on the home departures lane (.nx-rows .sl-row.is-on>a, tools/v4_departures_next.py).
+   Mockups: docs/owner/table-mockups/bars-*.png and bars-my-picks.png (the CSS is in chat 31's mockup, keep the
+   bar's width as a transparent border so nothing moves). About 20 places use the bar (list in chat 31's reply:
+   KB checklists, encyclopedia ledes, About facts, Kenya Swahili line, Panchgani quote, policy notes, SRS calendar
+   status, language menu, KB/library tiles on hover...). Build when the owner says go; ask which style for the rest.
+2. French price format: the build writes €1 300 (French spacing, as it wrote £1 100); the owner's brief said €1,300
+   for French. Asked, not answered.
+3. docs/booking/booking-worker.js (a draft payment worker) still charges GBP 1,100 for the 2026 dates; flagged.
+4. Translations: the decisions in the section below (a reminder for 23 Dec was moved by chat 28 to chat 31's
+   session, session_018Da7i7nR2nwCjiH7V5o7HD; if it fires there, it is chat 32's to act on).
+5. Older: the admin quick-links page, the v2 copies, the offline-mode fix (below).
+
+## Translations, handed from chat 28 to the current chat line (16 Dec 2026)
+The owner (16 Dec): translations must run in the same numbered chat line as everything else, not in a side
+chat. Chat 28 is closed; whoever holds the current chat now holds the translations (box "w-languages" on the
+owner's map). **Standing rule (copy it into every handover):** website chats are numbered. When your job is done,
+or the chat has grown long, hand over without asking the owner: write the handover at the top of this file,
+update the owner's map (collection "modules"), open the next numbered chat yourself (create_session), and give
+the owner its link. If create_session is refused, give the owner the prompt to paste.
+
+**Live:** home and Enquire in de/fr/es/zh (the pilot). **Ready, NOT live:** Panchgani, Kenya, India in de/fr/es/zh
+on branch `claude/i18n-wave2` (main merged in on 16 Dec, c0cca27a). Every sentence passed the full pipeline (two
+translations, reviewer, blind back-translation, meaning check). India needs 2 new segments first (from the 14 Dec
+date/price edits): e26d5e2e283c (meta description) and 1a995116412f "March to April, October to November".
+Then: screenshots at 1440 and 390 + tools/data/i18n/report.md to the owner; nothing goes live before the owner says go.
+
+**Owner's open decisions (a reminder fires on 23 Dec in the current chat):**
+1. The lean method (owner asked about cost): one translator on Sonnet instead of two, reviewer on the default
+   model, blind back on Sonnet, comparer on Sonnet with the default model only re-checking flagged sentences,
+   a terms-only glossary (glossary.json is 54 KB with quotes; every agent read it), fewer and larger agent runs.
+   About a third of the cost. Batch 1 (~10k new words) used ~7M agent tokens with the full method.
+2. Scope and order. Remaining new English words (16 Dec): main pages ~8k (expeditions, about, mission, podcast,
+   knowledge-base, media, partners, library, record-attempt, tags, sitemap, corrections, book, fly-options);
+   Norway + SRS calendar + player labels ~4k; comp galleries ~1k; knowledge-base articles ~42k; tag pages ~5k;
+   episode titles/summaries/notes ~25k; transcripts ~1M (advise against). All but transcripts: ~20M tokens lean.
+   Recommendation given: main pages + Norway + galleries first (~3M lean), then KB by traffic; ask whether
+   to skip Chinese for the KB.
+3. Small: French "Mission Statement" = "Notre mission" or "Mission"; "Rift Immersive" / "Bir Immersive" kept
+   English as names (decided by chat 28, owner may overrule).
+
+**Also queued:** chat 31's player aria-labels (Now playing, Back 15 seconds, Forward 15 seconds, Play, Pause,
+Close the player, Open listening mode: {1}) go into config "js"; the data-share-title attributes on trip photos
+(chat 30) are already read by the tool.
+
+**What chat 28 changed in the tool (on the branch):** `python3 tools/v4_i18n.py prep LANG translate|review|back|compare
+OUT [PAGE]` writes each pass's input (back is blind: translation only); facts show how each {n} prints in the
+language; `validate` honours a reviewer's soft waives. Locked facts now also cover 1,500m (the number, unit stays),
+decades (1960s -> 1960er / années 1960 / años 1960 / 1960年代), ordinals (7th), "1.4 billion" (CLDR compact:
+14亿, 1,4 Milliarden), licence versions (CC BY-SA 4.0). Links to the English-binding pages get hreflang="en", a
+title and a small EN mark; the page note adds "Our terms, privacy and safety pages are in English. The English
+version is binding." (translated). tools/v4_nav_live.py skips the language folders. Briefs used for the agents:
+TRANSLATE / REVIEW / BACK / COMPARE (in docs/v4-i18n.md terms; the glossary check is a plain word match, so tell
+reviewers never to bend meaning to satisfy it and to waive with a reason).
+Lessons: a reviewer told "keep the English name" broke consistency with live pages; always point reviewers at
+the live translation in <lang>.json for repeated labels. Merging main: merge <lang>.json key by key (prefer the
+record whose check is "ok", then the newer), take main's built pages, then rebuild.
+
 ## Chat 31, 14 Dec 2026: what changed on the site today (pass on in the handover)
 - Tour dates (owner): India spring 15 to 24 Mar and 25 Mar to 3 Apr 2027, now the first departure; India autumn
   unchanged; Kenya 18 to 29 Jan and 1 to 12 Feb 2028; Panchgani 14 to 21 Feb 2028 (same calendar days as 2027,

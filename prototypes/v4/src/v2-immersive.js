@@ -479,36 +479,26 @@
     return m ? m[1] : null;
   }
 
-  /* ------------------------------------------ 6. cards open into the page */
-  if (!still) {
-    d.addEventListener("click", function (e) {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      var a = e.target.closest && e.target.closest('a[href*="episodes/"]');
-      if (!a) return;
-      var slug = slugOf(a.href);
-      var box = a.closest(".ep-modal, [class*='ep-modal'], .map-popup");
-      var img = a.querySelector(".ep-art img, .ep-th img, .ep2-card-art img, .kit-card-media img, img") ||
-                (box && box.querySelector("img"));
-      if (!slug || !img) return;
-      d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
-      img.style.viewTransitionName = "ep-" + slug;
-      img.setAttribute("data-v4-vt", "");
-      store.set("v4-card", slug);
-    }, true);
-    w.addEventListener("pagereveal", function (e) {
-      var slug = store.get("v4-card"); store.set("v4-card", "");
-      if (!slug || !e.viewTransition) return;
-      var p = d.querySelector(".ep2-hero-media .cd-player");
-      if (p && !p.style.viewTransitionName) {
-        p.style.viewTransitionName = "ep-" + slug;
-        var off = function () { p.style.viewTransitionName = ""; };
-        e.viewTransition.finished.then(off, off);
-      }
-    });
-    w.addEventListener("pageshow", function () {
-      d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
-    });
-  }
+  /* ------------------------------------------ 6. cards open into the page
+     Done once, in script.js (only a link that holds its own picture on screen grows into the player). This
+     file named a picture too, falling back to any picture nearby, so a text link flew the wrong one across
+     the screen (owner's recording, 17 Dec 2026). Removed; only the clean-up on return stays. */
+  w.addEventListener("pageshow", function () {
+    d.querySelectorAll("[data-v4-vt]").forEach(function (x) { x.style.viewTransitionName = ""; x.removeAttribute("data-v4-vt"); });
+  });
+  /* The episode player carries its name in the page itself, so a thumbnail can grow into it. It grows only
+     when script.js marked a thumbnail press for this very episode (pga-grow); arriving any other way (a text
+     link, the menu, a search) it is part of the page and comes with it, or it would pop onto the old page
+     first. Here, in the head, because pagereveal comes before the first picture is taken. */
+  w.addEventListener("pagereveal", function (e) {
+    var grow = store.get("pga-grow"); store.set("pga-grow", "");
+    if (!e.viewTransition) return;
+    var p = d.querySelector(".cd-player");
+    if (!p || grow === slugOf(location.href)) return;
+    p.style.viewTransitionName = "none";
+    var back = function () { p.style.viewTransitionName = ""; };
+    e.viewTransition.finished.then(back, back);
+  });
 
   /* ------------------------------- 6b. back out of an episode, into its card
      Going back from an episode, the player shrinks into the card that opened
@@ -1490,4 +1480,57 @@
   w.V4_DOCK = { audio: audio, load: load, is: is, play: play, pause: pause, by: by, stop: stop, frame: frame, go: go, adoptWindow: adoptWindow };
   function ready() { build(); resume(); try { w.dispatchEvent(new Event("v4dockready")); } catch (e) {} }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", ready); else ready();
+})();
+
+/* The travelling orange lead on each section rule (owner, 20 Dec 2026; back on its own, without the smooth
+   scroll, 22 Dec). As a section head moves up the screen, its orange lead glides right, grows a little,
+   softens at both ends, and fades away as the head nears the top; scrolling back brings it home. Heads inside
+   the opening (hero) are left alone. Only heads on screen are measured, once per frame, and only while the
+   page scrolls. prefers-reduced-motion: nothing runs and the lead stays as it is. CSS: src/v2.css (.kh-run). */
+(function () {
+  "use strict";
+  var w = window, d = document;
+  if (!("IntersectionObserver" in w) || !w.CSS || !CSS.supports("color", "color-mix(in srgb, red 50%, transparent)")) return;
+  var still = w.matchMedia ? w.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (still && still.matches) return;
+  var live = new Set(), queued = false;
+  var ease = function (t) { return t * t * (3 - 2 * t); };
+  function run() {
+    queued = false;
+    var vh = w.innerHeight;
+    live.forEach(function (h) {
+      var r = h.getBoundingClientRect();
+      if (h.classList.contains("v4-call")) {
+        // the booking band: 0 as its top line enters low on the screen, 1 by the time it is a fifth of the way down
+        var q = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.72)));
+        var g = ease(Math.min(1, q * 3)), seg = r.width * 0.3;
+        h.style.setProperty("--kh-x", (ease(q) * (r.width - seg)).toFixed(1) + "px");
+        h.style.setProperty("--kh-w", seg.toFixed(1) + "px");
+        h.style.setProperty("--kh-s", g.toFixed(3));
+        h.style.setProperty("--kh-gx", (ease(q) * 100).toFixed(2) + "%");
+        return;
+      }
+      var p = Math.max(0, Math.min(1, (vh * 0.72 - r.bottom) / (vh * 0.72)));   // 0 low on screen, 1 at the top
+      var grow = ease(Math.min(1, p * 3));
+      h.style.setProperty("--kh-x", (p * r.width * 0.55).toFixed(1) + "px");
+      h.style.setProperty("--kh-w", (2.5 + 4 * grow).toFixed(3) + "rem");
+      h.style.setProperty("--kh-s", grow.toFixed(3));
+      h.style.setProperty("--kh-a", (1 - ease(Math.max(0, (p - 0.6) / 0.4))).toFixed(3));
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(run); } }
+  function arm() {
+    var hero = d.querySelector(":is(.page-wrap,#v4-main)>:is(.kit-hero,header)");
+    var heads = [].filter.call(d.querySelectorAll(".kit-head:not(.is-center)"), function (h) { return !(hero && hero.contains(h)); });
+    if (!heads.length && !d.querySelector(".sl .v4-call")) return;
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) live.add(e.target); else live.delete(e.target); });
+      queue();
+    });
+    heads.forEach(function (h) { h.classList.add("kh-run"); seen.observe(h); });
+    [].forEach.call(d.querySelectorAll(".sl .v4-call"), function (b) { b.classList.add("kh-run"); seen.observe(b); });
+    w.addEventListener("scroll", queue, { passive: true });
+    w.addEventListener("resize", queue, { passive: true });
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", arm); else arm();
 })();

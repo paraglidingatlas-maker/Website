@@ -107,6 +107,7 @@
 .ev-ch-f{display:grid;gap:.3rem;align-content:end}
 .ev-ch-k{font-size:var(--fs-micro);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
 .ev-ch-t{font-family:var(--font-display);font-weight:600;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.2;color:var(--white)}
+.ev-ch-l{font-size:var(--fs-small);line-height:1.55;color:var(--gray-light);max-width:62ch}
 .ev-ch-m{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:var(--fs-small);color:var(--gray-light);font-variant-numeric:tabular-nums}
 .ev-ch-a{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:var(--fs-small)}
 .ev-ch-a a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--white);text-decoration:none;border-bottom:1px solid transparent}

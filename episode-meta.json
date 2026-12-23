@@ -8345,5 +8345,450 @@
     "_transcript_source": "Autotekst transcript using OpenAI Whisper V3, with speaker diarisation. This file spent time attached to the wrong episode page; it is Stephan Stiegler's, confirmed against the feed duration of 01:22:22.",
     "quote": "It's not always thinking in boxes. It's more like, okay, you have to be open-minded all the time, get input, and not try to follow everybody or anything. Just go your own way",
     "_quote_source": "Selected by the user, supplied in the tags and quotes spreadsheet."
+  },
+  {
+    "slug": "inside-bgd-story-behind-the-brand-a-talk-by-bruce",
+    "title": "Inside BGD: Story Behind the Brand: A Talk by Bruce Goldsmith, Tyr Goldsmith & Cesar Arevalo",
+    "video_id": "IS7euSLRuQk",
+    "series": "Brand Stories",
+    "series_slug": "Brand%20Stories",
+    "epno": "Episode 81",
+    "guest": "Bruce Goldsmith",
+    "guest_role": "",
+    "_guest_source": "from the episode title, which is the owner's own wording",
+    "published": "2026-09-16",
+    "published_label": "16 September 2026",
+    "duration_label": "86 min",
+    "speakers": {},
+    "summary": "A special talk from the SRS BGD Edition. Bruce Goldsmith, designer, pilot, former World Champion and founder of BGD, opens up about the journey of building his brand and what it takes to run it all successfully, joined by Tyr Goldsmith and Cesar Arevalo.",
+    "_summary_source": "From the episode's own show notes (RSS feed or YouTube description), lightly edited into the third person. Not derived from the title.",
+    "chapters": [],
+    "guest_links": [],
+    "resources": [],
+    "related": [
+      {
+        "label": "Pal Takats on Challenges, Change & The Future of Paragliding ",
+        "url": "pal-takats-on-challenges-change-the-future-of-paragliding.html"
+      },
+      {
+        "label": "Legacy and Lifetimes of Gin Seok Song: 5 Decades of Pioneering the Art",
+        "url": "legacy-and-lifetimes-of-gin-seok-song.html"
+      },
+      {
+        "label": "Brand Stories : Neo : Eric Roussel",
+        "url": "brand-stories-neo-eric-roussel.html"
+      }
+    ],
+    "_related_source": "The three most recent episodes in the same series (chat 33, 16 Dec 2026).",
+    "tags": [
+      "Manufacturing",
+      "Wing Design",
+      "Srs",
+      "Piedrahita",
+      "Bruce Goldsmith"
+    ],
+    "_no_transcript": "No transcript available for this episode yet; the page carries the player, the series and related episodes only."
+  },
+  {
+    "slug": "how-to-make-a-living-out-of-paragliding-tom-de-dorlodot",
+    "title": "How to Make a Living Out of Paragliding: Tom de Dorlodot on Passion, Sponsors & Risk",
+    "video_id": "JLq0R7i5qAM",
+    "series": "Living the Dream",
+    "series_slug": "Living%20the%20Dream",
+    "epno": "Episode 82",
+    "guest": "Tom de Dorlodot",
+    "guest_role": "",
+    "_guest_source": "from the episode title, which is the owner's own wording",
+    "published": "2026-09-22",
+    "published_label": "22 September 2026",
+    "duration_label": "173 min",
+    "speakers": {},
+    "summary": "Tom de Dorlodot has raced nine Red Bull X-Alps, founded SEARCH Projects and flown to K2 with Horacio Llorens. He explains how he turned the sport into a living (storytelling before results, VW, Red Bull and Garmin, crossing Africa on a shoestring), why nobody is ever fully relaxed on a D glider, and why piloting skills beat any XC course. The conversation covers his 10 to 12 kg vol biv kit, steerable rescues, an AI co-pilot idea, the snowkiting accident that cost him 93 days in hospital and 11 surgeries, what Red Bull and Advance did next, and the day Chrigel Maurer told him, \"Tom, it's a competition.\"",
+    "_summary_source": "From the episode's own show notes (RSS feed or YouTube description), lightly edited into the third person. Not derived from the title.",
+    "chapters": [],
+    "guest_links": [],
+    "resources": [],
+    "related": [
+      {
+        "label": "From Cuba to Socotra: Inside the World’s Most Unique Paragliding Tours",
+        "url": "from-cuba-to-socotra-inside-the-worlds-most-unique.html"
+      },
+      {
+        "label": "How to Fly With Your Dog | Explained by Shams",
+        "url": "how-to-fly-with-your-dog-explained-by-shams.html"
+      },
+      {
+        "label": "Anatomy of a Dream with Damien Lacaze: A Lifestyle Full of Grit, Grace",
+        "url": "anatomy-of-a-dream-with-damien-lacaze.html"
+      }
+    ],
+    "_related_source": "The three most recent episodes in the same series (chat 33, 16 Dec 2026).",
+    "tags": [
+      "Sponsorship",
+      "X-Alps",
+      "Vol Biv",
+      "Adventure",
+      "Reserves",
+      "Accidents",
+      "Recovery",
+      "Tom de Dorlodot"
+    ],
+    "_no_transcript": "No transcript available for this episode yet; the page carries the player, the series and related episodes only."
+  },
+  {
+    "slug": "miguel-gutierrez-explains-flying-in-tapalpa-mexico",
+    "title": "Miguel Gutiérrez Explains Flying in Tapalpa, Mexico during SRS Advance Edition 2026",
+    "video_id": "yhHoRUJtyOY",
+    "series": "Navigators",
+    "series_slug": "Navigators",
+    "epno": "Episode 83",
+    "guest": "Miguel Gutiérrez",
+    "guest_role": "",
+    "_guest_source": "from the episode title, which is the owner's own wording",
+    "published": "2026-11-10",
+    "published_label": "10 November 2026",
+    "duration_label": "53 min",
+    "speakers": {},
+    "summary": "Miguel Gutiérrez talks about flying in Tapalpa, Mexico, during the SRS Advance Edition 2026: airspace, local flying, thermals and what you need to know to fly this Mexican site.",
+    "_summary_source": "From the episode's own show notes (RSS feed or YouTube description), lightly edited into the third person. Not derived from the title.",
+    "chapters": [],
+    "guest_links": [],
+    "resources": [],
+    "related": [
+      {
+        "label": "Pre PWC Kenya: Nikolay Yotov",
+        "url": "pre-pwc-kenya-nikolay-yotov.html"
+      },
+      {
+        "label": "Navigating Panchgani (Pre PWC India) : Vistasp Kharas",
+        "url": "navigating-panchgani-vistasp-kharas.html"
+      },
+      {
+        "label": "Navigating Australia : Godfrey Wenness",
+        "url": "navigating-australia-godfrey-wenness.html"
+      }
+    ],
+    "_related_source": "The three most recent episodes in the same series (chat 33, 16 Dec 2026).",
+    "tags": [
+      "Srs",
+      "Tapalpa",
+      "Mexico",
+      "Weather",
+      "Miguel Gutiérrez"
+    ],
+    "_no_transcript": "No transcript available for this episode yet; the page carries the player, the series and related episodes only."
+  },
+  {
+    "slug": "torsten-siegel-on-glider-design-ccc-wings-and-100-world",
+    "title": "Torsten Siegel on Glider Design, CCC Wings and 100 World Cups | SRS Tapalpa Talks",
+    "video_id": "NBqwZBe0yBU",
+    "series": "Know Your Equipment",
+    "series_slug": "Know%20Your%20Equipment",
+    "epno": "Episode 84",
+    "guest": "Torsten Siegel",
+    "guest_role": "",
+    "_guest_source": "from the episode title, which is the owner's own wording",
+    "published": "2026-11-14",
+    "published_label": "14 November 2026",
+    "duration_label": "36 min",
+    "speakers": {},
+    "summary": "Torsten Siegel has been flying since 1989 and racing since 1994: the World Cup since 1996, the German national team since 2000, his 100th World Cup comp last year, and his first SRS in Tapalpa. After 12 years at UP, 5 at Swing and 12 at Gin Gliders, he joined Advance last summer. On the evening of the SRS Advance Edition he told the pilots his story and took their questions: the new glider design rules, parakites, how a glider is designed, whether Advance will build a CCC wing, ballast, the Death Blade, and how to get better in competitions.",
+    "_summary_source": "From the episode's own show notes (RSS feed or YouTube description), lightly edited into the third person. Not derived from the title.",
+    "chapters": [
+      {
+        "title": "Who is Torsten Siegel",
+        "at": "00:00:00",
+        "src": "claude"
+      },
+      {
+        "title": "From an engineering thesis to a life in paragliding",
+        "at": "00:01:15",
+        "src": "claude"
+      },
+      {
+        "title": "The new glider design rules",
+        "at": "00:06:47",
+        "src": "claude"
+      },
+      {
+        "title": "Parakites: game changer or hype?",
+        "at": "00:09:51",
+        "src": "claude"
+      },
+      {
+        "title": "How a glider is designed",
+        "at": "00:12:34",
+        "src": "claude"
+      },
+      {
+        "title": "Will Advance build a CCC wing?",
+        "at": "00:17:19",
+        "src": "claude"
+      },
+      {
+        "title": "Ballast rules",
+        "at": "00:18:39",
+        "src": "claude"
+      },
+      {
+        "title": "His favourite setup: Boomerang 11",
+        "at": "00:19:59",
+        "src": "claude"
+      },
+      {
+        "title": "The Death Blade and aspect ratio",
+        "at": "00:21:19",
+        "src": "claude"
+      },
+      {
+        "title": "Why Advance joined SRS",
+        "at": "00:23:21",
+        "src": "claude"
+      },
+      {
+        "title": "EN C vs CCC: how it feels",
+        "at": "00:26:27",
+        "src": "claude"
+      },
+      {
+        "title": "Discards, and how to get better in comps",
+        "at": "00:30:33",
+        "src": "claude"
+      }
+    ],
+    "guest_links": [],
+    "resources": [],
+    "related": [
+      {
+        "label": "Technical Masterclass by Brett Janaway | Science of Paraglider Trimmin",
+        "url": "technical-masterclass-by-brett-janaway-science-of.html"
+      },
+      {
+        "label": "Snippet: A Reserve Parachute Trick Every Pilot Should Know, by Urs Haa",
+        "url": "snippet-a-reserve-parachute-trick-every-pilot-should-know.html"
+      },
+      {
+        "label": "Watch this Before you Buy a Paragliding Harness | A Talk with Zsolt Er",
+        "url": "watch-this-before-you-buy-a-paragliding-harness-a-talk.html"
+      }
+    ],
+    "_related_source": "The three most recent episodes in the same series (chat 33, 16 Dec 2026).",
+    "tags": [
+      "Wing Design",
+      "Ccc",
+      "Parakites",
+      "Competition",
+      "Srs",
+      "Tapalpa",
+      "Torsten Siegel"
+    ],
+    "_chapters_source": "Chapters and timestamps are the owner's own, from the YouTube description.",
+    "_no_transcript": "No transcript available for this episode yet; the page carries the player, the series and related episodes only."
+  },
+  {
+    "slug": "jean-baptiste-chandelier-making-the-impossible-look-easy",
+    "title": "Jean-Baptiste Chandelier: Making the Impossible Look Easy",
+    "video_id": "TuRx8zd3NrE",
+    "series": "Storytellers",
+    "series_slug": "Storytellers",
+    "epno": "Episode 85",
+    "guest": "Jean-Baptiste Chandelier",
+    "guest_role": "",
+    "_guest_source": "from the episode title, which is the owner's own wording",
+    "published": "2026-12-05",
+    "published_label": "5 December 2026",
+    "duration_label": "113 min",
+    "speakers": {},
+    "summary": "Jean-Baptiste Chandelier is the paragliding pilot and filmmaker behind some of the most watched films in the sport. He explains why he tells stories at all: as a kid he dreamed of flying between the houses of his home town, and years later, on a borrowed wing, he found himself doing exactly that. The conversation covers how he \"sees\" a film in 3D in his head before he shoots it, working alongside crews who shoot Game of Thrones and James Bond, spending two to three years on two or three minutes of film, the Morocco project he never released, why nobody makes big-budget paragliding films, eVTOLs and the future of free flight, losing his parents young, finding his own voice, building Plume Paragliders, and the luck behind the jobs that changed his career.",
+    "_summary_source": "From the episode's own show notes (RSS feed or YouTube description), lightly edited into the third person. Not derived from the title.",
+    "chapters": [
+      {
+        "title": "Why he creates this art",
+        "at": "00:02:31",
+        "src": "claude"
+      },
+      {
+        "title": "Making a living from the films",
+        "at": "00:11:15",
+        "src": "claude"
+      },
+      {
+        "title": "What keeps paragliding from big audiences",
+        "at": "00:14:30",
+        "src": "claude"
+      },
+      {
+        "title": "Advice for new content creators",
+        "at": "00:16:31",
+        "src": "claude"
+      },
+      {
+        "title": "What future films could look like",
+        "at": "00:26:55",
+        "src": "claude"
+      },
+      {
+        "title": "The future of recreational flying, and eVTOLs",
+        "at": "00:31:59",
+        "src": "claude"
+      },
+      {
+        "title": "How he plans a project",
+        "at": "00:42:41",
+        "src": "claude"
+      },
+      {
+        "title": "Planning the next films",
+        "at": "00:50:19",
+        "src": "claude"
+      },
+      {
+        "title": "Plume Paragliders and the pilots it is for",
+        "at": "00:58:40",
+        "src": "claude"
+      },
+      {
+        "title": "Running a brand",
+        "at": "01:08:00",
+        "src": "claude"
+      },
+      {
+        "title": "Will he ever use AI in his videos?",
+        "at": "01:27:13",
+        "src": "claude"
+      },
+      {
+        "title": "The next story",
+        "at": "01:47:55",
+        "src": "claude"
+      }
+    ],
+    "guest_links": [],
+    "resources": [],
+    "related": [
+      {
+        "label": "Eddie Colfox : Storytime : Chasing Adventure With the Real OG John Sil",
+        "url": "eddie-colfox-storytime-chasing-adventure-with-the-real-og.html"
+      },
+      {
+        "label": "Storytellers : Marko Milutinovic (Mid-Air Collision)",
+        "url": "storytellers-marko-milutinovic.html"
+      }
+    ],
+    "_related_source": "The three most recent episodes in the same series (chat 33, 16 Dec 2026).",
+    "tags": [
+      "Storytelling",
+      "Cinematic",
+      "Flying Film",
+      "Acro",
+      "Innovation",
+      "Manufacturing",
+      "Jean-Baptiste Chandelier"
+    ],
+    "_chapters_source": "Chapter titles written from the transcript at that point and marked ** review. EVERY timestamp is real: it is the start of a cue in the transcript, taken from the host's own questions.",
+    "_transcript_source": "Spotify's own auto-generated transcript, pulled from the podcast:transcript tag in the RSS feed and converted from SRT. Spotify carries no speaker diarisation, so this page has no per line speaker attribution. Machine transcription, so vocabulary can drift."
+  },
+  {
+    "slug": "why-we-race-how-can-we-continue-to-do-so-sebastian",
+    "title": "Why We Race & How Can We Continue to do So | Sebastian Ospina on the Future of Paragliding Comps",
+    "video_id": "Dbteo0ExhLE",
+    "series": "World Cups",
+    "series_slug": "World%20Cups",
+    "epno": "Episode 86",
+    "guest": "Sebastian Ospina",
+    "guest_role": "",
+    "_guest_source": "from the episode title, which is the owner's own wording",
+    "published": "2026-12-13",
+    "published_label": "13 December 2026",
+    "duration_label": "89 min",
+    "speakers": {},
+    "summary": "Why do humans compete? Sebastian Ospina, the Colombian paragliding racer who has been competing since he was 16 and flying the Paragliding World Cup since 2010, starts with the August earthquake near Roldanillo and how Colombia's flying community is getting back on its feet, then gets into the big questions facing paragliding racing: CCC versus EN-C two-liners and sports class, what was lost with open class, why the top level matters for every glider you buy, and the PWCA budget vote that leaves pilots unsure where to race in 2027. He also shares how to start racing on the gear you already have, his final glide and speed bar habits, two races he flew with no speed bar at all, and why becoming a dad finally got him onto a World Cup podium.",
+    "_summary_source": "From the episode's own show notes (RSS feed or YouTube description), lightly edited into the third person. Not derived from the title.",
+    "chapters": [
+      {
+        "title": "The earthquake and Colombia's flying community",
+        "at": "00:03:32",
+        "src": "claude"
+      },
+      {
+        "title": "Why race at all?",
+        "at": "00:09:23",
+        "src": "claude"
+      },
+      {
+        "title": "Why the top level is losing pilots",
+        "at": "00:16:25",
+        "src": "claude"
+      },
+      {
+        "title": "What we stand to lose if CCC goes the way of open class",
+        "at": "00:20:05",
+        "src": "claude"
+      },
+      {
+        "title": "Is there a solution?",
+        "at": "00:38:40",
+        "src": "claude"
+      },
+      {
+        "title": "How to start racing",
+        "at": "00:57:02",
+        "src": "claude"
+      },
+      {
+        "title": "How racing has shaped him",
+        "at": "01:06:19",
+        "src": "claude"
+      },
+      {
+        "title": "The most exciting moment in a race",
+        "at": "01:09:14",
+        "src": "claude"
+      },
+      {
+        "title": "How much speed bar is healthy",
+        "at": "01:13:17",
+        "src": "claude"
+      },
+      {
+        "title": "Life after a racing career",
+        "at": "01:19:38",
+        "src": "claude"
+      },
+      {
+        "title": "A story from the racing days",
+        "at": "01:22:59",
+        "src": "claude"
+      }
+    ],
+    "guest_links": [],
+    "resources": [],
+    "related": [
+      {
+        "label": "From Tents to Trophies: Understanding Acro Champion's Mindset on Ego, ",
+        "url": "from-tents-to-trophies-understanding-acro-champion-s.html"
+      },
+      {
+        "label": "Scoring in Paragliding Competitions: A New Pilot's Guide to the GAP Fo",
+        "url": "scoring-in-paragliding-competitions-a-new-pilot-s-guide-to.html"
+      },
+      {
+        "label": "The Inside Story of Sports Racing Series (SRS) by Brett Janaway",
+        "url": "the-inside-story-of-sports-racing-series-by-brett-janaway.html"
+      }
+    ],
+    "_related_source": "The three most recent episodes in the same series (chat 33, 16 Dec 2026).",
+    "tags": [
+      "Competition",
+      "World Cup",
+      "Ccc",
+      "Open Class",
+      "Two Liners",
+      "Governance",
+      "Community",
+      "Sebastian Ospina"
+    ],
+    "_chapters_source": "Chapter titles written from the transcript at that point and marked ** review. EVERY timestamp is real: it is the start of a cue in the transcript, taken from the host's own questions.",
+    "_transcript_source": "Spotify's own auto-generated transcript, pulled from the podcast:transcript tag in the RSS feed and converted from SRT. Spotify carries no speaker diarisation, so this page has no per line speaker attribution. Machine transcription, so vocabulary can drift."
   }
 ]

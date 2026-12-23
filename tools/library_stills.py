@@ -50,14 +50,20 @@ def face_down(pil, cas):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--raw", required=True); ap.add_argument("--sheet", default="")
+    # --missing (chat 34): only the episodes with no still yet; an episode with no video takes its own artwork
+    # (assets/podcast/artwork/<slug>.jpg, 1280x720) in place of the thumbnail
+    ap.add_argument("--missing", action="store_true")
     a = ap.parse_args()
     rec = json.load(open(REC)) if os.path.exists(REC) else {}
     cas = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    eps = [e for e in json.load(open(META)) if e.get("video_id")]
+    ART = os.path.join(ROOT, "assets", "podcast", "artwork")
+    eps = [e for e in json.load(open(META)) if e.get("video_id") or (a.missing and os.path.exists(os.path.join(ART, e["slug"] + ".jpg")))]
+    if a.missing:
+        eps = [e for e in eps if not os.path.exists(os.path.join(OUT, "s", e["slug"] + ".webp"))]
     for sub in ("s", "w", "r", "p", "t", "u"): os.makedirs(os.path.join(OUT, sub), exist_ok=True)
     tiles = []
     for e in eps:
-        p = os.path.join(a.raw, e["video_id"] + ".jpg")
+        p = os.path.join(a.raw, e["video_id"] + ".jpg") if e.get("video_id") else os.path.join(ART, e["slug"] + ".jpg")
         if not os.path.exists(p): print("missing", e["slug"]); continue
         img = cv2.imread(p); H, W = img.shape[:2]
         r = rec.get(e["slug"], {})
@@ -70,7 +76,8 @@ def main():
                 x0 = int(np.clip(cx - s / 2, 0, W - s)); y0 = int(np.clip(cy - s / 2, 0, H - s)); how = "face"
             else:
                 s = H; x0, y0 = W - H, 0; how = "no face: right side"
-        rec[e["slug"]] = dict(r, video_id=e["video_id"], how=how, used=[int(x0), int(y0), int(s)])
+        rec[e["slug"]] = dict(r, video_id=e.get("video_id") or "", how=how, used=[int(x0), int(y0), int(s)])
+        if (W, H) != (1280, 720): rec[e["slug"]]["size"] = [W, H]
         sq = cut(img, x0, y0, s, s, 640, 640)
         finish(sq).save(os.path.join(OUT, "s", e["slug"] + ".webp"), quality=84)
         wh = int(min(H, s * 1.15)); ww = int(wh * 4 / 3); cx = x0 + s / 2; cy = y0 + s / 2

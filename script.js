@@ -215,6 +215,7 @@ if (!reduced) {
     img.style.setProperty("view-transition-name", "ep-" + slug);
     img.style.setProperty("view-transition-class", "ep-thumb");
     named = img;
+    try { sessionStorage.setItem("pga-grow", slug); } catch (err) {}
   });
 
   /* THE NEXT PAGE IS READY BEFORE THE CLICK LANDS. A link that is hovered for
@@ -291,6 +292,8 @@ if (!reduced) {
   window.addEventListener("pagereveal", function (e) {
     var nav = header();
     if (nav) nav.style.removeProperty("view-transition-name");
+    // (whether the episode player grows is decided in v2-immersive.js, which loads in the head: this file
+    // is deferred, so its pagereveal comes after the browser has already photographed the page)
     if (e.viewTransition) e.viewTransition.finished.then(unname, unname);
     else unname();
   });

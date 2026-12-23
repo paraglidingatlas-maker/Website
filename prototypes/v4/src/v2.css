@@ -523,21 +523,8 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
    without them, or a visitor who asked for less motion, gets the still page.
    ========================================================================= */
 @media (prefers-reduced-motion: no-preference){
-  /* ---- page changes move through altitude ---- */
-  html.vt-descend::view-transition-old(root){animation:v2-lift-away .56s var(--ease-in) both;}
-  html.vt-descend::view-transition-new(root){animation:v2-rise-in .72s var(--ease) .08s both;}
-  html.vt-climb::view-transition-old(root){animation:v2-sink-away .56s var(--ease-in) both;}
-  html.vt-climb::view-transition-new(root){animation:v2-drop-in .72s var(--ease) .08s both;}
-  html.vt-glide::view-transition-old(root){animation:v2-glide-out .5s var(--ease-in) both;}
-  html.vt-glide::view-transition-new(root){animation:v2-glide-in .66s var(--ease) .06s both;}
-  @keyframes v2-lift-away{to{opacity:0;transform:translateY(-6vh) scale(1.04);filter:blur(8px);}}
-  @keyframes v2-rise-in{from{opacity:0;transform:translateY(9vh) scale(.97);filter:blur(10px);}}
-  @keyframes v2-sink-away{to{opacity:0;transform:translateY(6vh) scale(.97);filter:blur(8px);}}
-  @keyframes v2-drop-in{from{opacity:0;transform:translateY(-8vh) scale(1.03);filter:blur(10px);}}
-  @keyframes v2-glide-out{to{opacity:0;transform:translateX(-5vw);filter:blur(6px);}}
-  @keyframes v2-glide-in{from{opacity:0;transform:translateX(6vw);filter:blur(8px);}}
-  ::view-transition-group(v2-dest){animation-duration:.7s;animation-timing-function:var(--ease);}
-  ::view-transition-group(v2-hud){animation-duration:.5s;}
+  /* page changes: written once, in styles.css "PAGE CHANGES" (chat 35, docs/v4-transitions-plan.md); the
+     direction moves that were here (lift, sink, slide) fought it and are gone */
 
   /* ---- arrival: the hero's words come in one after another ---- */
   .kit-hero-copy > *{animation:v2-arrive .9s var(--ease) backwards;}
@@ -545,7 +532,7 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
   .kit-hero-copy > :nth-child(3){animation-delay:.16s;}
   .kit-hero-copy > :nth-child(4){animation-delay:.24s;}
   .kit-hero-copy > :nth-child(n+5){animation-delay:.32s;}
-  @keyframes v2-arrive{from{opacity:0;transform:translateY(18px);filter:blur(6px);}}
+  @keyframes v2-arrive{from{opacity:0;transform:translateY(18px);}}  /* no blur (owner: smeary in a page change) */
 
   /* ---- the hero sky follows the pointer ---- */
   .kit-hero-media{translate:var(--hx,0) var(--hy,0);transition:translate .9s var(--ease);}
@@ -1255,6 +1242,22 @@ html body[data-v2="ep"] .cd-head h1{font-size:var(--fs-title-s);font-weight:700;
    (.kit-note: a count, a link, a caption) sits right, on the title's line. */
 .kit-head::after{content:"";display:block;height:1px;margin-top:var(--sp-3);
   background:linear-gradient(90deg,var(--orange) 0 2.5rem,var(--edge-hi) 2.5rem,var(--line) 55%,transparent);}
+/* The orange lead travels (owner, 20 Dec 2026, back on its own 22 Dec without the smooth scroll): as a section
+   head moves up the screen its 2.5rem lead glides right, grows a little, softens at both ends, and fades out
+   near the top. src/v2-immersive.js sets --kh-x (how far), --kh-w (length), --kh-s (0 crisp .. 1 soft ends)
+   and --kh-a (how visible), and adds .kh-run only when motion is allowed; at rest it is exactly the lead above. */
+.kit-head.kh-run:not(.is-center)::after{
+  --kh-c:color-mix(in srgb,var(--orange) calc(var(--kh-a,1) * 100%),transparent);
+  background:linear-gradient(90deg,transparent 0,var(--kh-c) calc(var(--kh-s,0) * 45%),var(--kh-c) calc(100% - var(--kh-s,0) * 45%),transparent 100%) no-repeat var(--kh-x,0px) 0 / var(--kh-w,2.5rem) 100%,
+    linear-gradient(90deg,var(--edge-hi) 0,var(--line) 55%,transparent);}
+/* The booking band (.v4-call) on the home page: the same travel (owner, 22 Dec 2026). As the band rises up the
+   screen its corner glow drifts across to the right and the orange on its top line glides along with it,
+   softening at both ends; it stays where it lands. --kh-gx moves the glow; the rest as above. */
+.sl .v4-call.kh-run::before{background:radial-gradient(var(--cg-w) var(--cg-h) at calc(var(--cg-x) + var(--kh-gx,0%)) var(--cg-y),
+  color-mix(in srgb,var(--orange) 9%,transparent) 0%,color-mix(in srgb,var(--orange) 2%,transparent) 40%,transparent 75%);}
+.sl .v4-call.kh-run::after{background:linear-gradient(90deg,transparent 0,var(--orange) calc(var(--kh-s,0) * 40%),transparent 100%)
+    no-repeat var(--kh-x,0px) 0 / var(--kh-w,30%) 100%,
+  linear-gradient(90deg,var(--edge) 0,var(--edge) 30%,transparent);}
 .kit-head.is-center::after{margin-left:auto;margin-right:auto;max-width:28rem;
   background:linear-gradient(90deg,transparent,var(--line) 25%,var(--orange) calc(50% - 1.25rem),var(--orange) calc(50% + 1.25rem),var(--line) 75%,transparent);}
 .kit-head:has(> .kit-note){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:end;}
@@ -3064,6 +3067,56 @@ html .cd-box:is(:hover,:focus-visible,:focus-within){
 html .cd-box::before{border-top-left-radius:8px}
 html .cd-box::after{border-bottom-right-radius:8px}
 html .ep2-card{border-radius:6px}
+/* ROUNDED CORNERS ACROSS THE SITE (owner, 16 Dec 2026, from the four before/after sheets): 8px for picture frames and
+   cards, 6px for buttons, tags, chips and fields. Kept square on the owner's word: the podcast's video cards and
+   listener quotes, the trip pages' date cards, the record page's partner tiers and course switch, the enquire talk
+   panel and the policy notes. Each item keeps its own top line, fade, highlight and hover brackets; the brackets take
+   the same radius, and a top line drawn as a border-image (which a browser keeps square) is drawn as a 1px layer. */
+html body :is(.cd-player,figure.md-ph,.v4i-fl-card,a.pw-tile,.v2-host-photo,.wr-portrait){border-radius:8px!important;overflow:hidden}
+html body :is(.cd-player iframe,.v2-host-photo picture,.v2-host-photo img,.wr-portrait picture,.wr-portrait img){border-radius:8px}
+html body :is(.kit-card,.lb-frame){border-radius:6px!important}
+html body .lb-frame{overflow:hidden}
+html body :is(a.tg-tile,a.ep-tile,a.series-card,.cardx){border-radius:8px!important}
+html body .cardx{border-image:none!important;
+  background-image:linear-gradient(90deg,rgba(180,180,180,.4),rgba(180,180,180,.12) 55%,transparent),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.018) 60%,rgba(255,255,255,.01) 100%);
+  background-size:100% 1px,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
+html body :is(.kit-card,a.tg-tile,a.ep-tile,a.series-card,.cardx)::before{border-top-left-radius:8px}
+html body :is(.kit-card,a.tg-tile,a.ep-tile,a.series-card,.cardx)::after{border-bottom-right-radius:8px}
+html body .kit-card::before{border-top-left-radius:6px}
+html body .kit-card::after{border-bottom-right-radius:6px}
+html body :is(button.v4-ls-open,button.cd-more,a.cd-tag,.pill,a.tg-chip,button.v2-chip,.chips a,.clb-how summary,button.v2-rail-btn){border-radius:6px!important}
+html body :is(.enq-field :is(input,select,textarea),.pw-field :is(input,textarea),.e-field :is(input,select),.v2-nl-row input,.ep-search-bar,input.v2-find-input,.v4u-find input){border-radius:6px!important}
+html body .ep-search-bar::before{border-top-left-radius:6px}
+html body .ep-search-bar::after{border-bottom-right-radius:6px}
+/* ORANGE BAR PICKS (owner, 16 Dec 2026, from chat 31's sheet bars-my-picks.png): the bar keeps its width as a transparent
+   border so nothing moves. Episode summary and the chapter playing: a bar that fades downwards. Pull-quotes: a large
+   soft quote mark in place of the bar. Home departures: a soft wash on the lane, no bar. */
+html .cd-v2 .cd-summary,html .cd-v2 .cd-rail .cd-chap.active{border-left-color:transparent;
+  background-image:linear-gradient(180deg,var(--orange),color-mix(in srgb,var(--orange) 0%,transparent) 95%);
+  background-repeat:no-repeat;background-position:left top;background-origin:border-box;}
+html .cd-v2 .cd-summary{background-size:3px 100%;}
+html .cd-v2 .cd-rail .cd-chap.active{background-size:2px 100%;}
+html .cd-v2 .cd-quote{position:relative;border-left-color:transparent;padding-left:3rem;}
+html .cd-v2 .cd-quote::before{content:"\201C";position:absolute;left:0;top:-.08em;font-family:var(--font-display);font-weight:700;
+  font-size:3.4rem;line-height:1;color:var(--orange);opacity:.7;pointer-events:none;}
+html .nx-rows .sl-row>a:hover,html .nx-rows .sl-row.is-on>a{box-shadow:none;border-radius:6px;
+  background:color-mix(in srgb,var(--orange) 9%,transparent);}
+/* ORANGE BAR, THE OTHER PLACES (owner, 16 Dec 2026, chat 33 picking sheet: 1A 2C 3C 4B 5D 6A). About facts and the
+   Mission verse: the fading bar. Kenya Swahili line, Panchgani quote and the Kenya pilot quotes: the quote mark.
+   SRS calendar status: a soft wash. Encyclopedia intro: no bar. Widths stay as transparent borders so nothing moves. */
+html body .v2-facts li,html body .pol-verse{border-left-color:transparent;
+  background-image:linear-gradient(180deg,var(--orange),color-mix(in srgb,var(--orange) 0%,transparent) 95%);
+  background-repeat:no-repeat;background-position:left top;background-origin:border-box;background-size:3px 100%;}
+html:not(.v4-calm) body .dst-swahili,html body .pg-quote,html:not(.v4-calm) body .etq-quote{position:relative;border-left-color:transparent;padding-left:3rem;}
+html:not(.v4-calm) body .dst-swahili::before,html body .pg-quote::before,html:not(.v4-calm) body .etq-quote::before{content:"\201C";position:absolute;left:0;top:-.08em;
+  font-family:var(--font-display);font-weight:700;font-size:3.4rem;line-height:1;color:var(--orange);opacity:.7;pointer-events:none;}
+html body .cal-status{border-left-color:transparent;background-color:color-mix(in srgb,var(--orange) 9%,transparent);border-radius:6px;
+  padding:.45rem .9rem;}
+html body .a-lede{border-left-color:transparent;}
+/* Trip and kit cards (owner, 16 Dec 2026): no top-left bracket on hover, only the bottom-right one; the photo takes
+   the card's 6px top corners so no square corner sticks out. */
+html body .kit-card::before{content:none;}
+html body .kit-card .kit-card-media{border-radius:6px 6px 0 0;}
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);

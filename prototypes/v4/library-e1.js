@@ -562,10 +562,15 @@
   /* the search: every word typed must be in the episode's words: its title, guest, tags and quote, and (e.f, from the generator) its chapter titles and summary */
   var U = (function () { try { return new RegExp("[^\\p{L}\\p{N} ]+", "gu"); } catch (x) { return /[^a-z0-9 ]+/g; } })();
   function words(s) { return (s || "").toLowerCase().replace(U, " ").split(" ").filter(Boolean); }
+  /* a guest's press keeps their episodes: one guest of two ("Beni Kalin & Heli Schrempf"), spelt with or without accents
+     (tools/v4_library_refresh.py lists each guest of a two-guest episode on their own, chat 34) */
+  function fold(n) { return (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+  function gname(n) { var f = fold(n), a = D.ga || {}; return a[f] ? fold(a[f]) : f; }      // Heli Schrempf is Helmut Schrempf (owner, 17 Dec)
+  function gmatch(g, want) { var w = gname(want); return (g || "").split("&").some(function (p) { return gname(p) === w; }); }
   function hay(e) { return e._f || (e._f = " " + words(e.t + " " + e.g + " " + e.k.join(" ") + " " + e.q).join(" ") + " " + (e.f || "") + " "); }
   function match(e) {
     if (F.sh >= 0 && e.sh !== F.sh) return false;
-    if (F.g && e.g !== F.g) return false;
+    if (F.g && !gmatch(e.g, F.g)) return false;
     if (F.t && e.k.indexOf(F.t) < 0) return false;
     if (F.q) { var ws = words(F.q), h = hay(e); for (var i = 0; i < ws.length; i++) if (h.indexOf(ws[i]) < 0) return false; }
     return true;
