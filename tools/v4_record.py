@@ -1225,6 +1225,11 @@ CSS = r"""
 /* the footer is completely transparent (owner, 25 Oct 2026): the moving sky runs on behind it to the page's end;
    the still page carries its last sky colour on under it, so no line marks where the page ends */
 footer{--wr-fh:clamp(110px,13vw,200px);padding-top:var(--wr-fh);background:none;}
+/* no moving sky behind the words (the standing rule; audit 1.16): the night still runs on into the footer's soft
+   horizon, so no line marks where the page ends, and then a veil of the sky's last colour comes up under the
+   footer's words, so the turning stars fade out before they reach them; the words sit above the grain */
+.wr-sky-on footer{background:linear-gradient(180deg,transparent 0,transparent calc(var(--wr-fh) * .3),color-mix(in srgb,var(--wr-s8) 94%,transparent) calc(var(--wr-fh) + 1.5rem));}
+footer>.footer-content{position:relative;z-index:1;}
 :root:not(.wr-sky-on) footer{background:var(--wr-s8);}
 footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,var(--sky-horizon) 55%,transparent),transparent 74%);}
 

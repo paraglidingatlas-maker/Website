@@ -59,6 +59,25 @@ def preview_server():
     return proc
 
 
+def one_footer():
+    """One footer on every page (audit 22 Dec 2026, 1.16): every v4 page with a footer carries the shared one,
+    written between <!--v4f--> marks by tools/v4_footer.py (the samples, the owner's option pages, aside). The
+    record and expeditions pages are written by their own generators from partners.html's shell, so they get it
+    from there; this catches one whose committed copy still has the old footer."""
+    import glob
+    old = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "prototypes", "v4", "**", "*.html"), recursive=True)):
+        rel = os.path.relpath(path, ROOT)
+        if rel.startswith(os.path.join("prototypes", "v4", "samples")):
+            continue
+        src = open(path, encoding="utf-8").read()
+        m = re.search(r"<footer[^>]*>(.*?)</footer>", src, re.S)
+        if m and "<!--v4f-->" not in m.group(1):
+            old.append(rel)
+    print("%s  %-14s %s" % ("ok  " if not old else "FAIL", "one-footer", old[:5] or "every page has the shared footer"))
+    return not old
+
+
 def main():
     server = preview_server()
     try:
@@ -103,6 +122,7 @@ def gates():
         # and 1440 px, but for the deliberate columns tools/v4_edges.py lists with their reasons (about 40 s)
         g, _ = run("edges", "python3 tools/v4_edges.py", r"EDGES: 0 misses")
         good &= g
+    good &= one_footer()
     g, _ = run("v4-switch", "python3 tools/v2_switch.py --site v4 --dry-run", r"\| 0 FAIL")
     good &= g
     # v2-static retired (owner, 9 Dec 2026: "yes" to dropping the v2 check): prototypes/v2 is not built or

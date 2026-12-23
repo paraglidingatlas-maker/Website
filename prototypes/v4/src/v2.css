@@ -2913,8 +2913,8 @@ html .v4-menu-in:has(.v4-hits:not(:empty)) .v4-menu-go{display:none;}
   html .v4-menu-home img{height:25px;}
 }
 /* 30. the sitemap: the controls sit above the ridge, in the site's own button
-   shapes; the ground's group titles are the grey label; the footer does not
-   repeat the list the ground has just given */
+   shapes; the ground's group titles are the grey label. Its footer is the one
+   footer every page has (audit 1.16: it used to hide its four menus here) */
 @media (min-width:761px){ html .sky .sky-actions{bottom:calc(1rem + 40px);} }
 @media (max-width:760px){ html .sky .sky-ridge{margin-top:-10px;} }
 @media (min-width:761px){ html .sky .sky-ctrl{bottom:calc(1rem + 40px);} }
@@ -2922,7 +2922,6 @@ html .sky .sky-actions button:not(.sky-primary){background:none;border:0;border-
 html .sky .sky-actions .sky-primary{clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);padding-inline:1.6rem;min-height:44px;border:0;}
 html .sky-g h2{display:flex;align-items:center;gap:.7rem;color:var(--gray-light);font-size:var(--fs-small);font-weight:500;letter-spacing:.01em;text-transform:none;}
 html .sky-g h2::before{content:"";flex:none;width:1.4rem;height:1px;background:var(--edge-hi);}
-html body:has(.sky) .footer-top > .footer-col:not(.footer-brand){display:none;}
 /* 12. the route map: a soft shade behind its heading; on a phone the line
    drawing fits the screen, its labels read, the cards keep their words and
    the skip link clears them */
