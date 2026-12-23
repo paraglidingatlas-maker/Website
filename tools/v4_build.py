@@ -136,6 +136,12 @@ THE ORDER, AND WHY
                            in the knowledge base's topic pages' text (audit
                            2.12); after the passes that write them;
                            idempotent.
+     v4_titles fill        one clean title per episode where episodes are
+                           listed (the knowledge base's tiles, pop-ups and
+                           strips, the library, the topic pages, the
+                           Atlas), the guest on a line of its own (audit
+                           2.6); after v4_library_live (it writes the
+                           library too); idempotent.
      v4_counts fill        every count a page states (episodes,
                            conversations, topics, the knowledge base's
                            topics and pop-ups, the Atlas's pins), from
@@ -403,6 +409,7 @@ def main():
         run([PY, "tools/v4_search.py"])
         run([PY, "tools/v4_library_refresh.py"])  # its episodes, guests and counts from episode-meta.json (chat 34)
         run([PY, "tools/v4_library_live.py"])     # the immersion chat's library over library.html (28 Oct)
+        run([PY, "tools/v4_titles.py", "fill"])   # one clean title per episode wherever episodes are listed (audit 2.6)
         run([PY, "tools/v4_footer.py"])     # the shorter footer (28 Oct)
         run([PY, "tools/v4_breakers.py"])   # one photograph between two sections on the long pages (29 Oct)
         run([PY, "tools/v4_photo_share.py"])  # Share on India's, Norway's, About's and Partners' photos (audit 1.15)

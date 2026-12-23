@@ -45,6 +45,7 @@ HOST = "Aninder Singh"
 # map is shared with the podcast's wall of names (tools/v4_guests.py; audit 22 Dec 2026, 2.7)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v4_guests import ALIAS, names as guest_names  # noqa: E402
+from v4_titles import library_title  # noqa: E402  (one clean title per episode, audit 2.6)
 E = lambda t: html.escape(t, quote=True)  # noqa: E731
 STOP = set("a an and the of to in on for with by at from is are was be it its this that as or but not you your we our i "
            "my me he she they them their his her what how why when who which do does did can will just so if about into "
@@ -75,7 +76,8 @@ def mins(lab):
 
 
 def short(title):
-    """the row's title: the part before the first colon, as the preview's titles were (When ...: ... -> When ...)"""
+    """the row's title: the part before the first colon, as the preview's titles were (When ...: ... -> When ...);
+    a new entry now takes tools/v4_titles.py library_title(), which keeps this rule and makes it clean (audit 2.6)"""
     t = re.split(r"\s*[:|]\s+", title, maxsplit=1)[0].strip()
     return t if len(t) >= 4 else title
 
@@ -113,7 +115,7 @@ def entry(e, sx, rec):
     q = e.get("quote") or ""
     if isinstance(q, dict):
         q = q.get("text", "")
-    x = dict(s=e["slug"], t=short(e["title"]), g=g, sh=sx.get(e.get("series"), 4), d=e.get("published_label") or "",
+    x = dict(s=e["slug"], t=library_title(e["title"], g), g=g, sh=sx.get(e.get("series"), 4), d=e.get("published_label") or "",
              x=-1, h=0, m=mins(e.get("duration_label")), q=q, k=list(e.get("tags") or []),
              i=e["slug"] if still(e["slug"]) else "", n=n, a="", c="", cl=0,
              p=(g.split()[0] if g and "&" not in g else "them"), f=words(e))

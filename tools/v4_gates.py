@@ -137,6 +137,9 @@ def gates():
     # states how many episodes, conversations, topics or pins says what tools/v4_counts.py reads from the data
     g, _ = run("counts", "python3 tools/v4_counts.py --check", r"COUNTS: 0 disagreements")
     good &= g
+    # one clean title per episode where episodes are listed (audit 22 Dec 2026, 2.6), both lanes (files only)
+    g, _ = run("titles", "python3 tools/v4_titles.py --check", r"TITLES: 0 to clean")
+    good &= g
     g, _ = run("v4-switch", "python3 tools/v2_switch.py --site v4 --dry-run", r"\| 0 FAIL")
     good &= g
     # v2-static retired (owner, 9 Dec 2026: "yes" to dropping the v2 check): prototypes/v2 is not built or
