@@ -871,7 +871,11 @@ def add_marks(src, page, cur, avail):
     src = src.replace("</head>", block + "</head>", 1)
     menu = lang_menu(page, cur, avail)
     if '<a href="' in src and 'class="nav-cta"' in src:
-        src = re.sub(r'(\n\s*)(<a [^>]*class="nav-cta")', lambda m: m.group(1) + menu + m.group(1) + m.group(2), src, count=1)
+        # the menu goes before the header's buttons: before Search when the header has it (tools/v4_nav_fixed.py writes
+        # it just before the button slot, audit 1.17), so the order stays the language menu, Search, the button, as
+        # when the script put Search in front of the button (and the slanted button keeps Search beside it)
+        src = re.sub(r'(\n\s*)((?:<!-- v4:search -->[^\n]*?<!-- /v4:search -->\n\s*)?<a [^>]*class="nav-cta")',
+                     lambda m: m.group(1) + menu + m.group(1) + m.group(2), src, count=1)
     return src
 
 
