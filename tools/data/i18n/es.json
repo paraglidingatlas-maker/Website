@@ -1767,7 +1767,7 @@
   "date": "2026-12-24",
   "tr": "Fotograma del episodio: La puntuación en las competiciones de parapente: guía para pilotos noveles sobre la fórmula GAP y la estrategia",
   "waive": {
-   "glossary": "'competiciones' is the plural of the glossary term 'competición'."
+   "glossary": "'competiciones' is the plural of competición"
   },
   "back": "Still from the episode: Scoring in paragliding competitions: a new pilot's guide to the GAP formula and strategy",
   "check": "ok",
@@ -11164,7 +11164,7 @@
   "date": "2026-12-24",
   "tr": "Fotograma del episodio: Bruce Goldsmith explica el sistema de puntuación MRT y su efecto en las competiciones de parapente",
   "waive": {
-   "glossary": "'competiciones' is the plural of 'competición'; the title matches the live label 'Bruce Goldsmith explica el sistema de puntuación MRT'."
+   "glossary": "'competiciones' is the plural of competición"
   },
   "back": "Still from the episode: Bruce Goldsmith explains the MRT scoring system and its impact on paragliding competitions",
   "check": "ok",
@@ -15903,7 +15903,7 @@
   "date": "2026-12-24",
   "tr": "Fotograma del episodio: Nuevas tecnologías {1} : Frantisek Pavlousek (UP Paragliders)",
   "waive": {
-   "glossary": "'Paragliders' is part of the brand name UP Paragliders"
+   "glossary": "UP Paragliders is a brand name"
   },
   "back": "Episode image: New technologies {1}: Frantisek Pavlousek (UP Paragliders)",
   "check": "ok",
@@ -25505,7 +25505,7 @@
   "date": "2026-12-24",
   "tr": "Fotograma del episodio: Nuevas tecnologías {1}: Guillem Batlle y Adrià Grau (Niviuk Paragliders)",
   "waive": {
-   "glossary": "'Paragliders' is part of the brand name Niviuk Paragliders"
+   "glossary": "Niviuk Paragliders is a company name and stays as written"
   },
   "back": "Episode image: New technologies {1}: Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
   "check": "ok",
@@ -30758,7 +30758,7 @@
   "date": "2026-12-24",
   "tr": "Fotograma del episodio: Nuevas tecnologías {1}: Stephan Stiegler (AirDesign Paragliders)",
   "waive": {
-   "glossary": "'Paragliders' is part of the brand name AirDesign Paragliders"
+   "glossary": "AirDesign Paragliders is a company name and stays as written"
   },
   "back": "Episode image: New technologies {1}: Stephan Stiegler (AirDesign Paragliders)",
   "check": "ok",
@@ -41285,7 +41285,7 @@
   "date": "2026-12-24",
   "tr": "Fotograma del episodio: {1} minutos de conversaciones sin filtros con el hombre detrás de Ozone Paragliders",
   "waive": {
-   "glossary": "'Paragliders' is part of the brand name Ozone Paragliders"
+   "glossary": "Ozone Paragliders is a company name and stays as written"
   },
   "back": "Still from the episode: {1} minutes of unfiltered conversations with the man behind Ozone Paragliders",
   "check": "ok",

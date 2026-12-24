@@ -1750,7 +1750,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Wertung bei Gleitschirmwettbewerben: Ein Leitfaden zur GAP-Formel & Strategie für neue Piloten",
   "waive": {
-   "glossary": "'Paragliding Competitions' is correctly the compound 'Gleitschirm-Wettbewerben'"
+   "glossary": "compound 'Gleitschirmwettbewerbe'"
   },
   "back": "Still from the episode: Scoring in paragliding competitions: A guide for new pilots to the GAP formula and strategy",
   "check": "ok",
@@ -8596,7 +8596,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Feinste Gleitschirm-Testberichte & die Superkraft, als Mensch die Flügel zu wechseln",
   "waive": {
-   "glossary": "compound 'Gleitschirm-Testberichte' (reviews of wings, not the sport)"
+   "glossary": "compound 'Gleitschirm-Testberichte'"
   },
   "back": "Still from the episode: The best paragliding test reports & the superpower of changing wings as a human",
   "check": "ok",
@@ -11156,7 +11156,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Bruce Goldsmith erklärt das MRT-Wertungssystem und seine Auswirkungen auf Gleitschirmwettbewerbe",
   "waive": {
-   "glossary": "'Paragliding Competitions' is correctly the compound 'Gleitschirm-Wettbewerbe'"
+   "glossary": "compound 'Gleitschirmwettbewerbe'"
   },
   "back": "Still from the episode: Bruce Goldsmith explains the MRT scoring system and its effects on paragliding competitions",
   "check": "ok",
@@ -13914,7 +13914,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Schau dir das an, bevor du ein Gleitschirm-Gurtzeug kaufst | Ein Gespräch mit Zsolt Ero",
   "waive": {
-   "glossary": "'Gleitschirm-Gurtzeug' is a compound for a paragliding harness, not the sport"
+   "glossary": "'paragliding harness' is adjectival use; 'Gleitschirm-Gurtzeug' is correct"
   },
   "back": "Still from the episode: Watch this before you buy a paragliding harness | A conversation with Zsolt Ero",
   "check": "ok",
@@ -19473,7 +19473,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Shane Tighes Weg zu den X-Alps: Mit Ingenieursgeist den Himmel erobern, vom australischen Flachland bis an die Spitze des Hike & Fly",
   "waive": {
-   "country": "Australia is rendered with the adjective 'australischen' ('Australia's Flatlands'), the correct form of Australien"
+   "country": "the adjective 'australischen' is used, which is correct here"
   },
   "check_note": "Standbild zur Folge: Shane Tighes Weg zu den X-Alps: Mit Ingenieurskunst den Himmel erobern, vom australischen Flachland zum Gipfel des Hike & Fly",
   "tr_note": "re-check: Restores the dropped 'conquests'.",
@@ -23107,7 +23107,10 @@
   "tr_note": "'Die wahre Wahrheit' is a tautology and sounds odd in German. 'Real Truth' is now 'wirkliche Wahrheit'.",
   "back": "Still from the episode: The real truth about reserve parachutes: a survival guide for paragliding",
   "check": "ok",
-  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)",
+  "waive": {
+   "glossary": "'Survival Guide' for pilots: 'für Gleitschirmflieger' is the natural form"
+  }
  },
  "65c821a596ce": {
   "en": "Live",
@@ -25543,7 +25546,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Neue Technologien {1}: Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
   "waive": {
-   "glossary": "'Paragliders' is part of the brand name Niviuk Paragliders"
+   "glossary": "Niviuk Paragliders is a brand name"
   },
   "back": "Still from the episode: New technologies {1} : Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
   "check": "ok",
@@ -25565,7 +25568,10 @@
   "tr_note": "'Meisterschaft' reads as 'championship'; 'Mastery' is rendered as 'meisterhaftes Gleitschirmfliegen'. This also resolves the glossary check.",
   "back": "Still from the episode: The interview with Russell Ogden: Decoding the protocols of masterful paragliding: progression, fear & competition",
   "check": "ok",
-  "note": "one label per language for episode stills (owner, 24 Dec)"
+  "note": "one label per language for episode stills (owner, 24 Dec)",
+  "waive": {
+   "glossary": "compound 'Gleitschirm-Meisterschaft'"
+  }
  },
  "70f8bb9a8a53": {
   "en": "Home",
@@ -27678,7 +27684,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Die ungefilterte Wahrheit über die Verbandsführung im Gleitschirmsport",
   "waive": {
-   "glossary": "'paragliding governance' is rendered with the compound 'Gleitschirmsport'"
+   "glossary": "'Gleitschirmsport' is the natural form for the sport's governance"
   },
   "back": "Still from the episode: The unfiltered truth about federation governance in paragliding",
   "check": "ok",
@@ -30821,7 +30827,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Neue Technologien {1}: Stephan Stiegler (AirDesign Paragliders)",
   "waive": {
-   "glossary": "'Paragliders' is part of the brand name AirDesign Paragliders"
+   "glossary": "AirDesign Paragliders is a brand name"
   },
   "back": "Still from the episode: New technologies {1} : Stephan Stiegler (AirDesign Paragliders)",
   "check": "ok",
@@ -32568,7 +32574,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Sloweniens Gleitschirm-Querdenker, die die EN-B-Klasse neu definieren und die Leistung im Freiflug steigern",
   "waive": {
-   "glossary": "possessive/adjectival use; 'Gleitschirm-Querdenker' is correct"
+   "glossary": "compound 'Gleitschirm-Querdenker'"
   },
   "back": "Still from the episode: The Slovenian paragliding mavericks who are redefining the EN-B class and boosting performance in free flight",
   "check": "ok",
@@ -38532,7 +38538,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Skymate verstehen: Das weltweit erste KI-gesteuerte Smart-Gurtzeug-System im Gleitschirmsport, mit Roman Barthelemy",
   "waive": {
-   "glossary": "'im Gleitschirmsport' renders 'Paragliding's' naturally in this title"
+   "glossary": "'Gleitschirmsport' is the natural form here"
   },
   "back": "Still from the episode: Understanding Skymate: the world's first AI-controlled smart harness system in paragliding, with Roman Barthelemy",
   "check": "ok",
@@ -41387,7 +41393,7 @@
   "tr": "Standbild zur Folge: {1} Minuten ungezügelte Gespräche mit dem Mann hinter Ozone Paragliders",
   "tr_note": "'ungefilterte' softened 'Unhinged', so I changed it to 'entfesselte'.",
   "waive": {
-   "glossary": "'Ozone Paragliders' is a brand name and stays as written"
+   "glossary": "Ozone Paragliders is a brand name"
   },
   "back": "Still from the episode: {1} minutes of unleashed conversation with the man behind Ozone Paragliders",
   "check": "ok",
@@ -48138,7 +48144,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Von Kuba bis Sokotra: Einblicke in die außergewöhnlichsten Gleitschirmreisen der Welt",
   "waive": {
-   "glossary": "\"paragliding tours\" is a compound; \"Gleitschirmreisen\" is the natural German form"
+   "glossary": "'Paragliding Tours' rendered as the compound 'Gleitschirmreisen'"
   },
   "back": "Still from the episode: From Cuba to Socotra: Insights into the world's most extraordinary paragliding trips",
   "check": "ok",
@@ -48733,7 +48739,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Thermikfliegen wie ein Profi: Finden, Zentrieren & Steigen | Gleitschirm-Tutorial mit Brett Janaway",
   "waive": {
-   "glossary": "adjectival use; 'Gleitschirm-Tutorial' is correct"
+   "glossary": "compound 'Gleitschirm-Tutorial'"
   },
   "back": "Still from the episode: Thermalling like a pro: finding, centring & climbing | Paragliding tutorial with Brett Janaway",
   "check": "ok",
@@ -49851,7 +49857,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Vol Biv & ungefilterte Freiheit: Eine Odyssee aus eigener Kraft um die Welt, mit Gleitschirm, Rad & Segelboot",
   "waive": {
-   "glossary": "\"by paragliding\" lists means of travel; \"mit Gleitschirm\" is the natural German parallel to Fahrrad and Segelboot"
+   "glossary": "'by paragliding' in a list of means of travel: 'mit Gleitschirm' is the natural form"
   },
   "back": "Still from the episode: Vol-biv & freedom unfiltered: A human-powered odyssey around the world by paraglider, bicycle and sailing boat",
   "check": "ok",
@@ -57412,7 +57418,7 @@
   "date": "2026-12-24",
   "tr": "Standbild zur Folge: Die Wissenschaft hinter den EN-Zertifizierungen: Wie die Arbeitsgruppe {1} Gleitschirmtests, Innovation & Sicherheit geprägt hat",
   "waive": {
-   "glossary": "adjectival use; 'beim Gleitschirm' is correct for testing of the equipment"
+   "glossary": "compound 'Gleitschirmtests'"
   },
   "back": "Still from the episode: The science behind EN certifications: how working group {1} has shaped testing, innovation & safety in paragliding",
   "check": "ok",

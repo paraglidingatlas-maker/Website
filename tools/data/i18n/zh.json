@@ -1731,7 +1731,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：滑翔伞比赛计分：新飞行员的 GAP 公式与策略指南",
   "waive": {
-   "glossary": "'paragliding' is a modifier in 滑翔伞比赛, the standard compound; 'A New Pilot's Guide' means a beginner's guide, and 新手指南 is the natural rendering"
+   "glossary": "modifier use: 滑翔伞比赛 is the natural compound"
   },
   "back": "Episode frame: Paragliding competition scoring: a beginner's guide to the GAP formula and strategy",
   "check": "ok",
@@ -2798,7 +2798,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：{1}课程的现代化：这种新训练方法如何帮你掌握伞翼操控、提升滑翔伞安全",
   "waive": {
-   "glossary": "adjectival use (paragliding safety): 滑翔伞安全"
+   "glossary": "modifier use: 滑翔伞安全 is the natural compound"
   },
   "back": "Episode image: Modernising the {1} course: how this new training method helps you master wing control and improve paragliding safety",
   "check": "ok",
@@ -6956,7 +6956,10 @@
   "tr": "节目画面：Brett Janaway 讲述 Sports Racing Series（{1}）的内幕故事",
   "back": "Episode frame: Brett Janaway on the story behind the Sports Racing Series ({1})",
   "check": "ok",
-  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)",
+  "waive": {
+   "left in English": "competition name"
+  }
  },
  "1ec5fd94dbdc": {
   "en": "Brand Stories",
@@ -8561,7 +8564,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：最出色的滑翔伞评测，以及身为人类能够换翼的超能力",
   "waive": {
-   "glossary": "Adjective use in an episode title (\"paragliding reviews\"); 滑翔伞测评 is correct"
+   "glossary": "modifier use: 滑翔伞评测 is the natural compound"
   },
   "back": "Episode image: The best paraglider reviews and the human superpower of changing wings",
   "check": "ok",
@@ -11088,7 +11091,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：Bruce Goldsmith 讲解 MRT 计分系统及其对滑翔伞比赛的影响",
   "waive": {
-   "glossary": "modifier in 'Paragliding Competitions'; 滑翔伞比赛 is the standard compound"
+   "glossary": "modifier use: 滑翔伞比赛 is the natural compound"
   },
   "back": "Episode frame: Bruce Goldsmith explains the MRT scoring system and its effect on paragliding competition",
   "check": "ok",
@@ -13854,7 +13857,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：买滑翔伞座袋前先看这期 | 与Zsolt Ero一席谈",
   "waive": {
-   "glossary": "'paragliding harness' is the equipment, so 滑翔伞座袋 is right"
+   "glossary": "'paragliding' modifies 'harness' (滑翔伞座袋), an equipment term, not the sport"
   },
   "back": "Episode image: Watch this before buying a paragliding harness | With Zsolt Ero",
   "check": "ok",
@@ -14713,7 +14716,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：捕捉人类飞行的艺术 | Jake Holland 的滑翔伞个人拍摄项目指南",
   "waive": {
-   "glossary": "Adjective use in an episode title; 滑翔伞热爱项目 reads naturally"
+   "glossary": "modifier use: 滑翔伞个人拍摄项目 is the natural compound"
   },
   "back": "Episode image: Capturing the art of human flight | Jake Holland's guide to filming paragliding passion projects",
   "check": "ok",
@@ -15805,7 +15808,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：新技术（{1}）：Frantisek Pavlousek（UP Paragliders）",
   "waive": {
-   "glossary": "'Paragliders' is part of the company name UP Paragliders"
+   "glossary": "UP Paragliders is a brand name and stays as written"
   },
   "back": "Episode image: New technology episode {1}: Frantisek Pavlousek (UP Paragliders)",
   "check": "ok",
@@ -25378,7 +25381,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：新技术{1}：Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
   "waive": {
-   "glossary": "'Paragliders' is part of the company name Niviuk Paragliders"
+   "glossary": "Niviuk Paragliders is a brand name and stays as written"
   },
   "back": "Episode image: New technology episode {1}: Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
   "check": "ok",
@@ -25398,7 +25401,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：Russell Ogden 专访：解读滑翔伞精通之道：进步、恐惧与比赛",
   "waive": {
-   "glossary": "episode-title phrase \"Paragliding Mastery\"; 滑翔伞精进之道 reads naturally"
+   "glossary": "modifier use: 滑翔伞精通之道 is the natural compound"
   },
   "back": "Episode image: Russell Ogden interview: decoding the path to paragliding mastery: progression, fear and competition",
   "check": "ok",
@@ -30615,7 +30618,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：新技术{1}：Stephan Stiegler (AirDesign Paragliders)",
   "waive": {
-   "glossary": "'Paragliders' is part of the company name AirDesign Paragliders"
+   "glossary": "AirDesign Paragliders is a brand name and stays as written"
   },
   "back": "Episode image: New technology episode {1}: Stephan Stiegler (AirDesign Paragliders)",
   "check": "ok",
@@ -32344,7 +32347,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：重新定义 EN B 级、提升自由飞行性能的斯洛文尼亚滑翔伞特立独行者",
   "waive": {
-   "glossary": "possessive/adjectival use (Paragliding's ... mavericks): 斯洛文尼亚滑翔伞特立独行者"
+   "glossary": "modifier use: 滑翔伞特立独行者 is the natural compound"
   },
   "back": "Episode image: The Slovenian paragliding mavericks redefining EN B and raising free-flight performance",
   "check": "ok",
@@ -33334,7 +33337,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：为什么滑翔伞安全的未来看起来不一样：RAST 发明者 Michael Nesler 与 LeelooX 效应",
   "waive": {
-   "glossary": "adjective use: 滑翔伞安全 is natural"
+   "glossary": "modifier use: 滑翔伞安全 is the natural compound"
   },
   "back": "Episode image: Why the future of paragliding safety will be very different: RAST inventor Michael Nesler and the LeelooX effect",
   "check": "ok",
@@ -38212,7 +38215,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：认识 Skymate：滑翔伞界首个 AI 驱动的智能座袋系统，对话 Roman Barthelemy",
   "waive": {
-   "glossary": "adjective use: 滑翔伞智能座袋 is natural"
+   "glossary": "modifier use: 滑翔伞界 (the paragliding world) is the natural term"
   },
   "back": "Episode image: Getting to know Skymate: talking with Roman Barthelemy about the world's first AI-driven smart harness system for paragliding",
   "check": "ok",
@@ -41058,7 +41061,10 @@
   "tr": "节目画面：与 Ozone Paragliders 幕后人物{1}分钟的畅所欲言",
   "back": "Episode frame: A {1}-minute free-ranging talk with a figure behind Ozone paragliders",
   "check": "ok",
-  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)",
+  "waive": {
+   "glossary": "Ozone Paragliders is a brand name and stays as written"
+  }
  },
  "b7078fe626d9": {
   "en": "Build-Up Episodes",
@@ -48351,7 +48357,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：如何像高手一样盘热气流：寻找、对中与爬升 | Brett Janaway 滑翔伞教程",
   "waive": {
-   "glossary": "adjectival use (paragliding tutorial): 滑翔伞教程"
+   "glossary": "modifier use: 滑翔伞教程 is the natural compound"
   },
   "back": "Episode image: How to thermal like a pro: finding, centring and climbing | A paragliding tutorial with Brett Janaway",
   "check": "ok",
@@ -48839,7 +48845,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：滑翔伞生理学与安全规程 | Matt Wilkes 博士讲解：飞行艺术中的生物物理学",
   "waive": {
-   "glossary": "compound \"Paragliding Physiology\"; 滑翔伞生理学 is natural"
+   "glossary": "modifier use: 滑翔伞生理学 is the natural compound"
   },
   "back": "Episode frame: Paragliding physiology and safety protocols | Dr Matt Wilkes explains: the biophysics of the art of flying",
   "check": "ok",
@@ -49456,7 +49462,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：徒步露营飞行与无拘无束的自由：靠滑翔伞、骑行和帆船环游世界的人力远征",
   "waive": {
-   "glossary": "节目标题，这里的“滑翔伞”指交通工具（靠滑翔伞、自行车和帆船），说法自然"
+   "glossary": "here 'paragliding' is a means of travel (靠滑翔伞), so 滑翔伞运动 would be unnatural"
   },
   "back": "Episode image: Vol-biv and unbound freedom: a human-powered expedition around the world by paraglider, bicycle and sailboat",
   "check": "ok",
@@ -57102,7 +57108,7 @@
   "date": "2026-12-24",
   "tr": "节目画面：有科学依据的飞行前仪式，让你在滑翔伞飞行中随时拥有敏锐清晰的头脑",
   "waive": {
-   "glossary": "Adjective use in an episode title (\"paragliding clarity\"); 滑翔伞飞行状态 is natural"
+   "glossary": "modifier use: 滑翔伞飞行 is the natural compound"
   },
   "back": "Episode image: A science-backed pre-flight ritual to unlock a sharp, clear paragliding state any time",
   "check": "ok",
