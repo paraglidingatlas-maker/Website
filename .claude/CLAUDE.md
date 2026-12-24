@@ -27,4 +27,4 @@
 - Before and after (owner, 23 Dec 2026): every visual change, preview or live, gets laptop and phone screenshots
   of before and after in the owner's artifact "Site changes: before and after"
   (https://claude.ai/artifact/SZyM1DHu3df413MzzEFEYe), taken with tools/v4_change_log.py; docs/before-after.md has
-  the steps. Give the owner the link with the change. Copy this rule into every handover.
+  the steps. Changed places get red frames on both images (owner, 24 Dec 2026; the tool draws them). Give the owner the link with the change. Copy this rule into every handover.

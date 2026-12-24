@@ -22,7 +22,8 @@ before and after, side by side. Links like `#c=round-1&p=index.html&k=phone` ope
          --manifest <scratch>/changelog/changes.js --out <scratch>/changelog \
          index.html=Home destinations/india.html=India ...
 
-   Pages are paths under prototypes/v4 (`label` after `=`). It serves each ref from a temporary worktree on a port
+   The tool frames every changed place in red on both images (owner, 24 Dec 2026: "make a red line at the places
+   where there is a change so it's easy for me to identify"). Pages are paths under prototypes/v4 (`label` after `=`). It serves each ref from a temporary worktree on a port
    in 8890-8899 (never 8765) and shrinks the images.
 4. Republish with `publish_files` (slug above, mode patch, base_version from `get_artifact`): `changes.js` plus the
    new `img/<id>/*.jpg`. Only new files are needed; earlier images stay.
