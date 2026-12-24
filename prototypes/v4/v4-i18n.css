@@ -75,23 +75,24 @@ html[lang="zh-Hans"] :is(.kit-kicker,.op-kicker){letter-spacing:.08em}
   letter-spacing:.06em;vertical-align:.12em;border:1px solid currentColor;border-radius:2px;opacity:.7;text-decoration:none}
 .v4-i18n-note p.v4-i18n-bind{margin-top:.35rem}
 
-/* chat 37: the card that offers a visitor's own language on an English page (v4-lang-hint.js), under the menu */
-.v4-lhint{position:fixed;z-index:120;top:calc(76px + env(safe-area-inset-top,0px));right:var(--edge-x,clamp(1rem,4vw,4rem));
-  width:min(21.5rem,calc(100vw - 24px));padding:1.15rem 1.25rem 1.2rem;color:var(--gray-light,#c9c7cc);
-  background:rgba(20,21,25,.94);border:1px solid rgba(246,244,244,.12);border-top:2px solid var(--orange,#ff7517);
-  box-shadow:0 24px 60px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+/* chat 37: the card that offers a visitor's own language on an English page (v4-lang-hint.js); the script puts it
+   under the language menu's globe (left, top, --lh-px for the pointer) */
+.v4-lhint{position:absolute;z-index:120;left:12px;top:84px;width:min(21.5rem,calc(100vw - 24px));padding:1.15rem 1.25rem 1.2rem;
+  color:var(--gray-light,#c9c7cc);background:rgba(20,21,25,.94);border:1px solid rgba(246,244,244,.12);
+  border-top:2px solid var(--orange,#ff7517);box-shadow:0 24px 60px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   opacity:0;translate:0 -10px;transition:opacity .45s var(--ease,cubic-bezier(.2,.7,.2,1)),translate .45s var(--ease,cubic-bezier(.2,.7,.2,1))}
 .v4-lhint.is-in{opacity:1;translate:0 0}
-.v4-lhint::before{content:"";position:absolute;top:-7px;right:1.6rem;width:10px;height:10px;background:var(--orange,#ff7517);
-  clip-path:polygon(50% 0,100% 100%,0 100%)}
+.v4-lhint::before{content:"";position:absolute;top:-8px;left:var(--lh-px,calc(100% - 3rem));width:10px;height:7px;
+  background:var(--orange,#ff7517);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .v4-lhint-k{display:inline-flex;align-items:center;gap:.45rem;color:var(--orange,#ff7517);
   font:500 .68rem/1 var(--font-mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase}
 .v4-lhint p{margin:.7rem 2rem 1rem 0;max-width:none;color:var(--white,#f6f4f4);font-size:1rem;line-height:1.4}
-.v4-lhint-b{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem}
+.v4-lhint-b{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.1rem}
 .v4-lhint-go{display:inline-flex;align-items:center;min-height:44px;padding:0 1.15rem;background:var(--orange,#ff7517);
   color:#141519;font-weight:700;font-size:.9rem;text-decoration:none;transition:background .2s}
 .v4-lhint-go:hover,.v4-lhint-go:focus-visible{background:#ff8a3a}
-.v4-lhint-go::after{content:"→";margin-left:.55rem;transition:translate .2s}
+.v4-lhint-go::after{content:"\2192";margin-left:.55rem;transition:translate .2s}
 .v4-lhint-go:hover::after{translate:3px 0}
 .v4-lhint-no{min-height:44px;padding:0;background:none;border:0;color:var(--gray-light,#c9c7cc);font:inherit;font-size:.86rem;
   cursor:pointer;text-decoration:underline;text-decoration-color:rgba(246,244,244,.25);text-underline-offset:.25em}
@@ -100,7 +101,6 @@ html[lang="zh-Hans"] :is(.kit-kicker,.op-kicker){letter-spacing:.08em}
   background:none;border:0;color:var(--gray-light,#c9c7cc);cursor:pointer}
 .v4-lhint-x:hover,.v4-lhint-x:focus-visible{color:var(--white,#f6f4f4)}
 .v4-lhint :focus-visible{outline:2px solid var(--orange,#ff7517);outline-offset:2px}
-@media (max-width:940px){.v4-lhint::before{right:7.2rem}}
-@media (max-width:480px){.v4-lhint{top:calc(68px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto}
-  .v4-lhint::before{right:6.4rem}}
+@media (max-width:480px){.v4-lhint{padding:.95rem 1rem 1rem}.v4-lhint p{margin:.55rem 2rem .75rem 0;font-size:.95rem}
+  .v4-lhint-go{font-size:.86rem;padding:0 1rem}.v4-lhint-no{font-size:.82rem}}
 @media (prefers-reduced-motion:reduce){.v4-lhint{transition:none;translate:none}}

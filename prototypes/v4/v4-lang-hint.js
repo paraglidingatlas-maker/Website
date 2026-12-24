@@ -63,8 +63,20 @@
   card.querySelector(".v4-lhint-x").addEventListener("click", stay);
   D.addEventListener("keydown", function (e) { if (e.key === "Escape" && card.isConnected) stay(); });
 
+  // the card hangs under the language menu's globe, its pointer on the globe, and scrolls away with the nav
+  function place() {
+    var g = D.querySelector(".v4-lang summary");
+    if (!g || !card.isConnected) return;
+    var r = g.getBoundingClientRect(), vw = D.documentElement.clientWidth, w = card.offsetWidth;
+    var cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w + 48));
+    card.style.left = left + "px";
+    card.style.top = (r.bottom + window.scrollY + 12) + "px";
+    card.style.setProperty("--lh-px", (cx - left - 5) + "px");
+  }
+  window.addEventListener("resize", place);
   function show() {
     D.body.appendChild(card);
+    place();
     requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add("is-in"); }); });
   }
   // let the page's own opening play first
