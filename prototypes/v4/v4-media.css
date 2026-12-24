@@ -56,7 +56,10 @@ html body .kit-hero .kit-stat span{color:var(--gray-light);margin-top:.55rem}
 .md-acts a:hover,.md-acts a:focus-visible{border-bottom-color:var(--orange)}
 .md-acts a[hidden]{display:none}
 .md-acts i{font-style:normal}
-.md-side .v2-chips{margin:0 0 var(--sp-2)}
+/* the comps' chips: all of them in sight, on a second row where one does not hold them (audit 22 Dec 2026, 5.7,
+   media-15: "Bassano live" was cut off by the column's edge on a laptop, "Tapalpa" by the screen on a phone) */
+html body .md-side .v2-chips{flex-wrap:wrap;gap:.4rem;margin:0 0 var(--sp-2);overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
+html body .md-side .v2-chip{padding:.55rem .8rem}
 .md-list{list-style:none;margin:0;padding:0;max-height:min(30rem,62vh);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 .md-list li[hidden]{display:none}
 .md-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.9rem;align-items:center;width:100%;padding:.55rem .5rem;border-radius:3px;cursor:pointer;transition:background .2s var(--ease)}
@@ -76,7 +79,11 @@ html body .kit-hero .kit-stat span{color:var(--gray-light);margin-top:.55rem}
 /* on this page orange is the tally light: a chosen filter is white, never a second orange block beside Check dates */
 html body .e-proof .v2-chip[aria-pressed="true"]{background:rgba(246,244,244,.14);color:var(--white);box-shadow:inset 0 0 0 1px rgba(246,244,244,.62)}
 html body .e-proof .v2-chip[aria-pressed="true"] i{color:var(--white);opacity:.72}
-@media (min-width:901px){.md-side{position:relative}.md-side-in{position:absolute;inset:0;display:flex;flex-direction:column}.md-side .md-list{flex:1;min-height:0;max-height:none}}
+@media (min-width:901px){.md-side{position:relative}.md-side-in{position:absolute;inset:0;display:flex;flex-direction:column}.md-side .md-list{flex:1;min-height:0;max-height:none}
+  /* the list beside the player shows whole rows (v4-media.js sets its height) and fades out at its foot, so the cut
+     reads as "more below"; at the end of the list, or when it all fits, the fade goes (5.7) */
+  .md-side .md-list{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 4.5rem),rgba(0,0,0,.15));mask-image:linear-gradient(180deg,#000 calc(100% - 4.5rem),rgba(0,0,0,.15))}
+  .md-side .md-list.is-end{-webkit-mask-image:none;mask-image:none}}
 
 /* the stills: every frame whole, in justified rows; each opens in the viewer */
 .md-grid{display:flex;flex-wrap:wrap;gap:clamp(6px,.8vw,10px);margin-top:var(--sp-4);--rh:clamp(150px,19vw,270px)}
@@ -731,8 +738,6 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
   .e-months :is(button,.e-mo)>span{font-size:.6875rem;letter-spacing:.08em}
   .md-grid{--rh:118px}
   .md-play{width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px}
-  .md-side .v2-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--gutter));padding-right:var(--gutter)}
-  .md-side .v2-chips::-webkit-scrollbar{display:none}
   .md-side .v2-chip{flex:none}
   .md-now h3{font-size:1rem}
   html body .e-nl .v2-nl-row{flex-basis:100%;max-width:none}

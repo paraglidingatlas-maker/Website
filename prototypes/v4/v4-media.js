@@ -76,7 +76,27 @@
       chips.forEach(function (ch) { ch.setAttribute("aria-pressed", String((ch.getAttribute("data-comp") || "") === c)); });
       list.forEach(function (li) { li.hidden = !!c && li.getAttribute("data-comp") !== c; });
     }
-    chips.forEach(function (ch) { ch.addEventListener("click", function () { only(ch.getAttribute("data-comp") || ""); }); });
+    chips.forEach(function (ch) { ch.addEventListener("click", function () { only(ch.getAttribute("data-comp") || ""); fit(); }); });
+    // beside the player (a laptop) the list shows whole rows, never a film cut through its middle, and fades out at its
+    // foot while more is below (v4-media.css .is-end; audit 22 Dec 2026, 5.7, media-15). Its room is the player's
+    // height less the chips', so it is measured again whenever that changes (a longer title, the window)
+    var ul = box.querySelector(".md-list"), side = box.querySelector(".md-side-in");
+    function end() { ul.classList.toggle("is-end", ul.scrollTop + ul.clientHeight >= ul.scrollHeight - 2); }
+    function fit() {
+      ul.style.maxHeight = ""; ul.style.flex = "";
+      if (mm("(min-width: 901px)")) {
+        // the foot of the last row that fits whole, rows measured from the list's own top (a title on two lines makes
+        // its row taller)
+        var room = ul.clientHeight, top = ul.getBoundingClientRect().top - ul.scrollTop, cut = 0;
+        [].forEach.call(ul.querySelectorAll("li:not([hidden])"), function (li) { var b = li.getBoundingClientRect().bottom - top; if (b <= room + 1) cut = b; });
+        if (cut > 0) { ul.style.flex = "0 0 auto"; ul.style.maxHeight = cut.toFixed(1) + "px"; }
+      }
+      end();
+    }
+    ul.addEventListener("scroll", end, { passive: true });
+    if (w.ResizeObserver && side) new ResizeObserver(function () { fit(); }).observe(side);
+    else w.addEventListener("resize", fit);
+    fit();
     R.pick = function (v) { var b = box.querySelector('.md-list button[data-vid="' + v + '"]'); if (!b) return false; pick(b); return true; };
     R.comp = function (c) { only(c); var li = list.filter(function (x) { return x.getAttribute("data-comp") === c; })[0]; if (li) pick(li.querySelector("button")); };
     // a poster or the opening's shot holds an example: it plays here; a Watch on the season opens the showreel on that comp
