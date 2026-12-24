@@ -158,8 +158,9 @@
 
   /* ---------------------------------------------------------------- the last row (audit 22 Dec 2026, 5.6, media-12)
      A last row of two photos or more fills the width as the rows above it do (.is-fill takes away the filler that held it
-     at its own height); a single photo keeps its size, and so does a row that would come out far taller than the others
-     (two portraits). Measured when a grid's width changes (a day opening, a turned phone), never while it is hidden. */
+     at its own height); a single photo keeps its size, and so does a row that would come out more than 2.4 times the
+     others' height (two portraits on a laptop: a row taller than the screen). Measured when a grid's width changes (a day
+     opening, a turned phone), never while it is hidden. */
   function fillLast(g) {
     var W = g.clientWidth; if (!W) { g._fw = 0; return; }
     if (W === g._fw) return; g._fw = W;
@@ -169,7 +170,7 @@
     for (var i = n - 1; i >= 0 && cells[i].offsetTop === top; i--) { k++; sum += parseFloat(cells[i].style.getPropertyValue("--r")) || 1.5; }
     if (k < 2) return;
     var cs = getComputedStyle(g), gap = parseFloat(cs.columnGap) || 0, base = parseFloat(cs.getPropertyValue("--h")) || 0;
-    if (!base || (W - gap * (k - 1)) / sum <= base * 1.8) g.classList.add("is-fill");
+    if (!base || (W - gap * (k - 1)) / sum <= base * 2.4) g.classList.add("is-fill");
   }
   var grids = [].slice.call(d.querySelectorAll(".gf-grid"));
   if (w.ResizeObserver) { var gro = new ResizeObserver(function (es) { es.forEach(function (e) { fillLast(e.target); }); }); grids.forEach(function (g) { gro.observe(g); }); }
