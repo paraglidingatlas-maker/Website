@@ -37,7 +37,9 @@
   --wr-mega:min(calc(var(--fs-display) * 2.1),14.6vw);
   --wr-giga:min(calc(var(--fs-display) * 3.3),23vw);
   --wr-h2:calc(var(--fs-h1) * 1.2);
-  --wr-pad:calc(var(--sp-section) * 1.5);
+  /* one rhythm (audit 22 Dec 2026, 6.7): every chapter is half of it at top and foot, so two chapters always stand one
+     --wr-pad apart (they stood one to two apart: 72 to 240px at 1440) */
+  --wr-pad:clamp(80px,9vw,128px);
   --wr-x:var(--gutter);
   /* one easing curve for every motion on the page: the site's own --ease, long and decelerating (no snap, no overshoot) */
   position:relative;overflow-x:clip;}
@@ -129,8 +131,8 @@
   html{scroll-padding-top:calc(var(--wr-bar,56px) + .5rem);}
 }
 @media (max-width:899.98px){
-  .wr-bar{background:var(--wr-shade);border-top:1px solid var(--edge);}
-  @supports (backdrop-filter:blur(2px)){.wr-bar{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}}
+  /* solid (audit 22 Dec 2026, 6.7): 96% of the page's ground, so nothing behind shows through its words */
+  .wr-bar{background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--edge);}
   .wr-bar-in{gap:.4rem;padding-block:6px calc(6px + env(safe-area-inset-bottom,0px));padding-right:calc(var(--wr-x) + 4px);}
   .wr-bar ol{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--wr-x) * -1);padding-left:calc(var(--wr-x) - .7rem);
     -webkit-mask-image:linear-gradient(90deg,transparent,var(--bg) 1rem,var(--bg) calc(100% - 1.5rem),transparent);mask-image:linear-gradient(90deg,transparent,var(--bg) 1rem,var(--bg) calc(100% - 1.5rem),transparent);}
@@ -151,17 +153,24 @@
   .wr-js .wr-bar-in::before{content:attr(data-cur);flex:0 0 5.2rem;min-width:0;overflow:hidden;white-space:nowrap;
     font-size:var(--fs-small);font-weight:500;color:var(--white);}
   .wr-js .wr-bar ol{flex:0 1 auto;overflow:visible;margin-left:0;padding-left:0;-webkit-mask-image:none;mask-image:none;}
-  .wr-js .wr-bar ol a{padding:0 .42rem;}
+  /* every number a 44px target (6.7: they were 29px wide, and from 360px down the Partner button covered 04 and 05) */
+  .wr-js .wr-bar ol a{justify-content:center;min-width:44px;padding:0;}
   .wr-js .wr-bar ol a span{display:inline;font-size:var(--fs-small);}
   .wr-js .wr-bar ol a b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-  .wr-js .wr-bar ol a i{left:.42rem;right:.42rem;}
+  .wr-js .wr-bar ol a i{left:11px;right:11px;}
   .wr-js .wr-bar-in{padding-left:var(--wr-x);}
+  .wr-bar .wr-btn{padding:0 1rem;}
 }
+/* where the chapter's name, five 44px numbers and the button cannot share the line, the name goes (the numbers
+   and the chapter headings carry it); then a narrower edge, then 40px numbers on the smallest phones */
+@media (max-width:469.98px){.wr-js .wr-bar-in::before{display:none;}}
+@media (max-width:379.98px){.wr-js .wr-bar-in{padding-left:16px;padding-right:20px;}}
+@media (max-width:339.98px){.wr-js .wr-bar ol a{min-width:40px;}.wr-js .wr-bar-in{gap:.25rem;}.wr-bar .wr-btn{padding:0 .85rem;}}
 /* a key that reaches the bar always finds it on screen */
 .wr-js .wr-bar:focus-within,html.v2-nav-up.wr-js .wr-bar:focus-within{transform:none;}
 
 /* ---------- 01 the mark to beat: theirs in neutral, mine in orange, both solid ---------- */
-.wr-mark{padding-block:var(--wr-pad) calc(var(--wr-pad) * .55);}
+.wr-mark{padding-block:var(--wr-pad) calc(var(--wr-pad) * .5);}
 .wr-duel{display:grid;margin-top:var(--sp-5);}
 .wr-big{min-width:0;}
 .wr-big.is-mine{justify-self:end;text-align:right;margin-top:calc(var(--wr-giga) * -.2);}
@@ -193,7 +202,7 @@
 
 /* ---------- 02 the course, pinned and flown ---------- */
 .wr-course{position:relative;background:var(--wr-deep);}
-.wr-course .wr-stage{position:relative;padding-block:var(--wr-pad);}
+.wr-course .wr-stage{position:relative;padding-block:calc(var(--wr-pad) * .5);}
 .wr-course-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--sp-3) var(--sp-4);}
 .wr-seg{position:relative;display:inline-flex;gap:3px;margin:0;padding:3px;min-width:0;border:1px solid var(--edge);}
 .wr-seg legend{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
@@ -244,18 +253,26 @@
 .wr-read .is-me dd{color:var(--orange);}
 .wr-read .is-me dt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:.45rem;border-radius:50%;background:var(--orange);vertical-align:.05em;}
 /* a counting kilometre figure keeps three digits of room, so nothing beside it moves */
-#wrKm{display:inline-block;min-width:3ch;text-align:right;}
+#wrKm{display:inline-block;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums;}
+/* where the figures stand under their labels, the distance flown starts under its own label like the others (6.7):
+   right-aligned in its three digits' room it stood a digit in while under 100 */
+@media (min-width:900px){#wrKm{text-align:left;}}
 
 /* ---------- 03 Kerio Valley: the name in solid type, then the valley ---------- */
-.wr-place{padding-top:var(--wr-pad);}
+.wr-place{padding-block:calc(var(--wr-pad) * .5);}
 .wr-cut{width:fit-content;max-width:100%;margin:0;font-family:var(--font-display);font-weight:700;font-size:min(calc(var(--fs-display) * 3),22vw);
   line-height:.86;letter-spacing:-.05em;color:var(--white);}
 .wr-cut span{display:block;}
+/* optical alignment (6.7): Kerio's K stood 13px in from the column at 1440 (its side bearing, .059em); the V's diagonal
+   already touches its box, so Valley stays */
+.wr-cut span:first-child{margin-left:-.055em;}
 .wr-plate{position:relative;margin:var(--sp-5) 0 0;}
 /* the photograph, still and at its own scale: up and down it dissolves through its own long mask, so no box edge
    can show; past 1440px it stops growing (the file is 1152px wide) and dissolves at the sides as well */
 .wr-plate-img{position:relative;height:min(96svh,62rem);overflow-x:clip;}
-.wr-par{position:absolute;inset:0;max-width:1440px;margin:0 auto;pointer-events:none;}
+.wr-par{position:absolute;inset:0;max-width:1440px;margin:0 auto;pointer-events:none;
+  /* its own mid tone while it loads, so a soft shape of the valley comes first, not empty sky (6.6) */
+  background:color-mix(in srgb,var(--ink) 72%,var(--gray-light));}
 .wr-par img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%;}
 /* its pale haze is tinted toward the very sky behind it (the script samples the painted sky into --wr-plate-sky;
    the still day's own colour there otherwise), so the photograph meets the sky without a band */
@@ -274,7 +291,7 @@
 .wr-vario .v-ht{stroke:var(--orange);stroke-width:1.4;}
 
 /* ---------- 04 the window ---------- */
-.wr-win .wr-stage{padding-block:var(--wr-pad);}
+.wr-win .wr-stage{padding-block:calc(var(--wr-pad) * .5);}
 .wr-win-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "days" "vp";gap:var(--sp-5);}
 .wr-win-head{grid-area:head;}
 .wr-win .wr-h2{max-width:11ch;}
@@ -312,7 +329,7 @@
 .wr-chip .wr-nw{white-space:nowrap;}
 
 /* ---------- 05 the audience ---------- */
-.wr-aud{padding-block:var(--wr-pad);}
+.wr-aud{padding-block:calc(var(--wr-pad) * .5);}
 .wr-aud-in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);grid-template-areas:"copy pic" "stats pic";column-gap:clamp(2rem,6vw,6rem);}
 .wr-aud-copy{grid-area:copy;}
 /* the portrait: a crisp frame in the page's light (its bright sky graded down from the top), the name under it */
@@ -327,7 +344,7 @@
 .wr-stats dt{margin-top:.6rem;font-size:var(--fs-body-s);color:var(--gray-light);}
 
 /* ---------- 06 the offer ---------- */
-.wr-offer{padding-block:var(--wr-pad) var(--sp-section);background:radial-gradient(70% 60% at 85% 0%,var(--sky-warm),transparent 70%);}
+.wr-offer{padding-block:calc(var(--wr-pad) * .5);background:radial-gradient(70% 60% at 85% 0%,var(--sky-warm),transparent 70%);}
 .wr-offer-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,6vw,6rem);align-items:end;}
 /* photographs of people: crisp frames with a hairline edge (never half dissolved), graded to the page's light */
 .wr-offer-pic{position:relative;margin:0;aspect-ratio:4/3;overflow:clip;outline:1px solid var(--line);outline-offset:-1px;}
@@ -347,7 +364,9 @@
 .wr-cta .btn-solid{margin:0;font-size:var(--fs-lead);padding:1.05rem 2.3rem;}
 .wr-cta .btn-lines{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;font-size:var(--fs-lead);}
 .wr-cta .btn-lines:hover{color:var(--orange);border-color:var(--orange);}
-.wr-src{margin:var(--sp-5) 0 0;font-size:var(--fs-small);line-height:1.8;color:var(--gray);}
+.wr-src{margin:var(--sp-5) 0 0;font-size:var(--fs-small);line-height:2.3;color:var(--gray);}
+/* each source a taller target (6.7): padded above and below, its drawn line kept under the word */
+.wr-src .wr-u{padding-block:.5rem;background-position:0 calc(100% - .5rem);}
 
 /* ---------- photographs in frames: graded to the page's light ---------- */
 .wr-offer-pic img,.wr-portrait img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.74);}
@@ -414,8 +433,12 @@
   .wr-step{padding:var(--sp-3) 0 var(--sp-2);}
   .wr-step p{max-width:none;}
   .wr-aud-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "pic" "stats";}
-  .wr-portrait{justify-self:end;width:min(62%,20rem);margin-top:var(--sp-4);}
-  .wr-offer{padding-bottom:calc(var(--sp-section) + var(--wr-dock));}
+  /* the portrait the full width of the column (6.7; it stood at 62% on the right): 4:3 on a tablet, the face and the
+     shirt in frame, 4:5 on a phone */
+  .wr-portrait{justify-self:stretch;width:100%;margin-top:var(--sp-4);}
+  .wr-portrait picture{aspect-ratio:4/3;}
+  .wr-portrait img{object-position:50% 22%;}
+  .wr-offer{padding-bottom:calc(var(--wr-pad) * .5 + var(--wr-dock));}
   .wr-offer-head{grid-template-columns:minmax(0,1fr);}
   .wr-tiers{grid-template-columns:repeat(2,minmax(0,1fr));}
   .wr-tier.is-lead{grid-column:1/-1;}
@@ -443,6 +466,8 @@
   .wr-days-k a{font-size:var(--fs-body);}
   .wr-stats{gap:var(--sp-4) var(--sp-3);}
   .wr-stats dd{font-size:calc(var(--fs-display) * .82);}
+  .wr-portrait picture{aspect-ratio:4/5;}
+  .wr-portrait img{object-position:50% 50%;}
   .wr-tiers{grid-template-columns:minmax(0,1fr);}
   .wr-cta{flex-direction:column;align-items:flex-start;}
 }
@@ -500,7 +525,8 @@
    this page the footer's drawn ridge gives way to this soft horizon: no outline, no flat cut-out) ----- */
 /* the footer is completely transparent (owner, 25 Oct 2026): the moving sky runs on behind it to the page's end;
    the still page carries its last sky colour on under it, so no line marks where the page ends */
-footer{--wr-fh:clamp(110px,13vw,200px);padding-top:var(--wr-fh);background:none;}
+/* the horizon is shorter (6.7: about 350px of empty sky stood between the sources and the footer at 1440) */
+footer{--wr-fh:clamp(56px,6vw,96px);padding-top:var(--wr-fh);background:none;}
 /* no moving sky behind the words (the standing rule; audit 1.16): the night still runs on into the footer's soft
    horizon, so no line marks where the page ends, and then a veil of the sky's last colour comes up under the
    footer's words, so the turning stars fade out before they reach them; the words sit above the grain */
@@ -1013,8 +1039,9 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
   map.classList.add("is-live");
 
   /* 2b. the mark: the harness flies through. The owner's own photograph, cut out, crosses the gap between the
-     mark and the owner's best from left to right, eased with the scroll in the one loop below (part 6), and slips
-     behind the orange 36, which lights as it passes. Round it, on one canvas the size of the section: drawn
+     mark and the owner's best from left to right, eased with the scroll in the one loop below (part 6), and comes
+     to rest a breath before the orange 36, which lights as it arrives (audit 22 Dec 2026, 6.6: it flew on behind
+     the number, and over it on a tablet). Round it, on one canvas the size of the section: drawn
      clouds at three depths, drifting slower than it; speed lines streaming back past it, longer the faster it
      flies; and the wind, lines that bend round it and stream with the scroll, one in orange. Its speed is the
      eased progress's own (so a flick stretches the lines and they settle as it glides to rest); nothing is
@@ -1033,7 +1060,7 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
       var c = (getComputedStyle(t).color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).join(","); sec.removeChild(t); return c;
     }
     var OR = rgb("--orange"), WH = rgb("--white"), seed = 11, lines = [], clouds = [];
-    var m = { top: 0, W: 1, H: 1, mid: 0, hw: 1, hh: 1, dpr: 1, gx: 0, gw: 1, b0: 0, bh: 1, bx: 0, bw: 1, on: false };
+    var m = { top: 0, W: 1, H: 1, mid: 0, hw: 1, hh: 1, dpr: 1, gx: 0, gw: 1, end: 1, b0: 0, bh: 1, bx: 0, bw: 1, on: false };
     function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
     function col(c, a) { return "rgba(" + c + "," + a.toFixed(2) + ")"; }
     /* a speed line, drawn once: clear to solid along its length; each line on screen is this, stretched */
@@ -1058,6 +1085,9 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
       var r = sec.getBoundingClientRect(), a = aMeta.getBoundingClientRect(), b = bMeta.getBoundingClientRect(), q = gm.getBoundingClientRect();
       m.top = r.top + w.scrollY; m.W = Math.max(1, sec.clientWidth); m.H = Math.max(1, sec.clientHeight);
       m.mid = ((a.bottom - r.top) + (b.top - r.top)) / 2; m.gx = q.left - r.left; m.gw = q.width;
+      /* where its path ends: its right edge 18px short of the 36's first figure (the figure's ink, not its box) */
+      var n36 = gm.firstChild && gm.firstChild.nodeType === 3 ? gm.firstChild : gm, R6 = d.createRange(); R6.selectNodeContents(n36);
+      m.end = Math.max(0, (R6.getBoundingClientRect().left || q.left) - r.left - 18);
       m.hw = hx.offsetWidth || 200; m.hh = hx.offsetHeight || m.hw * 0.69;
       m.dpr = Math.min(w.devicePixelRatio || 1, 1.25);
       /* the canvas covers only the band between the two numbers: from under the mark's facts to over mine, and from
@@ -1085,11 +1115,11 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
     function seen(y, vh) { return y + vh > m.top - 200 && y < m.top + m.H + 200; }
     function render(p, sp, y) {
       var W = m.W, H = m.H, hw = m.hw, hh = m.hh, k;
-      var x = -hw * 1.4 + (W + hw * 1.8) * p, yy = m.mid - hh * 0.65 + hh * 0.3 * p;
+      var x = -hw * 1.4 + (m.end - hw + hw * 1.4) * p, yy = m.mid - hh * 0.65 + hh * 0.3 * p;
       hx.style.transform = "translate3d(" + x.toFixed(1) + "px," + yy.toFixed(1) + "px,0) rotate(" + (-6 + 5 * p - 5 * sp).toFixed(2) + "deg)";
       hx.style.setProperty("--sl", (1 + 1.8 * sp).toFixed(2));
       var cx = x + hw * 0.55, cy = yy + hh * 0.5;
-      mine.classList.toggle("is-passed", !still && cx > m.gx + m.gw * 0.25);
+      mine.classList.toggle("is-passed", !still && p > 0.9);
       if (!m.on) return;
       /* the canvas's own corner is the band's: everything below is drawn shifted by it */
       g.setTransform(m.dpr, 0, 0, m.dpr, -m.bx * m.dpr, -m.b0 * m.dpr); g.clearRect(m.bx, m.b0, m.bw, m.bh);
@@ -1425,6 +1455,19 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
     var vh = w.innerHeight, r = box.getBoundingClientRect();
     geo.mapW = r.width; geo.mapH = r.height; geo.vh = vh;
     geo.pin = root.classList.contains("wr-pin");
+    /* one rhythm round the pinned course (audit 22 Dec 2026, 6.7): its stage is a screen tall with the course centred
+       in it, so the course stood that screen's spare height away from its neighbours (240px at 1440, more on a tall
+       tablet, against one --wr-pad between the other chapters). The section is drawn in at both ends by that spare,
+       less half a --wr-pad (the mark's own foot), so both gaps are the page's one rhythm and the course still sits
+       centred while it is pinned; the stage is clear (the sky shows through), so nothing is covered */
+    if (geo.pin) {
+      var inC = Cst.querySelector(".wr-in"), half = MK ? parseFloat(getComputedStyle(MK).paddingBottom) || 0 : 0;
+      if (inC) {
+        var sR = Cst.getBoundingClientRect(), iR = inC.getBoundingClientRect();
+        C.style.marginTop = -Math.max(0, Math.round(iR.top - sR.top - half)) + "px";
+        C.style.marginBottom = -Math.max(0, Math.round(sR.bottom - iR.bottom - half)) + "px";
+      }
+    }
     geo.cStart = absTop(C); geo.cLen = Math.max(1, C.offsetHeight - Cst.offsetHeight);
     geo.tops = chaps.map(function (c) { return c ? absTop(c) : 0; });
     geo.ends = chaps.map(function (c, i) { return i + 1 < chaps.length ? geo.tops[i + 1] : (partner ? absTop(partner) : geo.tops[i] + 1); });
