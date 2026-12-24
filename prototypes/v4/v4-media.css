@@ -5,7 +5,7 @@
    on the slate (Q2). html.e-move (set by v4-media.js, never under reduced motion) turns the opening and the four
    posters into one camera move; without it the page is the finished page: the opening, then the four. */
 
-:root{--e-nav:93px;--e-navp:77px;--e-sp:calc(var(--e-navp) + 1rem);--e-r:4px;--e-gap:clamp(.75rem,1.5vw,1.3rem);--e-pp:clamp(.85rem,1.4vw,1.25rem)}
+:root{--e-nav:var(--nav-h,93px);--e-navp:77px;--e-sp:calc(var(--e-navp) + 1rem);--e-r:4px;--e-gap:clamp(.75rem,1.5vw,1.3rem);--e-pp:clamp(.85rem,1.4vw,1.25rem)}
 
 /* ================================================================ shared by the media pages ==== */
 
@@ -582,7 +582,7 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
      critic-2-2). Matched by its #dates link, so no other page changes. A wide screen keeps the site's header as it is
      (there the two buttons are far apart; the owner's call) */
   .page-wrap>nav .nav-cta[href="#dates"]{display:none}
-  .page-wrap>nav:has(.nav-cta[href="#dates"]) .nav-toggle{margin-left:auto}
+  /* the buttons stay together at the right (the header's own rule, src/v2.css); a margin here split Search from the menu */
   /* a field or link reached with the keyboard never lands under the bar (qa-1-2) */
   html:has(.e-bar.show){scroll-padding-bottom:4.75rem}
   .e-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.8rem;

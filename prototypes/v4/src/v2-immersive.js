@@ -641,17 +641,51 @@
     if (from && from.classList.contains("nav-toggle")) from.click();
     else location.href = (m ? m[1] : "/") + "sitemap.html";
   }
-  function open(focusSearch, from) {
-    if (w.V4_MENU) { w.V4_MENU.open(focusSearch); return; }
+  // the menu's script, fetched once; each caller is told when it is there (true) or could not come (false)
+  var waiting = [];
+  function load(cb) {
+    if (w.V4_MENU) { cb(true); return; }
+    waiting.push(cb);
     if (loading) return;
     loading = true;
     var s = d.createElement("script"), done = false;
-    var t = setTimeout(function () { if (!done) { done = true; loading = false; fallback(from); } }, 6000);
+    function end(ok) {
+      if (done) return;
+      done = true; clearTimeout(t); loading = false;
+      var q = waiting; waiting = [];
+      q.forEach(function (f) { f(ok && !!w.V4_MENU); });
+    }
+    var t = setTimeout(function () { end(false); }, 6000);
     s.src = SRC;
-    s.onload = function () { if (done) return; done = true; clearTimeout(t); loading = false; if (w.V4_MENU) w.V4_MENU.open(focusSearch); else fallback(from); };
-    s.onerror = function () { if (done) return; done = true; clearTimeout(t); loading = false; fallback(from); };
+    s.onload = function () { end(true); };
+    s.onerror = function () { end(false); };
     d.head.appendChild(s);
   }
+  // a phone opens its keyboard only for a field focused inside the tap itself, and the menu arrives a moment later:
+  // a stand-in field takes the focus now and hands it to the menu's search field as the menu opens
+  var stand = null;
+  function holdKeys() {
+    if (stand || w.V4_MENU) return;
+    stand = d.createElement("input");
+    stand.type = "text"; stand.tabIndex = -1;
+    stand.setAttribute("aria-hidden", "true"); stand.setAttribute("autocomplete", "off"); stand.setAttribute("data-v4-stand", "");
+    stand.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none";
+    d.body.appendChild(stand);
+    try { stand.focus({ preventScroll: true }); } catch (e) { stand.focus(); }
+  }
+  function dropKeys() { if (stand) { stand.remove(); stand = null; } }
+  function open(focusSearch, from) {
+    if (w.V4_MENU) { w.V4_MENU.open(focusSearch); return; }
+    if (focusSearch) holdKeys();
+    load(function (ok) {
+      if (ok) w.V4_MENU.open(focusSearch); else fallback(from);
+      dropKeys();
+    });
+  }
+  // audit 22 Dec 2026, 10.2: the menu warmed as the pointer reaches Search or the menu button (or a finger touches
+  // it, or the keyboard comes to it), so it opens at once on its cards' pictures
+  function warm() { load(function (ok) { if (ok && w.V4_MENU.warm) w.V4_MENU.warm(); }); }
+  function near(e) { if (!failed && e.target.closest && e.target.closest(".v4-open, .nav-toggle, [data-v4-search]")) warm(); }
   function mount() {
     var nav = d.querySelector(".page-wrap > nav");
     if (!nav) return;
@@ -670,6 +704,22 @@
       if (cta) nav.insertBefore(b, cta); else nav.appendChild(b);
     }
     b.addEventListener("click", function () { open(true, b); });
+    // audit 22 Dec 2026, 10.2: on a phone Search sits between Enquire and the menu button; where the row does not fit
+    // inside the page's edges (a small phone, larger text, a language's longer word for Enquire) it gives way, and
+    // the menu, whose first thing is the search field, holds it (src/v2.css, v4-tight)
+    function fit() {
+      nav.classList.remove("v4-tight");
+      if (w.innerWidth > 940) return;
+      var r = nav.getBoundingClientRect().right - (parseFloat(getComputedStyle(nav).paddingRight) || 0), end = 0;
+      [].forEach.call(nav.children, function (c) { var x = c.getBoundingClientRect(); if (x.width) end = Math.max(end, x.right); });
+      if (end > r + 1) nav.classList.add("v4-tight");
+    }
+    fit();
+    w.addEventListener("resize", fit, { passive: true });
+    w.addEventListener("load", fit);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+    // the menu button arrives a moment after the page (nav-menu.js)
+    if (w.MutationObserver) new MutationObserver(fit).observe(nav, { childList: true });
     // anything marked data-v4-search opens the search (the 404 page's button; a link to the sitemap without JS)
     d.addEventListener("click", function (e) {
       var s = e.target.closest && e.target.closest("[data-v4-search]");
@@ -682,6 +732,9 @@
       e.preventDefault(); e.stopImmediatePropagation();
       open(false, t);
     }, true);
+    d.addEventListener("pointerover", near, { passive: true });
+    d.addEventListener("touchstart", near, { passive: true });
+    d.addEventListener("focusin", near);
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", mount); else mount();
 })();

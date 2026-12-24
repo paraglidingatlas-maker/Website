@@ -3892,6 +3892,68 @@ html .dst-jump-in:is(.is-l,.is-r){
 }
 html .v4u-jump a[aria-current]{color:var(--white);border-bottom-color:var(--orange);}
 
+/* 10.2 The menu (src/v4-menu.js). While it is open the header gives way to it: the menu's bar has the same name and
+   button in the same places, and nothing of the header (its orange button) or of the trips' and episodes' phone bars
+   shows through the menu's glass as a smudge. */
+html.v4-menu-open :is(.page-wrap > nav,.nav-chevron,.dst-mobar,.v4-epbar){visibility:hidden;}
+/* Now: the SRS 2027 calendar (or Live from SRS) and the speed record together, above the sections, over a hairline */
+html .v4-menu-now{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--sp-2) clamp(1.5rem,4vw,3.5rem);
+  margin:0 0 var(--sp-3);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line);}
+html .v4-menu-now > .v4-menu-lab{flex-basis:100%;margin:0;}
+/* each item its mark beside its title, the titles on one line, a note (the record's place and dates) under its title */
+html .v4-menu-now > :is(.v4-menu-live,.v4-menu-wr){display:inline-grid;grid-template-columns:20px auto;column-gap:.7rem;row-gap:.2rem;
+  align-items:center;align-content:center;justify-content:start;margin:0;min-height:44px;line-height:1.3;}
+html .v4-menu-now > .v4-menu-live > span{grid-column:2;}
+html .v4-menu-now > .v4-menu-wr svg{grid-row:1;}
+html .v4-menu-now svg{justify-self:center;}
+/* from a large phone up the label leads the row, the items beside it with their titles on one line, the label's
+   line as tall as theirs so it stands level with them */
+@media (min-width:601px){
+  html .v4-menu-now{column-gap:clamp(1.5rem,3vw,2.5rem);}
+  html .v4-menu-now > .v4-menu-lab{flex-basis:auto;line-height:calc(1.05rem * 1.3);}
+  html .v4-menu-now > :is(.v4-menu-live,.v4-menu-wr){align-content:start;}
+}
+/* the trips still being planned, under the trips: the form that registers interest in each, on a line of its own */
+html .v4-mg-plan{display:flex;flex-wrap:wrap;align-items:center;flex-basis:100%;gap:0 1.2rem;}
+html .v4-mg-plan-l{font-size:var(--fs-small);color:var(--gray);}
+@media (max-width:600px){
+  /* a phone's card: the number and title at its left, over its links (they sat at the right, the links at the left) */
+  html .v4-mg-a{justify-content:flex-start;}
+  /* the drawing behind the Knowledge Base's title dims, so the title reads over its lines */
+  html .v4-mg-img.is-drawing{opacity:.45;}
+  html .v4-mg-a:is(:hover,:focus-visible) .v4-mg-img.is-drawing{opacity:.7;}
+}
+/* Search in the header at every width: on a phone and a tablet the magnifier alone, a 44px square beside the menu
+   button, which opens the menu with the cursor in its search field (on a phone, with the keyboard up) */
+@media (max-width:940px){
+  html .page-wrap > nav > .v4-open{display:inline-flex;order:5;flex:none;width:44px;height:44px;padding:0;margin:0;justify-content:center;}
+  html .page-wrap > nav > .v4-open span{display:none;}
+  html .page-wrap > nav > .nav-toggle,html .page-wrap > nav:not(:has(> .nav-toggle))::after{order:6;}
+}
+/* on a phone the row is the name, Enquire, Search and the menu: the name a little smaller and the gaps and Enquire's
+   sides a little narrower as the screen narrows, so the four fit inside the page's edges from 360px; below that, or
+   where a language's longer word for Enquire leaves no room (src/v2-immersive.js marks the header v4-tight), Search
+   is the first thing in the menu instead */
+@media (max-width:420px){
+  html .page-wrap > nav{column-gap:clamp(.375rem,2.2vw - 1px,.6rem);}
+  html .page-wrap > nav .logo-img{height:clamp(20px,5.6vw,26px);}
+  html .page-wrap > nav > .nav-cta{padding-left:clamp(.5rem,2.8vw,1.1rem);padding-right:clamp(.5rem,2.8vw,1.1rem);}
+  html .page-wrap > nav > .nav-toggle{margin-left:0;}
+  html .v4-menu-home img{height:clamp(20px,5.6vw,26px);}   /* the menu's name the header's size, so it does not jump */
+}
+@media (max-width:22.4375em){ html .page-wrap > nav > .v4-open{display:none;} }
+html .page-wrap > nav.v4-tight > .v4-open{display:none;}
+@media (scripting:none){ html .page-wrap > nav > .v4-open{display:none;} }
+/* a phone's header about 72px tall (it was 93px): the same row with less air above and below it; the menu's bar keeps
+   its name and close button exactly where the header's name and menu button are. --nav-h is the header's height for
+   the pages that start under it (the speed record's opening, Media's) */
+:root{--nav-h:93px;}
+@media (max-width:600px){
+  :root{--nav-h:73px;}
+  html .page-wrap > nav{padding-top:14px;padding-bottom:14px;}
+  html .v4-menu-bar{min-height:72px;padding-block:14px;}
+}
+
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);

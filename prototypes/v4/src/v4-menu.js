@@ -22,12 +22,27 @@
   // after the switch-over the pages sit at the root and this folder's files under assets/v4/
   var IDX = m ? BASE + "search-index.js" : "/assets/v4/search-index.js";
   var KB = m ? BASE + "img/kb/" : "/assets/v4/img/kb/";   // the kit's drawings (@kb/ in a picture's path)
+  var IMG = m ? BASE + "img/" : "/assets/v4/img/";        // v4's own pictures (@img/ in a picture's path)
+  // each section: its name, its page, its card's picture (the photographs cut small for the card by
+  // tools/v4_menu_thumbs.py, about 40 KB at most: audit 22 Dec 2026, 10.2), its pages and, for the trips still
+  // being planned, the form that registers interest in them (they have no page yet)
   var SECTIONS = [
-    ["Expeditions", "expeditions.html", "assets/destinations/india/hero/snowline.webp", [["India", "destinations/india.html"], ["Kenya", "destinations/kenya.html"], ["Panchgani", "destinations/panchgani.html"]]],
-    ["Podcast", "podcast.html", "assets/images/pod-hero-gemona.webp", [["Library", "library.html"], ["Topics", "tags.html"]]],
-    ["Knowledge Base", "knowledge-base.html", "@kb/kb-flight-mechanics.svg", []],
+    ["Expeditions", "expeditions.html", "@img/menu/expeditions.webp", [["India", "destinations/india.html"], ["Kenya", "destinations/kenya.html"],
+      ["Panchgani", "destinations/panchgani.html"], ["Norway", "destinations/norway.html"]], [["Kazakhstan", "enquire.html?trip=kazakhstan"], ["Peru", "enquire.html?trip=peru"]]],
+    ["Podcast", "podcast.html", "@img/menu/podcast.webp", [["Library", "library.html"], ["Topics", "tags.html"]]],
+    ["Knowledge Base", "knowledge-base.html", "@kb/kb-flight-mechanics.svg", [["Questions A to Z", "knowledge-base/encyclopedia/index.html"],
+      ["Flight Mechanics", "knowledge-base/flight-mechanics.html"], ["Meteorology", "knowledge-base/meteorology.html"]]],
     ["About", "about.html", "assets/images/partners-aninder.webp", [["Mission Statement", "mission.html"], ["Partner With Me", "partners.html"], ["Media", "media.html"]]]
   ];
+  function pic(s) { return s.indexOf("@kb/") === 0 ? KB + s.slice(4) : s.indexOf("@img/") === 0 ? IMG + s.slice(5) : LIVE + s; }
+  // the cards' pictures, fetched before the menu is first opened (v2-immersive.js calls this as the pointer reaches
+  // Search or the menu button), so the cards open on their pictures
+  var warmed = false;
+  function warm() {
+    if (warmed) return;
+    warmed = true;
+    SECTIONS.forEach(function (s) { var i = new Image(); i.decoding = "async"; i.src = pic(s[2]); });
+  }
   var menu = null, lastFocus = null, idx = null;
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -40,13 +55,15 @@
     menu.setAttribute("aria-label", "Menu and search");
     menu.hidden = true;
     var here = location.pathname.slice(BASE.length);
+    function links(list) { return list.map(function (x) { return '<a href="' + BASE + x[1] + '">' + x[0] + '</a>'; }).join(""); }
     var go = SECTIONS.map(function (s, i) {
       var cur = d.querySelector('.v4-nav a.is-here');
       var on = cur && cur.textContent.trim() === s[0];
       return '<li class="v4-mg' + (on ? " is-here" : "") + '"><a class="v4-mg-a" href="' + BASE + s[1] + '"' + (on ? ' aria-current="page"' : "") + '>' +
-        '<span class="v4-mg-img' + (s[2].indexOf("@kb/") === 0 ? " is-drawing" : "") + '" data-bg="' + (s[2].indexOf("@kb/") === 0 ? KB + s[2].slice(4) : LIVE + s[2]) + '" aria-hidden="true"></span>' +
+        '<span class="v4-mg-img' + (s[2].indexOf("@kb/") === 0 ? " is-drawing" : "") + '" data-bg="' + pic(s[2]) + '" aria-hidden="true"></span>' +
         '<span class="v4-mg-n" aria-hidden="true">0' + (i + 1) + '</span><span class="v4-mg-t">' + s[0] + '</span></a>' +
-        (s[3].length ? '<span class="v4-mg-sub">' + s[3].map(function (x) { return '<a href="' + BASE + x[1] + '">' + x[0] + '</a>'; }).join("") + '</span>' : "") +
+        (s[3].length ? '<span class="v4-mg-sub">' + links(s[3]) +
+          (s[4] ? '<span class="v4-mg-plan"><span class="v4-mg-plan-l">Register interest</span>' + links(s[4]) + '</span>' : "") + '</span>' : "") +
         '</li>';
     }).join("");
     // the header's own logo in the menu bar, at the same size and place,
@@ -62,19 +79,27 @@
       '<div class="v4-menu-search" role="search"><label class="v4-menu-lab" for="v4q">Search episodes, the knowledge base and trips</label>' +
       '<input id="v4q" type="search" autocomplete="off" placeholder="Search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="v4hits">' +
       '<ol class="v4-hits" id="v4hits" aria-label="Results"></ol><p class="v4-hits-n" role="status"></p></div>' +
-      // the header's slot after Speed Record (tools/v4_nav_live.py): Live from SRS while a comp runs, else the SRS 2027
-      // calendar; only while the header carries it, with the header's own mark and words (so a translated page's too)
-      (function (a) {
-        if (!a) return "";
-        var mark = a.querySelector("svg, i"), words = a.querySelector(".v4-live-l"), sub = a.getAttribute("data-sub");
-        return '<a class="' + (a.classList.contains("v4-cal") ? "v4-live v4-cal" : "v4-live") + ' v4-menu-live" href="' + a.getAttribute("href") + '">' +
-          (mark ? mark.outerHTML : "") + '<span>' + (words ? words.innerHTML : "") + (sub ? ' <small>' + sub + '</small>' : "") + '</span></a>';
-      })(d.querySelector(".v4-nav .v4-live")) +
+      // Now: what is on at the moment, in one strip above the sections (audit 22 Dec 2026, 10.2; the calendar sat
+      // above the sections and the record attempt under them). Each only while the header carries it, with the
+      // header's own mark and words (so a translated page's too).
+      (function (items) {
+        items = items.filter(Boolean);
+        return items.length ? '<div class="v4-menu-now"><p class="v4-menu-lab">Now</p>' + items.join("") + '</div>' : "";
+      })([
+        // the header's slot after Speed Record (tools/v4_nav_live.py): Live from SRS while a comp runs, else the SRS
+        // 2027 calendar
+        (function (a) {
+          if (!a) return "";
+          var mark = a.querySelector("svg, i"), words = a.querySelector(".v4-live-l"), sub = a.getAttribute("data-sub");
+          return '<a class="' + (a.classList.contains("v4-cal") ? "v4-live v4-cal" : "v4-live") + ' v4-menu-live" href="' + a.getAttribute("href") + '">' +
+            (mark ? mark.outerHTML : "") + '<span>' + (words ? words.innerHTML : "") + (sub ? ' <small>' + sub + '</small>' : "") + '</span></a>';
+        })(d.querySelector(".v4-nav .v4-live")),
+        // the record attempt, as in the header (tools/v4_nav_record.py), so it goes with the header's item at the
+        // switch-over while the record page is prototype-only
+        d.querySelector(".v4-nav .v4-wr") ? '<a class="v4-wr v4-menu-wr" href="' + BASE + 'record-attempt.html">' +
+          d.querySelector(".v4-nav .v4-wr svg").outerHTML + 'Speed Record <small>Kerio Valley, Kenya &middot; 18 Jan to 12 Feb 2028</small></a>' : ""
+      ]) +
       '<ul class="v4-menu-go">' + go + '</ul>' +
-      // the record attempt, as in the header (tools/v4_nav_record.py), only when the header carries it, so it
-      // goes with the header's item at the switch-over while the record page is prototype-only
-      (d.querySelector(".v4-nav .v4-wr") ? '<a class="v4-wr v4-menu-wr" href="' + BASE + 'record-attempt.html">' +
-        d.querySelector(".v4-nav .v4-wr svg").outerHTML + 'Speed Record <small>Kerio Valley, Kenya &middot; 18 Jan to 12 Feb 2028</small></a>' : "") +
       '<div class="v4-menu-foot"><a class="btn-solid" href="' + BASE + 'enquire.html"><span>Enquire Now</span></a>' +
       '<a class="btn-lines" href="' + BASE + 'sitemap.html">Sitemap</a></div>' +
       // the page's languages, where the header has its language menu (audit 1.17: on a small phone that menu is not
@@ -234,6 +259,8 @@
     if (!menu) build();
     menu.querySelectorAll("[data-bg]").forEach(function (x) { x.style.backgroundImage = "url('" + x.getAttribute("data-bg") + "')"; x.removeAttribute("data-bg"); });
     lastFocus = d.activeElement;
+    // the stand-in field that kept a phone's keyboard up while the menu came (v2-immersive.js): back to Search on close
+    if (lastFocus && lastFocus.hasAttribute && lastFocus.hasAttribute("data-v4-stand")) lastFocus = d.querySelector(".page-wrap > nav .v4-open");
     menu.hidden = false;
     d.documentElement.classList.add("v4-menu-open");
     requestAnimationFrame(function () { menu.classList.add("is-open"); });
@@ -252,7 +279,7 @@
     // the usability pass (12): the buttons name the menu only now that it exists
     d.querySelectorAll(".v4-open, .nav-toggle").forEach(function (b) { b.setAttribute("aria-expanded", o ? "true" : "false"); b.setAttribute("aria-controls", "v4Menu"); });
   }
-  window.V4_MENU = { open: open, close: close, find: function (v, ol) { loadIndex(); render(v, ol); } };
+  window.V4_MENU = { open: open, close: close, warm: warm, find: function (v, ol) { loadIndex(); render(v, ol); } };
   return;
   function mount() {
     var nav = d.querySelector(".page-wrap > nav");
