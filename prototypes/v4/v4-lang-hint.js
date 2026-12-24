@@ -61,20 +61,47 @@
   x.addEventListener("click", stay);
   D.addEventListener("keydown", function (e) { if (e.key === "Escape" && card.isConnected) stay(); });
 
-  // the card hangs under the language menu's globe, its pointer on the globe, and scrolls away with the nav
-  function place() {
+  // owner, 24 Dec: top right, its right edge on the right edge of the nav's last item (Enquire Now on a laptop,
+  // the menu button on a phone), just under the nav; it goes away while the visitor scrolls down and comes back
+  // when they scroll up (under the pinned nav, if that slides in)
+  function navOf() {
+    var pinned = D.querySelector("nav.v2-nav-pinned");
+    if (pinned && pinned.getBoundingClientRect().bottom > 0) return pinned;
     var g = D.querySelector(".v4-lang summary");
-    if (!g || !card.isConnected) return;
-    var r = g.getBoundingClientRect(), vw = D.documentElement.clientWidth, w = card.offsetWidth;
-    var cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w / 2));
-    card.style.left = left + "px";
-    var nav = g.closest("nav"), below = nav ? Math.max(r.bottom, nav.getBoundingClientRect().bottom) : r.bottom;
-    card.style.top = (below + window.scrollY + 10) + "px";
+    return g ? g.closest("nav") : D.querySelector(".page-wrap>nav");
+  }
+  function place() {
+    if (!card.isConnected) return;
+    var nav = navOf(), vw = D.documentElement.clientWidth, right = vw - 12, top = 10;
+    if (nav) {
+      var nr = nav.getBoundingClientRect(), edge = 0;
+      [].forEach.call(nav.children, function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && getComputedStyle(el).visibility !== "hidden" && r.right <= vw) edge = Math.max(edge, r.right);
+      });
+      if (edge) right = edge;
+      top = Math.max(nr.bottom, 0) + 10;
+    }
+    card.style.right = Math.max(0, vw - right) + "px";
+    card.style.top = top + "px";
   }
   window.addEventListener("resize", place);
+  var lastY = window.scrollY, ticking = false, gone = false;
+  window.addEventListener("scroll", function () {
+    if (ticking || !card.isConnected) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY, dy = y - lastY;
+      if (dy > 4 && y > 24 && !gone) { gone = true; card.classList.remove("is-in"); }
+      else if (dy < -4 && gone) { gone = false; place(); card.classList.add("is-in"); setTimeout(place, 380); }
+      if (Math.abs(dy) > 4) lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
   function show() {
     D.body.appendChild(card);
     place();
+    if (window.scrollY > 24) { gone = true; return; }   // already down the page: wait for a scroll up
     requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add("is-in"); }); });
   }
   // let the page's own opening play first
