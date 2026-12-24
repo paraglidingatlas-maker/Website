@@ -310,7 +310,10 @@ STYLE = '''<style>
 .pg-quote figcaption a{color:var(--gray-light)}
 .pg-wc{margin:clamp(1.6rem,3vw,2.2rem) 0 0;color:var(--gray-light);max-width:44rem}
 .pg-dates .kdates-grid{grid-template-columns:1fr}
-@media (max-width:640px){.pg-hero .pg-credit{left:var(--gutter);right:var(--gutter);top:6.4rem;bottom:auto}}
+/* on a phone the photographer's credit sits at the hero's foot on the right, small, on a shade of its own, under
+   the buttons (it sat at the top, under the menu; audit 4.10) */
+@media (max-width:640px){.pg-hero .pg-credit{left:auto;right:var(--gutter);top:auto;bottom:.55rem;max-width:calc(100% - 2 * var(--gutter));
+  text-align:right;font-size:11px;line-height:1.35;text-shadow:0 1px 8px rgba(20,21,25,.9),0 0 2px rgba(20,21,25,.7)}}
 </style>
 '''
 

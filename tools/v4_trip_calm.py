@@ -627,6 +627,18 @@ def media(src):
 # old scripts are found and taken out on a fresh page and a second run changes nothing.
 
 
+def meta_parts(src):
+    """Each part of a departure card's line (between its middots) in a span of its own, which v4-calm.css keeps whole,
+    so "leave 3 Apr" never parts across two lines (audit 4.10); a line already in parts is left as it is."""
+    def one(m):
+        body = m.group(1)
+        parts = body.split(" &middot; ")
+        if "<span" in body or len(parts) < 2:
+            return m.group(0)
+        return '<p class="kdates-meta">%s</p>' % " &middot; ".join("<span>%s</span>" % t for t in parts)
+    return re.sub(r'<p class="kdates-meta">(.*?)</p>', one, src)
+
+
 # Kenya's hero: the four slides after the first (Kerio Valley, the Equator, Northern Kenya, the Chyulu Hills), all four
 # of them in its gallery already, as "Eleven Frames From The Rift" (01 to 05); and its vario, drawn finished at the
 # page's own figure (its Overview script swept the needle to 5.0 m/s, the middle of the midday 4 to 6, at 22.5 degrees
@@ -714,6 +726,8 @@ def patch(src, trip="india"):
         src = swap(src, "flags", '<p class="kdates-flags"><span class="is-go">Guaranteed to run</span><span>6 places</span></p>',
                    '<p class="kdates-flags"><span class="v2-status is-go">Guaranteed to run</span><span>6 places</span></p>',
                    n=4)   # India's four 2027 departures (tools/v4_india_2027.py)
+
+    src = meta_parts(src)
 
     # the gallery: a pinned run on a wide screen, a column of plates on a phone (v4-calm.css, v4-calm.js)
     if india and not ie:
