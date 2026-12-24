@@ -196,7 +196,8 @@
     // podcast-2, home-m3): only once the rail has been fully in view for about 2 s, never for reduced motion;
     // a pointer resting on it, a finger on it or the keyboard in it holds it, and it drifts on 2.5 s after
     // they leave; a pause button you can see, beside its arrows (or under a rail that has none), stops it until
-    // it is pressed again (WCAG 2.2.2). Held, it settles on the nearest card's edge, as a scroll snap would.
+    // it is pressed again (WCAG 2.2.2). A scroll of the visitor's own while it is held, or the keyboard coming
+    // into it, ends on the nearest card's edge, as a scroll snap would (a pointer resting on it moves nothing).
     d.querySelectorAll(".v2-rail").forEach(function (rail) {
       var down = false, sx = 0, sl = 0, moved = 0, dragged = 0;
       rail.addEventListener("dragstart", function (e) { e.preventDefault(); });
@@ -248,7 +249,7 @@
       };
       var pause = function () { hold = 1; clearTimeout(resume); };
       var later = function () { clearTimeout(resume); resume = setTimeout(function () { hold = 0; x = rail.scrollLeft; wake(); }, 2500); };
-      rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { pause(); settle(); } });
+      rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pause(); });
       rail.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") later(); });
       rail.addEventListener("pointerdown", pause);
       w.addEventListener("pointerup", function () { if (hold && !rail.matches(":hover")) later(); });
@@ -271,7 +272,7 @@
           ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7l-10.2-6.4A1 1 0 0 0 8.5 5.6z"/></svg>'
           : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>';
       };
-      pp.addEventListener("click", function () { mine = !mine; mark(); if (mine) settle(); else { hold = 0; clearTimeout(resume); x = rail.scrollLeft; wake(); } });
+      pp.addEventListener("click", function () { mine = !mine; mark(); if (!mine) { hold = 0; clearTimeout(resume); x = rail.scrollLeft; wake(); } });
       mark();
       if (nav) nav.insertBefore(pp, nav.firstChild);
       else { nav = d.createElement("div"); nav.className = "v2-rail-nav is-pp"; nav.appendChild(pp); rail.parentNode.insertBefore(nav, rail.nextSibling); }

@@ -189,7 +189,7 @@ if (best !== null && Math.abs(best - cur) > 1) rail.scrollTo({ left: best, behav
 };
 var pause = function () { hold = 1; clearTimeout(resume); };
 var later = function () { clearTimeout(resume); resume = setTimeout(function () { hold = 0; x = rail.scrollLeft; wake(); }, 2500); };
-rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { pause(); settle(); } });
+rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pause(); });
 rail.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") later(); });
 rail.addEventListener("pointerdown", pause);
 w.addEventListener("pointerup", function () { if (hold && !rail.matches(":hover")) later(); });
@@ -210,7 +210,7 @@ pp.innerHTML = mine
 ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7l-10.2-6.4A1 1 0 0 0 8.5 5.6z"/></svg>'
 : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>';
 };
-pp.addEventListener("click", function () { mine = !mine; mark(); if (mine) settle(); else { hold = 0; clearTimeout(resume); x = rail.scrollLeft; wake(); } });
+pp.addEventListener("click", function () { mine = !mine; mark(); if (!mine) { hold = 0; clearTimeout(resume); x = rail.scrollLeft; wake(); } });
 mark();
 if (nav) nav.insertBefore(pp, nav.firstChild);
 else { nav = d.createElement("div"); nav.className = "v2-rail-nav is-pp"; nav.appendChild(pp); rail.parentNode.insertBefore(nav, rail.nextSibling); }
