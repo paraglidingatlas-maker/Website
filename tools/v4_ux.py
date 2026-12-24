@@ -805,7 +805,9 @@ def podcast_latest(src):
         return src
     # number, length and date as pieces with a dot between them that never ends or starts a line (.v4-dots in
     # src/v2.css; audit 22 Dec 2026, 7.6: on a phone the line broke after "89 min ·")
-    kick = " ".join("<span>%s</span>" % x for x in (e["no"], e["len"], e["date"]) if x)
+    # (each piece stays whole by itself, so the date takes plain spaces: the translation build then reads it as a
+    # date and writes it in each language's own format, as it does every date, with nothing new to translate)
+    kick = " ".join("<span>%s</span>" % x for x in (e["no"], e["len"], e["date"].replace("&nbsp;", " ")) if x)
     block = ('<div class="v4u-latest" data-audio="%s"><button type="button" class="v4u-play" aria-label="Play episode" aria-pressed="false">%s</button>'
              '<p><span class="v4u-latest-k v4-dots">%s</span> <a href="%s">%s</a>%s</p></div>'
              % (html.escape(e["audio"]), PLAY_SVG, kick, e["href"], e["title"],
