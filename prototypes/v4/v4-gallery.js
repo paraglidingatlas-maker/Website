@@ -147,6 +147,25 @@
     if (a.closest(".gf-df, .gf-wait")) { var h = days[i].querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   });
 
+  /* ---------------------------------------------------------------- the last row (audit 22 Dec 2026, 5.6, media-12)
+     A last row of two photos or more fills the width as the rows above it do (.is-fill takes away the filler that held it
+     at its own height); a single photo keeps its size, and so does a row that would come out far taller than the others
+     (two portraits). Measured when a grid's width changes (a day opening, a turned phone), never while it is hidden. */
+  function fillLast(g) {
+    var W = g.clientWidth; if (!W) { g._fw = 0; return; }
+    if (W === g._fw) return; g._fw = W;
+    var cells = g.querySelectorAll(".gf-ph"), n = cells.length; if (!n) return;
+    g.classList.remove("is-fill");
+    var top = cells[n - 1].offsetTop, k = 0, sum = 0;
+    for (var i = n - 1; i >= 0 && cells[i].offsetTop === top; i--) { k++; sum += parseFloat(cells[i].style.getPropertyValue("--r")) || 1.5; }
+    if (k < 2) return;
+    var cs = getComputedStyle(g), gap = parseFloat(cs.columnGap) || 0, base = parseFloat(cs.getPropertyValue("--h")) || 0;
+    if (!base || (W - gap * (k - 1)) / sum <= base * 1.8) g.classList.add("is-fill");
+  }
+  var grids = [].slice.call(d.querySelectorAll(".gf-grid"));
+  if (w.ResizeObserver) { var gro = new ResizeObserver(function (es) { es.forEach(function (e) { fillLast(e.target); }); }); grids.forEach(function (g) { gro.observe(g); }); }
+  else { grids.forEach(fillLast); w.addEventListener("resize", function () { grids.forEach(fillLast); }); }
+
   /* ---------------------------------------------------------------- the viewer (from v4-media.js viewer(): tap to come closer, pinch, drag, swipe) */
   var lb = d.getElementById("gfv"), stage = lb.querySelector(".gfv-stage"), img = stage.querySelector("img");
   var bPrev = lb.querySelector(".gfv-prev"), bNext = lb.querySelector(".gfv-next"), pos = lb.querySelector(".gfv-pos");

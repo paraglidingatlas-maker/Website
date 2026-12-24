@@ -114,7 +114,9 @@ COMPS = {
                        # the event landing page (chat 22): on; its row in tools/v4_media.py SEASON; the opening's readout
                        landing=True, season="srs5", lead_alt="Dozens of wings in a deep blue sky over Piedrahita, Task 3",
                        read=["<b>22 to 29 Aug 2026</b>", "120 pilots, 54 countries", "FAI Category 2"],
-                       stories={"T3": "The race from the air."},
+                       # Task 3's photos run in the order shot: launch, the race in the air, the landing field (audit 22 Dec
+                       # 2026, 5.6, media-12: "The race from the air." stood over frames of the briefing and the buses)
+                       stories={"T3": "From launch, through the race in the air, to the landing field."},
                        # the films as Tapalpa's bands (chat 22, D's fix: a photo of the same task as the poster, not the
                        # designed thumbnail); title and length from tools/v4_media.py V; the lines from the films' own
                        # descriptions, as the page had them. Posters: designer F's pick, [to supply] the owner's own pick.
