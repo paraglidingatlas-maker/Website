@@ -4027,9 +4027,12 @@ html footer :is(.v4f-ls,.v4f-lg) a{white-space:nowrap;}
 html body :is(a,button):is(.btn-solid,.btn-lines,.listen-btn):not(#v4-btn){min-height:var(--btn-h);padding-top:.5rem;padding-bottom:.5rem;
   font-family:var(--font-body);font-size:var(--btn-fs);font-weight:var(--btn-fw);line-height:1.25;letter-spacing:normal;text-transform:none;}
 html body :is(a,button):is(.btn-solid,.btn-lines,.listen-btn):not(#v4-btn) span{font-size:inherit;font-weight:inherit;line-height:inherit;}
-html body :is(.v4u-jbook,.dst-mobar,.e-bar,.gffv-end-a) :is(a,button):is(.btn-solid,.btn-lines,.listen-btn):not(#v4-btn){min-height:var(--btn-h-s);
+html body :is(.v4u-jbook,.dst-mobar,.e-bar,.gffv-end-a,.v4-epbar) :is(a,button):is(.btn-solid,.btn-lines,.listen-btn):not(#v4-btn){min-height:var(--btn-h-s);
   padding-top:.35rem;padding-bottom:.35rem;font-size:var(--btn-fs-s);}
 @media (min-width:821px){ html body .gffv-end-a :is(a,button):is(.btn-solid,.btn-lines):not(#v4-btn){min-height:var(--btn-h);font-size:var(--btn-fs);} }
+/* the episodes' phone bar (audit 7.1, repair): Play in the bar's 44px, and Next, one line of words cut by an ellipsis
+   (so a block, not a flex box), centred in the same 44px by its line, so the bar stands about 60px */
+html body .v4-epbar a.v4-next:not(#v4-btn){padding-top:0;padding-bottom:0;line-height:var(--btn-h-s);}
 /* the header's Enquire in the same face, its compact size */
 html .page-wrap > nav .nav-cta{font-weight:var(--btn-fw);}
 /* WhatsApp is one component everywhere: the lines button with its mark, whether a page wrote it as the booking card's
