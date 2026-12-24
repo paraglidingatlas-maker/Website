@@ -713,6 +713,9 @@
 - One merged stylesheet per page type, with critical CSS inline.
 - Font files trimmed to the weights in use.
 - [Owner yes: a hosting change] Cloudflare in front of the site for long-lived caching (today every file is re-checked after 10 minutes).
+- Open item (24 Dec, after the Round 10 check): the defer, the DM Sans 600 preload and the trimmed weights are in; the
+  one merged stylesheet per page type, with critical CSS inline, is not. It changes every page's head, the ?v= hashes
+  and the app's file list, so it belongs to a build chat that runs ./build.sh and every check, not to a repair pass.
 
 ---
 
