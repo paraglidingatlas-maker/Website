@@ -281,6 +281,9 @@ CSS = r"""/* v4p: Partner With Me, less but better (owner, 20 Oct 2026). tools/v
 .pw-figs dd{margin:0;font-family:var(--font-display);font-weight:700;font-size:calc(var(--fs-display) * .95);font-size:min(calc(var(--fs-display) * .95),22.6cqi);
   line-height:1;letter-spacing:-.04em;color:var(--white);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .pw-figs dt{margin-top:.75rem;font-size:var(--fs-micro);font-weight:600;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-light);}
+/* two by two, every label keeps two lines' room, so the four figures' boxes are one height whichever label wraps
+   (6.10: LONG-FORM INTERVIEWS took two lines on a phone and the others one) */
+@media (max-width:1099.98px){.pw-figs dt{min-height:2.8em;}}
 /* a link inside a sentence keeps the line as it is and still takes a whole fingertip */
 .pw-note a,.pw-direct a{display:inline-block;padding:.75rem 0;margin:-.75rem 0;}
 
@@ -463,6 +466,15 @@ html footer::after{display:none;}
   .pw-portrait{max-width:none;}
 }
 @media (max-width:560px){ .pw-row2{grid-template-columns:1fr;} }
+@media (max-width:600px){
+  /* no flight line and no circles on a phone (audit 22 Dec 2026, 6.10): the chapter's number stands over its title,
+     lighting as the visitor reaches it, and the words take the full width */
+  .pw-journey::before,.pw-fill{display:none;}
+  .pw-chapter{padding-left:0;}
+  .pw-node{position:static;display:block;width:auto;height:auto;margin:0 0 .6rem;border:0;border-radius:0;background:none;box-shadow:none;
+    font-size:var(--fs-small);font-weight:600;letter-spacing:.08em;color:var(--orange);}
+  .pw-glide .pw-chapter:not(.is-on) .pw-node{color:var(--gray-light);box-shadow:none;}
+}
 @media (prefers-reduced-motion:reduce){
   :is(#v4-main,footer) *,:is(#v4-main,footer) *::before,:is(#v4-main,footer) *::after{transition:none;}
 }
@@ -510,13 +522,17 @@ def figures():
 
 
 TILE = re.compile(r'<a class="pw-tile" href="[^"]+"[^>]*>.*?</a>', re.S)
+# the one square thumbnail in the reel (the podcast's cover art on YouTube, letterboxed in black inside its 16:9
+# tile): a 16:9 crop of its own picture, inside the art's yellow frame, served from the site (audit 22 Dec 2026, 6.10)
+SQUARE_TILE = ("https://i.ytimg.com/vi/MLNGvJHrWQY/mqdefault.jpg", "img/partners/touch-the-sky-480.webp")
 
 
 def reel(region):
     """Two still rows of 14: each of the 28 episode tiles once, in the pushed page's order (its loop showed
-    each row twice). The tiles' own markup is kept as it is."""
+    each row twice). The tiles' own markup is kept as it is, but for the one square thumbnail (SQUARE_TILE)."""
     tiles = []
     for t in TILE.findall(region):
+        t = t.replace('src="%s"' % SQUARE_TILE[0], 'src="%s"' % SQUARE_TILE[1])
         if t not in tiles:
             tiles.append(t)
     if len(tiles) != 28:
@@ -561,6 +577,12 @@ def record():
             '</section>\n'
             '<!-- /v4:needs -->' % RECORD_GETS)
 
+
+# the host's portrait in the two signatures, a 44px circle: from a 1000px PNG of 373 KB to a 96px and a 144px webp
+# (3 and 5 KB, the same cut-out; audit 22 Dec 2026, 6.10)
+SIGN_OLD = '<img src="../../assets/podcast/host-aninder-soft.png" alt="" width="44" height="44" loading="lazy">'
+SIGN_NEW = ('<img src="img/partners/host-aninder-96.webp" srcset="img/partners/host-aninder-96.webp 96w, '
+            'img/partners/host-aninder-144.webp 144w" sizes="44px" alt="" width="44" height="44" loading="lazy">')
 
 # the close keeps the pushed page's blurred photograph behind its card
 CLOSE = '<div class="pw-contact-bg" aria-hidden="true"></div>\n  '
@@ -672,6 +694,9 @@ def patch(src):
         if [tuple(g) for g in got] != FORMATS:
             fail("formats: the four formats are not as expected: %r" % got)
     main = marked(main, "formats", formats(), r'<div class="pw-list">\n.*?\n    </div>(?=\n  </section>)')
+
+    # the signatures' portrait, light (written in place; a second run finds it done)
+    main = main.replace(SIGN_OLD, SIGN_NEW)
 
     # the close: the blurred photograph stays behind the card (an earlier run of this tool took it out; its
     # marks now hold it as the pushed page has it)
