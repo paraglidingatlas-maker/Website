@@ -824,6 +824,10 @@ MISSION_CSS = (
     "@keyframes v4p-near{to{transform:scale(1.12) translateY(2%)}}"
     "@supports (animation-timeline: scroll()){@media (prefers-reduced-motion:no-preference){"
     "html body .v2-page-hero .v4-bg{animation:v4p-near linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}"
+    # the photo's foot is the pilot's own black pod, a dark dome at the bottom of the frame on every screen (audit 22 Dec
+    # 2026, 9.8): the picture is laid from its top and cut at 75% of its height, so the frame never reaches the pod
+    # (it starts about 80% down); a portrait screen, which shows the photograph's whole height, is cut the same way
+    "html body .v2-page-hero .v4-bg img{height:calc(100% * 4 / 3);object-position:50% 0}"
     # the verse's translation, a word at a time as it crosses the screen (as the podcast's pull quote)
     "html.v4-vw .pol-verse-en .v4w{color:var(--edge-hi);transition:color .45s var(--ease)}"
     "html.v4-vw .pol-verse-en .v4w.on{color:var(--white)}"
