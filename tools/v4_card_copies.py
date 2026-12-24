@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 The About page's trip cards at their own size (audit 22 Dec 2026, 9.6): a 480px and an 800px WebP copy of each
-card's photograph in prototypes/v4/img/cards/, for the cards' srcset (a card is 190 to 340px wide, so a laptop takes
-the 480 and a phone or a sharp screen the 800; they fetched the 1400 to 1600px originals, 74 to 278 KB each). Each
+card's photograph in prototypes/v4/img/cards/, for the cards' srcset (a card is 340 to 580px wide, three to a row on a
+laptop since Norway made six, so a laptop takes the 480 and a phone, a wide or a sharp screen the 800; they fetched the
+1400 to 1600px originals, 74 to 278 KB each). Each
 copy keeps its photograph's own shape (the card crops it to 4:3 as before). It also prints each photograph's average
 colour, the card's placeholder while the picture comes (about.html, style="--ph:...").
 
@@ -23,6 +24,9 @@ CARDS = {
     "panchgani-lake-wing": "prototypes/v4/img/panchgani/lake-wing.jpg",
     "kazakhstan-canyon": "assets/images/kazakhstan-1.jpg",
     "peru-coast": "assets/images/peru-1.jpg",
+    # Norway (audit 22 Dec 2026, 2.2, repair): the owner's Lofoten photograph that heads its trip page, 728px wide, so
+    # only the 480 copy is made and the card's largest is the page's own 728px WebP (img/norway/lofoten.webp)
+    "norway-lofoten": "prototypes/v4/img/norway/lofoten.jpg",
 }
 SIZES = {480: 78, 800: 80}    # width -> WebP quality
 
@@ -34,7 +38,7 @@ def main():
             im = im.convert("RGB")
             for w, q in SIZES.items():
                 p = os.path.join(OUT, "%s-%d.webp" % (name, w))
-                if os.path.exists(p):
+                if os.path.exists(p) or w >= im.width:     # a copy is never larger than its photograph
                     continue
                 h = round(im.height * w / im.width)
                 im.resize((w, h), Image.LANCZOS).save(p, "WEBP", quality=q, method=6)
