@@ -1381,8 +1381,18 @@ def migrate(src):
     return src.replace(' id="v4-main" tabindex="-1"', ' id="v4-main"')
 
 
+def font_preloads(src):
+    """Audit 22 Dec 2026, 10.8: the fonts a page preloads are the weights its first screen uses. Since every button,
+    kicker and the header's Enquire share one face (DM Sans 600, src/v2.css 10.7), that weight is on every first screen
+    and DM Sans 500 on few: 600 is preloaded in its place (with Poppins 600 and 700 and DM Sans 400, as before)."""
+    if 'dm-sans-latin-600-normal.woff2" as="font"' in src:
+        return src
+    return src.replace('dm-sans-latin-500-normal.woff2" as="font"', 'dm-sans-latin-600-normal.woff2" as="font"', 1)
+
+
 def page(rel, src):
     src = migrate(src)
+    src = font_preloads(src)
     src = topic_case(src)
     src = image_sizes(rel, src)
     if rel in ("index.html", "podcast.html", "sitemap.html"):

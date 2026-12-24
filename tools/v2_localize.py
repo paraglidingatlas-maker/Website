@@ -110,7 +110,10 @@ def main():
                 print("  no styles.css link:", rel)
                 problems += 1
         if "v2.js" not in html:
-            html = html.replace("</head>", '<script src="%sv2.js"></script>\n</head>' % up, 1)
+            html = html.replace("</head>", '<script defer src="%sv2.js"></script>\n</head>' % up, 1)
+        # the shim waits for nothing and nothing waits for it: it loads without holding the page up (audit 22 Dec
+        # 2026, 10.8; it was the head's one blocking script besides the immersion, which must run before the first paint)
+        html = re.sub(r'<script src="([^"]*\bv2\.js(?:\?v=[0-9a-f]+)?)"></script>', r'<script defer src="\1"></script>', html)
         if "v2-immersive.js" not in html:
             html = html.replace("</head>", '<script src="%sv2-immersive.js"></script>\n</head>' % up, 1)
         live_twin = os.path.join(ROOT, rel)

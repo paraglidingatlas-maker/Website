@@ -657,7 +657,8 @@ def patch(src, trip="india"):
     src = swap(src, "html", '<html lang="en">', '<html lang="en" class="v4-calm">')
     src = marked(src, "calm-css", '<link rel="stylesheet" href="../v4-calm.css?v=%s">' % stamp("v4-calm.css"),
                  r'(?<=<link rel="stylesheet" href="\.\./\.\./\.\./destinations\.css\?v=[0-9a-f]{8}">)')
-    src = marked(src, "calm-js", '<script src="../v4-calm.js?v=%s"></script>' % stamp("v4-calm.js"),
+    # deferred (audit 22 Dec 2026, 10.8): it starts on DOMContentLoaded either way, and no longer holds the head up
+    src = marked(src, "calm-js", '<script defer src="../v4-calm.js?v=%s"></script>' % stamp("v4-calm.js"),
                  r'(?<=<script src="\.\./v2-immersive\.js\?v=[0-9a-f]{8}"></script>)')
     if india:
         # the departures' flag keeps the green of .v2-status.is-go (the page's own orange chip rule would win)
