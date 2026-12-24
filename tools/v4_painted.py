@@ -49,11 +49,26 @@ def fill_path(d, pts, fill, extra=""):
     d.raw('<path d="M%s Z" fill="%s"%s/>' % (" L".join("%s,%s" % (f(x), f(y)) for x, y in pts), fill, extra))
 
 
-def stroke_path(d, pts, color, width, op, dash=None):
+def stroke_path(d, pts, color, width, op, dash=None, extra=""):
     d.raw('<path d="M%s" fill="none" stroke="%s" stroke-opacity="%s" stroke-width="%s" stroke-linejoin="round" '
-          'stroke-linecap="round" vector-effect="non-scaling-stroke"%s/>' % (
+          'stroke-linecap="round" vector-effect="non-scaling-stroke"%s%s/>' % (
               " L".join("%s,%s" % (f(x), f(y)) for x, y in pts), color, op, width,
-              ' stroke-dasharray="%s"' % dash if dash else ""))
+              ' stroke-dasharray="%s"' % dash if dash else "", extra))
+
+
+def side_fade(d, ident, w=.1):
+    """A mask that dissolves what it is given into the page at the drawing's left and right sides, over w of its
+    width each, for a phone drawing as wide as the column: its ground and lines no longer stop in a vertical edge
+    at the column's side (audit 22 Dec 2026, 8.5), while its words, drawn without it, stay whole and sharp. Only
+    the sides: above and below the drawing it lets everything through (a phone drawing may run past its top).
+    Returns the attribute to give a path."""
+    defs(d, '<linearGradient id="%s-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="%s" y2="0">'
+            '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="%s" stop-color="#fff"/>'
+            '<stop offset="%s" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            '<mask id="%s" maskUnits="userSpaceOnUse" x="0" y="%s" width="%s" height="%s">'
+            '<rect y="%s" width="%s" height="%s" fill="url(#%s-g)"/></mask>' % (
+                ident, f(d.w), w, 1 - w, ident, f(-d.h), f(d.w), f(3 * d.h), f(-d.h), f(d.w), f(3 * d.h), ident))
+    return ' mask="url(#%s)"' % ident
 
 
 def glow(d, ident, cx, cy, r, color="#ff7517", op=.18):
@@ -283,9 +298,10 @@ def sky_section_p():
     xs = list(range(0, W + 1, 4))
     g = [400 - 220 * math.exp(-((x - 105) / 62) ** 2) - 62 * math.exp(-((x - 300) / 70) ** 2) for x in xs]
     vgrad(d, "pt-sgs-pg", [(0, "#2a2b33", 1), (1, BG, 1)])
-    fill_path(d, list(zip(xs, g)) + [(W, H), (0, H)], "url(#pt-sgs-pg)")
-    stroke_path(d, [(x, y) for x, y in zip(xs, g) if x <= 105], "#e9e7e7", 1.4, .7)
-    stroke_path(d, [(x, y) for x, y in zip(xs, g) if x > 105], "#8d8d8d", 1, .45)
+    fade = side_fade(d, "pt-sgs-pf")      # the ground and the ridge dissolve at the column's sides (8.5)
+    fill_path(d, list(zip(xs, g)) + [(W, H), (0, H)], "url(#pt-sgs-pg)", fade)
+    stroke_path(d, [(x, y) for x, y in zip(xs, g) if x <= 105], "#e9e7e7", 1.4, .7, extra=fade)
+    stroke_path(d, [(x, y) for x, y in zip(xs, g) if x > 105], "#8d8d8d", 1, .45, extra=fade)
     d.text((8, 112), "wind", "sub")
     for yy in (128, 152, 176):
         d.arrow((8, yy), (118, yy + 12), "detail", 8)
@@ -431,9 +447,10 @@ def wp_section_p():
     P_ = lambda X, Y: ((X - 940) * kx, 18 + (Y - 330) * ky)
     d = K.Drawing(W, H, "pt-wps-p", "The Keepit blue hole", WPS_DESC, inline_css=False)
     glow(d, "pt-wps-psun", *P_(2000, 420), 150, "#ff7517", .12)
+    fade = side_fade(d, "pt-wps-pf")      # the ridge's lines dissolve at the column's side (8.5)
     for k, op in enumerate((.35, .25, .18)):
         pts = [P_(xx, 260 + k * 45 - 60 * math.sin((xx - 1500) / 170) - (xx - 1500) * .12) for xx in range(1500, 2351, 10)]
-        stroke_path(d, pts, "#c9ccd3", 1, op)
+        stroke_path(d, pts, "#c9ccd3", 1, op, extra=fade)
     lc = P_(1180, 780)
     lake = [(lc[0] + 36 * math.cos(t) + 6 * math.sin(3 * t), lc[1] + 34 * math.sin(t) + 7 * math.cos(4 * t))
             for t in [2 * math.pi * k / 120 for k in range(120)]]
@@ -465,9 +482,11 @@ def wp_section_p():
     t = P_(1900, 365)
     d.raw('<path class="fa" d="M%s,%s L%s,%s L%s,%s Z"/>' % (f(t[0] - 7), f(t[1] + 6), f(t[0]), f(t[1] - 7), f(t[0] + 7), f(t[1] + 6)))
     d.text((t[0] - 12, t[1] + 4), "Mount Borah launch", "lab", "end")
-    d.text((tc[0] - 4, tc[1] - 54), "the Keepit blue hole", "lab", "middle")
-    d.text((tc[0] - 4, tc[1] - 39), "cool air, broken thermals", "sub", "middle")
-    d.text((tc[0] - 4, tc[1] - 25), "from about 1 pm", "sub", "middle")
+    # its name and what it does beside the cool tongue, in the open ground at its upper left, clear of its edge (the
+    # two lines sat on that edge, their halo a smudge on it) and under the thermal there (repair of 8.5)
+    d.text((6, tc[1] - 46), "the Keepit blue hole", "lab")
+    d.text((6, tc[1] - 31), "cool air, broken thermals", "sub")
+    d.text((6, tc[1] - 17), "from about 1 pm", "sub")
     n = P_(2330, 940)
     d.arrow((n[0], n[1]), (n[0], n[1] - 24), "detail", 7)
     d.text((n[0], n[1] - 30), "N", "sub", "middle")
