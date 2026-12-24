@@ -655,12 +655,21 @@ ABOUT_CSS = (
     "html body .v2-discover .v2-tour{display:grid;grid-template-rows:subgrid;grid-row:span 5;margin-bottom:clamp(1rem,2vw,1.5rem)}"
     "html body .v2-discover .v2-tour .kit-card-body{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start}"
     "html body .v2-discover .v2-tour .kit-meta{align-self:end}}"   # a one-line place keeps to its title
-    # two to a row (tablets), a last card alone runs the row's width, its photograph beside its words
+    # two to a row (tablets), a last card alone runs the row's width, its photograph beside its words: the photograph
+    # as wide as a card above it and ending on the same column line (the card's own two halves put its edge in the
+    # middle of the gap, 8px past the line at 820), and the words on the card's surface, which is drawn under them
+    # here (the card's light sits at its foot on the left, under the photograph, and left the words on the bare page)
     "@media (min-width:561px) and (max-width:1100px){"
     "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd){grid-column:1 / -1;grid-row:auto;"
-    "grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}"
-    "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd) .kit-card-body{display:block;grid-row:auto}"
-    "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd) .kit-card-media{border-radius:6px 0 0 6px}}"
+    "grid-template-rows:none;grid-template-columns:calc(50% - clamp(1rem,2vw,1.5rem) / 2) minmax(0,1fr);"
+    "column-gap:clamp(1rem,2vw,1.5rem);align-items:stretch;background:none}"
+    "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd) .kit-card-body{display:grid;grid-template-rows:none;"
+    "align-content:center;grid-row:auto;border-radius:0 6px 6px 0;"
+    "background:radial-gradient(120% 90% at 0% 100%,rgba(180,180,180,.06) 0%,transparent 70%)}"
+    # (the photograph fills its half at the row's height: its own 4:3 would take its width from a taller row of
+    # words, 304px in a 262px half at 600, over the words)
+    "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd) .kit-card-media{aspect-ratio:auto;"
+    "border-radius:6px 0 0 6px}}"
 )
 ABOUT_JS = r"""(function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
