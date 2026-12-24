@@ -28,6 +28,16 @@
 .cal-open h1{font-family:var(--font-display);font-weight:700;font-size:var(--fs-h1);line-height:1.04;letter-spacing:-.01em;color:var(--white);margin:.6rem 0 0;text-wrap:balance}
 .cal-open .kit-intro{color:rgba(246,244,244,.86)}
 .cal-cta{display:flex;flex-wrap:wrap;gap:.8rem 1rem;margin-top:var(--sp-4)}
+/* the opening's three buttons share one row on a laptop: in the design tokens' face (audit 10.7) they are 514px, wider
+   than the copy column's five twelfths at 1440 (512px), so "See the Pages" stood alone under the other two. From
+   1200px the copy column is at least 33rem (the calendar's cover a little smaller only up to about 1490px); between
+   901 and 1199px, where no column holds three, Add to Calendar leads on its own row and the PDF and the pages share
+   the next, never one button alone under two (audit 6.8, repair) */
+@media (min-width:1200px){ .cal-open-in{grid-template-columns:minmax(33rem,5fr) minmax(0,7fr)} }
+@media (min-width:901px) and (max-width:1199px){
+  .cal-open .cal-cta{display:grid;grid-template-columns:repeat(2,max-content)}   /* at 901 to 904px 2px into the gap, never a label on two lines */
+  .cal-open .cal-cta>.btn-solid{grid-column:1 / -1;justify-self:start}
+}
 .cal-fine{margin:var(--sp-2) 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--gray-light);max-width:56ch}
 /* the five rounds at a glance, under the opening's buttons (audit 22 Dec 2026, 6.8); the full table stays at the end.
    One row a round: its number, the place, the dates */
