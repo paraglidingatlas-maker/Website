@@ -838,32 +838,27 @@ def season_strip(cur, n):
 
 
 def season_foot(cur):
-    """the whole season at the page's foot: each event a row with its picture, dates on its own rule, one link"""
+    """the whole season at the page's foot: each event a row with its picture, its dates in words, one link.
+    No date bars under the rows and no footnote to explain them (audit 22 Dec 2026, 5.8, media-16 and 2.10): the
+    season line at the opening already draws every event on its dates"""
     S = M.season()
-    tot = (M.LINE[1] - M.LINE[0]).days
     rows = []
     for e in S:
         here = e["key"] == cur
-        a, b = M.at(e["first"]), M.at(e["last"]) + 1 / tot
         go = ('<span class="ev-row-go is-here">You are here</span>' if here else
               '<a class="ev-row-go" href="%s" aria-label="%s: %s">%s %s</a>' % (E(e["page"]), E(e["name"]), e["go"].lower(), e["go"], ARROW))
         rows.append('<li class="ev-row%s" data-first="%s" data-last="%s">'
                     '<span class="ev-row-pic" aria-hidden="true"><img src="%s" alt="" width="320" height="180" loading="lazy" decoding="async"></span>'
                     '<span class="ev-row-d"><span class="ev-now"><i class="ev-tally" aria-hidden="true"></i>On air now &middot; </span>%s</span>'
-                    '<span class="ev-row-n"><b>%s</b><small>%s &middot; %s</small></span><span class="ev-row-m">%s</span>'
-                    '<span class="ev-row-bar" aria-hidden="true"><i style="--x:%.4f;--w:%.4f"></i></span>%s</li>'
+                    # the edition and the place: one line where they fit, else a line each with no middot (v4-event.css)
+                    '<span class="ev-row-n"><b>%s</b><small><span>%s</span><span class="ev-row-sep"> &middot; </span><span>%s</span></small></span><span class="ev-row-m">%s</span>'
+                    '%s</li>'
                     % (" is-here" if here else "", e["first"].isoformat(), e["last"].isoformat(), E(e["pic"]), e["when"],
-                       E(e["name"]), e["edition"], e["where"], e["made"], a, b - a, go))
-    up = {u["key"] for u in M.UPCOMING}          # a comp's own dates: UPCOMING's, or a SEASON row's "span"
-    own = [e["nick"] for e in S if e["key"] in up or any(x["comp"] == e["key"] and "span" in x for x in M.SEASON)]
-    other = [e["nick"] for e in S if e["nick"] not in own]
-    # in plain words, with room above it (audit 2.10); the bars themselves are Round 5's (5.8)
-    note = ('<p class="ev-rows-f">The short bars under each row mark the competition days for %s, and the days the films and '
-            'broadcasts came out for %s.</p>' % (" and ".join(own), " and ".join(other))) if other else ""
+                       E(e["name"]), e["edition"], e["where"], e["made"], go))
     return ('<section class="ev-foot" aria-labelledby="ev-foot-t"><div class="ev-foot-in">'
             '<h2 id="ev-foot-t" class="ev-foot-h">The 2026 Season</h2>'
-            '<ol class="ev-rows">%s</ol>%s<p class="ev-rows-m"><a href="media.html#reach">The season on the Media page %s</a></p></div></section>\n'
-            % ("".join(rows), note, ARROW))
+            '<ol class="ev-rows">%s</ol><p class="ev-rows-m"><a href="media.html#reach">The season on the Media page %s</a></p></div></section>\n'
+            % ("".join(rows), ARROW))
 
 
 def opening(comp, have, media, film=False):
