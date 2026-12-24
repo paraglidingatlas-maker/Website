@@ -3923,6 +3923,18 @@ html body .clb-rail{display:none;}
    never changes height), not a full screen under it, which pushed its last line below the fold; and the first level
    follows after an ordinary gap, not two */
 @media (min-width:981px){ html body .clb-hero{min-height:calc(100vh - 93px);min-height:calc(100svh - 93px);} }
+/* the words never touch the header: a gap above them at every height (at 1366 x 768 the kicker sat flush under the
+   header, the words being taller than the screen), and a little room under "Scroll to climb" */
+@media (min-width:981px){ html body .clb-hero{padding-top:clamp(1.5rem,4vh,3rem);padding-bottom:clamp(.75rem,2vh,1.5rem);} }
+/* a short laptop (1366 x 768, 1280 x 720, 1280 x 800): the title on two lines, sized by the screen's height, and the
+   gaps between the blocks with it, so the whole opening, "Scroll to climb" included, is on the first screen (it ended
+   at 820px on a 768px screen, 802 on 720) */
+@media (min-width:981px) and (max-height:820px){
+  html body .clb-hero h1{max-width:16ch;font-size:clamp(2.4rem,7vh,3.6rem);margin-bottom:1.6vh;}
+  html body .clb-hero-in > p{margin-bottom:2.6vh;}
+  html body .clb-hero .v4u-find{margin-bottom:2.4vh;}
+  html body .clb-hero .clb-how{margin-bottom:2.6vh;}
+}
 html body .clb-stations{padding-top:clamp(.5rem,2vh,1.5rem);}
 /* a row of episodes slides in 48px from the right as it arrives (html.v4-kbm); up to about 960px that slide reached
    past the screen and widened the page by a few pixels, so the levels clip it at their edge */
@@ -3952,8 +3964,8 @@ html body .clb-strip.is-end{-webkit-mask-image:none;mask-image:none;}
 /* the closing band: search the site, ask the next AMA, listen; after the encyclopedia's band (or the levels, where the
    encyclopedia is not yet published), on the page's edges */
 html body .clb-close{padding:var(--sp-section) var(--edge-x);border-top:1px solid var(--line);}
-html body .clb-close-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3);align-items:start;}
-html body .clb-close-find{align-self:start;}
+html body .clb-close-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3);align-items:stretch;}
+html body .clb-close-find{align-self:start;}     /* the search keeps its own height; Ask and Listen share one (129 and 149px before) */
 html body .clb-close-a{position:relative;display:flex;flex-direction:column;gap:.45rem;padding:1.4rem 1.5rem;border:1px solid var(--line);
   border-top-color:var(--edge);background:radial-gradient(120% 120% at 0% 0%,rgba(180,180,180,.075) 0%,rgba(180,180,180,.025) 45%,transparent 78%);
   text-decoration:none;transition:border-color .2s var(--ease),background-color .2s var(--ease);}
