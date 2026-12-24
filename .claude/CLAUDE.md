@@ -24,3 +24,7 @@
   the QUICK LANE: run tools/quick_lane.sh (fresh worktree, build, fast checks via v4_gates.py --quick) and push.
   Do NOT run ./check.sh or the browser smoke test for these. Bigger changes (new pages, scripts, layout) still get
   every check. Collect the owner's yeses and push once per round. Tell the owner the time it took after each push.
+- Before and after (owner, 23 Dec 2026): every visual change, preview or live, gets laptop and phone screenshots
+  of before and after in the owner's artifact "Site changes: before and after"
+  (https://claude.ai/artifact/SZyM1DHu3df413MzzEFEYe), taken with tools/v4_change_log.py; docs/before-after.md has
+  the steps. Changed places get red frames on both images (owner, 24 Dec 2026; the tool draws them). Give the owner the link with the change. Copy this rule into every handover.

@@ -91,8 +91,15 @@
     var r = tr(n.data);
     if (r != null) n.data = r;
   }
+  // a link a script writes to a page that is not translated (chat 37: the episode popup's library link): to the English
+  var LINKS = C.links || {};
+  function link(e) {
+    var h = e.getAttribute("href"), m = h && /^([^?#]*)(.*)$/.exec(h);
+    if (m && LINKS.hasOwnProperty(m[1])) e.setAttribute("href", LINKS[m[1]] + m[2]);
+  }
   function attrs(e) {
     if (e.closest && e.closest(".v4-lang")) return;
+    if (e.nodeName === "A") link(e);
     for (var i = 0; i < ATTR.length; i++) {
       var v = e.getAttribute(ATTR[i]);
       if (v) { var r = tr(v); if (r != null) e.setAttribute(ATTR[i], r); }

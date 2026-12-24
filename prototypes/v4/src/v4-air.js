@@ -10,7 +10,12 @@
    A page opts in with data-air="<material>" on its opening (header). Materials:
      isobars  the Meteorology opening: a low with its cold front. Specks circle the low anticlockwise (a
               northern-hemisphere low) and drift slowly inward across the isobars, as surface wind does.
-   The low's centre is read from the drawing itself (its innermost isobar), so nothing is placed by hand. */
+   The low's centre is read from the drawing itself (its innermost isobar), so nothing is placed by hand.
+
+   Owner, 24 Dec 2026 ("yes, but it should gradually fade away after the hero section and not go under any sort of
+   text"): the air lives in the opening only; it thins out over the opening's last third and is gone at its edge;
+   every line of text (headings, paragraphs, links, buttons, the nav) keeps a clear margin, and the specks fade
+   out as they drift towards it. */
 (function () {
   "use strict";
   var w = window, d = document;
@@ -26,10 +31,36 @@
     var cv = d.createElement("canvas");
     cv.className = "air-canvas"; cv.setAttribute("aria-hidden", "true");
     cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1";
+    // (one canvas fixed to the window; the specks are drawn only where the opening is)
     d.body.appendChild(cv);
     var ctx = cv.getContext("2d");
     var specks = [];
-    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, sq = 1.2, heroEnd = 0;
+    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, sq = 1.2, heroTop = 0, heroEnd = 0, words = [];
+    var PAD = 22, SOFT = 34;                            // clear margin round text, then a soft edge
+    // every box of words in the opening and the nav, in page coordinates
+    function readWords() {
+      words = [];
+      var els = d.querySelectorAll(".page-wrap>nav, nav.v2-nav-pinned, [data-air] :is(h1,h2,h3,p,a,button,li,dt,dd,figcaption,label,.kit-kicker,span)");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest("svg") || !el.textContent.trim()) continue;
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        words.push([r.left, r.top + w.scrollY, r.right, r.bottom + w.scrollY]);
+      }
+    }
+    // 1 in the open, 0 inside a word's margin, a soft ramp between
+    function clear(px, py) {
+      var a = 1;
+      for (var i = 0; i < words.length; i++) {
+        var b = words[i];
+        var dx = Math.max(b[0] - px, 0, px - b[2]), dy = Math.max(b[1] - py, 0, py - b[3]);
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < PAD) return 0;
+        if (dist < PAD + SOFT) a = Math.min(a, (dist - PAD) / SOFT);
+      }
+      return a;
+    }
     function measure() {
       dpr = Math.min(2, w.devicePixelRatio || 1);
       W = w.innerWidth; H = w.innerHeight;
@@ -42,12 +73,16 @@
       var c = p.matrixTransform(m);
       cx = c.x; cy = c.y + w.scrollY;
       sq = Math.sqrt(Math.max(1, Math.min(2.2, b.width / b.height)));
-      heroEnd = host.getBoundingClientRect().bottom + w.scrollY;
+      var hr = host.getBoundingClientRect();
+      heroTop = hr.top + w.scrollY; heroEnd = hr.bottom + w.scrollY;
+      readWords();
       if (!specks.length) for (var i = 0; i < 60; i++) specks.push(spawn({}, true));
     }
     function spawn(s, fresh) {
-      // anywhere in the window, in page coordinates; a new one fades in, so nothing pops
-      s.x = Math.random() * W; s.y = w.scrollY + Math.random() * H;
+      // anywhere in the opening (the part of it in the window), in page coordinates; a new one fades in
+      var y0 = Math.max(heroTop, w.scrollY), y1 = Math.min(heroEnd, w.scrollY + H);
+      if (y1 <= y0) { y0 = heroTop; y1 = heroEnd; }
+      s.x = Math.random() * W; s.y = y0 + Math.random() * (y1 - y0);
       s.z = Math.random();                              // depth: 0 far, 1 near
       s.size = 0.9 + s.z * 1.8;
       s.alpha = 0.18 + s.z * 0.32;
@@ -62,6 +97,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
         var top = w.scrollY;
+        if (heroEnd - top <= 0) return;                 // the opening is above the window: nothing to draw
         ctx.fillStyle = "#dfe3ea";                      // the isobars' own colour
         for (var k = 0; k < specks.length; k++) {
           var s = specks[k];
@@ -80,9 +116,11 @@
           var ease = 1 - Math.exp(-dt / 0.45);
           s.dx += (px - s.dx) * ease; s.dy += (py - s.dy) * ease;
           vx += s.dx; vy += s.dy;
-          // full over the chart, softer behind the opening's text, and a quieter air down the rest of the page
-          var zone = s.y < heroEnd ? 0.45 + 0.55 * Math.max(0, Math.min(1, (vx / W - 0.35) / 0.2))
-                                   : 0.42 - 0.12 * Math.max(0, Math.min(1, (s.y - heroEnd) / 1600));
+          // only in the opening: full in its top two thirds, thinning to nothing at its bottom edge, and never on text
+          if (s.y > heroEnd || s.y < heroTop) { spawn(s, false); continue; }
+          var fadeFrom = heroEnd - (heroEnd - heroTop) / 3;
+          var zone = s.y < fadeFrom ? 1 : Math.max(0, (heroEnd - s.y) / (heroEnd - fadeFrom));
+          zone *= clear(vx, vy + top);
           var a = s.alpha * s.life * zone * fade;
           if (a < 0.01) continue;
           ctx.globalAlpha = a;
@@ -105,6 +143,7 @@
     w.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
     d.addEventListener("pointerleave", function () { mx = my = -1e4; });
     w.addEventListener("resize", function () { air.measure(); }, { passive: true });
+    setTimeout(function () { air.measure(); }, 2500);   // fonts and images settled: read the words' boxes again
     d.addEventListener("visibilitychange", wake);
     function wake() { if (!d.hidden && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
     function frame(t) {
