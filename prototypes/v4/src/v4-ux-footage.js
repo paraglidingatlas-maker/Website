@@ -12,7 +12,9 @@
     var wind = d.querySelector(".footer-bottom .v2-wind"), row = d.querySelector(".v4f-k");
     if ((!wind && !row) || d.querySelector(".v4u-still") || (w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var still = keep() === "on", b = d.createElement("button");
-    b.type = "button"; b.className = "v2-wind v4u-still"; b.style.marginLeft = "-.4rem";
+    // on the footer's edge like the words under it: a framed button with its words now, no longer a bare mark
+    // pulled left to line up (audit 22 Dec 2026, 10.4)
+    b.type = "button"; b.className = "v2-wind v4u-still";
     function own(v) { return v.tagName === "VIDEO" && !v.closest(".cd-player, .v4-ls"); }
     // the button says what it does to what: "Pause footage", "Play footage" (audit 22 Dec 2026, 4.11: a bare "||"
     // read as a stray mark), in words beside its mark at every width

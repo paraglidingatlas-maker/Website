@@ -4006,7 +4006,8 @@ html .v4f-k .footer-listen-label{font-family:var(--font-display);color:var(--whi
   /* "Listen on" then heads its platforms as a menu's heading heads its links, a step under the last menu */
   html .footer-top:has(> .v4f-fold){padding-bottom:0;margin-bottom:0;}
   html .v4f-on:has(.v4f-fold) .v4f-k{padding:var(--sp-4) 0 .35rem;}
-  html .v4f-on:has(.v4f-fold) .v4f-k .footer-listen-label{margin-top:0;}
+  html .v4f-on:has(.v4f-fold) .v4f-k{flex-wrap:wrap;row-gap:1.25rem;}
+  html .v4f-on:has(.v4f-fold) .v4f-k .footer-listen-label{margin-top:0;flex-basis:100%;}   /* under a trip's footage pause, not beside it */
   html .v4f-on:has(.v4f-fold) .footer-bottom.v4f{border-top:0;padding-top:0;}
 }
 @media (prefers-reduced-motion:reduce){ html .v4f-t i{transition:none;} }
