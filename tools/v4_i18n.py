@@ -94,6 +94,7 @@ DATE_RX = [
 URL_RX = re.compile(r"https?://[^\s<>\"']+|www\.[^\s<>\"']+|[\w.+-]+@[\w-]+\.[\w.-]+\w")
 NUM_RX = re.compile(r"(?<![\w.,])(?:US\$|[$€£₹])?\d+(?:[,.:]\d+)*(?:(?![\w])|(?=(?:km|m|h|min|kg)(?![\w])))")     # 1,500m: the number, the unit stays
 TOKEN_RX = re.compile(r"\{(\d+)\}")
+SYMBOL_FIRST = {"fr"}   # €1 300: the owner kept the French price symbol first (16 Dec 2026); see with_currency()
 TAG_PH = re.compile(r"</?x(\d+)/?>")
 
 
@@ -169,8 +170,13 @@ def fmt_num(v, lang):
 
 def with_currency(num, cur, lang):
     """A price the language's way (audit 22 Dec 2026, 3.6: home-26): the symbol where the language's own currency
-    pattern puts it (CLDR, via babel), with its own space: 1.300 € in German, 1 300 € in French, 1.300 € in Spanish,
-    €1,300 in Chinese. The symbol stays as the English page writes it (€, US$), so a dollar stays a US dollar."""
+    pattern puts it (CLDR, via babel), with its own space: 1.300 € in German, 1.300 € in Spanish, €1,300 in Chinese.
+    French keeps the symbol first, "€1 300" with the narrow no-break space inside the number, as the French pages
+    have it: the owner closed that on 16 Dec 2026 ("French price stays €1 300", docs/v4-next-session.md), and the
+    rounds 2 to 4 repair keeps it so (SYMBOL_FIRST). The symbol stays as the English page writes it (€, US$), so a
+    dollar stays a US dollar."""
+    if lang in SYMBOL_FIRST:
+        return cur + num
     from babel import Locale
     pat = Locale.parse(LANGS[lang]["babel"]).currency_formats["standard"].pattern.split(";")[0]
     k = pat.find("\u00a4")
