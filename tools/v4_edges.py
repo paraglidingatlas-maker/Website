@@ -53,6 +53,8 @@ ALLOW = {
     ".pw-chapter": ("Partners' flight line: each chapter's words beside its node, the node on the edge", 0),
     ".pw-contact-in": ("Partners' close: the form card, its words inside its frame", 0),
     ".ex-name": ("Expeditions' giant place names: hung .04em left so the letter, not its box, meets the edge", 0),
+    ".wr-cut": ("the speed record's giant Kerio Valley: Kerio hung .055em left so its K, not its box, meets the edge "
+                "(audit 6.7)", 0),
 }
 
 MEASURE = r"""([allow]) => {
