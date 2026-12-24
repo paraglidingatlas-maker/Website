@@ -2973,6 +2973,9 @@ html .kit-head.is-center :is(.kit-kicker,.kicker){text-wrap:balance;}
    bracket is gone (styles.css). On a phone the status ("Booking open") leads at the left instead of floating
    top right, and the sentence that explains the call comes before its buttons. */
 .v4-nw{white-space:nowrap;}
+/* About's "Nordic-Registered" is kept whole for its English hyphen (audit 2.5); a translation has no such hyphen and is
+   longer ("opérateur immatriculé dans un pays nordique" overflowed the Security card at 768), so it wraps */
+:is(.v2-promise,.v2-facts,.about-hero) .v4-nw:not(:lang(en)){white-space:normal;}
 html .cta-band .cta-card{column-gap:var(--sp-5);row-gap:var(--sp-2);align-items:start;}
 html .cta-band .cta-card > :not(.cta-hud-tag){position:relative;z-index:1;}
 html .cta-band .cta-card > .cta-eyebrow{margin:0;}
