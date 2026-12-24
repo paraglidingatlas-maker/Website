@@ -907,14 +907,16 @@
     d.querySelectorAll('svg[role="img"]').forEach(function (s) {
       if (s.querySelector('a[href], [tabindex]:not([tabindex="-1"]), button')) s.setAttribute("role", "group");
     });
-    // the podcast page's feeds: if they have not arrived after 12 s, say so instead of "Connecting" for ever
+    // the podcast page's feeds: if they have not arrived after 12 s, "Connecting" goes quietly, and an empty rail
+    // with it; no error is printed (audit 22 Dec 2026, 7.5: the feed's box keeps the saved episodes the page
+    // arrived with, the heading's own link opens the library)
     var st = [d.getElementById("ytStatus"), d.getElementById("liveFeedStatus")].filter(Boolean);
     if (st.length) setTimeout(function () {
       st.forEach(function (el) {
         if (!/^Connecting/.test(el.textContent.trim())) return;
-        el.textContent = "The feed did not load. Every episode is in the ";
-        var a = d.createElement("a"); a.href = "library.html"; a.textContent = "library"; a.style.color = "var(--orange)";
-        el.appendChild(a); el.appendChild(d.createTextNode("."));
+        el.hidden = true;
+        var rail = el.id === "ytStatus" && d.querySelector(".yt-rail");
+        if (rail && !rail.querySelector("a")) rail.hidden = true;
       });
     }, 12000);
     d.querySelectorAll("a svg:not([role]):not([aria-label]):not([aria-hidden]), button svg:not([role]):not([aria-label]):not([aria-hidden])").forEach(function (s) {
@@ -1173,16 +1175,21 @@
    which the ring in v2.css reads.
    ========================================================================= */
 (function () {
-  var grid = document.getElementById("liveFeedGrid");
-  if (!grid || !window.MutationObserver) return;
-  new MutationObserver(function (list) {
-    for (var i = 0; i < list.length; i++) {
-      var t = list[i].target;
-      if (!t.classList || !t.classList.contains("ep-progress-fill")) continue;
-      var row = t.closest(".ep-row");
-      if (row) row.style.setProperty("--p", ((parseFloat(t.style.width) || 0) / 100).toFixed(4));
-    }
-  }).observe(grid, { subtree: true, attributes: true, attributeFilter: ["style"] });
+  // this script loads in the head: the list is looked for once the page is read (it was looked for before it
+  // existed, and the ring never filled; audit 7.5)
+  function init() {
+    var grid = document.getElementById("liveFeedGrid");
+    if (!grid || !window.MutationObserver) return;
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i].target;
+        if (!t.classList || !t.classList.contains("ep-progress-fill")) continue;
+        var row = t.closest(".ep-row");
+        if (row) row.style.setProperty("--p", ((parseFloat(t.style.width) || 0) / 100).toFixed(4));
+      }
+    }).observe(grid, { subtree: true, attributes: true, attributeFilter: ["style"] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 
 /* 17. FOLDS THAT GLIDE (owner, 20 Oct 2026: "every time i click read more it

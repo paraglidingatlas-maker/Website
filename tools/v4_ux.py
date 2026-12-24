@@ -818,6 +818,74 @@ def podcast_latest(src):
     return put_block(src, LATEST_JS_MARK, "<script>%s</script>" % inline_js("v4-ux-latest.js"), "</body>")
 
 
+FEED_MARK = ("<!--v4u-feed-->", "<!--/v4u-feed-->")
+FEED_JS_MARK = ("<!--v4u-feed-js-->", "<!--/v4u-feed-js-->")
+FEED_FIRST = 7      # rss-feed.js shows seven rows on open (its FIRST_BATCH), so the swap moves nothing
+
+
+def feed_rows():
+    """The newest FEED_FIRST episodes of the saved archive that are in the podcast's feed (episode-meta.json, newest
+    first; their feed title, audio and Spotify page from mp3-map.json), drawn as rss-feed.js draws its rows: the
+    same classes and parts, the feed's own title, the date and length as it writes them. The cover is the
+    episode's own square still (prototypes/v4/img/library/stills/s/), the feed's being on its server."""
+    import json
+    import datetime
+    with open(os.path.join(ROOT, "mp3-map.json"), encoding="utf-8") as fh:
+        mp3 = json.load(fh)
+    out = []
+    for m in sorted(meta().values(), key=lambda x: x.get("published") or "", reverse=True):
+        a = mp3.get(m["slug"]) or {}
+        mins = re.match(r"(\d+)\s*min", m.get("duration_label") or "")
+        if not a.get("url") or not m.get("published") or not mins:
+            continue
+        mins = int(mins.group(1))
+        day = datetime.date.fromisoformat(m["published"])
+        when = "%s %d, %d" % (day.strftime("%b"), day.day, day.year)              # toLocaleDateString en-US, short
+        length = "%dh %dmin" % (mins // 60, mins % 60) if mins >= 60 else "%d min" % mins
+        cover = "img/library/stills/s/%s.webp" % m["slug"]
+        if not os.path.exists(os.path.join(V4, cover)):
+            cover = "../../assets/logo/favicon.png"
+        out.append(
+            '<div class="ep-row is-saved" data-audio="%(au)s" data-duration="%(sec)d"><div class="ep-row-main">'
+            '<img class="ep-cover" src="%(cv)s" alt="" loading="lazy" decoding="async">'
+            '<button class="ep-play-btn" aria-label="Play episode"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></button>'
+            '<div class="ep-row-mid"><div class="ep-row-title">%(t)s</div><div class="ep-row-show">Paragliding Atlas Podcast</div></div>'
+            '<div class="ep-row-meta"><span>%(d)s</span><span>%(len)s</span></div>'
+            '<div class="ep-row-icons"><a class="ep-icon-btn" href="%(au)s" download title="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v12M6 12l6 6 6-6M5 20h14"/></svg></a>'
+            '<a class="ep-icon-btn" href="%(sp)s" target="_blank" rel="noopener" title="Open on Spotify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a></div></div>'
+            '<div class="ep-player"><div class="ep-progress-row"><span class="ep-time start">0:00</span><div class="ep-progress-track"><div class="ep-progress-fill"></div></div><span class="ep-time end">%(end)s</span></div>'
+            '<div class="ep-skip-controls"><button class="ep-skip-btn" data-skip="-15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>15</button>'
+            '<button class="ep-play-btn-lg" aria-label="Play episode"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></button>'
+            '<button class="ep-skip-btn" data-skip="15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>15</button></div></div></div>'
+            % {"au": html.escape(a["url"]), "sec": mins * 60, "cv": cover, "t": html.escape(a.get("feed_title") or m["title"]),
+               "d": when, "len": length, "sp": html.escape(a.get("spotify") or a["url"]), "end": "%d:00" % mins})
+        if len(out) == FEED_FIRST:
+            break
+    return out
+
+
+def podcast_feed(src):
+    """Audit 22 Dec 2026, 7.5: the feed never shows an error. "Live From The Feed" was an empty box saying
+    "Connecting to RSS feed..." until rss-feed.js answered, and a line saying it had failed when it did not. The
+    newest seven episodes of the saved archive are now in the page (feed_rows), so the box is full from the start
+    and stays full; src/v4-ux-feed.js, inlined here, lets the live rows replace them the moment they arrive, shows
+    the feed's "pulled live" line then, and keeps the box quiet if the feed fails (rss-feed.js is never edited)."""
+    rows = feed_rows()
+    if not rows or '<div id="liveFeedGrid">' not in src and FEED_MARK[0] not in src:
+        return src
+    block = "".join(rows)
+    if FEED_MARK[0] in src:
+        src = put_block(src, FEED_MARK, block, "")
+    else:
+        src = src.replace('<div id="liveFeedGrid">', '<div id="liveFeedGrid">' + FEED_MARK[0] + block + FEED_MARK[1], 1)
+    # the status line waits, hidden, for the feed's own "pulled live" words (no "Connecting...", no failure)
+    src = src.replace('<p class="live-feed-status" id="liveFeedStatus">', '<p class="live-feed-status" id="liveFeedStatus" hidden>', 1)
+    # before rss-feed.js, so the saved rows are in hand before the feed can answer (a feed that fails at once empties
+    # the list before a script at the end of the page would run)
+    rss = re.search(r'<script src="[^"]*rss-feed\.js', src)
+    return put_block(src, FEED_JS_MARK, "<script>%s</script>" % inline_js("v4-ux-feed.js"), rss.group(0) if rss else "</body>")
+
+
 # ------------------------------------------------------------------------------------------------ 20
 TOPIC_CASE = (("Srs", "SRS"), ("Ccc", "CCC"))
 
@@ -1327,6 +1395,7 @@ def page(rel, src):
     if rel == "podcast.html":
         src = podcast_wall(src)
         src = podcast_latest(src)
+        src = podcast_feed(src)
     if rel.startswith("episodes/"):
         src = episode_labels(src)
         src = episode_listen_button(src)

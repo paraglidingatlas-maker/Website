@@ -735,9 +735,9 @@ var st = [d.getElementById("ytStatus"), d.getElementById("liveFeedStatus")].filt
 if (st.length) setTimeout(function () {
 st.forEach(function (el) {
 if (!/^Connecting/.test(el.textContent.trim())) return;
-el.textContent = "The feed did not load. Every episode is in the ";
-var a = d.createElement("a"); a.href = "library.html"; a.textContent = "library"; a.style.color = "var(--orange)";
-el.appendChild(a); el.appendChild(d.createTextNode("."));
+el.hidden = true;
+var rail = el.id === "ytStatus" && d.querySelector(".yt-rail");
+if (rail && !rail.querySelector("a")) rail.hidden = true;
 });
 }, 12000);
 d.querySelectorAll("a svg:not([role]):not([aria-label]):not([aria-hidden]), button svg:not([role]):not([aria-label]):not([aria-hidden])").forEach(function (s) {
@@ -956,6 +956,7 @@ function init() { glow(); }
 if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 })();
 (function () {
+function init() {
 var grid = document.getElementById("liveFeedGrid");
 if (!grid || !window.MutationObserver) return;
 new MutationObserver(function (list) {
@@ -966,6 +967,8 @@ var row = t.closest(".ep-row");
 if (row) row.style.setProperty("--p", ((parseFloat(t.style.width) || 0) / 100).toFixed(4));
 }
 }).observe(grid, { subtree: true, attributes: true, attributeFilter: ["style"] });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 (function () {
 "use strict";
