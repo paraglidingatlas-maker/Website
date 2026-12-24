@@ -162,6 +162,15 @@ def short(title, guest="", shown=True, limit=LIMIT):
     return best or t
 
 
+def fit(title, guest="", shown=True, limit=72):
+    """The display title in at most limit characters, cut where a reader expects a cut: at a natural break (short()),
+    else after its last whole word, with an ellipsis; never inside a word (the home search's rows on a phone)."""
+    t = short(title, guest, shown, limit)
+    if len(t) <= limit:
+        return t
+    return t[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,:;&\u00b7-\u2013") + "\u2026"
+
+
 def library_title(title, guest=""):
     """The library's row title (its preview's short titles, made by one rule): the display title without the guest
     (the row prints the guest under it, so a part that only names the guest goes, at the start too), cut after its
@@ -350,8 +359,9 @@ HOME_MARK = ("<!--v4-ep-rows-->", "<!--/v4-ep-rows-->")
 
 def home_rows(src, M):
     """The home page's episode search (episode-search.js, audit 3.8): each episode's clean title, its guest (as the
-    site names them, tools/v4_guests.py), its length and its series, as JSON between marks after the results' box,
-    so a result is a row with the still, the title, the guest and the length, and a guest or a series finds it."""
+    site names them, tools/v4_guests.py), its length and its series, and for a long title the shorter one a phone
+    shows (fit()), as JSON between marks after the results' box, so a result is a row with the still, the title, the
+    guest and the length, and a guest or a series finds it."""
     anchor = '<div class="ep-search-results" id="epSearchResults"></div>'
     if anchor not in src:
         return src
@@ -362,6 +372,9 @@ def home_rows(src, M):
             shown = re.sub(r"(?<![\w])%s(?![\w])" % re.escape(a), b, shown)
         rows[slug] = [display(e["title"], g, shown=bool(g)), shown, (e.get("duration_label") or "").strip(),
                       (e.get("series") or "").strip()]
+        ph = fit(e["title"], g, shown=bool(g))          # a phone's row: cut at a break, never mid-word (audit 3.8, repair)
+        if ph != rows[slug][0]:
+            rows[slug].append(ph)
     data = json.dumps(rows, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("</", "<\\/")
     block = HOME_MARK[0] + '<script type="application/json" id="epRows">' + data + "</script>" + HOME_MARK[1]
     if HOME_MARK[0] in src:

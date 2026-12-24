@@ -8,7 +8,9 @@
 // tools/v4_titles.py from episode-meta.json), a result is a row: the still, the
 // clean title, the guest and the length; the search finds a guest or a series
 // as well as a title; and the last row opens the library on the same words
-// (audit 22 Dec 2026, 3.8). Without it, a result is the plain title as before.
+// (audit 22 Dec 2026, 3.8). The rows scroll in a list of their own and that
+// last row stays in view under them; a phone shows a long title cut at a break
+// (its fifth field). Without it, a result is the plain title as before.
 (function () {
   const input = document.getElementById('epSearchInput');
   const btn = document.getElementById('epSearchBtn');
@@ -43,11 +45,12 @@
       return;
     }
 
+    const narrow = !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches);
     const matches = EPISODE_SEARCH_DATA.filter((ep) => {
       if (ep.title.toLowerCase().includes(query)) return true;
       const r = rowOf(ep);
       return !!r && r.join(' ').toLowerCase().includes(query);
-    }).slice(0, rows ? 6 : 8); // cap results so the dropdown stays manageable
+    }).slice(0, rows ? (narrow ? 5 : 6) : 8); // cap results so the dropdown stays manageable (five rows on a phone)
 
     const more = rows && libHref
       ? `<a class="esr-all" href="${esc(libHref.split('#')[0] + '#q=' + encodeURIComponent(raw))}">See all results in the Library <span aria-hidden="true">&rarr;</span></a>`
@@ -62,10 +65,10 @@
         )
         .join('');
     } else {
-      resultsBox.innerHTML = matches
+      resultsBox.innerHTML = '<div class="esr-list">' + matches
         .map((ep) => {
           const r = rowOf(ep);
-          const title = r ? r[0] : ep.title.split(' | ')[0];
+          const title = r ? ((narrow && r[4]) || r[0]) : ep.title.split(' | ')[0];
           const sub = r ? [r[1], r[2]].filter(Boolean).join(' \u00b7 ') : '';
           const still = ep.video_id
             ? `<img class="esr-th" src="https://i.ytimg.com/vi/${esc(ep.video_id)}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">`
@@ -73,10 +76,18 @@
           return `<a class="ep-search-result esr" href="${esc(hrefOf(ep))}"${ep.page ? "" : ` target="_blank" rel="noopener"`}>${still}` +
             `<span class="esr-tx"><span class="esr-t">${esc(title)}</span>${sub ? `<span class="esr-s">${esc(sub)}</span>` : ''}</span></a>`;
         })
-        .join('') + more;
+        .join('') + '</div>' + more;
     }
     resultsBox.classList.add('active');
+    fade();
   }
+
+  // the list fades at its foot while more rows wait below (a short screen), never over its last row
+  function fade() {
+    const list = resultsBox.querySelector('.esr-list');
+    if (list) list.classList.toggle('is-more', list.scrollTop + list.clientHeight < list.scrollHeight - 2);
+  }
+  resultsBox.addEventListener('scroll', fade, true);
 
   input.addEventListener('input', runSearch);
   btn.addEventListener('click', runSearch);

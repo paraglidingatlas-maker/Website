@@ -1010,10 +1010,19 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
 /* the search's results as rows (episode-search.js): the still, the clean title, the guest and the length; the last
    row opens the library on the same words */
 .lb .ep-search-results{max-height:min(460px,62vh)}
+/* the box itself does not scroll: its rows do, in a list of their own, and "See all results in the Library" stays
+   its last row, in view (it lay under the 460px box at every width; audit 3.8, repair) */
+.lb .ep-search-results:has(.esr-list){max-height:none;overflow:visible}
+.lb .ep-search-results.active:has(.esr-list){display:flex;flex-direction:column}
+.lb .esr-list{max-height:min(500px,calc(62vh - 3.2rem));overflow-y:auto;overscroll-behavior:contain}
+.lb .esr-list.is-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
 .lb .ep-search-result.esr{display:grid;grid-template-columns:80px minmax(0,1fr);gap:.9rem;align-items:center;padding:.6rem 1rem}
 .lb .esr-th{display:block;width:80px;height:45px;object-fit:cover;border-radius:3px;background:var(--card)}
 .lb .esr-tx{display:flex;flex-direction:column;gap:.2rem;min-width:0}
-.lb .esr-t{font:600 .95rem/1.3 var(--font-display);color:var(--white);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lb .esr-t{font:600 .95rem/1.3 var(--font-display);color:var(--white);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* a phone's title is cut by its own words before it comes here (tools/v4_titles.py fit: at a natural break, else
+   after a whole word), so the four lines it may take never end in half a word ("...Looks Different: RA...") */
+@media (max-width:600px){.lb .esr-t{-webkit-line-clamp:4}}
 .lb .esr-s{font-size:var(--fs-small);line-height:1.3;color:var(--gray-light)}
 .lb .esr-all{display:flex;align-items:center;gap:.45rem;padding:.85rem 1rem;border-top:1px solid var(--line);font-size:var(--fs-small);font-weight:600;color:var(--white);text-decoration:none}
 .lb .esr-all span{color:var(--orange);transition:translate .25s var(--ease-out)}
