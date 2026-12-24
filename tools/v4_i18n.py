@@ -1041,10 +1041,15 @@ def css_hash():
     return hashlib.sha1(open(os.path.join(V4, "v4-i18n.css"), "rb").read()).hexdigest()[:8]
 
 
+def hint_hash():
+    return hashlib.sha1(open(os.path.join(V4, "v4-lang-hint.js"), "rb").read()).hexdigest()[:8]
+
+
 def add_marks(src, page, cur, avail):
     pre = up(page) + ("../" if cur != "en" else "")
     block = "<!--i18n-->\n" + "\n".join(head_links(page, avail)) + \
-            '\n<link rel="stylesheet" href="%sv4-i18n.css?v=%s">\n<!--/i18n-->\n' % (pre, css_hash())
+            '\n<link rel="stylesheet" href="%sv4-i18n.css?v=%s">' % (pre, css_hash()) + \
+            '\n<script defer src="%sv4-lang-hint.js?v=%s"></script>\n<!--/i18n-->\n' % (pre, hint_hash())   # chat 37
     src = src.replace("</head>", block + "</head>", 1)
     menu = lang_menu(page, cur, avail)
     if '<a href="' in src and 'class="nav-cta"' in src:
