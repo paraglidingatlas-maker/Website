@@ -120,11 +120,11 @@ def site_edge(css):
             raise SystemExit("v4_home_opening: the opening's edge rule moved (%r)" % a)
         css = css.replace(a, b)
     # the last place on the route (Panchgani) reads back from the end of the line, so its name never runs past the
-    # line or off a phone's screen: its box runs from its marker to the line's end and the name ends there. From
-    # 600px up it shares the other names' line; below, where Kenya's name stands in the way, it keeps its row above.
+    # line or off a phone's screen: its box runs from its marker to the line's end and the name ends there. It
+    # shares the other names' line at every width (below 600px the name before it reads back from its own marker
+    # to make the room: site_finish, audit 3.3).
     css += ("@media (max-width:860px){#held .tp.lt{right:0;width:auto}"
             "#held .tp.lt .tp-n{top:4px;left:auto;right:0;text-align:right;translate:none;margin:-8px -4px 0 0}}"
-            "@media (max-width:599px){#held .tp.lt .tp-n{top:-10px}}"
             # on that edge a phone's column is 16px narrower: the price's label ("From, per pilot") keeps its one
             # line (its column takes its own width), and the note beside the trip's button breaks before "6 places",
             # not before a lone last word
@@ -150,6 +150,89 @@ def site_buttons(css):
             raise SystemExit("v4_home_opening: the opening's button rule moved (%r)" % a)
         css = css.replace(a, b)
     return css + "@media (min-width:861px){#held .t-go .btn-solid::before{transform-origin:100% 0}}"
+
+
+def site_finish(css):
+    """The opening's finish (audit 22 Dec 2026, round 3).
+
+    3.2 On a phone and a tablet the site's description (the kicker) stands right above the headline, as on a laptop,
+        so the first screen says what the site is (it came last, under the trip, off the first screen). The swipe
+        hint has 8px more room under the months. The dock starts higher by what this adds, so the trip's button stays
+        on the first screen (the owner's phone opening, 27 Oct: the route, the headline and the trip's title, dates
+        and button on the photo's foot).
+    3.3 The season line: every place's name on one line (below 600px Kenya's name reads back from its marker, which
+        leaves Panchgani's the end of the line and no row of its own); the months 6px further under the ticks, so
+        the chosen place's orange ring never reaches its month; below 600px the quarter months in three letters
+        (Apr, Jul, Oct, Jan with its 2028, Apr) where fourteen single letters were, from 600px every month in three.
+    3.4 The pause at the end of the trip's line is a control you can see: a 30px outlined square (not round: paused,
+        it shows a play sign, and the site has no round play buttons), its tap area still 44px. The line, its
+        progress and the skip stop 12px short of it.
+    3.5 A date range never breaks inside itself ("3 to 12 / Nov 2027" did on a phone): the dates break only after a
+        separator, and their lines are balanced. CSS only, so the translated pages keep their segments."""
+    return css + (
+        # 3.2
+        "@media (max-width:860px){#held .op-kicker{order:3;margin:1.1rem 0 0}#held h1{margin-top:.45rem}"
+        "#held .swipe{margin-top:calc(.1rem + 8px)}"
+        "#held .dock{margin-top:max(calc(64px + 52vw),calc(max(100svh,560px) - 452px))}}"
+        "@media (max-width:860px) and (max-height:720px){"
+        "#held .dock{margin-top:max(calc(64px + 48vw),calc(max(100svh,560px) - 432px))}}"
+        # 3.3
+        "#held .route{height:82px}#held .rt-m{top:68px}"
+        "@media (max-width:860px){#held .route{height:76px}#held .rt-m{top:64px}}"
+        "@media (min-width:600px) and (max-width:860px){#held .rt-m{letter-spacing:.04em}#held .rt-m .l{display:inline}}"
+        "@media (max-width:599px){#held .tp-n{letter-spacing:.04em}"
+        "#held .tp:has(+input+.tp.lt) .tp-n{left:auto;right:50%;translate:none;text-align:right;margin-right:-4px}"
+        "#held .rt-m li{visibility:hidden}#held .rt-m li.q{visibility:visible}"
+        "#held .rt-m li.q{color:var(--gray-light)}#held .rt-m li.q .l,#held .rt-m li.q em{display:inline}}"
+        # on a narrow phone the names a little smaller, Kenya's ending just short of its marker: one line, never touching
+        "@media (max-width:419px){#held .tp-n{font-size:.66rem;letter-spacing:.02em}"
+        "#held .tp:has(+input+.tp.lt) .tp-n{margin-right:-2px}}"
+        "@media (max-width:359px){#held .tp-n{font-size:.6rem;letter-spacing:0}}"
+        # 3.4
+        "#held .play{top:-16px;width:30px;height:30px;border:1px solid color-mix(in srgb,var(--white) 42%,transparent);"
+        "border-radius:7px;background:color-mix(in srgb,var(--bg) 30%,transparent);"
+        "color:color-mix(in srgb,var(--white) 86%,transparent);"
+        "transition:color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}"
+        "#held .play::before{content:\"\";position:absolute;inset:-8px}"
+        "#held .play:hover,#held .play:focus-visible{color:var(--white);border-color:color-mix(in srgb,var(--white) 86%,transparent)}"
+        "#held.auto .deck::after,#held.auto .deck::before,#held .skip{width:calc(100% - 42px)}"
+        # 3.5
+        # (text-wrap is the shorthand of the wrap mode as well: written before white-space, so nowrap holds)
+        "#held .f-dates dd{text-wrap:balance;white-space:nowrap}#held .f-dates dd small{white-space:normal}"
+        "#held .f-fly dd{text-wrap:balance}"   # "a cloudbase of 3 to / 3.6 km" no more
+        "@media (max-width:860px){#held .br::before{content:\"\\00a0· \";white-space:normal}}")
+
+
+def quarter_months(held):
+    """The quarter months on the season's line (January, April, July, October) carry class "q": a phone shows them,
+    in three letters, and leaves the others as ticks (audit 3.3). The line's months are locale words at build
+    (tools/v4_i18n.py), the class stays."""
+    out, n = re.subn(r'<li>((?:J<span class="l">an|A<span class="l">pr|J<span class="l">ul|O<span class="l">ct)</span>)',
+                     r'<li class="q">\1', held)
+    if n < 4:
+        raise SystemExit("v4_home_opening: the season line's months are not where they were (%d quarter months)" % n)
+    return out
+
+
+def hold_on_card(js):
+    """The route's own move holds while the trip card is read (audit 3.4, home-21): a mouse resting on the card, or
+    the keyboard inside it, stops the line filling, and it fills on from there when they leave. A click on the
+    pause sign gives the focus no hold (only keyboard focus holds), so play goes on at once."""
+    a = "var going = !paused && !trans && !busy && !drag && onScreen && !document.hidden;"
+    anchor = "  /* a click on the line: it fills to the end in a moment, then the next place flies in (paused or not) */\n"
+    if js.count(a) != 1 or js.count(anchor) != 1:
+        raise SystemExit("v4_home_opening: the route's play-on moved")
+    js = js.replace(a, a.replace("!paused && ", "!paused && !holding && "))
+    return js.replace(anchor, (
+        "  /* the trip card holds the place while it is read: a mouse resting on it, or the keyboard inside it */\n"
+        "  var deckEl = held.querySelector('.deck'), hovering = false, keyIn = false, holding = false;\n"
+        "  function hold() { holding = hovering || keyIn; kick(); }\n"
+        "  if (deckEl) {\n"
+        "    deckEl.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') { hovering = true; hold(); } });\n"
+        "    deckEl.addEventListener('pointerleave', function () { hovering = false; hold(); });\n"
+        "    deckEl.addEventListener('focusin', function (e) { try { keyIn = e.target.matches(':focus-visible'); } catch (x) { keyIn = false; } hold(); });\n"
+        "    deckEl.addEventListener('focusout', function (e) { if (!deckEl.contains(e.relatedTarget)) { keyIn = false; hold(); } });\n"
+        "  }\n") + anchor, 1)
 
 
 def rename_html_classes(js):
@@ -182,6 +265,7 @@ def main():
     held = held.replace('<a href="#listen" class="btn-lines">', '<a href="#listen" class="btn-lines" data-hover>')
     # the site styles every .kicker outside its heroes in grey; the opening's stays its own
     held = held.replace('class="kicker"', 'class="op-kicker"')
+    held = quarter_months(held)
 
     # the styles, fenced to the opening; its tokens on #held so the site's own stay as they are
     tokens = "#held{%s}" % re.sub(r"\s*\n\s*", "", root.strip())
@@ -192,10 +276,10 @@ def main():
             "#held .btn-solid,#held .btn-solid:hover{transform:none;background:none}"
             # the site's header lies over the photograph, as in the sample (it pins as the page scrolls, as everywhere)
             ".page-wrap:has(>#v4-main>#held)>nav:not(.v2-nav-pinned){position:absolute;top:0;left:0;right:0;z-index:40}")
-    scoped = site_buttons(site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker")))
+    scoped = site_finish(site_buttons(site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker"))))
 
     # the script: photo paths under img/opening/, its classes on <html> renamed
-    js = rename_html_classes(main_js)
+    js = hold_on_card(rename_html_classes(main_js))
     if "(function () {\n  'use strict';" not in js:
         raise SystemExit("v4_home_opening: the script's start changed")
     # the folder from the page's own photo, whose src the switch-over rewrites (live: assets/v4/img/opening/);
