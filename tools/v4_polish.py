@@ -555,14 +555,15 @@ TG_HUB_JS = r"""(function () {
 })();"""
 
 ABOUT_CSS = (
-    # the opening's three figures large and solid, as on the podcast page (ABOUT_JS counts them up once)
+    # the opening's three figures large and solid, as on the podcast page; with motion they fade in once, one after
+    # another (audit 22 Dec 2026, 9.6: they counted up from 0, through figures that are not true)
     "html body .kit-hero .kit-stats{gap:var(--sp-3) clamp(2.2rem,5vw,4rem)}"
     "html body .kit-hero .kit-stat b{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.2vw,3.25rem);line-height:1;"
     "letter-spacing:-.02em;font-variant-numeric:tabular-nums}"
     "html body .kit-hero .kit-stat span{color:var(--gray-light);margin-top:.55rem}"
-    # (while counting, the figure is a span inside it: it keeps the figure's look, not the label's)
-    "html body .kit-hero .kit-stat b>span{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}"
-    "html body .kit-hero .kit-stat b>.v4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
+    "@keyframes v4p-stat{from{opacity:0;transform:translateY(10px)}}"
+    "html.v4-fly .kit-hero .kit-stat{animation:v4p-stat .8s var(--ease) .3s both}"
+    "html.v4-fly .kit-hero .kit-stat:nth-child(2){animation-delay:.42s}html.v4-fly .kit-hero .kit-stat:nth-child(3){animation-delay:.54s}"
     # the origin story: its words alone in the grid, the flight under them across the page
     "html body .v2-origin-grid{grid-template-columns:minmax(0,1fr);max-width:46rem}"
     # the flight, as the live About page draws it (about.html's own rules, the steps at 16 px)
@@ -630,6 +631,36 @@ ABOUT_CSS = (
     "html.v4-tilt .v2-tours .kit-card-media::after{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:0;"
     "background:radial-gradient(60% 60% at var(--mx,50%) var(--my,50%),rgba(246,244,244,.14),transparent 70%);transition:opacity .4s var(--ease)}"
     "html.v4-tilt .v2-tours .kit-card:hover .kit-card-media::after{opacity:1}"
+    # (audit 22 Dec 2026, 9.6) the founder's photograph as wide as the page on a phone (it stopped at 260px), its
+    # corner marks at the same place as the opening photograph's: 16px, 8px outside its corners
+    "@media (max-width:560px){html body .v2-team.is-one .v2-person-pic{max-width:none;width:100%}}"
+    "html body .v2-team.is-one .v2-person-pic{overflow:visible}"
+    "html body .v2-team.is-one .v2-person-pic::before{top:-8px;left:-8px;width:16px;height:16px;border:0;"
+    "border-top:1.5px solid var(--orange);border-left:1.5px solid var(--orange)}"
+    "html body .v2-team.is-one .v2-person-pic::after{right:-8px;bottom:-8px;width:16px;height:16px;border:0;"
+    "border-right:1.5px solid var(--orange);border-bottom:1.5px solid var(--orange)}"
+    # the trips: each card's parts on rows shared across its row of cards, so places, titles, dates and links line
+    # up (a two-line place pushed one card's words down); dates never break (a price that has no room goes under
+    # them); the photograph's own colour while it comes (style="--ph" on the card, tools/v4_card_copies.py)
+    "html body .v2-tour .kit-card-media{background:var(--ph,var(--card))}"
+    "html body .v2-tour-facts{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}"
+    "html body .v2-tour-facts dd{white-space:nowrap}"
+    # (in a card too narrow for the dates and the price side by side, every card of that width puts the price under
+    # the dates, so a row of cards reads alike: a container query on the facts themselves; the card's words cannot
+    # be the container, which would stop them being a subgrid)
+    "html body .v2-tour-facts{container-type:inline-size}"
+    "@container (max-width:16rem){html body .v2-tour-facts > div{flex-basis:100%}}"
+    "@supports (grid-template-rows:subgrid){"
+    "html body .v2-discover .v2-tours{row-gap:0}"
+    "html body .v2-discover .v2-tour{display:grid;grid-template-rows:subgrid;grid-row:span 5;margin-bottom:clamp(1rem,2vw,1.5rem)}"
+    "html body .v2-discover .v2-tour .kit-card-body{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start}"
+    "html body .v2-discover .v2-tour .kit-meta{align-self:end}}"   # a one-line place keeps to its title
+    # two to a row (tablets), a last card alone runs the row's width, its photograph beside its words
+    "@media (min-width:561px) and (max-width:1100px){"
+    "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd){grid-column:1 / -1;grid-row:auto;"
+    "grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}"
+    "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd) .kit-card-body{display:block;grid-row:auto}"
+    "html body .v2-discover .v2-tours > .v2-tour:last-child:nth-child(odd) .kit-card-media{border-radius:6px 0 0 6px}}"
 )
 ABOUT_JS = r"""(function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -638,22 +669,7 @@ ABOUT_JS = r"""(function () {
   if (window.IntersectionObserver) html.classList.add('v4-fly', 'v4-nacm');
   function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
   ready(function () {
-    /* the opening's figures count up once, the real figure kept for screen readers and at the end */
-    document.querySelectorAll('.kit-hero .kit-stat b').forEach(function (b, k) {
-      var real = b.textContent, m = real.match(/^(\d+)(\D*)$/); if (!m) return;
-      var n = +m[1], w = b.getBoundingClientRect().width, show = document.createElement('span'), t0 = 0;
-      show.setAttribute('aria-hidden', 'true');
-      b.textContent = ''; b.appendChild(show);
-      var sr = document.createElement('span'); sr.className = 'v4-sr'; sr.textContent = real; b.appendChild(sr);
-      b.style.display = 'inline-block'; b.style.minWidth = w + 'px';
-      function step(now) {
-        if (!t0) t0 = now;
-        var t = Math.min(1, Math.max(0, (now - t0 - 250 - k * 120) / 1400)), e = 1 - Math.pow(1 - t, 3);
-        show.textContent = Math.round(n * e) + m[2];
-        if (t < 1) requestAnimationFrame(step); else { b.textContent = real; b.style.display = b.style.minWidth = ''; }
-      }
-      requestAnimationFrame(step);
-    });
+    /* (the opening's figures fade in once, in CSS: they no longer count up through figures that are not true) */
     /* the flight is flown once, as it comes up the screen (from 15% above its foot, so it has begun by the time it
        is read; it waited until a third of it was in view): its line is measured on screen so the drawing ends exactly
        at the tip (the live page's way), and each waypoint and its step appear at the moment the line reaches them,
