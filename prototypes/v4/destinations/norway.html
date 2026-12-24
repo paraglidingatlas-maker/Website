@@ -101,8 +101,7 @@ transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://paraglidingatlas.com/#organization","name":"Paragliding Atlas","url":"https://paraglidingatlas.com/","description":"A talk show on the art and science of free flight. Honest conversations with designers, test pilots, instructors and record holders, published in full with transcripts, alongside small guided paragliding trips.","email":"aninder@paraglidingatlas.com","logo":{"@type":"ImageObject","url":"https://paraglidingatlas.com/assets/logo/atlas-logo-white.png"},"founder":{"@type":"Person","name":"Aninder Singh"},"address":{"@type":"PostalAddress","streetAddress":"Olav Troviks Vei M 68","postalCode":"0864","addressLocality":"Oslo","addressCountry":"NO"},"identifier":"937116934","sameAs":["https://www.youtube.com/@ParaglidingAtlas","https://podcasts.apple.com/us/podcast/paragliding-atlas-by-aninder-singh/id1735782803","https://open.spotify.com/show/16jBM3RfjVERukNHJrIRec","https://www.patreon.com/cw/ParaglidingAtlas","https://www.instagram.com/anindersingh13","https://castbox.fm/channel/Paragliding-Atlas-by-Aninder-Singh-id6075445","https://www.podbean.com/podcast-detail/tb6yq-2f5cd4/Paragliding-Atlas-by-Aninder-Singh-Podcast"]},{"@type":"WebSite","@id":"https://paraglidingatlas.com/#website","name":"Paragliding Atlas","url":"https://paraglidingatlas.com/","description":"A talk show on the art and science of free flight. Honest conversations with designers, test pilots, instructors and record holders, published in full with transcripts, alongside small guided paragliding trips.","inLanguage":"en","publisher":{"@id":"https://paraglidingatlas.com/#organization"}},{"@type":"WebPage","@id":"https://paraglidingatlas.com/destinations/norway.html#webpage","url":"https://paraglidingatlas.com/destinations/norway.html","isPartOf":{"@id":"https://paraglidingatlas.com/#website"},"publisher":{"@id":"https://paraglidingatlas.com/#organization"},"inLanguage":"en","dateModified":"2026-12-09","name":"Norway: A June Paragliding Tour, Oslo to Lofoten | Paragliding Atlas"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who is this tour for?","acceptedAnswer":{"@type":"Answer","text":"The pilot rating and experience the tour asks for: to be confirmed"}},{"@type":"Question","name":"How do we get between the places?","acceptedAnswer":{"@type":"Answer","text":"The route and how the group travels between the seven places: to be confirmed"}},{"@type":"Question","name":"What does the price cover?","acceptedAnswer":{"@type":"Answer","text":"What the tour price covers (stays, transport, guiding, meals): to be confirmed"}},{"@type":"Question","name":"How light is it in June?","acceptedAnswer":{"@type":"Answer","text":"June is the month of the longest days in Norway. North of the Arctic Circle, in Lofoten, the sun does not set at all through June."}},{"@type":"Question","name":"What is the cancellation policy?","acceptedAnswer":{"@type":"Answer","text":"The deposit, when the balance is due and what happens if you cancel are all in the booking terms. Read them before you book, and take out trip cancellation insurance."}}]}]}</script>
 <!-- /site-schema --><script defer src="../v2.js?v=65d2113c"></script>
 <script src="../v2-immersive.js?v=edb42602"></script><!--v4c:calm-js--><script defer src="../v4-calm.js?v=9761ea5e"></script><!--/v4c:calm-js-->
-<!--v4u-media--><script>
-(function () {
+<!--v4u-media--><script>(function () {
 "use strict";
 var d = document, w = window;
 var m = location.pathname.match(/^(.*\/prototypes\/v\d+\/)/), BASE = m ? m[1] : "/assets/v4/";
@@ -113,9 +112,16 @@ function want(v) {
 var base = v.getAttribute("data-v4u-base"), name = base.split("/").pop();
 return upright() && PHONE_CLIPS[name] ? BASE + "img/clips/" + name + "-p-720" : base + (big() ? "-1080" : "-720");
 }
+function poster(v) {
+var im = v.parentNode && v.parentNode.querySelector("img");
+if (!im || v.hasAttribute("poster")) return;
+var put = function () { if (im.currentSrc && !v.hasAttribute("poster")) v.setAttribute("poster", im.currentSrc); };
+if (im.complete && im.currentSrc) put(); else im.addEventListener("load", put, { once: true });
+}
 function fit(v) {
 if (v.hasAttribute("data-v4u-base") || !v.hasAttribute("data-loop") || v.hasAttribute("data-loop-size")) return;
 if (!v.closest || !v.closest(".khero, .v2-home-hero")) return;
+poster(v);
 v.setAttribute("data-v4u-base", v.getAttribute("data-loop"));
 var t = want(v), i = t.lastIndexOf("-");
 v.setAttribute("data-loop", t.slice(0, i));           // script.js adds "-" + the size
@@ -170,8 +176,7 @@ else go();
 }
 }
 if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
-})();
-</script><!--/v4u-media-->
+})();</script><!--/v4u-media-->
 <style id="v4-kenya-own">:root{--font-mono:var(--font-body);--orange-lite:var(--orange)}@media (scripting:none){.kfly-slide>picture,.kfly-scrim,.kfly-marks{display:none}.kfly{display:grid;grid-template-columns:minmax(0,1fr)}.kfly-stage,.kfly-steps{grid-area:1/1;display:grid;grid-auto-rows:100vh;grid-auto-rows:100svh;margin:0}.kfly-stage{position:relative;top:auto;height:auto;overflow:visible}.kfly-slide{position:relative;inset:auto;opacity:1;visibility:visible;overflow:hidden}.kfly-slide noscript{display:block;height:100%}.kfly-slide img{transform:none}.kfly-slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0,transparent 22%,transparent 40%,var(--bg) 100%)}.kfly-step{min-height:0}.kfly-copy,.kfly-copy>*{opacity:1;transform:none}.kfly-copy{position:static}}</style>
 <!--v4ke:css--><style>
 .dst-sec.v4i-fl{padding:0;border-top:0;background:var(--bg)}

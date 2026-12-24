@@ -12,7 +12,8 @@
       a third of the bytes); elsewhere the 1080p file only on a wide screen
       (more than 1600px) and the 720p file on a laptop, a tablet or a phone,
       by the width the clip fills, not by the screen (23, 3.11), changed over
-      if the window grows. */
+      if the window grows; its poster the slide's own photograph, the file
+      the page already fetched (3.11). */
 (function () {
   "use strict";
   var d = document, w = window;
@@ -26,9 +27,19 @@
     var base = v.getAttribute("data-v4u-base"), name = base.split("/").pop();
     return upright() && PHONE_CLIPS[name] ? BASE + "img/clips/" + name + "-p-720" : base + (big() ? "-1080" : "-720");
   }
+  // a hero clip's poster is its slide's own photograph, the very file the browser chose for it (the picture's
+  // currentSrc: the upright crop on a phone held upright, the wide one elsewhere), so nothing downloads twice and the
+  // clip never stands as an empty box before its first frame (audit 22 Dec 2026, 3.11, rounds 2 to 4 repair)
+  function poster(v) {
+    var im = v.parentNode && v.parentNode.querySelector("img");
+    if (!im || v.hasAttribute("poster")) return;
+    var put = function () { if (im.currentSrc && !v.hasAttribute("poster")) v.setAttribute("poster", im.currentSrc); };
+    if (im.complete && im.currentSrc) put(); else im.addEventListener("load", put, { once: true });
+  }
   function fit(v) {
     if (v.hasAttribute("data-v4u-base") || !v.hasAttribute("data-loop") || v.hasAttribute("data-loop-size")) return;
     if (!v.closest || !v.closest(".khero, .v2-home-hero")) return;
+    poster(v);
     v.setAttribute("data-v4u-base", v.getAttribute("data-loop"));
     var t = want(v), i = t.lastIndexOf("-");
     v.setAttribute("data-loop", t.slice(0, i));           // script.js adds "-" + the size

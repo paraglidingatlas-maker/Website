@@ -203,9 +203,16 @@ function want(v) {
 var base = v.getAttribute("data-v4u-base"), name = base.split("/").pop();
 return upright() && PHONE_CLIPS[name] ? BASE + "img/clips/" + name + "-p-720" : base + (big() ? "-1080" : "-720");
 }
+function poster(v) {
+var im = v.parentNode && v.parentNode.querySelector("img");
+if (!im || v.hasAttribute("poster")) return;
+var put = function () { if (im.currentSrc && !v.hasAttribute("poster")) v.setAttribute("poster", im.currentSrc); };
+if (im.complete && im.currentSrc) put(); else im.addEventListener("load", put, { once: true });
+}
 function fit(v) {
 if (v.hasAttribute("data-v4u-base") || !v.hasAttribute("data-loop") || v.hasAttribute("data-loop-size")) return;
 if (!v.closest || !v.closest(".khero, .v2-home-hero")) return;
+poster(v);
 v.setAttribute("data-v4u-base", v.getAttribute("data-loop"));
 var t = want(v), i = t.lastIndexOf("-");
 v.setAttribute("data-loop", t.slice(0, i));           // script.js adds "-" + the size
