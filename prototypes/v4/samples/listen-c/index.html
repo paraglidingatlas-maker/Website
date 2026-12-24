@@ -966,6 +966,56 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
 @media (prefers-reduced-motion:reduce){
   .lb .lb-cards .ep-art,.lb .lb-cards .ep-art img,.lc-rule,.lc-bar::after,.lc-prog b,.lc-foot i,.lc-brand,.lb-plat .lib,.lb-plat .lib span,.lb-on a,.lb-on svg{transition:none}
 }
+/* ---- the finish (audit 22 Dec 2026, round 3: 3.8, home-13, home-16, home-22, home-23) ----
+   The lead's play starts its film in place, so it is the site's video button, the galleries' rounded rectangle
+   (.gff-btn, .md-play): about 16:11, dark see-through at rest, YouTube red on a hover; in the picture's lower corner,
+   off the guest's face (the round disc sat on it). */
+.lb-play{left:auto;right:8px;top:auto;bottom:8px;width:56px;height:38px;margin:0;border-radius:10px;
+  background:rgba(20,21,25,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);
+  transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.lb-play::before{content:"";position:absolute;inset:-6px -2px}
+.lb-frame:hover .lb-play,.lb-play:focus-visible{background:#f00;box-shadow:0 6px 26px rgba(255,0,0,.4);transform:scale(1.08)}
+.lb-play:active{transform:scale(.95)}
+.lb-play svg{position:relative;width:14px;height:14px}
+/* bigger targets: a chapter tick takes a finger (26 by 44px, its line as it was), the globe's buttons are 40px, and
+   See the trip has room round it (its place on the page as it was) */
+.lb-tick::after{content:"";position:absolute;inset:-12px -6px}
+.lb .gl-zoom button{width:40px;height:40px}
+.lb .gl-zoom svg{width:15px;height:15px}
+.lb-lead>.lb-see{display:inline-block;margin-top:calc(var(--sp-3) - .7rem);padding:.7rem .4rem .7rem 0}
+/* the globe stays in view beside a lead that has grown (a film playing at the column's width) */
+@media (min-width:901px){
+  .lb-globe{position:sticky;top:15vh}
+}
+/* a tablet: one column as on a phone, the globe at a width that leaves the page room to scroll */
+@media (min-width:761px) and (max-width:900px){
+  .lb{--lb-on:contents}
+  .lb-stage{display:flex;flex-direction:column;align-items:stretch;margin-top:var(--sp-4)}
+  .lb-leadcol,.lb-leads{display:contents}
+  .lb-lead>*{align-self:stretch}
+  .lb-lead>.lb-see{align-self:flex-start}
+  .lb-place,.lb-lead[data-dest="panchgani"] .lb-place{font-size:min(6rem,calc((100vw - 82px) / 5.5));margin-top:0}
+  .lb-globe{order:2;align-self:center;width:min(100%,560px);margin-top:var(--sp-3)}
+  .lb-others{order:6;margin-top:var(--sp-4)}
+}
+@media (max-width:760px){
+  .lb-stage{margin-top:var(--sp-4)}   /* the place's name not on the search field's heels */
+  .lb-play{right:6px;bottom:6px;width:46px;height:32px;margin:0;border-radius:9px}
+  .lb-play svg{width:12px;height:12px}
+}
+/* the search's results as rows (episode-search.js): the still, the clean title, the guest and the length; the last
+   row opens the library on the same words */
+.lb .ep-search-results{max-height:min(460px,62vh)}
+.lb .ep-search-result.esr{display:grid;grid-template-columns:80px minmax(0,1fr);gap:.9rem;align-items:center;padding:.6rem 1rem}
+.lb .esr-th{display:block;width:80px;height:45px;object-fit:cover;border-radius:3px;background:var(--card)}
+.lb .esr-tx{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.lb .esr-t{font:600 .95rem/1.3 var(--font-display);color:var(--white);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lb .esr-s{font-size:var(--fs-small);line-height:1.3;color:var(--gray-light)}
+.lb .esr-all{display:flex;align-items:center;gap:.45rem;padding:.85rem 1rem;border-top:1px solid var(--line);font-size:var(--fs-small);font-weight:600;color:var(--white);text-decoration:none}
+.lb .esr-all span{color:var(--orange);transition:translate .25s var(--ease-out)}
+.lb .esr-all:is(:hover,:focus-visible){background:rgba(255,117,23,.08)}
+.lb .esr-all:is(:hover,:focus-visible) span{translate:3px 0}
+@media (prefers-reduced-motion:reduce){.lb-play,.lb .esr-all span{transition:none}}
 </style>
 <section id="listen" class="kit-band v2-listen lb" aria-labelledby="lbTitle">
   <div class="kit-in">
@@ -989,7 +1039,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
       <div class="lb-leads">
       <article class="lb-lead" data-dest="kenya" aria-labelledby="lbl-kenya">
         <h3 class="lb-place" id="lbl-kenya">Kenya</h3>
-        <p class="lb-dates">18 to 29 Jan, 1 to 12 Feb 2027</p>
+        <p class="lb-dates">18 to 29 Jan, 1 to 12 Feb 2028</p>
         <div class="lb-ep" data-slug="pre-pwc-kenya-nikolay-yotov" data-vid="UVLF8l0qFlA" data-min="52">
           <div class="lb-frame"><a class="lb-pic" href="../../episodes/pre-pwc-kenya-nikolay-yotov.html" tabindex="-1" aria-hidden="true" style="--x:700;--y:195;--cw:540" data-px="720" data-py="90"><img src="https://i.ytimg.com/vi/UVLF8l0qFlA/maxresdefault.jpg" alt="Nikolay Yotov" loading="lazy" decoding="async" width="1280" height="720"></a><a class="lb-play" href="../../episodes/pre-pwc-kenya-nikolay-yotov.html" aria-label="Play Pre PWC Kenya, with Nikolay Yotov"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
           <div class="lb-txt"><p class="lb-meta">Navigators, Episode 10</p>
@@ -1005,7 +1055,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
       </article>
       <article class="lb-lead" data-dest="panchgani" aria-labelledby="lbl-panchgani">
         <h3 class="lb-place" id="lbl-panchgani">Panchgani</h3>
-        <p class="lb-dates">14 to 21 Feb 2027</p>
+        <p class="lb-dates">14 to 21 Feb 2028</p>
         <div class="lb-ep" data-slug="navigating-panchgani-vistasp-kharas" data-vid="0VPg7TZ9hK0" data-min="54">
           <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-panchgani-vistasp-kharas.html" tabindex="-1" aria-hidden="true" style="--x:712;--y:95;--cw:530" data-px="710" data-py="70"><img src="https://i.ytimg.com/vi/0VPg7TZ9hK0/maxresdefault.jpg" alt="Vistasp Kharas" loading="lazy" decoding="async" width="1280" height="720"></a><a class="lb-play" href="../../episodes/navigating-panchgani-vistasp-kharas.html" aria-label="Play Navigating Panchgani, with Vistasp Kharas"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
           <div class="lb-txt"><p class="lb-meta">Navigators, Episode 9</p>
@@ -1021,7 +1071,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
       </article>
       <article class="lb-lead" data-dest="india" aria-labelledby="lbl-india">
         <h3 class="lb-place" id="lbl-india">India</h3>
-        <p class="lb-dates">15 to 24 Apr, 25 Apr to 4 May, 21 to 30 Oct, 3 to 12 Nov 2027</p>
+        <p class="lb-dates">15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov 2027</p>
         <div class="lb-ep" data-slug="navigating-india-eddie-colfox" data-vid="TO6gW69d7YE" data-min="52">
           <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-india-eddie-colfox.html" tabindex="-1" aria-hidden="true" style="--x:712;--y:150;--cw:530" data-px="770" data-py="150"><img src="https://i.ytimg.com/vi/TO6gW69d7YE/maxresdefault.jpg" alt="Eddie Colfox" loading="lazy" decoding="async" width="1280" height="720"></a><a class="lb-play" href="../../episodes/navigating-india-eddie-colfox.html" aria-label="Play Navigating India, with Eddie Colfox"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
           <div class="lb-txt"><p class="lb-meta">Navigators, Episode 3</p>
@@ -1050,11 +1100,11 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
       <div class="lb-others" role="radiogroup" aria-label="Choose the trip to hear">
         <p class="lb-others-k" aria-hidden="true">Hear another trip</p>
         <input type="radio" class="lb-r" name="lb-lead" id="lbr-kenya" value="kenya" aria-label="Kenya" checked>
-        <label class="lb-o" for="lbr-kenya" data-dest="kenya"><span class="lb-o-pic" style="--x:700;--y:195;--cw:540"><img src="https://i.ytimg.com/vi/UVLF8l0qFlA/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Kenya</b><span class="lb-o-d">18 to 29 Jan, 1 to 12 Feb 2027</span></span><span class="lb-o-s"><span class="lb-o-t">Pre PWC Kenya, Nikolay Yotov</span><span class="lb-o-l">52 min</span></span></span></label>
+        <label class="lb-o" for="lbr-kenya" data-dest="kenya"><span class="lb-o-pic" style="--x:700;--y:195;--cw:540"><img src="https://i.ytimg.com/vi/UVLF8l0qFlA/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Kenya</b><span class="lb-o-d">18 to 29 Jan, 1 to 12 Feb 2028</span></span><span class="lb-o-s"><span class="lb-o-t">Pre PWC Kenya, Nikolay Yotov</span><span class="lb-o-l">52 min</span></span></span></label>
         <input type="radio" class="lb-r" name="lb-lead" id="lbr-panchgani" value="panchgani" aria-label="Panchgani">
-        <label class="lb-o" for="lbr-panchgani" data-dest="panchgani"><span class="lb-o-pic" style="--x:712;--y:95;--cw:530"><img src="https://i.ytimg.com/vi/0VPg7TZ9hK0/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Panchgani</b><span class="lb-o-d">14 to 21 Feb 2027</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating Panchgani, Vistasp Kharas</span><span class="lb-o-l">54 min</span></span></span></label>
+        <label class="lb-o" for="lbr-panchgani" data-dest="panchgani"><span class="lb-o-pic" style="--x:712;--y:95;--cw:530"><img src="https://i.ytimg.com/vi/0VPg7TZ9hK0/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Panchgani</b><span class="lb-o-d">14 to 21 Feb 2028</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating Panchgani, Vistasp Kharas</span><span class="lb-o-l">54 min</span></span></span></label>
         <input type="radio" class="lb-r" name="lb-lead" id="lbr-india" value="india" aria-label="India">
-        <label class="lb-o" for="lbr-india" data-dest="india"><span class="lb-o-pic" style="--x:712;--y:150;--cw:530"><img src="https://i.ytimg.com/vi/TO6gW69d7YE/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>India</b><span class="lb-o-d">15 to 24 Apr, 25 Apr to 4 May, 21 to 30 Oct, 3 to 12 Nov 2027</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating India, Eddie Colfox</span><span class="lb-o-l">52 min</span></span></span></label>
+        <label class="lb-o" for="lbr-india" data-dest="india"><span class="lb-o-pic" style="--x:712;--y:150;--cw:530"><img src="https://i.ytimg.com/vi/TO6gW69d7YE/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>India</b><span class="lb-o-d">15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov 2027</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating India, Eddie Colfox</span><span class="lb-o-l">52 min</span></span></span></label>
       </div>
       </div>
       <div class="lb-globe" id="map">
@@ -1094,9 +1144,9 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
         <div class="lb-under"><ul class="lb-key" aria-hidden="true"><li class="o"><i></i>Our trips</li><li class="p"><i></i>Planned, no episode yet</li><li class="g"><i></i>Every other episode</li></ul><p class="map-caption"><b>Click a pin, hear the story.</b> <span class="v4u-ptr">Drag to rotate.</span><span class="v4u-touch">Swipe sideways to turn it.</span></p><div class="lb-zoomrow"></div></div>
         <div class="lb-pins">
         <ol>
-          <li id="lb-at-kenya"><b>Kenya</b><span class="d">18 to 29 Jan, 1 to 12 Feb 2027</span><ul><li><a href="../../episodes/pre-pwc-kenya-nikolay-yotov.html">Pre PWC Kenya: Nikolay Yotov<small>Navigators, Episode 10, 52 min</small></a></li></ul><a class="go" href="../../destinations/kenya.html">See the trip &rarr;</a></li>
-          <li id="lb-at-panchgani"><b>Panchgani</b><span class="d">14 to 21 Feb 2027</span><ul><li><a href="../../episodes/navigating-panchgani-vistasp-kharas.html">Navigating Panchgani (Pre PWC India) : Vistasp Kharas<small>Navigators, Episode 9, 54 min</small></a></li></ul><a class="go" href="../../destinations/panchgani.html">See the trip &rarr;</a></li>
-          <li id="lb-at-india"><b>India</b><span class="d">15 to 24 Apr, 25 Apr to 4 May, 21 to 30 Oct, 3 to 12 Nov 2027</span><ul><li><a href="../../episodes/navigating-india-eddie-colfox.html">Navigating India: Eddie Colfox<small>Navigators, Episode 3, 52 min</small></a></li><li><a href="../../episodes/navigating-india-jigish-gohil.html">Navigating India: Jigish Gohil (Bonus Ep)<small>Navigators, Episode 4, 36 min</small></a></li></ul><a class="go" href="../../destinations/india.html">See the trip &rarr;</a></li>
+          <li id="lb-at-kenya"><b>Kenya</b><span class="d">18 to 29 Jan, 1 to 12 Feb 2028</span><ul><li><a href="../../episodes/pre-pwc-kenya-nikolay-yotov.html">Pre PWC Kenya: Nikolay Yotov<small>Navigators, Episode 10, 52 min</small></a></li></ul><a class="go" href="../../destinations/kenya.html">See the trip &rarr;</a></li>
+          <li id="lb-at-panchgani"><b>Panchgani</b><span class="d">14 to 21 Feb 2028</span><ul><li><a href="../../episodes/navigating-panchgani-vistasp-kharas.html">Navigating Panchgani (Pre PWC India) : Vistasp Kharas<small>Navigators, Episode 9, 54 min</small></a></li></ul><a class="go" href="../../destinations/panchgani.html">See the trip &rarr;</a></li>
+          <li id="lb-at-india"><b>India</b><span class="d">15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov 2027</span><ul><li><a href="../../episodes/navigating-india-eddie-colfox.html">Navigating India: Eddie Colfox<small>Navigators, Episode 3, 52 min</small></a></li><li><a href="../../episodes/navigating-india-jigish-gohil.html">Navigating India: Jigish Gohil (Bonus Ep)<small>Navigators, Episode 4, 36 min</small></a></li></ul><a class="go" href="../../destinations/india.html">See the trip &rarr;</a></li>
           <li id="lb-at-kazakhstan" class="is-plan"><b>Kazakhstan</b><span class="d">Planned, June 2027</span><a class="go" href="../../enquire.html?trip=kazakhstan">Register interest &rarr;</a></li>
           <li id="lb-at-peru" class="is-plan"><b>Peru</b><span class="d">Planned, November 2027</span><a class="go" href="../../enquire.html?trip=peru">Register interest &rarr;</a></li>
         </ol>

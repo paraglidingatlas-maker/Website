@@ -26,8 +26,11 @@ Where it applies (fill(), by each page's own markup; idempotent; tools/v4_build.
   - the topic pages: the featured three and the rows, each with its guest under the title;
   - the episode pages' More From cards; the Atlas's lists (its guests are the headings).
 
-Not here, on purpose: an episode page's <title>, og:title, h1 and structured data, and the home page's search
-(episode-search-data.js, a live file): the switch holds the first to the live pages' own (tools/v2_check.py
+  - the home page's episode search: each episode's clean title, guest, length and series, as JSON beside the
+    results' box (home_rows; episode-search.js draws its results from it, audit 3.8).
+
+Not here, on purpose: an episode page's <title>, og:title, h1 and structured data, and the home page's search data
+itself (episode-search-data.js, a live file): the switch holds the first to the live pages' own (tools/v2_check.py
 parity), and they change with them.
 
     python3 tools/v4_titles.py "Navigating Australia : Godfrey Wenness" "Godfrey Wenness"
@@ -284,8 +287,32 @@ def atlas(src, M):
     return re.sub(r'(<li><a href="\.\./\.\./episodes/([a-z0-9-]+)\.html">)[^<]*(</a></li>)', li, src)
 
 
+HOME_MARK = ("<!--v4-ep-rows-->", "<!--/v4-ep-rows-->")
+
+
+def home_rows(src, M):
+    """The home page's episode search (episode-search.js, audit 3.8): each episode's clean title, its guest (as the
+    site names them, tools/v4_guests.py), its length and its series, as JSON between marks after the results' box,
+    so a result is a row with the still, the title, the guest and the length, and a guest or a series finds it."""
+    anchor = '<div class="ep-search-results" id="epSearchResults"></div>'
+    if anchor not in src:
+        return src
+    rows = {}
+    for slug, e in M.items():
+        g = shown = (e.get("guest") or "").strip()
+        for a, b in ALIAS.items():
+            shown = re.sub(r"(?<![\w])%s(?![\w])" % re.escape(a), b, shown)
+        rows[slug] = [display(e["title"], g, shown=bool(g)), shown, (e.get("duration_label") or "").strip(),
+                      (e.get("series") or "").strip()]
+    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("</", "<\\/")
+    block = HOME_MARK[0] + '<script type="application/json" id="epRows">' + data + "</script>" + HOME_MARK[1]
+    if HOME_MARK[0] in src:
+        return re.sub(re.escape(HOME_MARK[0]) + r".*?" + re.escape(HOME_MARK[1]), lambda _: block, src, count=1, flags=re.S)
+    return src.replace(anchor, anchor + block, 1)
+
+
 def pages():
-    out = []
+    out = [("index.html", home_rows)]
     kb = os.path.join(V4, "knowledge-base")
     out += [("knowledge-base/" + f, kb_page) for f in sorted(os.listdir(kb)) if f.endswith(".html")]
     out.append(("knowledge-base.html", kb_hub))
