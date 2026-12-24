@@ -68,6 +68,14 @@
   "back": "The first time",
   "check": "ok"
  },
+ "0079b0979024": {
+  "en": "Nothing matches. Clear the filter to see all {1}.",
+  "a": "Keine Treffer. Lösch den Filter, um alle {1} zu sehen.",
+  "date": "2026-12-24",
+  "tr": "Keine Treffer. Lösch den Filter, um alle {1} zu sehen.",
+  "back": "No hits. Delete the filter to see all {1}.",
+  "check": "ok"
+ },
  "0091c2a2ef2a": {
   "en": "Marko Milutinovic's two mid-air collisions on one height scale. France, {1} Worlds: hit at about {2} m above the ground (it felt like ten seconds, it lasted three); the wing stayed open but had no brake pressure, and he went down to land. Spain, {3} Europeans: hit at more than {4} m, tangled, spinning, a slow backflip, the reserve thrown at {5} to {6} m, and a landing between two olive trees: a gamble either way.",
   "a": "Die zwei Kollisionen von Marko Milutinovic auf einer Höhenskala. Frankreich, WM {1}: in etwa {2} m über Grund getroffen (es fühlte sich wie zehn Sekunden an, dauerte drei); der Schirm blieb offen, hatte aber keinen Bremsdruck, und er flog zum Landen hinunter. Spanien, EM {3}: in mehr als {4} m getroffen, verheddert, trudelnd, ein langsamer Rückwärtssalto, Retterwurf in {5} bis {6} m und eine Landung zwischen zwei Olivenbäumen: so oder so ein Glücksspiel.",
@@ -317,12 +325,28 @@
   "back": "<x1>#</x1>Adventure",
   "check": "ok"
  },
+ "01a6c5c9b10b": {
+  "en": "Next voice",
+  "a": "Nächste Stimme",
+  "date": "2026-12-24",
+  "tr": "Nächste Stimme",
+  "back": "Next voice",
+  "check": "ok"
+ },
  "01a8ba75f382": {
   "en": "Answered in depth",
   "a": "Ausführlich beantwortet",
   "date": "2026-12-23",
   "tr": "Ausführlich beantwortet",
   "back": "Answered in detail",
+  "check": "ok"
+ },
+ "01aa3575369c": {
+  "en": "From Tents to Trophies",
+  "a": "Vom Zelt zur Trophäe",
+  "date": "2026-12-24",
+  "tr": "Vom Zelt zur Trophäe",
+  "back": "From tent to trophy",
   "check": "ok"
  },
  "01ac8015b98f": {
@@ -543,6 +567,14 @@
   "back": "About the land of the baobabs",
   "check": "ok"
  },
+ "02aa1d20099d": {
+  "en": "Innovation <x1>{1}</x1>",
+  "a": "Innovation <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Innovation <x1>{1}</x1>",
+  "back": "Innovation <x1>{1}</x1>",
+  "check": "ok"
+ },
  "02b07042f081": {
   "en": "A paraglider has no tail. Everything that keeps it stable in pitch is built into the profile shape, and every design choice trades that stability against speed.",
   "a": "Ein Gleitschirm hat kein Leitwerk. Alles, was ihn um die Nickachse stabil hält, steckt in der Form des Profils, und jede Konstruktionsentscheidung tauscht diese Stabilität gegen Geschwindigkeit.",
@@ -708,6 +740,14 @@
   "date": "2026-12-23",
   "tr": "Atmung",
   "back": "Breathing",
+  "check": "ok"
+ },
+ "035689ed0c57": {
+  "en": "Hear {1} say it, in the episode",
+  "a": "Hör, wie {1} es sagt, in der Folge",
+  "date": "2026-12-24",
+  "tr": "Hör, wie {1} es sagt, in der Folge",
+  "back": "Hear how {1} says it, in the episode",
   "check": "ok"
  },
  "03594e59a644": {
@@ -1533,12 +1573,29 @@
   "back": "m highest point",
   "check": "ok"
  },
+ "07887a1fa63e": {
+  "en": "Mastering the Unknown",
+  "a": "Das Unbekannte meistern",
+  "date": "2026-12-24",
+  "tr": "Das Unbekannte meistern",
+  "back": "Mastering the unknown",
+  "check": "ok"
+ },
  "078ce4ee1492": {
   "en": "Why this page exists",
   "a": "Warum es diese Seite gibt",
   "date": "2026-12-23",
   "tr": "Warum es diese Seite gibt",
   "back": "Why this page exists",
+  "check": "ok"
+ },
+ "07a22e7b9537": {
+  "en": "{1} conversation, in the rows below",
+  "a": "{1} Gespräch, in den Zeilen unten",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräch, unten in den Reihen",
+  "tr_note": "rows of cards are Reihen, not text Zeilen",
+  "back": "{1} conversation, below in the rows",
   "check": "ok"
  },
  "07a8f718d5e6": {
@@ -1556,6 +1613,14 @@
   "date": "2026-12-23",
   "tr": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
   "back": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
+ "07c029d523ff": {
+  "en": "Every conversation is listed below.",
+  "a": "Alle Gespräche sind unten aufgelistet.",
+  "date": "2026-12-24",
+  "tr": "Alle Gespräche sind unten aufgelistet.",
+  "back": "All conversations are listed below.",
   "check": "ok"
  },
  "07c59b44128d": {
@@ -1609,6 +1674,14 @@
   "a": "Psyche, Risiko und Urteilsvermögen<x1>{1} Fragen</x1>",
   "date": "2026-12-23",
   "tr": "Psyche, Risiko und Urteilsvermögen<x1>{1} Fragen</x1>"
+ },
+ "07f45357aa2c": {
+  "en": "Newest · Ep {1} · Metacognition<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "a": "Neueste · Folge {1} · Metakognition<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "Neueste · Folge {1} · Metakognition<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "back": "Latest · Episode {1} · Metacognition<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "check": "ok"
  },
  "07fa7512a7f0": {
   "en": "<x1>Too high: stall</x1>Too much brake for too long. The airflow breaks away from the top surface and the wing stops flying.",
@@ -1900,6 +1973,14 @@
   "a": "Was ist Trudeln beim Gleitschirm?",
   "date": "2026-12-23",
   "tr": "Was ist Trudeln beim Gleitschirm?"
+ },
+ "094f5b203510": {
+  "en": "Sports Psychology for Paragliding",
+  "a": "Sportpsychologie für das Gleitschirmfliegen",
+  "date": "2026-12-24",
+  "tr": "Sportpsychologie für das Gleitschirmfliegen",
+  "back": "Sports psychology for paragliding",
+  "check": "ok"
  },
  "09531716e9cb": {
   "en": "Antoine Girard came from competition rock climbing and mountaineering. He attempted Cho Oyu in {1}, climbed solo on <x1>K2</x1> in {2} and turned back alone at around {3} metres, and tried Broad Peak twice, once taking off from <x2>Camp {4}</x2> at {5} metres. An expedition took a month for one summit; with a paraglider, he says, he can see ten or twenty in a day. He won the first paragliding competition he entered, in {6}, finished third in his second, the Red Bull <x3>X-Alps</x3>, and has flown three more since, mostly for his sponsors, because his real goal is expeditions. Robbie Whittall started on hang gliders and describes the freedom of his first solo flight as the start of an obsession, dedication being the <x4>polite word</x4> for it. He moved to paragliding, then with Mike Cavanagh and Dave Pilkington started Ozone, where his part was <x5>design and testing</x5>.",
@@ -2546,6 +2627,14 @@
   "date": "2026-12-23",
   "tr": "Klassifizierung (LTF A bis D)"
  },
+ "0b7715a75534": {
+  "en": "{1} columns, one a conversation, by date and as tall as it is long. <x1>Hover or tap one, or use the arrow keys.</x1><x2>Tap one.</x2>",
+  "a": "{1} Säulen, jede ein Gespräch, nach Datum geordnet und so hoch, wie es lang ist. <x1>Fahr mit der Maus darüber, tippe eine an oder nimm die Pfeiltasten.</x1><x2>Tippe eine an.</x2>",
+  "date": "2026-12-24",
+  "tr": "{1} Säulen, jede ein Gespräch, nach Datum geordnet und so hoch, wie es lang ist. <x1>Fahr mit der Maus darüber, tippe eine an oder nimm die Pfeiltasten.</x1><x2>Tippe eine an.</x2>",
+  "back": "{1} columns, each one a conversation, arranged by date and as tall as it is long. <x1>Move the mouse over them, tap one or use the arrow keys.</x1><x2>Tap one.</x2>",
+  "check": "ok"
+ },
  "0b8437c1cc24": {
   "en": "Is active flying different on modern wings?",
   "a": "Ist aktives Fliegen bei modernen Schirmen anders?",
@@ -2567,6 +2656,14 @@
   "date": "2026-12-23",
   "tr": "In den Filmen, im Live-Kommentar und im Ergebnis-Newsletter",
   "back": "In the films, in the live commentary and in the results newsletter",
+  "check": "ok"
+ },
+ "0b9da0f37bd1": {
+  "en": "The {1} podcast",
+  "a": "Der {1} Podcast",
+  "date": "2026-12-24",
+  "tr": "Der {1} Podcast",
+  "back": "The {1} Podcast",
   "check": "ok"
  },
  "0ba74d4a1b68": {
@@ -3981,6 +4078,14 @@
   "date": "2026-12-23",
   "tr": "NASA Glenn Research Center<x1>Behörde</x1>"
  },
+ "11a7b271113a": {
+  "en": "date to supply",
+  "a": "Datum folgt",
+  "date": "2026-12-24",
+  "tr": "Datum folgt",
+  "back": "Date to follow",
+  "check": "ok"
+ },
  "11af05b5323a": {
   "en": "Autumn at {1} drew around {2} visiting pilots in {3}, against about {4} when Jigish Gohil first arrived. We brief for traffic every morning and keep the group together on the radio.",
   "b": "Im Herbst {3} kamen etwa {2} Gastpiloten nach {1}, gegenüber rund {4}, als Jigish Gohil zum ersten Mal da war. Wir machen jeden Morgen ein Briefing zum Verkehr und halten die Gruppe über Funk zusammen.",
@@ -4539,6 +4644,15 @@
   "back": "INR. {1} has only one or two cash machines, and they can be empty at weekends, so come with cash in small notes for taxis, chai and the ride back after an outlanding.",
   "check": "ok"
  },
+ "13b0816020a4": {
+  "en": "Newest · Ep {1} · Why We Race & How Can We Continue to do So<x1>Sebastian Ospina · {2}</x1>",
+  "a": "Neueste · Folge {1} · Warum wir Rennen fliegen und wie wir das weiterhin können<x1>Sebastian Ospina · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "Neueste · Folge {1} · Warum wir Rennen fliegen und wie wir das weiterhin tun können<x1>Sebastian Ospina · {2}</x1>",
+  "tr_note": "'wie wir das weiterhin können' was ungrammatical",
+  "back": "Latest · Episode {1} · Why we fly races and how we can continue to do so<x1>Sebastian Ospina · {2}</x1>",
+  "check": "ok"
+ },
  "13bc193bc72a": {
   "en": "Let the wing take what it needs",
   "a": "Lass den Schirm nehmen, was er braucht",
@@ -4841,6 +4955,14 @@
   "date": "2026-12-23",
   "tr": "Brett Janaway <x1>Die Grundlagen der Thermikblase neu gezeichnet</x1>"
  },
+ "1550166f1566": {
+  "en": "Wing Design <x1>{1}</x1>",
+  "a": "Schirmdesign <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Schirmdesign <x1>{1}</x1>",
+  "back": "Wing design <x1>{1}</x1>",
+  "check": "ok"
+ },
  "155a4e859074": {
   "en": "The Real Truth About Reserve Parachutes: A Paragliding Survival Guide",
   "a": "Die echte Wahrheit über Rettungsschirme: Ein Überlebensleitfaden für Gleitschirmflieger",
@@ -5018,6 +5140,14 @@
   "back": "Lower third",
   "check": "ok"
  },
+ "16653b163fe1": {
+  "en": "Below the ridge",
+  "a": "Unterhalb des Grats",
+  "date": "2026-12-24",
+  "tr": "Unterhalb des Grats",
+  "back": "Below the ridge",
+  "check": "ok"
+ },
  "1670f6758480": {
   "en": "Spinal Injury",
   "a": "Wirbelsäulenverletzung",
@@ -5033,6 +5163,14 @@
   "a": "{1}, aus der Luft",
   "tr": "{1} aus der Luft",
   "back": "{1} from the air",
+  "check": "ok"
+ },
+ "168cbb2ea52b": {
+  "en": "clear",
+  "a": "zurücksetzen",
+  "date": "2026-12-24",
+  "tr": "zurücksetzen",
+  "back": "reset",
   "check": "ok"
  },
  "169024283600": {
@@ -5326,6 +5464,14 @@
    "glossary": "'by paragliding' in a list of means of travel: 'mit Gleitschirm' is the natural form"
   },
   "back": "Sandrine Roy: Vol Biv & unfiltered freedom: a human-powered odyssey around the world, by paraglider, bike & sailing boat",
+  "check": "ok"
+ },
+ "17e7aebf9715": {
+  "en": "Nothing matches",
+  "a": "Keine Treffer",
+  "date": "2026-12-24",
+  "tr": "Keine Treffer",
+  "back": "No hits",
   "check": "ok"
  },
  "17f332cecaf2": {
@@ -5675,6 +5821,14 @@
   "date": "2026-12-23",
   "tr": "erst nichts, dann eine Stufe: viel Ruck",
   "back": "first nothing, then a step: a lot of jerk",
+  "check": "ok"
+ },
+ "197101e9db29": {
+  "en": "Open menu",
+  "a": "Menü öffnen",
+  "date": "2026-12-24",
+  "tr": "Menü öffnen",
+  "back": "Open menu",
   "check": "ok"
  },
  "1972d64c83d8": {
@@ -6089,6 +6243,14 @@
   "back": "TP1",
   "check": "ok"
  },
+ "1aef5f946e8d": {
+  "en": "The industry",
+  "a": "Die Branche",
+  "date": "2026-12-24",
+  "tr": "Die Branche",
+  "back": "The industry",
+  "check": "ok"
+ },
  "1af42a7dda95": {
   "en": "Length, group, price",
   "a": "Dauer, Gruppe, Preis",
@@ -6290,6 +6452,14 @@
   "date": "2026-12-23",
   "tr": "Wintersaisons",
   "back": "Winter seasons",
+  "check": "ok"
+ },
+ "1bf5eaa62f36": {
+  "en": "Shelf",
+  "a": "Regal",
+  "date": "2026-12-24",
+  "tr": "Regal",
+  "back": "Shelf",
   "check": "ok"
  },
  "1bf830f38ef4": {
@@ -7169,6 +7339,14 @@
   "back": "The conversations on the topic of competition by date and length",
   "check": "ok"
  },
+ "1f9129c7c9d1": {
+  "en": "Voices along the years",
+  "a": "Stimmen im Lauf der Jahre",
+  "date": "2026-12-24",
+  "tr": "Stimmen im Lauf der Jahre",
+  "back": "Voices over the course of the years",
+  "check": "ok"
+ },
  "1f987c2739c7": {
   "en": "If the circle gets too tight for your comfort, leave for the next ridge. There is a thermal on every knob along the front range.",
   "b": "Wird dir der Kreis zu eng, flieg zum nächsten Grat weiter. An jeder Kuppe der vorderen Kette gibt es eine Thermik.",
@@ -7320,6 +7498,14 @@
   "date": "2026-12-23",
   "tr": "Wie oft sollte ich Helm und Karabiner ersetzen?",
   "back": "How often should I replace my helmet and carabiners?",
+  "check": "ok"
+ },
+ "2061df7cee71": {
+  "en": "Building a Healthy Relationship with the Skies",
+  "a": "Eine gesunde Beziehung zum Himmel aufbauen",
+  "date": "2026-12-24",
+  "tr": "Eine gesunde Beziehung zum Himmel aufbauen",
+  "back": "Building a healthy relationship with the sky",
   "check": "ok"
  },
  "206c229a70e5": {
@@ -8184,6 +8370,15 @@
   "date": "2026-12-23",
   "tr": "Aktives Fliegen, auch aktives Pilotieren genannt, ist die Folge kleiner Korrekturen, mit denen ein Pilot den Schirm in bewegter Luft direkt über sich und voll unter Druck hält. Du spürst den Schirm über die Bremsen und das Gurtzeug, bremst, wenn er vorschießt oder Druck verliert, und lässt ihn fliegen, wenn er nach hinten fällt. Es ist der wichtigste Schutz gegen Einklapper, und moderne Schirme verändern, wie es gemacht wird."
  },
+ "244ac394218b": {
+  "en": "{1} conversations, the first {2} here, all in the rows below",
+  "a": "{1} Gespräche, die ersten {2} hier, alle in den Zeilen unten",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräche, die ersten {2} hier, alle unten in den Reihen",
+  "tr_note": "rows of cards are Reihen, not text Zeilen",
+  "back": "{1} conversations, the first {2} here, all below in the rows",
+  "check": "ok"
+ },
  "244c20ea947b": {
   "en": "Start a conversation",
   "a": "Ins Gespräch kommen",
@@ -8492,6 +8687,14 @@
   "back": "<x1>#</x1>Physiology",
   "check": "ok"
  },
+ "26259ad52ded": {
+  "en": "BV",
+  "a": "BV",
+  "date": "2026-12-24",
+  "tr": "BV",
+  "back": "BV",
+  "check": "ok"
+ },
  "263ef96e6d23": {
   "en": "Shane Tighe went from engineering in the Australian flatlands to fifteen years of flying across the Himalayas and on to an X-Alps start line. He arrived relaxed, with friends as supporters, and only at the end wished he had <x1>checked out more of the route</x1>. He likes supporters who keep him company and feed him options, while making his own flying decisions. Erlend Ukvitne, who began flying in Trondheim in {1}, is candid that fitness was his strongest card but that these races are <x2>never won on the ground</x2>; he spent four summers in the Alps learning the air. In one prologue, slow conditions put him on the ground halfway and he had to hike back up and switch to <x3>patience</x3>. His {2}-hour vertical record attempt, he points out, has <x4>no official rules</x4> at all, not even a requirement to carry a reserve.",
   "a": "Shane Tighe ging vom Ingenieurwesen im australischen Flachland zu fünfzehn Jahren Fliegen quer durch den Himalaya und weiter an eine Startlinie der X-Alps. Er kam entspannt an, mit Freunden als Supportern, und wünschte sich erst am Ende, er hätte <x1>mehr von der Route erkundet</x1>. Er mag Supporter, die ihm Gesellschaft leisten und ihm Optionen liefern, während er seine Flugentscheidungen selbst trifft. Erlend Ukvitne, der {1} in Trondheim mit dem Fliegen begann, sagt offen, dass Fitness seine stärkste Karte war, dass diese Rennen aber <x2>nie am Boden gewonnen</x2> werden; er verbrachte vier Sommer in den Alpen, um die Luft kennenzulernen. In einem Prolog brachten ihn zähe Bedingungen auf halber Strecke an den Boden, und er musste wieder hinaufsteigen und auf <x3>Geduld</x3> umschalten. Sein Rekordversuch in Höhenmetern über {2} Stunden hat, wie er betont, <x4>überhaupt keine offiziellen Regeln</x4>, nicht einmal die Pflicht, ein Rettungsgerät mitzuführen.",
@@ -8673,6 +8876,14 @@
   "tr": "Joerg Ewald <x1>Das Streichsystem und warum ein schlechter Tag gestrichen wird</x1>",
   "tr_note": "'Streichersystem' changed to 'Streichsystem' for consistency.",
   "back": "Joerg Ewald <x1>The discard system and why a bad day gets dropped</x1>",
+  "check": "ok"
+ },
+ "2736223a9fee": {
+  "en": "Understanding Skymate",
+  "a": "Skymate verstehen",
+  "date": "2026-12-24",
+  "tr": "Skymate verstehen",
+  "back": "Understanding Skymate",
   "check": "ok"
  },
  "2741ad9bd4cf": {
@@ -9468,6 +9679,14 @@
   "back": "good",
   "check": "ok"
  },
+ "2a20c7503389": {
+  "en": "Conversation",
+  "a": "Gespräch",
+  "date": "2026-12-24",
+  "tr": "Gespräch",
+  "back": "Conversation",
+  "check": "ok"
+ },
  "2a21f3066ab7": {
   "en": "Every task day: Daily Highlights, a video each task day with social clips and a results newsletter.",
   "a": "An jedem Task-Tag: Daily Highlights, ein Video pro Task-Tag mit Social-Media-Clips und ein Ergebnis-Newsletter.",
@@ -10248,6 +10467,14 @@
   "back": "What the brochures say",
   "check": "ok"
  },
+ "2d64c42dd61f": {
+  "en": "Show {1} more of {2}",
+  "a": "{1} weitere von {2} anzeigen",
+  "date": "2026-12-24",
+  "tr": "{1} weitere von {2} anzeigen",
+  "back": "Show {1} more of {2}",
+  "check": "ok"
+ },
  "2d6bc85babd8": {
   "en": "Published figures are <x1>manufacturer claims</x1>, made in calm air by the maker's own method. Sol's EN A Prymus {1} is listed at {2} <x2><x3>[{3}]</x3></x2>. Mac Para claims more than {4} for both its EN A Muse {5} and its EN B Eden {6} <x4><x5>[{7}]</x5></x4><x6><x7>[{8}]</x7></x6>, and {9} for its EN C Elan {10} <x8><x9>[{11}]</x9></x8>. An EN B from {12}, Sky's Atis {13}, claimed more than {14} <x10><x11>[{15}]</x11></x10>. Wikipedia's summary runs from {16} for recreational wings to about {17} for competition models, and up to {18} in some cases <x12><x13>[{19}]</x13></x12>, but no maker publishes a measured figure for a current competition wing.",
   "a": "Veröffentlichte Werte sind <x1>Herstellerangaben</x1>, ermittelt in ruhiger Luft nach der eigenen Methode des Herstellers. Der EN-A-Schirm Prymus {1} von Sol ist mit {2} angegeben <x2><x3>[{3}]</x3></x2>. Mac Para gibt sowohl für seinen EN-A-Schirm Muse {5} als auch für seinen EN-B-Schirm Eden {6} mehr als {4} an <x4><x5>[{7}]</x5></x4><x6><x7>[{8}]</x7></x6>, und {9} für seinen EN-C-Schirm Elan {10} <x8><x9>[{11}]</x9></x8>. Ein EN B aus dem Jahr {12}, der Atis {13} von Sky, gab mehr als {14} an <x10><x11>[{15}]</x11></x10>. Die Zusammenfassung von Wikipedia reicht von {16} bei Freizeitschirmen bis etwa {17} bei Wettkampfmodellen und in manchen Fällen bis {18} <x12><x13>[{19}]</x13></x12>, aber kein Hersteller veröffentlicht einen gemessenen Wert für einen aktuellen Wettkampfschirm.",
@@ -10257,6 +10484,14 @@
   "waive": {
    "glossary": "'competition models/wing' is the standard term Wettkampfmodell/Wettkampfschirm"
   }
+ },
+ "2d7975fac413": {
+  "en": "Certification <x1>{1}</x1>",
+  "a": "Zertifizierung <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Zertifizierung <x1>{1}</x1>",
+  "back": "Certification <x1>{1}</x1>",
+  "check": "ok"
  },
  "2d79c1cf5b41": {
   "en": "Time, compressed<x1><x2></x2></x1>",
@@ -10976,6 +11211,14 @@
   "back": "Flying seasons and how far ahead you can plan",
   "check": "ok"
  },
+ "30bad441640e": {
+  "en": "at {1}",
+  "a": "bei {1}",
+  "date": "2026-12-24",
+  "tr": "bei {1}",
+  "back": "at {1}",
+  "check": "ok"
+ },
  "30baea0ede33": {
   "en": "The approach that works",
   "b": "Der Ansatz, der funktioniert",
@@ -11073,6 +11316,15 @@
   "a": "So. {1}",
   "tr": "So. {1}",
   "back": "Sun {1}",
+  "check": "ok"
+ },
+ "3116a48f85f6": {
+  "en": "{1} conversations, in the rows below",
+  "a": "{1} Gespräche, in den Zeilen unten",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräche, unten in den Reihen",
+  "tr_note": "rows of cards are Reihen, not text Zeilen",
+  "back": "{1} conversations, below in the rows",
   "check": "ok"
  },
  "311f99a570b4": {
@@ -12048,6 +12300,14 @@
   "back": "The audience at a glance",
   "check": "ok"
  },
+ "34e53dac3491": {
+  "en": "Tom Lolies Explains The Science Of Wing Design and Evolution from ENC…",
+  "a": "Tom Lolies erklärt die Wissenschaft des Schirmdesigns und die Entwicklung vom ENC…",
+  "date": "2026-12-24",
+  "tr": "Tom Lolies erklärt die Wissenschaft des Schirmdesigns und die Entwicklung vom ENC…",
+  "back": "Tom Lolies explains the science of wing design and the development from the ENC…",
+  "check": "ok"
+ },
  "34e7e09f6f55": {
   "en": "Warm air is less dense than cool air. Gravity pulls the cooler, denser air down; it spreads along the ground, undercuts the warm air and forces it upwards <x1><x2>[{1}]</x2></x1>. A thermal is the rising part of that small <x3>convection</x3> current, and the cool air sinking around it to feed the circulation is why pilots meet sinking air between thermals <x4><x5>[{2}]</x5></x4>.",
   "a": "Warme Luft ist weniger dicht als kühle Luft. Die Schwerkraft zieht die kühlere, dichtere Luft nach unten; sie breitet sich am Boden aus, schiebt sich unter die warme Luft und drückt sie nach oben <x1><x2>[{1}]</x2></x1>. Thermik ist der aufsteigende Teil dieser kleinen <x3>Konvektionsströmung</x3>, und die kühle Luft, die rundherum absinkt und den Kreislauf speist, ist der Grund, warum Piloten zwischen den Bärten auf sinkende Luft treffen <x4><x5>[{2}]</x5></x4>.",
@@ -12258,6 +12518,14 @@
   "date": "2026-12-23",
   "tr": "Frag mich alles",
   "back": "Ask me anything",
+  "check": "ok"
+ },
+ "35a60218fb03": {
+  "en": "The Silent Mind In Screaming Winds",
+  "a": "Der stille Geist in tosenden Winden",
+  "date": "2026-12-24",
+  "tr": "Der stille Geist in tosenden Winden",
+  "back": "The quiet mind in roaring winds",
   "check": "ok"
  },
  "35b753b9ab63": {
@@ -12539,6 +12807,14 @@
   "date": "2026-12-23",
   "tr": "Gesponserte Segmente in den Folgen im Vorfeld und zur Nachbesprechung",
   "back": "Sponsored segments in the run-up and debrief episodes",
+  "check": "ok"
+ },
+ "3704f1f9dae9": {
+  "en": "MP",
+  "a": "MP",
+  "date": "2026-12-24",
+  "tr": "MP",
+  "back": "MP",
   "check": "ok"
  },
  "3724c9a200d5": {
@@ -13029,6 +13305,14 @@
   "back": "a falling spike must",
   "check": "ok"
  },
+ "398c1379fae5": {
+  "en": "Adventure <x1>{1}</x1>",
+  "a": "Abenteuer <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Abenteuer <x1>{1}</x1>",
+  "back": "Adventure <x1>{1}</x1>",
+  "check": "ok"
+ },
  "3997f7984076": {
   "en": "Parakites live above trim",
   "a": "Parakites leben oberhalb von Trimm",
@@ -13473,6 +13757,15 @@
   "back": "Duration",
   "check": "ok"
  },
+ "3bb4d9edd190": {
+  "en": "The Resilience Equation",
+  "a": "Die Gleichung der Widerstandskraft",
+  "date": "2026-12-24",
+  "tr": "Die Resilienz-Gleichung",
+  "tr_note": "more natural",
+  "back": "The resilience equation",
+  "check": "ok"
+ },
  "3bb7473b0a96": {
   "en": "Your logo on the live tracking page",
   "a": "Dein Logo auf der Live-Tracking-Seite",
@@ -13720,6 +14013,14 @@
   "back": "Damien Lacaze won his first hike & fly race in Annecy in {1}, <x1>with no training at all</x1>: a lucky move on the first day, then {2} kilometres on foot on the second and a week of recovery. From {3} he trained for the X-Alps, and in {4} he ran an almost perfect race and came <x2>second</x2>, which, as he says, had not even been a dream. Away from the races he flies in the high mountains. He does not take <x3>oxygen</x3>: after a week of acclimatisation, sleeping at {5} metres and going higher during the day, flying at {6} to {7} metres is fine, he says. He had his best flight in Pakistan with Antoine Girard, on an {8}-day tour without outside supplies near the Chinese border, when a thermal of {9} m/s carried them, according to {11}, to <x4>{10} metres</x4>, about {12} metres above the peaks. It was like being on the moon.",
   "check": "ok"
  },
+ "3c7af5e39ae8": {
+  "en": "Paragliding Physiology & Safety Protocols | Dr Matt Wilkes Explains",
+  "a": "Physiologie und Sicherheitsprotokolle beim Gleitschirmfliegen | Dr. Matt Wilkes erklärt",
+  "date": "2026-12-24",
+  "tr": "Physiologie und Sicherheitsprotokolle beim Gleitschirmfliegen | Dr. Matt Wilkes erklärt",
+  "back": "Physiology and safety protocols in paragliding | Dr. Matt Wilkes explains",
+  "check": "ok"
+ },
  "3c8275958990": {
   "en": "<x1>CCC</x1>, the {1} Competition Class, is the class for wings flown in top-level cross-country competitions. It builds on EN rather than replacing it: the wing must meet a {2} G load requirement, its flight tests are pass or fail rather than graded, and the speed system may shorten the front risers by no more than {3} mm <x2><x3>[{4}]</x3></x2>.",
   "a": "<x1>CCC</x1>, die Wettkampfklasse der {1}, ist die Klasse für Schirme, die in Streckenflug-Wettbewerben auf höchstem Niveau geflogen werden. Sie baut auf EN auf, statt sie zu ersetzen: Der Schirm muss eine Belastungsanforderung von {2} G erfüllen, seine Flugtests werden nur mit bestanden oder nicht bestanden statt mit Noten bewertet, und das Beschleunigungssystem darf die vorderen Tragegurte um höchstens {3} mm verkürzen <x2><x3>[{4}]</x3></x2>.",
@@ -13752,6 +14053,17 @@
    "glossary": "compound 'Gleitschirm-Tutorial'"
   },
   "back": "Thermalling like a pro: finding, centring & climbing | Paragliding tutorial with Brett Janaway",
+  "check": "ok"
+ },
+ "3c964b16d9c7": {
+  "en": "Frantisek Pavlousek (UP Paragliders)",
+  "a": "Frantisek Pavlousek (UP Paragliders)",
+  "date": "2026-12-24",
+  "tr": "Frantisek Pavlousek (UP Paragliders)",
+  "waive": {
+   "glossary": "'UP Paragliders' is a brand name"
+  },
+  "back": "Frantisek Pavlousek (UP Paragliders)",
   "check": "ok"
  },
  "3c9b6b204748": {
@@ -14123,6 +14435,15 @@
   "back": "Still from the episode: Flying & filming {1} : Andreas Lattner (hochzwei.media)",
   "check": "ok",
   "note": "one label per language for episode stills (owner, 24 Dec)"
+ },
+ "3ddfbcb85a6d": {
+  "en": "World Cups · Sky Gods",
+  "a": "World Cups · Sky Gods",
+  "date": "2026-12-24",
+  "tr": "Weltcups · Himmelsgötter",
+  "back": "World Cups · Sky Gods",
+  "check": "ok",
+  "note": "matches the shelf names used elsewhere in German (chat 37)"
  },
  "3de2bafb437b": {
   "en": "Stiegler's threshold: be ready to stop the pitch, then learn to feel it coming. Then you fly the wing, not the other way round.",
@@ -15068,6 +15389,14 @@
   "back": "Most days end back in {1}. If not, the pilots share taxis through their {2} and {3} groups, usually four pilots in a small car, and through the same network everyone gets back up the mountain in the morning.",
   "check": "ok"
  },
+ "42065f0b7b64": {
+  "en": "Luc Armant talks about The Moment Coefficient, Enzo {1} Certification…",
+  "a": "Luc Armant spricht über den Momentenbeiwert, die Zertifizierung des Enzo {1}…",
+  "date": "2026-12-24",
+  "tr": "Luc Armant spricht über den Momentenbeiwert, die Zertifizierung des Enzo {1}…",
+  "back": "Luc Armant talks about the moment coefficient, the certification of the Enzo {1}…",
+  "check": "ok"
+ },
  "42093aada8fc": {
   "en": "for {1}",
   "a": "für {1}",
@@ -15375,6 +15704,15 @@
   "a": "Entdecke die Wiege",
   "tr": "Entdecke die Wiege",
   "back": "Discover the cradle",
+  "check": "ok"
+ },
+ "4392c0d62247": {
+  "en": "Just another day in Paradise",
+  "a": "Einfach ein weiterer Tag im Paradies",
+  "date": "2026-12-24",
+  "tr": "Nur ein weiterer Tag im Paradies",
+  "tr_note": "idiomatic",
+  "back": "Just another day in paradise",
   "check": "ok"
  },
  "43a32077292d": {
@@ -15691,6 +16029,14 @@
   "back": "{1}: Paragliding in the {2} plateau land | {3}",
   "check": "ok"
  },
+ "44e18ad8347c": {
+  "en": "<x1>{1}</x1> of {2} · a different four each visit",
+  "a": "<x1>{1}</x1> von {2} · bei jedem Besuch vier andere",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1> von {2} · bei jedem Besuch vier andere",
+  "back": "<x1>{1}</x1> of {2} · four different ones on every visit",
+  "check": "ok"
+ },
  "44e36fe70704": {
   "en": "When people do something that they love versus doing something that they don't love, it is said that they are around {1} times more effective",
   "a": "Wenn Menschen etwas tun, das sie lieben, im Vergleich zu etwas, das sie nicht lieben, heißt es, dass sie etwa {1}-mal effektiver sind",
@@ -15946,6 +16292,14 @@
   "date": "2026-12-23",
   "tr": "Wettermuster und Vorhersage",
   "back": "Weather patterns and forecasting",
+  "check": "ok"
+ },
+ "46502e022da3": {
+  "en": "How to Thermal Like a Pro",
+  "a": "Thermikfliegen wie ein Profi",
+  "date": "2026-12-24",
+  "tr": "Thermikfliegen wie ein Profi",
+  "back": "Thermal flying like a pro",
   "check": "ok"
  },
  "4659fb30692d": {
@@ -16716,6 +17070,14 @@
   "back": "lasted three. Wing open, but no brake",
   "check": "ok"
  },
+ "493c67683058": {
+  "en": "Read it in the episode",
+  "a": "In der Folge nachlesen",
+  "date": "2026-12-24",
+  "tr": "In der Folge nachlesen",
+  "back": "Read it in the episode",
+  "check": "ok"
+ },
  "494275429cf9": {
   "en": "{1} {2} Super Final",
   "a": "{1} {2} Superfinal",
@@ -17003,6 +17365,14 @@
   "date": "2026-12-23",
   "tr": "Rennen, Risiko und ein klarer Kopf: Wettbewerbe | {1}",
   "back": "Racing, risk and a clear head: competitions | {1}",
+  "check": "ok"
+ },
+ "4a9edddc3d18": {
+  "en": "Survived {1} Years of Flying Then a Rescue Helicopter Changed Everything…",
+  "a": "{1} Jahre Fliegen überlebt, dann veränderte ein Rettungshubschrauber alles…",
+  "date": "2026-12-24",
+  "tr": "{1} Jahre Fliegen überlebt, dann veränderte ein Rettungshubschrauber alles…",
+  "back": "Survived {1} years of flying, then a rescue helicopter changed everything…",
   "check": "ok"
  },
  "4a9f6fbef7b0": {
@@ -17569,6 +17939,14 @@
   "back": "{1}, {2}, flying today, photos this evening",
   "check": "ok"
  },
+ "4ce901139f82": {
+  "en": "Consequence Over Probability",
+  "a": "Konsequenz vor Wahrscheinlichkeit",
+  "date": "2026-12-24",
+  "tr": "Konsequenz vor Wahrscheinlichkeit",
+  "back": "Consequence before probability",
+  "check": "ok"
+ },
  "4cfce3db7e4a": {
   "en": "Policy number and rescue hotline, saved offline<x1>Essential</x1><x2>You will want these when you are down the back with no signal</x2>",
   "b": "Policennummer und Rettungshotline, offline gespeichert<x1>Unverzichtbar</x1><x2>Du wirst sie brauchen, wenn du hinter dem Berg ohne Empfang unten bist</x2>",
@@ -17703,6 +18081,14 @@
   "back": "<x1>The threshold</x1>Differs from person to person and is worse when you're tired, dehydrated or hungover. Sleeping at altitude helps; sleeping in the valley doesn't.",
   "check": "ok"
  },
+ "4dba5d9cca84": {
+  "en": "All {1} conversations",
+  "a": "Alle {1} Gespräche",
+  "date": "2026-12-24",
+  "tr": "Alle {1} Gespräche",
+  "back": "All {1} conversations",
+  "check": "ok"
+ },
  "4dbb6a9d5c9c": {
   "en": "Air pressure does the job a rigid frame does on an aircraft. The cells fill through the front and the ribs hold the profile.",
   "a": "Der Luftdruck übernimmt die Aufgabe, die bei einem Flugzeug ein starres Gerüst hat. Die Zellen füllen sich von vorn, und die Rippen halten das Profil.",
@@ -17767,6 +18153,14 @@
   "a": "Bevor du fliegst, und was du mitbringst",
   "tr": "Bevor du fliegst, und was du mitbringst",
   "back": "Before you fly, and what you bring",
+  "check": "ok"
+ },
+ "4e19e4d49edb": {
+  "en": "Meteorology {1}",
+  "a": "Meteorologie {1}",
+  "date": "2026-12-24",
+  "tr": "Meteorologie {1}",
+  "back": "Meteorology {1}",
   "check": "ok"
  },
  "4e29c7187ca4": {
@@ -18038,6 +18432,14 @@
   "back": "Don't groundhandle your reserve. In Garda, Haari watches acro pilots drying Rogallos on the grass, and says light cloth can be destroyed on a freshly mown slope in <x1>two or three movements</x1>; the damage is invisible until the canopy is hung up under strong light. To air it before repacking, pull it in the simulator to check that it comes out, avoid any sharp edge and hang it up indoors by its lines at normal humidity for <x2>{1} hours</x2>. Pack it the way the manufacturer specifies: trash packing works for acro pilots with a second reserve, but carefully packed it opens more cleanly and with fewer twists. Skydivers don't board the plane with a reserve parachute that was packed more than <x3>four months</x3> ago. In paragliding there is no such rule.",
   "check": "ok"
  },
+ "4f9f6aeebeee": {
+  "en": "Torsten Siegel on Glider Design, CCC Wings and {1} World Cups",
+  "a": "Torsten Siegel über Schirmdesign, CCC-Schirme und {1} World Cups",
+  "date": "2026-12-24",
+  "tr": "Torsten Siegel über Schirmdesign, CCC-Schirme und {1} World Cups",
+  "back": "Torsten Siegel on wing design, CCC wings and {1} World Cups",
+  "check": "ok"
+ },
  "4fa8cc860c52": {
   "en": "Tools",
   "a": "Werkzeuge",
@@ -18209,6 +18611,14 @@
   "back": "<x1>Boil it down</x1>The goal was {1} too big for his skills and his money, so it became a skateboard trip that he could manage.",
   "check": "ok"
  },
+ "50a279de829f": {
+  "en": "Show all",
+  "a": "Alle anzeigen",
+  "date": "2026-12-24",
+  "tr": "Alle anzeigen",
+  "back": "Show all",
+  "check": "ok"
+ },
  "50a75b785bcf": {
   "en": "Play. Pay attention, nothing more.",
   "a": "Spiel. Pass auf, mehr nicht.",
@@ -18297,6 +18707,14 @@
   "date": "2026-12-23",
   "tr": "Zurück",
   "back": "Back",
+  "check": "ok"
+ },
+ "50fbe3b819c3": {
+  "en": "Lives in the air <x1>{1}</x1>",
+  "a": "Leben in der Luft <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Leben in der Luft <x1>{1}</x1>",
+  "back": "Life in the air <x1>{1}</x1>",
   "check": "ok"
  },
  "5103dd8a90eb": {
@@ -18811,6 +19229,14 @@
   "back": "Aspect ratio",
   "check": "ok"
  },
+ "533077a857fe": {
+  "en": "Bird’s-Eye View of {1}<x1>Part {2}</x1>",
+  "a": "{1} aus der Vogelperspektive<x1>Teil {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "{1} aus der Vogelperspektive<x1>Teil {2}</x1>",
+  "back": "{1} from a bird's-eye view<x1>Part {2}</x1>",
+  "check": "ok"
+ },
  "5331260f4f8f": {
   "en": "For most people somewhere above {1} to {2} metres, though it varies with fitness, fatigue, dehydration and the altitude you sleep at. Dr Matt Wilkes uses the general aviation guide of thirty minutes above {3} or any time above {4}, watches for mood and thermalling changes, and warns that shivering multiplies your oxygen demand by about five.",
   "a": "Bei den meisten Menschen irgendwo oberhalb von {1} bis {2} Metern, wobei das je nach Fitness, Müdigkeit, Flüssigkeitsmangel und der Höhe, auf der du schläfst, variiert. Dr. Matt Wilkes nutzt die Faustregel der allgemeinen Luftfahrt von dreißig Minuten oberhalb von {3} oder jeder beliebigen Zeit oberhalb von {4}, achtet auf Veränderungen bei Stimmung und beim Kreisen in der Thermik und warnt, dass Zittern deinen Sauerstoffbedarf etwa verfünffacht.",
@@ -18966,6 +19392,14 @@
   "back": "Winter flying gloves<x1>Test them in calm air before you really need them</x1>",
   "check": "ok"
  },
+ "53a81edefe35": {
+  "en": "DL",
+  "a": "DL",
+  "date": "2026-12-24",
+  "tr": "DL",
+  "back": "DL",
+  "check": "ok"
+ },
  "53be879beee7": {
   "en": "Then and now",
   "a": "Damals und heute",
@@ -19090,6 +19524,14 @@
   "date": "2026-12-23",
   "tr": "Julien Garcia",
   "back": "Julien Garcia",
+  "check": "ok"
+ },
+ "547bcdd8b730": {
+  "en": "No conversations match",
+  "a": "Keine passenden Gespräche",
+  "date": "2026-12-24",
+  "tr": "Keine passenden Gespräche",
+  "back": "No matching conversations",
   "check": "ok"
  },
  "547e4c87839a": {
@@ -19363,6 +19805,14 @@
   "a": ", {1} und die Anden, geplant für {2}",
   "tr": ", {1} und die Anden, geplant für {2}",
   "back": ", {1} and the Andes, planned for {2}",
+  "check": "ok"
+ },
+ "55952e708dac": {
+  "en": "Newest · Ep {1} · Torsten Siegel on Glider Design, CCC Wings and {2} World Cups<x1>Torsten Siegel · {3}</x1>",
+  "a": "Neueste · Folge {1} · Torsten Siegel über Schirmdesign, CCC-Schirme und {2} World Cups<x1>Torsten Siegel · {3}</x1>",
+  "date": "2026-12-24",
+  "tr": "Neueste · Folge {1} · Torsten Siegel über Schirmdesign, CCC-Schirme und {2} World Cups<x1>Torsten Siegel · {3}</x1>",
+  "back": "Latest · Episode {1} · Torsten Siegel on wing design, CCC wings and {2} World Cups<x1>Torsten Siegel · {3}</x1>",
   "check": "ok"
  },
  "5595462b1a36": {
@@ -20390,6 +20840,14 @@
   "back": "Which equipment is recommended",
   "check": "ok"
  },
+ "59cab8e95aea": {
+  "en": "Bruce Goldsmith explains MRT scoring system and its impact on…",
+  "a": "Bruce Goldsmith erklärt das MRT-Wertungssystem und seine Auswirkungen auf…",
+  "date": "2026-12-24",
+  "tr": "Bruce Goldsmith erklärt das MRT-Wertungssystem und seine Auswirkungen auf…",
+  "back": "Bruce Goldsmith explains the MRT scoring system and its effects on…",
+  "check": "ok"
+ },
  "59d33e28570b": {
   "en": "Read it →",
   "a": "Lesen →",
@@ -20466,6 +20924,14 @@
   "date": "2026-12-23",
   "tr": "Gibt es echte Leistungsunterschiede zwischen EN-B-Schirmen?",
   "back": "Are there real performance differences between EN-B wings?",
+  "check": "ok"
+ },
+ "5a0c559de91e": {
+  "en": "Keep listening from {1}, in the episode",
+  "a": "Ab {1} weiterhören, in der Folge",
+  "date": "2026-12-24",
+  "tr": "Ab {1} weiterhören, in der Folge",
+  "back": "Keep listening from {1}, in the episode",
   "check": "ok"
  },
  "5a0eff6ce8f7": {
@@ -20615,6 +21081,14 @@
   "waive": {
    "glossary": "'the glide you get over the ground' is gliding over ground, not the still-air ratio"
   }
+ },
+ "5aaa65b9daa3": {
+  "en": "Fly better <x1>{1}</x1>",
+  "a": "Besser fliegen <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Besser fliegen <x1>{1}</x1>",
+  "back": "Flying better <x1>{1}</x1>",
+  "check": "ok"
  },
  "5ab768f3eca9": {
   "en": "After Marko Milutinovic, <x1>Episode {1}, chapters {2}</x1>, <x2>{3}</x2> and <x3>{4}</x3>. Heights as he gives them, above the ground.",
@@ -21196,6 +21670,14 @@
   "back": "Play",
   "check": "ok"
  },
+ "5d16be2fc41c": {
+  "en": "Risk Management <x1>{1}</x1>",
+  "a": "Risikomanagement <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Risikomanagement <x1>{1}</x1>",
+  "back": "Risk management <x1>{1}</x1>",
+  "check": "ok"
+ },
  "5d1947dbee3d": {
   "en": "The people",
   "a": "Die Menschen",
@@ -21298,6 +21780,15 @@
   "a": "{1}°rw · {2} km von Kijabe Hill",
   "tr": "{1}°rw · {2} km von Kijabe Hill",
   "back": "{1}°rw · {2} km from Kijabe Hill",
+  "check": "ok"
+ },
+ "5dc631283041": {
+  "en": "Mental Game <x1>{1}</x1>",
+  "a": "Mentale Stärke <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Kopfsache <x1>{1}</x1>",
+  "tr_note": "'Mental Game' is the mental side, not 'strength'",
+  "back": "Head matters <x1>{1}</x1>",
   "check": "ok"
  },
  "5dcc97d20a97": {
@@ -21536,6 +22027,14 @@
   "back": "Cancelled (wind)",
   "check": "ok"
  },
+ "5f036ff3664a": {
+  "en": "Technical Masterclass by Brett Janaway | Science of Paraglider…",
+  "a": "Technische Masterclass von Brett Janaway | Die Wissenschaft vom Gleitschirm…",
+  "date": "2026-12-24",
+  "tr": "Technische Masterclass von Brett Janaway | Die Wissenschaft vom Gleitschirm…",
+  "back": "Technical masterclass by Brett Janaway | The science of the paraglider…",
+  "check": "ok"
+ },
  "5f04f262b689": {
   "en": "Kijabe",
   "a": "Kijabe",
@@ -21690,6 +22189,14 @@
   "back": "{1} and Goa",
   "check": "ok"
  },
+ "5fa852a9404c": {
+  "en": "Newest · Ep {1} · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "a": "Neueste · Folge {1} · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "Neueste · Folge {1} · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "back": "Latest · Episode {1} · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "check": "ok"
+ },
  "5fab6260ae1a": {
   "en": "A paraglider has no tail, so its pitch stability has to come from the shape of the profile. Luc Armant of Ozone explains it through the moment coefficient: on a stable profile, as the angle of attack falls, the lift moves forward and pulls the nose back up.",
   "a": "Ein Gleitschirm hat kein Leitwerk, deshalb muss seine Nickstabilität aus der Form des Profils kommen. Luc Armant von Ozone erklärt das mit dem Momentenbeiwert: Bei einem stabilen Profil wandert der Auftrieb nach vorn, wenn der Anstellwinkel sinkt, und zieht die Nase wieder hoch.",
@@ -21823,6 +22330,14 @@
   "date": "2026-12-23",
   "tr": "<x1>#</x1>Schirmkonstruktion",
   "back": "<x1>#</x1>Wing design",
+  "check": "ok"
+ },
+ "6032f0e3e1ef": {
+  "en": "Find a conversation <x1>↓</x1>",
+  "a": "Gespräch finden <x1>↓</x1>",
+  "date": "2026-12-24",
+  "tr": "Gespräch finden <x1>↓</x1>",
+  "back": "Find a conversation <x1>↓</x1>",
   "check": "ok"
  },
  "60355d1ea9f8": {
@@ -21980,6 +22495,15 @@
   "tr": "{1} Folgen in „Wettbewerbe“",
   "tr_note": "Category name set in quotes so the phrase reads grammatically",
   "back": "{1} episodes in “Competitions”",
+  "check": "ok"
+ },
+ "60c94aa771e7": {
+  "en": "{1} conversations in {2}",
+  "a": "{1} Gespräche in der Rubrik {2}",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräche im Regal {2}",
+  "tr_note": "{2} is a shelf name; matches the page word for Shelf (Regal)",
+  "back": "{1} conversations on the shelf {2}",
   "check": "ok"
  },
  "60cfeb4bbcb4": {
@@ -22375,6 +22899,14 @@
   "back": "Luke De Weert",
   "check": "ok"
  },
+ "62cdba2e20be": {
+  "en": "Search episodes, guests and topics",
+  "a": "Folgen, Gäste und Themen durchsuchen",
+  "date": "2026-12-24",
+  "tr": "Folgen, Gäste und Themen durchsuchen",
+  "back": "Search episodes, guests and topics",
+  "check": "ok"
+ },
  "62ef345f8bbb": {
   "en": "Check the wind where you will fly",
   "a": "Prüf den Wind dort, wo du fliegen wirst",
@@ -22410,6 +22942,14 @@
   "back": "The paragliding knowledge base",
   "check": "ok"
  },
+ "62ff95a62f63": {
+  "en": "of pilots talking<x1>{1} conversations<x2>{2} to {3}</x2></x1>",
+  "a": "Piloten im Gespräch<x1>{1} Gespräche<x2>{2} bis {3}</x2></x1>",
+  "date": "2026-12-24",
+  "tr": "Piloten im Gespräch<x1>{1} Gespräche<x2>{2} bis {3}</x2></x1>",
+  "back": "Pilots in conversation<x1>{1} conversations<x2>{2} to {3}</x2></x1>",
+  "check": "ok"
+ },
  "63093c942e6f": {
   "en": "Let's help more pilots fly smarter and safer, together.",
   "a": "Lass uns gemeinsam mehr Piloten helfen, klüger und sicherer zu fliegen.",
@@ -22439,6 +22979,14 @@
   "a": "Alain Zoller, der die Prüfstelle Air Turquoise leitet, verwendet in Sicherheitstrainings weniger Zeit auf Einklapper, weil ein provozierter Einklapper nicht repräsentativ für das ist, was in der Luft passiert. Stattdessen arbeitet er am Flugbereich: Minimalgeschwindigkeit, Fullstall, Rückwärtsflug und Ausleiten.",
   "date": "2026-12-23",
   "tr": "Alain Zoller, der die Prüfstelle Air Turquoise leitet, verwendet in Sicherheitstrainings weniger Zeit auf Einklapper, weil ein provozierter Einklapper nicht repräsentativ für das ist, was in der Luft passiert. Stattdessen arbeitet er am Flugbereich: Minimalgeschwindigkeit, Fullstall, Rückwärtsflug und Ausleiten."
+ },
+ "6321c191697f": {
+  "en": "Another draw",
+  "a": "Neu mischen",
+  "date": "2026-12-24",
+  "tr": "Neu mischen",
+  "back": "Shuffle again",
+  "check": "ok"
  },
  "632b1800ad27": {
   "en": "Tilt flatter",
@@ -22551,6 +23099,14 @@
   "date": "2026-12-23",
   "tr": "Beide Marken sind ratifizierte, aktuelle Weltrekorde in der Liste der {1}, Kategorie General: {2} km mit {3} km/h und {4} km mit {5} km/h, beide von Gregory Knudson in Nyeru, Kenia, geflogen: <x1>Rekorde bei {6} {7}</x1>.",
   "back": "Both marks are ratified, current world records in the {1} list, General category: {2} km at {3} km/h and {4} km at {5} km/h, both flown by Gregory Knudson in Nyeru, Kenya: <x1>Records at {6} {7}</x1>.",
+  "check": "ok"
+ },
+ "63a2dac76658": {
+  "en": "Hear {1} say it at {2}, a clip of {3} seconds",
+  "a": "Hör, wie {1} es bei {2} sagt, ein Ausschnitt von {3} Sekunden",
+  "date": "2026-12-24",
+  "tr": "Hör, wie {1} es bei {2} sagt, ein Ausschnitt von {3} Sekunden",
+  "back": "Hear how {1} says it at {2}, a clip of {3} seconds",
   "check": "ok"
  },
  "63a2fcffaeb0": {
@@ -23209,6 +23765,14 @@
   "back": "The most important thing is to have fun. If you're having lots of fun, you'll definitely achieve great things",
   "check": "ok"
  },
+ "665c66b21718": {
+  "en": "{1} voices",
+  "a": "{1} Stimmen",
+  "date": "2026-12-24",
+  "tr": "{1} Stimmen",
+  "back": "{1} voices",
+  "check": "ok"
+ },
  "665c672c22eb": {
   "en": "Today<x1>{1}</x1>",
   "b": "Heute<x1>{1}</x1>",
@@ -23357,6 +23921,14 @@
   "back": "After Eddie Colfox, <x1>Episode {1}, Chapter {2}</x1> and <x2>{3}</x2>.",
   "check": "ok"
  },
+ "671640c3725f": {
+  "en": "All {1} guests <x1>↓</x1>",
+  "a": "Alle {1} Gäste <x1>↓</x1>",
+  "date": "2026-12-24",
+  "tr": "Alle {1} Gäste <x1>↓</x1>",
+  "back": "All {1} guests <x1>↓</x1>",
+  "check": "ok"
+ },
  "6717cd96c4bc": {
   "en": "For the rare hard crash, fine. A beginner gets more all-round protection from a classic protector.",
   "a": "Für den seltenen harten Absturz gut. Ein Anfänger bekommt mit einem klassischen Protektor mehr Rundumschutz.",
@@ -23371,6 +23943,14 @@
   "date": "2026-12-23",
   "tr": "Ein Champion der Acro World Tour erzählt, was es brauchte, um nach einem Wirbelsäulenbruch an die Spitze zu kommen, vom körperlichen und mentalen Training hinter den Manövern bis zur Visualisierungsarbeit, die sein…",
   "back": "An Acro World Tour champion tells what it took to get to the top after breaking his spine, from the physical and mental training behind the manoeuvres to the visualisation work that his…",
+  "check": "ok"
+ },
+ "672bce8cc12d": {
+  "en": "<x1>{1}</x1> conversations<x2>{2}h {3}m</x2>",
+  "a": "<x1>{1}</x1> Gespräche<x2>{2}h {3}m</x2>",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1> Gespräche<x2>{2}h {3}m</x2>",
+  "back": "<x1>{1}</x1> conversations<x2>{2}h {3}m</x2>",
   "check": "ok"
  },
  "675695bf2184": {
@@ -24143,6 +24723,14 @@
   "back": "November to March",
   "check": "ok"
  },
+ "6ac3f54f9918": {
+  "en": "{1} conversation on {2}",
+  "a": "{1} Gespräch zum Thema {2}",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräch zum Thema {2}",
+  "back": "{1} conversation on the topic {2}",
+  "check": "ok"
+ },
  "6acbe758ac43": {
   "en": "What Is A Parachutal Stall?",
   "a": "Was ist ein Sackflug?",
@@ -24603,6 +25191,14 @@
   "date": "2026-12-23",
   "tr": "Welche Gleitzahl hat ein Gleitschirm?"
  },
+ "6ce39373071a": {
+  "en": "Risk and safety <x1>{1}</x1>",
+  "a": "Risiko und Sicherheit <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Risiko und Sicherheit <x1>{1}</x1>",
+  "back": "Risk and safety <x1>{1}</x1>",
+  "check": "ok"
+ },
  "6cf67b53377c": {
   "en": "You take risks because you have the feeling your skills and your experience are enough to keep you alive. And this feeling is really amazing",
   "a": "Du gehst Risiken ein, weil du das Gefühl hast, dass dein Können und deine Erfahrung ausreichen, um dich am Leben zu halten. Und dieses Gefühl ist wirklich großartig",
@@ -24706,6 +25302,14 @@
   "date": "2026-12-23",
   "tr": "Ob die Verbände diese Kluft überbrücken können",
   "back": "Whether the federations can bridge this gap",
+  "check": "ok"
+ },
+ "6d6f82958bf3": {
+  "en": "Five Shelves",
+  "a": "Fünf Regale",
+  "date": "2026-12-24",
+  "tr": "Fünf Regale",
+  "back": "Five shelves",
   "check": "ok"
  },
  "6d88b7d48046": {
@@ -25611,6 +26215,14 @@
   "date": "2026-12-23",
   "tr": "Aluminium ermüdet lautlos",
   "back": "Aluminium fatigues silently",
+  "check": "ok"
+ },
+ "711484b3385c": {
+  "en": "Stunning Nordic Cityscape",
+  "a": "Atemberaubende nordische Stadtlandschaft",
+  "date": "2026-12-24",
+  "tr": "Atemberaubende nordische Stadtlandschaft",
+  "back": "Breathtaking Nordic city landscape",
   "check": "ok"
  },
  "711498b69545": {
@@ -27394,6 +28006,14 @@
   "back": "The conversations on recovery by date and length",
   "check": "ok"
  },
+ "7907aba58ffb": {
+  "en": "{1}h {2}m · {3} conversations",
+  "a": "{1}h {2}m · {3} Gespräche",
+  "date": "2026-12-24",
+  "tr": "{1}h {2}m · {3} Gespräche",
+  "back": "{1}h {2}m · {3} conversations",
+  "check": "ok"
+ },
  "7927a7cec80a": {
   "en": "Open Class | {1} episodes",
   "a": "Open Class | Folgen von {1}",
@@ -27961,6 +28581,14 @@
   "back": "{1} minutes you are not",
   "check": "ok"
  },
+ "7c4caa372c4c": {
+  "en": "Anatomy of a Dream with Damien Lacaze",
+  "a": "Anatomie eines Traums mit Damien Lacaze",
+  "date": "2026-12-24",
+  "tr": "Anatomie eines Traums mit Damien Lacaze",
+  "back": "Anatomy of a dream with Damien Lacaze",
+  "check": "ok"
+ },
  "7c4dc3024a54": {
   "en": "Should you practise throwing your reserve?",
   "a": "Solltest du den Retterwurf üben?",
@@ -28100,6 +28728,14 @@
   "date": "2026-12-23",
   "tr": "Film vom Stand",
   "back": "Film from the stand",
+  "check": "ok"
+ },
+ "7cd296823498": {
+  "en": "Episode {1} · {2} · {3} min",
+  "a": "Folge {1} · {2} · {3} Min.",
+  "date": "2026-12-24",
+  "tr": "Folge {1} · {2} · {3} Min.",
+  "back": "Episode {1} · {2} · {3} min.",
   "check": "ok"
  },
  "7ce862d18707": {
@@ -28281,6 +28917,14 @@
   "date": "2026-12-23",
   "tr": "Aus dem Podcast",
   "tr_note": "Reuses the live label 'From The Show' = 'Aus dem Podcast'."
+ },
+ "7d946ac0d274": {
+  "en": "The Real Truth About Reserve Parachutes",
+  "a": "Die echte Wahrheit über Rettungsgeräte",
+  "date": "2026-12-24",
+  "tr": "Die echte Wahrheit über Rettungsgeräte",
+  "back": "The real truth about rescue devices",
+  "check": "ok"
  },
  "7dacb8065312": {
   "en": "Flybubble<x1>Retailer</x1>",
@@ -29111,6 +29755,14 @@
   "date": "2026-12-23",
   "tr": "UP Lhotse"
  },
+ "814dd0382e63": {
+  "en": "Storytime",
+  "a": "Erzählstunde",
+  "date": "2026-12-24",
+  "tr": "Erzählstunde",
+  "back": "Story hour",
+  "check": "ok"
+ },
  "814e308f50c9": {
   "en": "Two pilots with paraglider rucksacks climbing a forest trail",
   "b": "Zwei Piloten mit Gleitschirmrucksäcken steigen einen Waldpfad hinauf",
@@ -29212,6 +29864,14 @@
   "back": "Yvonne Dathe is a sports psychologist who works with pilots on moments of stress in the air and on holding focus when it counts. She deliberately prefers to speak of mental flexibility rather than mental strength, because strength fixes you on a single point, while flying demands that you stay open to what the day is actually doing.",
   "check": "ok"
  },
+ "81cb20616d73": {
+  "en": "{1} · {2} · {3} min",
+  "a": "{1} · {2} · {3} min",
+  "date": "2026-12-24",
+  "tr": "{1} · {2} · {3} min",
+  "back": "{1} · {2} · {3} min",
+  "check": "ok"
+ },
  "81d7d9138409": {
   "en": "{1} Podcast: Episode Library",
   "a": "{1} Podcast: Folgenarchiv",
@@ -29258,6 +29918,14 @@
   "a": "Vector, November/{1}: Lebensleinen",
   "date": "2026-12-23",
   "tr": "Vector, November/{1}: Lebensleinen"
+ },
+ "8200a23187c1": {
+  "en": "New Technologies {1}",
+  "a": "Neue Technologien {1}",
+  "date": "2026-12-24",
+  "tr": "Neue Technologien {1}",
+  "back": "New technologies {1}",
+  "check": "ok"
  },
  "8201464a0e80": {
   "en": "Visa",
@@ -29627,6 +30295,23 @@
   "date": "2026-12-23",
   "tr": "{1} Skywalk {2} Edition",
   "back": "{1} Skywalk {2} Edition",
+  "check": "ok"
+ },
+ "838037d5a22b": {
+  "en": "Who Is Talking",
+  "a": "Wer spricht",
+  "date": "2026-12-24",
+  "tr": "Wer spricht",
+  "back": "Who is speaking",
+  "check": "ok"
+ },
+ "83842409508a": {
+  "en": "Science Backed Pre Flight Rituals to Unlock Laser Sharp Paragliding…",
+  "a": "Wissenschaftlich fundierte Rituale vor dem Flug für messerscharfen Fokus beim Gleitschirmfliegen…",
+  "date": "2026-12-24",
+  "tr": "Wissenschaftlich fundierte Rituale vor dem Flug, die beim Gleitschirmfliegen laserscharf…",
+  "tr_note": "English is cut off; 'Fokus' was invented",
+  "back": "Scientifically grounded pre-flight rituals that in paragliding laser-sharp…",
   "check": "ok"
  },
  "83912cf22209": {
@@ -30026,6 +30711,15 @@
   "tr": "In abgelegenen Gegenden zeltest du oder übernachtest bei jemandem zu Hause. Zieh die Schuhe aus, wasch dir die Füße, lob das Essen und richte dich bei der Frage, wen du ansprechen solltest, nach deinem Gastgeber. Bezahl diskret, oft an die Frau, die den Haushalt führt, und rechne mit etwa der Hälfte des Preises eines normalen Hotels.",
   "tr_note": "clearer 'follow your host's lead on who to address'",
   "back": "In remote areas you camp or stay overnight at someone's home. Take your shoes off, wash your feet, praise the food and follow your host on the question of whom you should address. Pay discreetly, often to the woman who runs the household, and expect about half the price of a normal hotel.",
+  "check": "ok"
+ },
+ "85298e5a7858": {
+  "en": "Hear Vistasp say it",
+  "a": "Hör es von Vistasp",
+  "date": "2026-12-24",
+  "tr": "Hör, wie Vistasp es sagt",
+  "tr_note": "matches the attribute wording",
+  "back": "Hear how Vistasp says it",
   "check": "ok"
  },
  "8529e1908dbe": {
@@ -30749,6 +31443,15 @@
   "back": "Kenya is known worldwide as a treasure trove of archaeological discoveries that contribute to the history of human evolution, and offers far more than just world-class safaris. Flying a paraglider at the cradle of humankind means soaring over majestic landscapes full of rich culture and breathtaking scenery. Chase the speed world records in the {1} or experience endless adventures when you cross the Equator from above. This tropical paradise offers as much as no other flying area known to humankind",
   "check": "ok"
  },
+ "88c28ad1877d": {
+  "en": "The Uncomfortable Truth No One is Talking about in the Current Safety…",
+  "a": "Die unbequeme Wahrheit, über die in der aktuellen Sicherheitsdebatte niemand spricht…",
+  "date": "2026-12-24",
+  "tr": "Die unbequeme Wahrheit, über die niemand spricht, in der aktuellen Sicherheits…",
+  "tr_note": "English is cut off; 'debatte' was invented",
+  "back": "The uncomfortable truth that nobody talks about, in the current safety…",
+  "check": "ok"
+ },
  "88c43a576d76": {
   "en": "Technical drawing of a paraglider in three views. Side view: the profile with its nose and trailing edge, the A lines, B lines and brake line to the pilot, the speed bar, the angle of attack, and the lift resultant, which moves forward as the angle of attack falls. The brake handle is shown hands fully up and again at the first tension, at least {1} cm lower. Front view: the canopy's arc and the lines to the risers. Plan view: the planform from above. Not to scale.",
   "a": "Technische Zeichnung eines Gleitschirms in drei Ansichten. Seitenansicht: das Profil mit Nase und Hinterkante, die A-Leinen, B-Leinen und die Bremsleine zum Piloten, der Beschleuniger, der Anstellwinkel und die resultierende Auftriebskraft, die nach vorne wandert, wenn der Anstellwinkel kleiner wird. Der Bremsgriff ist einmal bei ganz oben gehaltenen Händen dargestellt und noch einmal beim ersten Zug, mindestens {1} cm tiefer. Vorderansicht: der Bogen der Kappe und die Leinen zu den Tragegurten. Draufsicht: der Grundriss von oben. Nicht maßstabsgetreu.",
@@ -30758,6 +31461,22 @@
    "glossary": "'brake line' and 'brake handle' are 'Bremsleine' and 'Bremsgriff' per the term sheet"
   },
   "back": "Technical drawing of a paraglider in three views. Side view: the airfoil with nose and trailing edge, the A-lines, B-lines and the brake line to the pilot, the speed bar, the angle of attack and the resulting lift force, which moves forward when the angle of attack gets smaller. The brake toggle is shown once with the hands held all the way up and again at the first pull, at least {1} cm lower. Front view: the arc of the canopy and the lines to the risers. Top view: the planform from above. Not to scale.",
+  "check": "ok"
+ },
+ "88c8a7f1754b": {
+  "en": "Task {1} Highlights | {2} {3} Super Final {4}…",
+  "a": "Highlights von Task {1} | {2} {3} Superfinal {4}…",
+  "date": "2026-12-24",
+  "tr": "Highlights von Task {1} | {2} {3} Superfinal {4}…",
+  "back": "Highlights of Task {1} | {2} {3} Superfinal {4}…",
+  "check": "ok"
+ },
+ "88cbc0445c2a": {
+  "en": "Demystifying The Science Behind Endless Fun Factor of Parakites With…",
+  "a": "Die Wissenschaft hinter dem endlosen Spaßfaktor von Parakites entmystifiziert mit…",
+  "date": "2026-12-24",
+  "tr": "Die Wissenschaft hinter dem endlosen Spaßfaktor von Parakites entmystifiziert mit…",
+  "back": "The science behind the endless fun factor of parakites demystified with…",
   "check": "ok"
  },
  "88d03328d24e": {
@@ -30819,6 +31538,14 @@
   "a": "Die Ostwand des Rift oberhalb von Mai Mahiu, mit der alten Steilhangstraße darunter. An ihrem Fuß steht die kleine Kapelle, die italienische Kriegsgefangene {1} beim Bau dieser Straße errichtet haben.",
   "tr": "Die Ostwand des Rift oberhalb von Mai Mahiu, mit der alten Steilhangstraße darunter. An ihrem Fuß steht die kleine Kapelle, die italienische Kriegsgefangene {1} beim Bau dieser Straße errichtet haben.",
   "back": "The east wall of the Rift above Mai Mahiu, with the old escarpment road below. At its foot stands the small chapel that Italian prisoners of war built {1} while building this road.",
+  "check": "ok"
+ },
+ "8943cb753ea7": {
+  "en": "Lives in the air",
+  "a": "Leben in der Luft",
+  "date": "2026-12-24",
+  "tr": "Leben in der Luft",
+  "back": "Life in the air",
   "check": "ok"
  },
  "894503e94369": {
@@ -31189,6 +31916,14 @@
   "back": "To the knowledge base",
   "check": "ok"
  },
+ "8a6b9c31855a": {
+  "en": "Harnesses <x1>{1}</x1>",
+  "a": "Gurtzeuge <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Gurtzeuge <x1>{1}</x1>",
+  "back": "Harnesses <x1>{1}</x1>",
+  "check": "ok"
+ },
  "8a73879de771": {
   "en": "How Do You Stop A Collapse Before It Happens?",
   "a": "Wie verhinderst du einen Einklapper, bevor er passiert?",
@@ -31215,6 +31950,14 @@
   "date": "2026-12-23",
   "tr": "Stunden, am Boden und in der Luft",
   "back": "Hours, on the ground and in the air",
+  "check": "ok"
+ },
+ "8aaa54c12ee4": {
+  "en": "{1} · {2} min · Risk and safety",
+  "a": "{1} · {2} min · Risiko und Sicherheit",
+  "date": "2026-12-24",
+  "tr": "{1} · {2} min · Risiko und Sicherheit",
+  "back": "{1} · {2} min · Risk and safety",
   "check": "ok"
  },
  "8ac16f2559c4": {
@@ -31259,6 +32002,14 @@
   "tr": "Der Landeplatz {1} ist groß, grasig und voll, und genau deshalb verletzen sich dort Leute. Machst du anderswo eine Außenlandung, werden Terrassen und Stromleitungen zur Hauptgefahr, und die sieht man erst spät: Schau dich weiter um, bis deine Füße auf dem Boden sind.",
   "tr_note": "'land out' = Außenlandung; A's 'anders außen' fixed",
   "back": "The landing field {1} is big, grassy and full, and that is exactly why people get hurt there. If you make an outlanding elsewhere, terraces and power lines become the main danger, and you only see them late: keep looking around until your feet are on the ground.",
+  "check": "ok"
+ },
+ "8ad0a3b658d2": {
+  "en": "Flying films and shorter pieces from the podcast's channel, outside the numbered episodes.",
+  "a": "Flugfilme und kürzere Beiträge vom Kanal des Podcasts, außerhalb der nummerierten Folgen.",
+  "date": "2026-12-24",
+  "tr": "Flugfilme und kürzere Beiträge vom Kanal des Podcasts, außerhalb der nummerierten Folgen.",
+  "back": "Flight films and shorter pieces from the podcast's channel, outside the numbered episodes.",
   "check": "ok"
  },
  "8ade245a8584": {
@@ -31965,6 +32716,14 @@
   "date": "2026-12-23",
   "tr": "Christian Ciech, Gabriel Orsini"
  },
+ "8e2407733d59": {
+  "en": "Fly better",
+  "a": "Besser fliegen",
+  "date": "2026-12-24",
+  "tr": "Besser fliegen",
+  "back": "Flying better",
+  "check": "ok"
+ },
  "8e309c80e5b8": {
   "en": "Welcome, and how life is",
   "a": "Willkommen, und wie das Leben so läuft",
@@ -32474,6 +33233,14 @@
   "tr": "{1}s eigene Aufnahmen aus {2}, drei Sekunden entlang des {3}. Scrollen spult sie vor und zurück. Nichts läuft von selbst.",
   "tr_note": "A, smoother; 'Aufnahmen aus' as live",
   "back": "{1}'s own footage from {2}, three seconds along the {3}. Scrolling plays it forwards and backwards. Nothing runs by itself.",
+  "check": "ok"
+ },
+ "905d9b4933c2": {
+  "en": "Also on the channel",
+  "a": "Außerdem auf dem Kanal",
+  "date": "2026-12-24",
+  "tr": "Außerdem auf dem Kanal",
+  "back": "Also on the channel",
   "check": "ok"
  },
  "905e6faa15df": {
@@ -33087,6 +33854,14 @@
   "back": "Because the profile has become thicker. Nesler says wings forty years ago used profiles of about {1} to {2} percent of the chord; today it is about {3}. A thick profile suits the low speeds at which paragliders fly, and the extra volume and pressure hold the shape between fewer attachment points. The remaining weak spot is the long section between the front and rear line groups, which can be squashed during manoeuvres.",
   "check": "ok"
  },
+ "92de19787eb4": {
+  "en": "<x1>The {1} podcast · </x1>Episode Library",
+  "a": "<x1>Der {1} Podcast · </x1>Folgenarchiv",
+  "date": "2026-12-24",
+  "tr": "<x1>Der {1} Podcast · </x1>Folgenarchiv",
+  "back": "<x1>The {1} Podcast · </x1>Episode archive",
+  "check": "ok"
+ },
  "92ebc6210c4d": {
   "en": "Episode still: PWCA",
   "a": "Standbild zur Folge: PWCA",
@@ -33254,6 +34029,14 @@
   "date": "2026-12-23",
   "tr": "Partner",
   "back": "Partners",
+  "check": "ok"
+ },
+ "935bbe1ba87f": {
+  "en": "Keep listening<x1> from <x2>{1}</x2></x1>",
+  "a": "Weiterhören<x1> ab <x2>{1}</x2></x1>",
+  "date": "2026-12-24",
+  "tr": "Weiterhören<x1> ab <x2>{1}</x2></x1>",
+  "back": "Continue listening<x1> from <x2>{1}</x2></x1>",
   "check": "ok"
  },
  "935d836f7ccd": {
@@ -33836,6 +34619,14 @@
    "glossary": "'landing' here is the act of landing, not the landing field; 'A risers' = 'A-Gurte' per term sheet"
   }
  },
+ "95ceb195ee02": {
+  "en": "Show {1} more",
+  "a": "{1} weitere anzeigen",
+  "date": "2026-12-24",
+  "tr": "{1} weitere anzeigen",
+  "back": "Show {1} more",
+  "check": "ok"
+ },
  "95d250e28cb9": {
   "en": "What Gin Seok Song designs for is a slow, damped reopening, not an impulsive one that folds the other side.",
   "a": "Gin Seok Song konstruiert auf eine langsame, gedämpfte Wiederöffnung hin, nicht auf eine impulsive, die die andere Seite einklappt.",
@@ -34202,6 +34993,15 @@
   },
   "back": "What should you do when your paraglider collapses?",
   "check": "ok"
+ },
+ "9792748a3f3d": {
+  "en": "Living the Dream · Navigators · Storytellers",
+  "a": "Den Traum leben · Navigators · Geschichtenerzähler",
+  "date": "2026-12-24",
+  "tr": "Den Traum leben · Navigators · Geschichtenerzähler",
+  "back": "Living the dream · Navigators · Storytellers",
+  "check": "ok",
+  "check_note": "\"Navigators\" is the topic's name, kept in English across the site (as on every other translated page); settled by hand, chat 37"
  },
  "979e25dd9941": {
   "en": "Say hello",
@@ -34664,6 +35464,14 @@
   "back": "Intuition",
   "check": "ok"
  },
+ "99a16ff70e0f": {
+  "en": "If you fly in the Himalayas, Alps, or above {1} mtrs, this episode is…",
+  "a": "Wenn du im Himalaya, in den Alpen oder über {1} m fliegst, ist diese Folge…",
+  "date": "2026-12-24",
+  "tr": "Wenn du im Himalaya, in den Alpen oder über {1} m fliegst, ist diese Folge…",
+  "back": "If you fly in the Himalaya, in the Alps or above {1} m, this episode is…",
+  "check": "ok"
+ },
  "99a6df992004": {
   "en": "Why success, wealth and achievements never bring contentment",
   "a": "Warum Erfolg, Reichtum und Leistungen nie Zufriedenheit bringen",
@@ -34686,6 +35494,14 @@
   "date": "2026-12-23",
   "tr": "die Ecke, die",
   "back": "the corner that",
+  "check": "ok"
+ },
+ "99cd32881e16": {
+  "en": "<x1>voice </x1><x2>{1}</x2> of {2}",
+  "a": "<x1>Stimme </x1><x2>{1}</x2> von {2}",
+  "date": "2026-12-24",
+  "tr": "<x1>Stimme </x1><x2>{1}</x2> von {2}",
+  "back": "<x1>Voice </x1><x2>{1}</x2> of {2}",
   "check": "ok"
  },
  "99cf9bf29a36": {
@@ -34889,6 +35705,14 @@
   "a": "Du kannst einen Landeplatz früh wählen und am Ende eines langen Flugs eine vollständige Landeeinteilung fliegen.",
   "tr": "Du kannst einen Landeplatz früh wählen und am Ende eines langen Flugs eine vollständige Landeeinteilung fliegen.",
   "back": "You can choose a landing field early and fly a full landing pattern at the end of a long flight.",
+  "check": "ok"
+ },
+ "9ac57d110a2b": {
+  "en": "Navigating {1} (Pre {2} India) : Vistasp Kharas · {3} min",
+  "a": "Navigieren in {1} (Pre-{2} Indien) : Vistasp Kharas · {3} min",
+  "date": "2026-12-24",
+  "tr": "Navigieren in {1} (Pre-{2} Indien) : Vistasp Kharas · {3} min",
+  "back": "Navigating at {1} (Pre-{2} India) : Vistasp Kharas · {3} min",
   "check": "ok"
  },
  "9acce7f12a50": {
@@ -35302,6 +36126,14 @@
   "back": "I take my first tandem paragliding flight in the foothills of the Himalayas. The obsession begins.",
   "check": "ok"
  },
+ "9c4cd273c8dd": {
+  "en": "Shelves",
+  "a": "Regale",
+  "date": "2026-12-24",
+  "tr": "Regale",
+  "back": "Shelves",
+  "check": "ok"
+ },
  "9c592111ce1c": {
   "en": "Atis {1} user's manual (EN B, {2})",
   "a": "Atis {1} Betriebshandbuch (EN B, {2})",
@@ -35496,6 +36328,14 @@
   "date": "2026-12-23",
   "tr": "Ab {1}",
   "back": "From {1}",
+  "check": "ok"
+ },
+ "9d2ac86d1109": {
+  "en": "The ridge: {1} conversations by date. Left and right arrow keys move between them, Enter opens one.",
+  "a": "Der Grat: {1} Gespräche nach Datum. Mit der linken und rechten Pfeiltaste wechselst du zwischen ihnen, Enter öffnet eines.",
+  "date": "2026-12-24",
+  "tr": "Der Grat: {1} Gespräche nach Datum. Mit der linken und rechten Pfeiltaste wechselst du zwischen ihnen, Enter öffnet eines.",
+  "back": "The ridge: {1} conversations by date. With the left and right arrow keys you switch between them, Enter opens one.",
   "check": "ok"
  },
  "9d498b6f0693": {
@@ -36239,6 +37079,14 @@
   "back": "Choose your coverage, expand it later",
   "check": "ok"
  },
+ "9ff5a7592ec4": {
+  "en": "Inside BGD",
+  "a": "Einblicke bei BGD",
+  "date": "2026-12-24",
+  "tr": "Einblicke bei BGD",
+  "back": "Insights at BGD",
+  "check": "ok"
+ },
  "a00916b65ad7": {
   "en": "The results, by email",
   "a": "Die Ergebnisse per E-Mail",
@@ -36499,6 +37347,14 @@
   "date": "2026-12-23",
   "tr": "Ziad Bassil",
   "back": "Ziad Bassil",
+  "check": "ok"
+ },
+ "a155313a2ff9": {
+  "en": "By topic",
+  "a": "Nach Thema",
+  "date": "2026-12-24",
+  "tr": "Nach Thema",
+  "back": "By topic",
   "check": "ok"
  },
  "a156c5be7ccb": {
@@ -36806,6 +37662,14 @@
   "back": "vastly improved and safer",
   "check": "ok"
  },
+ "a24648f0a98c": {
+  "en": "Hear {1} say it at {2}, in the episode",
+  "a": "Hör, wie {1} es bei {2} sagt, in der Folge",
+  "date": "2026-12-24",
+  "tr": "Hör, wie {1} es bei {2} sagt, in der Folge",
+  "back": "Hear how {1} says it at {2}, in the episode",
+  "check": "ok"
+ },
  "a25c23a13158": {
   "en": "In <x1>Full Event</x1>",
   "a": "In <x1>Ganze Veranstaltung</x1>",
@@ -36860,6 +37724,14 @@
   "date": "2026-12-23",
   "tr": "<x1>Startseite</x1> / <x2>Themen</x2> / Aufprallschutz",
   "back": "<x1>Home</x1> / <x2>Topics</x2> / Impact protection",
+  "check": "ok"
+ },
+ "a29ae02f9dec": {
+  "en": "The Russell Ogden Interview",
+  "a": "Das Interview mit Russell Ogden",
+  "date": "2026-12-24",
+  "tr": "Das Interview mit Russell Ogden",
+  "back": "The interview with Russell Ogden",
   "check": "ok"
  },
  "a29f0256272e": {
@@ -37874,6 +38746,14 @@
   "back": "Countries reached",
   "check": "ok"
  },
+ "a65c8b351f01": {
+  "en": "Flight Mechanics · Know Your Equipment · Weather Patterns · Resources, Tools and Tips",
+  "a": "Flugmechanik · Kenne deine Ausrüstung · Wettermuster · Ressourcen, Werkzeuge und Tipps",
+  "date": "2026-12-24",
+  "tr": "Flugmechanik · Kenne deine Ausrüstung · Wettermuster · Ressourcen, Werkzeuge und Tipps",
+  "back": "Flight mechanics · Know your equipment · Weather patterns · Resources, tools and tips",
+  "check": "ok"
+ },
  "a6677a884623": {
   "en": "Sporting Code Section 7G: {1} Competition Class paraglider requirements, {2}",
   "a": "Sporting Code Section 7G: {1}-Anforderungen an Gleitschirme der Competition Class, {2}",
@@ -38241,6 +39121,14 @@
   "a": "Dein Guide schlägt den Tagesplan vor, um möglichst viel zu fliegen, und brieft dich zu Vorhersage, Fluggebiet und Bedingungen. Er schlägt Richtungen für Streckenflüge vor und sagt, wo ein Rückholdienst realistisch ist.",
   "tr": "Dein Guide schlägt den Tagesplan vor, um möglichst viel zu fliegen, und brieft dich zu Vorhersage, Fluggebiet und Bedingungen. Er schlägt Richtungen für Streckenflüge vor und sagt, wo ein Rückholdienst realistisch ist.",
   "back": "Your guide proposes the day's plan to fly as much as possible, and briefs you on forecast, flying area and conditions. He suggests directions for cross-country flights and says where a retrieve is realistic.",
+  "check": "ok"
+ },
+ "a7e861eba105": {
+  "en": "{1} conversations with {2}",
+  "a": "{1} Gespräche mit {2}",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräche mit {2}",
+  "back": "{1} conversations with {2}",
   "check": "ok"
  },
  "a80c7b8d0a45": {
@@ -39274,6 +40162,14 @@
   "back": "{1} episodes, {2} hr {3} min, all transcribed",
   "check": "ok"
  },
+ "ad24ec4adcef": {
+  "en": "Vol Biv & Freedom Unfiltered",
+  "a": "Vol Biv & Freiheit ungefiltert",
+  "date": "2026-12-24",
+  "tr": "Vol Biv & Freiheit ungefiltert",
+  "back": "Vol Biv & freedom unfiltered",
+  "check": "ok"
+ },
  "ad2e47c28ad1": {
   "en": "Nikolay Yotov <x1>Zebras below the crater</x1>",
   "a": "Nikolay Yotov <x1>Zebras unter dem Krater</x1>",
@@ -39341,6 +40237,14 @@
   "date": "2026-12-23",
   "tr": "Ein kurzer Ausschnitt über die Umweltfaktoren, die beim Fliegen im Hochgebirge am meisten zählen: Sauerstoff, Kälte, G-Kräfte und Sonneneinstrahlung.",
   "back": "A short excerpt about the environmental factors that matter most when flying in high mountains: oxygen, cold, G-forces and solar radiation.",
+  "check": "ok"
+ },
+ "ad7258d79352": {
+  "en": "Playing the clip",
+  "a": "Ausschnitt läuft",
+  "date": "2026-12-24",
+  "tr": "Ausschnitt läuft",
+  "back": "Clip is playing",
   "check": "ok"
  },
  "ad737d527e41": {
@@ -39413,6 +40317,14 @@
   "back": "Calendar",
   "check": "ok"
  },
+ "adb6c71fcfd2": {
+  "en": "Swipe the picture for the next voice, or <x1>drag along the ridge.</x1>",
+  "a": "Wisch über das Bild zur nächsten Stimme oder <x1>zieh am Grat entlang.</x1>",
+  "date": "2026-12-24",
+  "tr": "Wisch über das Bild zur nächsten Stimme oder <x1>zieh am Grat entlang.</x1>",
+  "back": "Swipe across the picture to the next voice or <x1>drag along the ridge.</x1>",
+  "check": "ok"
+ },
  "adbfdf8bffb4": {
   "en": "Hippo spend the day in the clear pools, and their dung feeds the fish that live on it, a chain the filmmakers Alan and Joan Root followed underwater here.",
   "b": "Flusspferde verbringen den Tag in den klaren Becken, und ihr Dung ernährt die Fische, die davon leben, eine Kette, der die Filmemacher Alan und Joan Root hier unter Wasser folgten.",
@@ -39420,6 +40332,14 @@
   "a": "Flusspferde verbringen den Tag in den klaren Becken, und ihr Dung ernährt die Fische, die davon leben, eine Kette, der die Filmemacher Alan und Joan Root hier unter Wasser nachgegangen sind.",
   "tr": "Flusspferde verbringen den Tag in den klaren Becken, und ihr Dung ernährt die Fische, die davon leben, eine Kette, der die Filmemacher Alan und Joan Root hier unter Wasser nachgegangen sind.",
   "back": "Hippos spend the day in the clear pools, and their dung feeds the fish that live on it, a chain that the filmmakers Alan and Joan Root followed here underwater.",
+  "check": "ok"
+ },
+ "adc48e2b97d8": {
+  "en": "Cognitive Bias of Dunning Kruger Effect in Paragliding | Explained by…",
+  "a": "Die kognitive Verzerrung des Dunning-Kruger-Effekts beim Gleitschirmfliegen | Erklärt von…",
+  "date": "2026-12-24",
+  "tr": "Die kognitive Verzerrung des Dunning-Kruger-Effekts beim Gleitschirmfliegen | Erklärt von…",
+  "back": "The cognitive bias of the Dunning-Kruger effect in paragliding | Explained by…",
   "check": "ok"
  },
  "adc4e96a478b": {
@@ -39522,6 +40442,14 @@
   "a": "Was ist Hangaufwind?",
   "date": "2026-12-23",
   "tr": "Was ist Hangaufwind?"
+ },
+ "ae6d5dc690e8": {
+  "en": "Find a conversation",
+  "a": "Gespräch finden",
+  "date": "2026-12-24",
+  "tr": "Gespräch finden",
+  "back": "Find a conversation",
+  "check": "ok"
  },
  "ae73d0bccd74": {
   "en": "The Parakites conversations by date and length",
@@ -39731,6 +40659,14 @@
   "back": "Eric Roussel <x1>What Neo is and where the name comes from</x1>",
   "check": "ok"
  },
+ "af81db403ce8": {
+  "en": "{1} conversations · {2}h {3}m",
+  "a": "{1} Gespräche · {2}h {3}m",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräche · {2}h {3}m",
+  "back": "{1} conversations · {2}h {3}m",
+  "check": "ok"
+ },
  "af8707e660e3": {
   "en": "After Brett Janaway, <x1>chapter {1}</x1> and <x2>chapter {2}</x2>. Wind blows left to right.",
   "a": "Nach Brett Janaway, <x1>Kapitel {1}</x1> und <x2>Kapitel {2}</x2>. Der Wind weht von links nach rechts.",
@@ -39890,12 +40826,28 @@
   "back": "Read the nine rules",
   "check": "ok"
  },
+ "b00288757db7": {
+  "en": "GS",
+  "a": "GS",
+  "date": "2026-12-24",
+  "tr": "GS",
+  "back": "GS",
+  "check": "ok"
+ },
  "b00fa5a4912b": {
   "en": "fly Mexico to Canada",
   "a": "von Mexiko nach Kanada fliegen",
   "date": "2026-12-23",
   "tr": "von Mexiko nach Kanada fliegen",
   "back": "to fly from Mexico to Canada",
+  "check": "ok"
+ },
+ "b01166d33a93": {
+  "en": "By guest",
+  "a": "Nach Gast",
+  "date": "2026-12-24",
+  "tr": "Nach Gast",
+  "back": "By guest",
   "check": "ok"
  },
  "b01ebdae458c": {
@@ -39951,6 +40903,14 @@
   "date": "2026-12-23",
   "tr": "Verbindung zum RSS-Feed wird hergestellt...",
   "back": "Connecting to the RSS feed...",
+  "check": "ok"
+ },
+ "b06105ab7d4f": {
+  "en": "Identifying Passion Vs Obsession",
+  "a": "Leidenschaft und Besessenheit unterscheiden",
+  "date": "2026-12-24",
+  "tr": "Leidenschaft und Besessenheit unterscheiden",
+  "back": "Distinguishing passion and obsession",
   "check": "ok"
  },
  "b06613236072": {
@@ -40050,6 +41010,14 @@
   "date": "2026-12-23",
   "tr": "Regeln, die für die Sicherheit geschrieben wurden, und was aus ihnen wurde",
   "back": "Rules written for safety, and what became of them",
+  "check": "ok"
+ },
+ "b0b71dab3941": {
+  "en": "Hear it again, at {1}",
+  "a": "Noch einmal hören, bei {1}",
+  "date": "2026-12-24",
+  "tr": "Noch einmal hören, bei {1}",
+  "back": "Hear once more, at {1}",
   "check": "ok"
  },
  "b0bb148149a0": {
@@ -40475,6 +41443,14 @@
   "back": "above a gully, against a stone wall",
   "check": "ok"
  },
+ "b290f68c59a7": {
+  "en": "Hear it again",
+  "a": "Noch einmal hören",
+  "date": "2026-12-24",
+  "tr": "Noch einmal hören",
+  "back": "Hear once more",
+  "check": "ok"
+ },
  "b29d891bbafc": {
   "en": "{1} has {2} conversations tagged srs, {3} of them with a complete transcript you can read and search on the page. Guests include Torsten Siegel, Miguel Gutiérrez and Bruce Goldsmith. The subject runs alongside competition, piedrahita, spain.",
   "a": "{1} hat {2} Gespräche mit dem Tag „SRS“, davon {3} mit vollständigem Transkript, das du auf der Seite lesen und durchsuchen kannst. Zu den Gästen gehören Torsten Siegel, Miguel Gutiérrez und Bruce Goldsmith. Das Thema geht Hand in Hand mit Wettbewerb, Piedrahita und Spanien.",
@@ -40638,6 +41614,14 @@
   "tr": "geplant: Pakistan, Ägypten, Schiff nach Griechenland, Italien, Alpen",
   "tr_note": "shortened by hand (chat 37): the diagram label overlapped or left the drawing; was: geplant: von Pakistan nach Ägypten, per Boot nach Griechenland, dann Italien und die Alpen",
   "back": "planned: Pakistan, Egypt, ship to Greece, Italy, Alps",
+  "check": "ok"
+ },
+ "b38507d1174a": {
+  "en": "Episode {1} · {2}",
+  "a": "Folge {1} · {2}",
+  "date": "2026-12-24",
+  "tr": "Folge {1} · {2}",
+  "back": "Episode {1} · {2}",
   "check": "ok"
  },
  "b3883f88eaf7": {
@@ -41386,6 +42370,14 @@
   "back": "Start over",
   "check": "ok"
  },
+ "b700cec20cb9": {
+  "en": "Risk and safety",
+  "a": "Risiko und Sicherheit",
+  "date": "2026-12-24",
+  "tr": "Risiko und Sicherheit",
+  "back": "Risk and safety",
+  "check": "ok"
+ },
  "b70244883208": {
   "en": "Episode still: {1} mins of Unhinged conversations with The Man Behind Ozone Paragliders",
   "a": "Standbild zur Folge: {1} Minuten ungefilterte Gespräche mit dem Mann hinter Ozone Paragliders",
@@ -41445,6 +42437,14 @@
   "date": "2026-12-23",
   "tr": "Themen",
   "back": "Topics",
+  "check": "ok"
+ },
+ "b72ed6174f9e": {
+  "en": "Himalayas <x1>{1}</x1>",
+  "a": "Himalaya <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Himalaya <x1>{1}</x1>",
+  "back": "Himalaya <x1>{1}</x1>",
   "check": "ok"
  },
  "b7339a5cc89c": {
@@ -41849,6 +42849,14 @@
   "date": "2026-12-23",
   "tr": "Nr.",
   "back": "No.",
+  "check": "ok"
+ },
+ "b8c0993a1125": {
+  "en": "{1} conversations on {2}",
+  "a": "{1} Gespräche zum Thema {2}",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräche zum Thema {2}",
+  "back": "{1} conversations on the topic {2}",
   "check": "ok"
  },
  "b8ca69d08ecd": {
@@ -42260,6 +43268,14 @@
   "back": "What does the {1} Association do?",
   "check": "ok"
  },
+ "ba8f74f88559": {
+  "en": "From Cuba to Socotra",
+  "a": "Von Kuba bis Sokotra",
+  "date": "2026-12-24",
+  "tr": "Von Kuba bis Sokotra",
+  "back": "From Cuba to Socotra",
+  "check": "ok"
+ },
  "ba900922a212": {
   "en": "<x1>The first time</x1>A team of three.",
   "a": "<x1>Beim ersten Mal</x1>Ein Team von drei.",
@@ -42455,6 +43471,15 @@
   "tr": "{1} machte seinen ersten Tandemflug als Kind in den Vorbergen des Himalaya und fliegt seither schon mehr als zehn Jahre. Er gründete {2} im Jahr {3} und ist Gastgeber des {4} Podcasts.",
   "tr_note": "'seitdem seit' was a clumsy doubling; smoothed it with the same meaning",
   "back": "{1} took his first tandem flight as a child in the foothills of the Himalayas and has been flying for more than ten years now. He founded {2} in {3} and is the host of the {4} podcast.",
+  "check": "ok"
+ },
+ "bb6a2c2c38da": {
+  "en": "{1} conversation in {2}",
+  "a": "{1} Gespräch in der Rubrik {2}",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräch im Regal {2}",
+  "tr_note": "{2} is a shelf name; matches the page word for Shelf (Regal)",
+  "back": "{1} conversation on the shelf {2}",
   "check": "ok"
  },
  "bb8000c4f08b": {
@@ -43372,6 +44397,14 @@
   "date": "2026-12-23",
   "tr": "Aljaž Valič, Tilen Ceglar & Stan Radzikowski"
  },
+ "bf325acd457c": {
+  "en": "Frantisek Pavlousek · {1} · {2} min",
+  "a": "Frantisek Pavlousek · {1} · {2} min",
+  "date": "2026-12-24",
+  "tr": "Frantisek Pavlousek · {1} · {2} min",
+  "back": "Frantisek Pavlousek · {1} · {2} min",
+  "check": "ok"
+ },
  "bf36d4faa98d": {
   "en": "The sounding",
   "a": "Der Temp",
@@ -44003,6 +45036,22 @@
   "back": "Vol-biv | Episodes of {1}",
   "check": "ok"
  },
+ "c1fd90cc4885": {
+  "en": "Watch <x1>→</x1>",
+  "a": "Ansehen <x1>→</x1>",
+  "date": "2026-12-24",
+  "tr": "Ansehen <x1>→</x1>",
+  "back": "Watch <x1>→</x1>",
+  "check": "ok"
+ },
+ "c1ffa1e5747e": {
+  "en": "Previous voice",
+  "a": "Vorherige Stimme",
+  "date": "2026-12-24",
+  "tr": "Vorherige Stimme",
+  "back": "Previous voice",
+  "check": "ok"
+ },
  "c20245bf5a5a": {
   "en": "The event in one highlights film",
   "a": "Die Veranstaltung in einem Highlight-Film",
@@ -44048,6 +45097,14 @@
   "date": "2026-12-23",
   "tr": "Flugfilm",
   "back": "Flying film",
+  "check": "ok"
+ },
+ "c266373e2f18": {
+  "en": "How to Make a Living Out of Paragliding",
+  "a": "Wie man vom Gleitschirmfliegen leben kann",
+  "date": "2026-12-24",
+  "tr": "Wie man vom Gleitschirmfliegen leben kann",
+  "back": "How one can make a living from paragliding",
   "check": "ok"
  },
  "c27a87e8ced9": {
@@ -44455,6 +45512,15 @@
   "back": "Photos: Nerdandnutella (CC BY-SA {1}), UnpetitproleX (CC BY-SA {2}), via Wikimedia Commons",
   "check": "ok"
  },
+ "c43a1c402a7e": {
+  "en": "Risk vs Reward · The Dark Side",
+  "a": "Risiko gegen Belohnung · Die dunkle Seite",
+  "date": "2026-12-24",
+  "tr": "Risiko gegen Nutzen · Die dunkle Seite",
+  "tr_note": "'Belohnung' reads oddly for 'reward' here",
+  "back": "Risk versus benefit · The dark side",
+  "check": "ok"
+ },
  "c43ba5d12b2c": {
   "en": "Still-air glide, three classes",
   "a": "Gleiten in ruhiger Luft, drei Klassen",
@@ -44498,6 +45564,15 @@
    "glossary": "'launches' are take-offs (Starts), not the launch site"
   },
   "back": "Because the feel you build up on the ground is the feel you use in the air. Maxime Pinot notices that the young pilots who progress fastest have mostly spent hours playing with their wings. Ground handling trains your sense for brake pressure and for when to use the brake and when not to, and it makes launches safer. It sounds old-fashioned, he says, but it's the truth.",
+  "check": "ok"
+ },
+ "c468670a9064": {
+  "en": "Hear Vistasp say it at {1}, a clip of {2} seconds",
+  "a": "Hör Vistasp das bei {1} sagen, ein Ausschnitt von {2} Sekunden",
+  "date": "2026-12-24",
+  "tr": "Hör, wie Vistasp es bei {1} sagt, ein Ausschnitt von {2} Sekunden",
+  "tr_note": "natural word order",
+  "back": "Hear how Vistasp says it at {1}, an excerpt of {2} seconds",
   "check": "ok"
  },
  "c468d0ccbb30": {
@@ -44852,6 +45927,14 @@
   "date": "2026-12-23",
   "tr": "Wartung und Pflege",
   "back": "Maintenance and care",
+  "check": "ok"
+ },
+ "c602b071b2d5": {
+  "en": "{1} · {2} min · Lives in the air",
+  "a": "{1} · {2} min · Leben in der Luft",
+  "date": "2026-12-24",
+  "tr": "{1} · {2} min · Leben in der Luft",
+  "back": "{1} · {2} min · Life in the air",
   "check": "ok"
  },
  "c6090c736ae3": {
@@ -45216,6 +46299,14 @@
   "a": "Kenia, aus der Luft",
   "tr": "Kenia aus der Luft",
   "back": "Kenya from the air",
+  "check": "ok"
+ },
+ "c70f0c6edb73": {
+  "en": "Keep listening from the start, in the episode",
+  "a": "Von Anfang an weiterhören, in der Folge",
+  "date": "2026-12-24",
+  "tr": "Von Anfang an weiterhören, in der Folge",
+  "back": "Keep listening from the start, in the episode",
   "check": "ok"
  },
  "c72cdd2f54db": {
@@ -45612,6 +46703,14 @@
   "date": "2026-12-23",
   "tr": "Leerotor hinter Geländehindernissen, die wahrscheinlichste Ursache des Einklappers bei einem in Neuseeland untersuchten tödlichen Unfall <x1><x2>[{1}]</x2></x1>."
  },
+ "c8b6de3e513a": {
+  "en": "The industry <x1>{1}</x1>",
+  "a": "Die Branche <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Die Branche <x1>{1}</x1>",
+  "back": "The industry <x1>{1}</x1>",
+  "check": "ok"
+ },
  "c8bf0c9fd300": {
   "en": "An orange and black wing between white clouds, {1} {2} {3}",
   "a": "Ein orange-schwarzer Schirm zwischen weißen Wolken, {1} {2} {3}",
@@ -45838,6 +46937,14 @@
   "date": "2026-12-23",
   "tr": "Kein Modell weiß, dass der Lake Keepit nach dem Mittagessen die Thermik vor dem Startplatz von Manilla abwürgt oder dass ein nach Süden ausgerichtetes bulgarisches Fluggebiet bei Nordwind am besten fliegt. Ortskenntnis gewinnt nach wie vor, und Live-Daten helfen dir, die Vorhersage mit dem Himmel abzugleichen.",
   "back": "No model knows that Lake Keepit chokes off the thermals in front of Manilla's launch after lunch, or that a south-facing Bulgarian flying site flies best in a north wind. Local knowledge still wins, and live data helps you check the forecast against the sky.",
+  "check": "ok"
+ },
+ "c9932fdfeb8b": {
+  "en": "Two Liners <x1>{1}</x1>",
+  "a": "Zweileiner <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Zweileiner <x1>{1}</x1>",
+  "back": "Two-liners <x1>{1}</x1>",
   "check": "ok"
  },
  "c994f113187f": {
@@ -46311,6 +47418,14 @@
   "date": "2026-12-23",
   "tr": "Freiflug",
   "back": "Free flight",
+  "check": "ok"
+ },
+ "cc09326e602b": {
+  "en": "The Art of Capturing Human Flight | Jake Holland's Guide to Filming…",
+  "a": "Die Kunst, das menschliche Fliegen einzufangen | Jake Hollands Leitfaden zum Filmen…",
+  "date": "2026-12-24",
+  "tr": "Die Kunst, das menschliche Fliegen einzufangen | Jake Hollands Leitfaden zum Filmen…",
+  "back": "The art of capturing human flight | Jake Holland's guide to filming…",
   "check": "ok"
  },
  "cc19900a5a70": {
@@ -47107,6 +48222,18 @@
   "date": "2026-12-23",
   "tr": "Gin Seok Song <x1>Munjin und woher es kam</x1>",
   "back": "Gin Seok Song <x1>Munjin and where it came from</x1>",
+  "check": "ok"
+ },
+ "cf433068a4cc": {
+  "en": "Scoring in Paragliding Competitions",
+  "a": "Die Wertung beim Gleitschirmfliegen im Wettbewerb",
+  "date": "2026-12-24",
+  "tr": "Die Wertung bei Gleitschirmwettbewerben",
+  "tr_note": "more natural",
+  "waive": {
+   "glossary": "Gleitschirmwettbewerbe is the compound of Gleitschirm (glossary) and the standard German noun for paragliding competitions"
+  },
+  "back": "The scoring in paragliding competitions",
   "check": "ok"
  },
  "cf4519586dd0": {
@@ -48485,6 +49612,14 @@
   "back": "A deep soda lake under the Siracho escarpment, with hot springs and geysers on the shore and, in a good season, huge flocks of lesser flamingos. Part of the World Heritage Kenya Lake System.",
   "check": "ok"
  },
+ "d68325c5e77d": {
+  "en": "Acro <x1>{1}</x1>",
+  "a": "Acro <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Acro <x1>{1}</x1>",
+  "back": "Acro <x1>{1}</x1>",
+  "check": "ok"
+ },
  "d6981f74767d": {
   "en": "Subscribe",
   "a": "Abonnieren",
@@ -48700,6 +49835,14 @@
    "glossary": "'paragliding brands' is the compound Gleitschirmmarken"
   },
   "back": "Discover the history and innovations behind the leading paraglider brands.",
+  "check": "ok"
+ },
+ "d79ddf250395": {
+  "en": "The Science of EN Certifications",
+  "a": "Die Wissenschaft der EN-Zertifizierungen",
+  "date": "2026-12-24",
+  "tr": "Die Wissenschaft der EN-Zertifizierungen",
+  "back": "The science of the EN certifications",
   "check": "ok"
  },
  "d79e79bb6ab6": {
@@ -48987,6 +50130,14 @@
   "date": "2026-12-23",
   "tr": "Die Struktur von Ozone und wie man die richtigen Leute gewinnt",
   "back": "The structure of Ozone and how to attract the right people",
+  "check": "ok"
+ },
+ "d8c576b88ec4": {
+  "en": "Hear {1} say it",
+  "a": "Hör, wie {1} es sagt",
+  "date": "2026-12-24",
+  "tr": "Hör, wie {1} es sagt",
+  "back": "Hear how {1} says it",
   "check": "ok"
  },
  "d8c6a939b3af": {
@@ -49726,6 +50877,14 @@
   "back": "Help us stay honest",
   "check": "ok"
  },
+ "dc77b173763b": {
+  "en": "{1} conversations for “{2}”",
+  "a": "{1} Gespräche zu „{2}“",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräche zu „{2}“",
+  "back": "{1} conversations about “{2}”",
+  "check": "ok"
+ },
  "dc7faac4df62": {
   "en": "When we fly in extreme conditions, that's when you have to know, am I pushing my limits or the machine's limits? That's where experience speaks",
   "a": "Wenn wir unter extremen Bedingungen fliegen, dann musst du wissen: Gehe ich an meine Grenzen oder an die der Maschine? Da spricht die Erfahrung",
@@ -49760,6 +50919,14 @@
    "glossary": "adjectival use; 'Gleitschirm-Wettbewerbe' is correct"
   },
   "back": "Should paragliding competitions be rated by risk?",
+  "check": "ok"
+ },
+ "dc8b361704ca": {
+  "en": "Newest · Ep {1} · Inside BGD<x1>Bruce Goldsmith · {2}</x1>",
+  "a": "Neueste · Folge {1} · Einblicke bei BGD<x1>Bruce Goldsmith · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "Neueste · Folge {1} · Einblicke bei BGD<x1>Bruce Goldsmith · {2}</x1>",
+  "back": "Latest · Episode {1} · Insights at BGD<x1>Bruce Goldsmith · {2}</x1>",
   "check": "ok"
  },
  "dc96db6e85fb": {
@@ -50058,6 +51225,15 @@
   "back": "Beni Kälin has done exactly that: he clipped the risers of a race kite into the karabiners of a paragliding harness and says it works surprisingly simply. But it is still a kite: if it collapses, it might not reopen. So it is only justifiable at heights you would be prepared to fall from. Higher than that, he says, it is definitely not safe. There is a reason purpose-built closed-cell soaring wings exist.",
   "check": "ok"
  },
+ "dddf174dec78": {
+  "en": "<x1>{1}</x1>series",
+  "a": "<x1>{1}</x1>Serie",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1>Serie",
+  "back": "<x1>{1}</x1>series",
+  "check": "ok",
+  "note": "singular for a count of 1, set by hand (owner, 24 Dec)"
+ },
  "ddf548a8df1c": {
   "en": "<x1></x1>Task {1} Highlights",
   "a": "<x1></x1>Highlights Task {1}",
@@ -50262,6 +51438,14 @@
   "back": "Coverage for your brand",
   "check": "ok"
  },
+ "ded04b52b97b": {
+  "en": "Safety <x1>{1}</x1>",
+  "a": "Sicherheit <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Sicherheit <x1>{1}</x1>",
+  "back": "Safety <x1>{1}</x1>",
+  "check": "ok"
+ },
  "deda6a9c8f20": {
   "en": "<x1>Too high: stall</x1>The airflow breaks away from the top surface and the wing stops flying, at any speed.",
   "a": "<x1>Zu groß: Stall</x1>Die Strömung reißt am Obersegel ab, und der Schirm hört auf zu fliegen, bei jeder Geschwindigkeit.",
@@ -50374,6 +51558,14 @@
   "date": "2026-12-23",
   "tr": "Zu jedem zugelassenen Gurtzeug gibt es ein veröffentlichtes Falltest-Diagramm der G-Last über die Zeit. Die meisten Piloten schauen nach der Spitze und hören dort auf. Ero sagt, man solle sich die Form des ersten Anstiegs ansehen: Eine sanfte Kurve bedeutet einen federartigen Protektor, eine fast senkrechte Ecke eine Knautschstruktur, die nichts getan hat, bis sie nachgab. Die Spitze ist weniger wichtig als die Frage, wie plötzlich sie ankommt.",
   "back": "For every certified harness there is a published drop test graph of G-load over time. Most pilots look for the peak and stop there. Ero says to look at the shape of the initial rise: a gentle curve means a spring-like protector, an almost vertical corner means a crumple structure that did nothing until it gave way. The peak matters less than how suddenly it arrives.",
+  "check": "ok"
+ },
+ "df59735e1f2b": {
+  "en": "SS",
+  "a": "SS",
+  "date": "2026-12-24",
+  "tr": "SS",
+  "back": "SS",
   "check": "ok"
  },
  "df61dbf91f4f": {
@@ -50742,6 +51934,14 @@
   "back": "Every stop of the series",
   "check": "ok"
  },
+ "e0e4f782659c": {
+  "en": "{1} BGD Edition {2} | Day {3}",
+  "a": "{1} BGD Edition {2} | Tag {3}",
+  "date": "2026-12-24",
+  "tr": "{1} BGD Edition {2} | Tag {3}",
+  "back": "{1} BGD Edition {2} | Day {3}",
+  "check": "ok"
+ },
  "e0f0349cbed1": {
   "en": "Send the event, its dates and its place, and we will reply about availability.",
   "a": "Schick uns die Veranstaltung mit Terminen und Ort, und wir antworten dir zur Verfügbarkeit.",
@@ -50925,6 +52125,14 @@
   "date": "2026-12-23",
   "tr": "Warum es beim Fortschritt keine Abkürzungen gibt",
   "back": "Why there are no shortcuts in progression",
+  "check": "ok"
+ },
+ "e18eedf6bb8d": {
+  "en": "Another draw <x1>↻</x1>",
+  "a": "Neu mischen <x1>↻</x1>",
+  "date": "2026-12-24",
+  "tr": "Neu mischen <x1>↻</x1>",
+  "back": "Reshuffle <x1>↻</x1>",
   "check": "ok"
  },
  "e1a83e6eafd4": {
@@ -51244,6 +52452,14 @@
   "back": "Honorin Hamard <x1>The work that makes the sport safer</x1>",
   "check": "ok"
  },
+ "e32fe4dcfd43": {
+  "en": "Films and short pieces",
+  "a": "Filme und kurze Beiträge",
+  "date": "2026-12-24",
+  "tr": "Filme und kurze Beiträge",
+  "back": "Films and short pieces",
+  "check": "ok"
+ },
  "e33245c1695f": {
   "en": "Why Does A Paraglider Collapse?",
   "a": "Warum klappt ein Gleitschirm ein?",
@@ -51491,6 +52707,14 @@
   "a": "Folgt in Kürze",
   "tr": "Folgt in Kürze",
   "back": "To follow shortly",
+  "check": "ok"
+ },
+ "e41b5ba568c9": {
+  "en": "{1} · {2} min · Fly better",
+  "a": "{1} · {2} min · Besser fliegen",
+  "date": "2026-12-24",
+  "tr": "{1} · {2} min · Besser fliegen",
+  "back": "{1} · {2} min · Flying better",
   "check": "ok"
  },
  "e42a743a179d": {
@@ -51830,6 +53054,14 @@
   "back": "Pal Takats says he is no longer willing to accept air that can collapse a wing, no matter how good the pilot is, and argues that competitions should reward the best pilot and not the one who is willing…",
   "check": "ok"
  },
+ "e5825ec8e41b": {
+  "en": "Hear them say it",
+  "a": "Im Originalton anhören",
+  "date": "2026-12-24",
+  "tr": "Im Originalton anhören",
+  "back": "Listen in the original sound",
+  "check": "ok"
+ },
  "e5977f0788a2": {
   "en": "Flybubble<x1>School</x1>",
   "a": "Flybubble<x1>Flugschule</x1>",
@@ -52081,12 +53313,28 @@
   "back": "{1}<x1>KM</x1>",
   "check": "ok"
  },
+ "e69a7bdcf98b": {
+  "en": "Community <x1>{1}</x1>",
+  "a": "Community <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Community <x1>{1}</x1>",
+  "back": "Community <x1>{1}</x1>",
+  "check": "ok"
+ },
  "e69f7c4a1397": {
   "en": "Safety First",
   "a": "Sicherheit zuerst",
   "date": "2026-12-23",
   "tr": "Sicherheit zuerst",
   "back": "Safety first",
+  "check": "ok"
+ },
+ "e69f90865487": {
+  "en": "All {1} Conversations",
+  "a": "Alle {1} Gespräche",
+  "date": "2026-12-24",
+  "tr": "Alle {1} Gespräche",
+  "back": "All {1} conversations",
   "check": "ok"
  },
  "e6a34c74a13b": {
@@ -52105,6 +53353,14 @@
   "back": "I have the feeling that the key to why so much of what I've made has been so successful is somehow finding a way for it to really mean something to people",
   "check": "ok"
  },
+ "e6aa4584b0f5": {
+  "en": "New Technologies · Brand Stories",
+  "a": "Neue Technologien · Markengeschichten",
+  "date": "2026-12-24",
+  "tr": "Neue Technologien · Markengeschichten",
+  "back": "New technologies · Brand stories",
+  "check": "ok"
+ },
  "e6ac03668882": {
   "en": "Only three forces act on a glider: its weight, lift and drag. There is no thrust <x1><x2>[{1}]</x2></x1>. Lift acts at right angles to the flight path and drag acts straight back along it, so the only way to balance them is to fly a gently descending path. Along that path, part of the weight points forward and pulls the glider along; the FAA's glider handbook calls <x3>gravity</x3> the glider's external engine <x4><x5>[{2}]</x5></x4>.",
   "a": "Auf einen Gleiter wirken nur drei Kräfte: sein Gewicht, der Auftrieb und der Widerstand. Es gibt keinen Schub <x1><x2>[{1}]</x2></x1>. Der Auftrieb wirkt rechtwinklig zur Flugbahn und der Widerstand genau entlang der Bahn nach hinten, sodass sie sich nur auf einer sanft sinkenden Bahn ausgleichen lassen. Auf dieser Bahn zeigt ein Teil des Gewichts nach vorn und zieht den Gleiter mit; das Segelflughandbuch der FAA nennt die <x3>Schwerkraft</x3> den externen Motor des Gleiters <x4><x5>[{2}]</x5></x4>.",
@@ -52120,6 +53376,14 @@
    "glossary": "paragliding is an adjective here (paragliding tour); \"Gleitschirmtour\" matches the live labels"
   },
   "back": "A guided paragliding tour through Norway, {1}: {2}, Grefsen, Hvittingfoss, Vågå, Voss, Loen and the Lofoten.",
+  "check": "ok"
+ },
+ "e6b6315bd696": {
+  "en": "Show all {1} <x1>↓</x1>",
+  "a": "Alle {1} anzeigen <x1>↓</x1>",
+  "date": "2026-12-24",
+  "tr": "Alle {1} anzeigen <x1>↓</x1>",
+  "back": "Show all {1} <x1>↓</x1>",
   "check": "ok"
  },
  "e6b8805a42fd": {
@@ -52277,6 +53541,14 @@
   "date": "2026-12-23",
   "tr": "Auslösen",
   "back": "Deployment",
+  "check": "ok"
+ },
+ "e7495dc803d9": {
+  "en": "{1} · {2} min · Competition",
+  "a": "{1} · {2} min · Wettbewerb",
+  "date": "2026-12-24",
+  "tr": "{1} · {2} min · Wettbewerb",
+  "back": "{1} · {2} min · Competition",
   "check": "ok"
  },
  "e75e05e831f0": {
@@ -52726,6 +53998,14 @@
   "date": "2026-12-23",
   "tr": "Ich saß hinter dem Berg im Lee fest und kassierte drei Frontklapper. Ich konnte ihn nicht einholen, also habe ich dort aufgehört, statt mich vielleicht umzubringen. Manchmal musst du Nein sagen, zurück auf den Boden gehen und es an einem anderen Tag versuchen.",
   "back": "I was stuck behind the mountain in the lee and took three frontal collapses. I couldn't catch him, so I stopped there instead of maybe killing myself. Sometimes you have to say no, go back to the ground and try another day.",
+  "check": "ok"
+ },
+ "e8cf34a39822": {
+  "en": "{1} conversation for “{2}”",
+  "a": "{1} Gespräch zu „{2}“",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräch zu „{2}“",
+  "back": "{1} conversation about “{2}”",
   "check": "ok"
  },
  "e8ddcc3b4766": {
@@ -53470,6 +54750,14 @@
   "date": "2026-12-23",
   "tr": "jedes Projekt lehrte das Können fürs nächste; das letzte war die erste Idee",
   "back": "each project taught the skills for the next; the last was the first idea",
+  "check": "ok"
+ },
+ "ebed47ceb2ff": {
+  "en": "Read it at {1} in the episode",
+  "a": "Bei {1} in der Folge nachlesen",
+  "date": "2026-12-24",
+  "tr": "Bei {1} in der Folge nachlesen",
+  "back": "Read it at {1} in the episode",
   "check": "ok"
  },
  "ec069caf9e27": {
@@ -54256,6 +55544,14 @@
   "a": "Tierwelt",
   "tr": "Tierwelt",
   "back": "Wildlife",
+  "check": "ok"
+ },
+ "f01949343960": {
+  "en": "Why Paragliding’s Safety Future Looks Different",
+  "a": "Warum die Zukunft der Sicherheit beim Gleitschirmfliegen anders aussieht",
+  "date": "2026-12-24",
+  "tr": "Warum die Zukunft der Sicherheit beim Gleitschirmfliegen anders aussieht",
+  "back": "Why the future of safety in paragliding looks different",
   "check": "ok"
  },
  "f029e09d4383": {
@@ -55464,6 +56760,14 @@
   "back": "Peru · {1}",
   "check": "ok"
  },
+ "f5a130a77a65": {
+  "en": "Competition <x1>{1}</x1>",
+  "a": "Wettbewerb <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Wettbewerb <x1>{1}</x1>",
+  "back": "Competition <x1>{1}</x1>",
+  "check": "ok"
+ },
  "f5a9ebd6a32f": {
   "en": "His numbers from reading the published test files: the older race harnesses came in under the NASA limit without anyone having designed for it. Measuring <x1>jerk</x1> properly would push protectors from <x2>about {1} cm back to about {2}</x2>, which is why the manufacturers' group has resisted it, and why he argues safety-critical gear should be governed independently of the people who sell it, as helmets are in motorsport. For the rest of us, the report on the test database shows the G curve for every harness; look at <x3>the shape of the rise</x3>, not just the peak. And once glide starts to matter, at around {3} hours, a stable pod is safer to progress in than a chair you are tiring of.",
   "a": "Was er aus den veröffentlichten Testdateien herausgelesen hat: Die älteren Renngurtzeuge blieben unter dem NASA-Grenzwert, ohne dass jemand sie dafür ausgelegt hätte. Den <x1>Ruck</x1> richtig zu messen, würde die Protektoren <x2>von etwa {1} cm wieder auf etwa {2}</x2> bringen. Deshalb hat sich der Herstellerverband dagegen gewehrt, und deshalb argumentiert er, dass sicherheitskritische Ausrüstung unabhängig von denen geregelt werden sollte, die sie verkaufen, so wie Helme im Motorsport. Für uns andere gilt: Der Bericht in der Testdatenbank zeigt für jedes Gurtzeug die G-Kurve; achte auf <x3>die Form des Anstiegs</x3>, nicht nur auf den Spitzenwert. Und sobald die Gleitleistung eine Rolle spielt, ab etwa {3} Stunden, ist ein stabiler Pod für deine Weiterentwicklung sicherer als ein Sitz, in dem du müde wirst.",
@@ -56274,6 +57578,14 @@
   "back": "Each bar is one of the {1} conversations tagged “Impact protection”, arranged by publication date and as tall as it is long; the longest lasts {2} minutes.",
   "check": "ok"
  },
+ "f8956be7b739": {
+  "en": "Episode {1}, {2}",
+  "a": "Folge {1}, {2}",
+  "date": "2026-12-24",
+  "tr": "Folge {1}, {2}",
+  "back": "Episode {1}, {2}",
+  "check": "ok"
+ },
  "f896529c4116": {
   "en": "The competition of that generation",
   "a": "Die Konkurrenz jener Generation",
@@ -56622,6 +57934,14 @@
   "date": "2026-12-23",
   "tr": "Wettbewerb in einem Sport ohne Rentenalter",
   "back": "Competition in a sport with no retirement age",
+  "check": "ok"
+ },
+ "fa2d54a7ad34": {
+  "en": "Training <x1>{1}</x1>",
+  "a": "Training <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "Training <x1>{1}</x1>",
+  "back": "Training <x1>{1}</x1>",
   "check": "ok"
  },
  "fa30bcaa8e2b": {
@@ -57119,6 +58439,14 @@
   "back": "How does a paraglider fly?",
   "check": "ok"
  },
+ "fc800743ebf9": {
+  "en": "Episode {1}, {2}, {3}",
+  "a": "Folge {1}, {2}, {3}",
+  "date": "2026-12-24",
+  "tr": "Folge {1}, {2}, {3}",
+  "back": "Episode {1}, {2}, {3}",
+  "check": "ok"
+ },
  "fc83339f31af": {
   "en": "Luke de Weert finished fifth in his first Acro World Tour season and set out to win it, which he did in {1}, a year after a crash in a storm. He trained <x1>core and forearms</x1> above all, and used <x2>visualisation</x2> to rehearse every step from leaving hospital to winning. On bodies and gear he is measured: very short arms are a disadvantage, heavy pilots make a wing more dynamic and break lines sooner, light pilots tend to downsize too far, but genetics do not decide titles. It is <x3>not Formula One</x3>, he says, where the best car wins.",
   "a": "Luke de Weert wurde in seiner ersten Saison auf der Acro World Tour Fünfter und nahm sich vor, sie zu gewinnen, was er {1} schaffte, ein Jahr nach einem Absturz in einem Sturm. Er trainierte vor allem <x1>Rumpf und Unterarme</x1> und nutzte <x2>Visualisierung</x2>, um jeden Schritt vom Verlassen des Krankenhauses bis zum Sieg durchzuspielen. Bei Körperbau und Ausrüstung urteilt er nüchtern: Sehr kurze Arme sind ein Nachteil, schwere Piloten machen einen Schirm dynamischer und reißen Leinen früher, leichte Piloten steigen tendenziell zu weit auf kleine Größen um, aber die Gene entscheiden keine Titel. Es ist <x3>nicht die Formel Eins</x3>, sagt er, wo das beste Auto gewinnt.",
@@ -57241,6 +58569,14 @@
   "date": "2026-12-23",
   "tr": "<x1>Startseite</x1> / <x2>Themen</x2> / Mentoring",
   "back": "<x1>Home</x1> / <x2>Topics</x2> / Mentoring",
+  "check": "ok"
+ },
+ "fd393ee8820a": {
+  "en": "{1} · {2} min · The industry",
+  "a": "{1} · {2} min · Die Branche",
+  "date": "2026-12-24",
+  "tr": "{1} · {2} min · Die Branche",
+  "back": "{1} · {2} min · The industry",
   "check": "ok"
  },
  "fd3cbc434696": {
@@ -57605,6 +58941,14 @@
   },
   "waive_note": "added by the default-model re-check, 23 Dec 2026"
  },
+ "fed745314f65": {
+  "en": "{1} conversation with {2}",
+  "a": "{1} Gespräch mit {2}",
+  "date": "2026-12-24",
+  "tr": "{1} Gespräch mit {2}",
+  "back": "{1} conversation with {2}",
+  "check": "ok"
+ },
  "feda8bc5d7ef": {
   "en": "Maxime Pinot <x1>Soaring, thermalling, and keeping them separate</x1>",
   "a": "Maxime Pinot <x1>Soaren, Thermikfliegen und beides auseinanderhalten</x1>",
@@ -57936,14 +59280,5 @@
   "tr_note": "\"neuer Tandem\" is not grammatical German; a new tandem glider is \"neuer Tandemschirm\"",
   "back": "Advance at Coupe Icare {1}, new tandem wing, Iota {2} & a tour of the whole harness range",
   "check": "ok"
- },
- "dddf174dec78": {
-  "en": "<x1>{1}</x1>series",
-  "a": "<x1>{1}</x1>Serie",
-  "date": "2026-12-24",
-  "tr": "<x1>{1}</x1>Serie",
-  "back": "<x1>{1}</x1>series",
-  "check": "ok",
-  "note": "singular for a count of 1, set by hand (owner, 24 Dec)"
  }
 }

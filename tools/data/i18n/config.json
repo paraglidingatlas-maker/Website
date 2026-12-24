@@ -139,7 +139,8 @@
     "tags/wing-design.html",
     "tags/world-cup.html",
     "tags/world-record.html",
-    "tags/x-alps.html"
+    "tags/x-alps.html",
+    "library.html"
   ],
   "english_binding": [
     "terms.html",
@@ -280,7 +281,44 @@
     "Z to A",
     "{1#} episode has no publish date and stays last on date sorts",
     "{1#} episodes have no publish date and stay last on date sorts",
-    "{1#} episodes, sorted by {2}"
+    "{1#} episodes, sorted by {2}",
+    "All {1#} conversations",
+    "{1#} conversations in {2}",
+    "{1#} conversation in {2}",
+    "{1#} conversations with {2}",
+    "{1#} conversation with {2}",
+    "{1#} conversations on {2}",
+    "{1#} conversation on {2}",
+    "{1#} conversations for “{2}”",
+    "{1#} conversation for “{2}”",
+    "No conversations match",
+    "Show {1#} more of {2#}",
+    "clear",
+    "{1#} conversation, in the rows below",
+    "{1#} conversations, in the rows below",
+    "{1#} conversations, the first {2#} here, all in the rows below",
+    "Nothing matches",
+    "Episode {1#}, {2}, {3}",
+    "Episode {1#}, {2}",
+    "Episode {1#} · {2} · {3#} min",
+    "Episode {1#} · {2}",
+    "Conversation",
+    "Hear {1} say it",
+    "Hear them say it",
+    "Hear {1} say it at {2}, a clip of {3#} seconds",
+    "Hear {1} say it at {2}, in the episode",
+    "Hear {1} say it, in the episode",
+    "Read it at {1} in the episode",
+    "Read it in the episode",
+    "Playing the clip",
+    "Hear it again",
+    "Hear it again, at {1}",
+    "Keep listening from {1}, in the episode",
+    "Keep listening from the start, in the episode",
+    "at {1}",
+    "Another draw",
+    "Show all",
+    "Open menu"
   ],
   "_pilot": "Owner, 17 Nov 2026: the pilot is the home page and Enquire only; Panchgani and Tapalpa wait (their reviewed translations stay in memory).",
   "split_by_kind": [
@@ -294,5 +332,8 @@
   ],
   "split_by_count": [
     "<x1>{1}</x1>series"
-  ]
+  ],
+  "source": {
+    "library.html": "library-live.html"
+  }
 }

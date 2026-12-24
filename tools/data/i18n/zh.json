@@ -65,6 +65,14 @@
   "back": "The first time",
   "check": "ok"
  },
+ "0079b0979024": {
+  "en": "Nothing matches. Clear the filter to see all {1}.",
+  "a": "没有匹配结果。清除筛选条件即可查看全部{1}场。",
+  "date": "2026-12-24",
+  "tr": "没有匹配结果。清除筛选条件即可查看全部{1}场。",
+  "back": "No matching results. Clear the filters to view all {1}.",
+  "check": "ok"
+ },
  "0091c2a2ef2a": {
   "en": "Marko Milutinovic's two mid-air collisions on one height scale. France, {1} Worlds: hit at about {2} m above the ground (it felt like ten seconds, it lasted three); the wing stayed open but had no brake pressure, and he went down to land. Spain, {3} Europeans: hit at more than {4} m, tangled, spinning, a slow backflip, the reserve thrown at {5} to {6} m, and a landing between two olive trees: a gamble either way.",
   "a": "Marko Milutinovic的两次空中相撞，画在同一高度标尺上。法国，{1}年世锦赛：在离地约{2} m处被撞（感觉像十秒，实际三秒）；伞仍张开但没有刹车压力，他下去降落。西班牙，{3}年欧锦赛：在{4} m以上被撞，缠在一起、旋转、缓慢后空翻，在{5}到{6} m抛出备份伞，落在两棵橄榄树之间：怎样都是一场赌博。",
@@ -319,12 +327,28 @@
   "back": "<x1>#</x1>Adventure",
   "check": "ok"
  },
+ "01a6c5c9b10b": {
+  "en": "Next voice",
+  "a": "下一位讲述者",
+  "date": "2026-12-24",
+  "tr": "下一位讲述者",
+  "back": "Next speaker",
+  "check": "ok"
+ },
  "01a8ba75f382": {
   "en": "Answered in depth",
   "a": "深入解答",
   "date": "2026-12-23",
   "tr": "深入解答",
   "back": "In-depth answers",
+  "check": "ok"
+ },
+ "01aa3575369c": {
+  "en": "From Tents to Trophies",
+  "a": "从帐篷到奖杯",
+  "date": "2026-12-24",
+  "tr": "从帐篷到奖杯",
+  "back": "From tent to trophy",
   "check": "ok"
  },
  "01ac8015b98f": {
@@ -537,6 +561,14 @@
   "back": "About Baobab Country",
   "check": "ok"
  },
+ "02aa1d20099d": {
+  "en": "Innovation <x1>{1}</x1>",
+  "a": "创新 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "创新 <x1>{1}</x1>",
+  "back": "Innovation <x1>{1}</x1>",
+  "check": "ok"
+ },
  "02b07042f081": {
   "en": "A paraglider has no tail. Everything that keeps it stable in pitch is built into the profile shape, and every design choice trades that stability against speed.",
   "a": "滑翔伞没有尾翼。让它在俯仰方向保持稳定的一切都内置于翼型形状之中，而每一个设计选择都是在稳定性与速度之间取舍。",
@@ -701,6 +733,14 @@
   "date": "2026-12-23",
   "tr": "呼吸",
   "back": "Breathing",
+  "check": "ok"
+ },
+ "035689ed0c57": {
+  "en": "Hear {1} say it, in the episode",
+  "a": "在节目中听{1}亲口讲述",
+  "date": "2026-12-24",
+  "tr": "在节目中听{1}亲口讲述",
+  "back": "Hear {1} tell it in their own voice in the show",
   "check": "ok"
  },
  "03594e59a644": {
@@ -1514,12 +1554,28 @@
   "back": "meters (maximum)",
   "check": "ok"
  },
+ "07887a1fa63e": {
+  "en": "Mastering the Unknown",
+  "a": "驾驭未知",
+  "date": "2026-12-24",
+  "tr": "驾驭未知",
+  "back": "Mastering the unknown",
+  "check": "ok"
+ },
  "078ce4ee1492": {
   "en": "Why this page exists",
   "a": "为什么会有这个页面",
   "date": "2026-12-23",
   "tr": "为什么会有这个页面",
   "back": "Why this page exists",
+  "check": "ok"
+ },
+ "07a22e7b9537": {
+  "en": "{1} conversation, in the rows below",
+  "a": "{1}场对话，见下方列表",
+  "date": "2026-12-24",
+  "tr": "{1}场对话，见下方列表",
+  "back": "{1} conversations, see the list below",
   "check": "ok"
  },
  "07a8f718d5e6": {
@@ -1537,6 +1593,14 @@
   "date": "2026-12-23",
   "tr": "Zes Kitchen：T1 {1}，T2 {2}，T3 {3}，T4 {4}，T6 {5}",
   "back": "Zes Kitchen: T1 {1}, T2 {2}, T3 {3}, T4 {4}, T6 {5}",
+  "check": "ok"
+ },
+ "07c029d523ff": {
+  "en": "Every conversation is listed below.",
+  "a": "所有对话都列在下方。",
+  "date": "2026-12-24",
+  "tr": "所有对话都列在下方。",
+  "back": "All conversations are listed below.",
   "check": "ok"
  },
  "07c59b44128d": {
@@ -1589,6 +1653,14 @@
   "a": "心理、风险与判断<x1>{1}个问题</x1>",
   "date": "2026-12-23",
   "tr": "心理、风险与判断<x1>{1}个问题</x1>"
+ },
+ "07f45357aa2c": {
+  "en": "Newest · Ep {1} · Metacognition<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "a": "最新 · 第{1}期 · 元认知<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "最新 · 第{1}期 · 元认知<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "back": "Latest · Episode {1} · Metacognition<x1>Beni Kalin & Heli Schrempf · {2}</x1>",
+  "check": "ok"
  },
  "07fa7512a7f0": {
   "en": "<x1>Too high: stall</x1>Too much brake for too long. The airflow breaks away from the top surface and the wing stops flying.",
@@ -1878,6 +1950,14 @@
   "a": "什么是滑翔伞尾旋？",
   "date": "2026-12-23",
   "tr": "什么是滑翔伞尾旋？"
+ },
+ "094f5b203510": {
+  "en": "Sports Psychology for Paragliding",
+  "a": "滑翔伞运动心理学",
+  "date": "2026-12-24",
+  "tr": "滑翔伞运动心理学",
+  "back": "Paragliding psychology",
+  "check": "ok"
  },
  "09531716e9cb": {
   "en": "Antoine Girard came from competition rock climbing and mountaineering. He attempted Cho Oyu in {1}, climbed solo on <x1>K2</x1> in {2} and turned back alone at around {3} metres, and tried Broad Peak twice, once taking off from <x2>Camp {4}</x2> at {5} metres. An expedition took a month for one summit; with a paraglider, he says, he can see ten or twenty in a day. He won the first paragliding competition he entered, in {6}, finished third in his second, the Red Bull <x3>X-Alps</x3>, and has flown three more since, mostly for his sponsors, because his real goal is expeditions. Robbie Whittall started on hang gliders and describes the freedom of his first solo flight as the start of an obsession, dedication being the <x4>polite word</x4> for it. He moved to paragliding, then with Mike Cavanagh and Dave Pilkington started Ozone, where his part was <x5>design and testing</x5>.",
@@ -2518,6 +2598,14 @@
   "date": "2026-12-23",
   "tr": "分级（LTF A至D）"
  },
+ "0b7715a75534": {
+  "en": "{1} columns, one a conversation, by date and as tall as it is long. <x1>Hover or tap one, or use the arrow keys.</x1><x2>Tap one.</x2>",
+  "a": "共{1}根柱子，每根代表一场对话，按日期排列，柱高即时长。<x1>悬停或点按任意一根，也可使用方向键。</x1><x2>点按任意一根。</x2>",
+  "date": "2026-12-24",
+  "tr": "共{1}根柱子，每根代表一场对话，按日期排列，柱高即时长。<x1>悬停或点按任意一根，也可使用方向键。</x1><x2>点按任意一根。</x2>",
+  "back": "{1} pillars in total, each representing one conversation, arranged by date, pillar height being the duration. <x1>Hover over or tap any one, or use the arrow keys.</x1><x2>Tap any one.</x2>",
+  "check": "ok"
+ },
  "0b8437c1cc24": {
   "en": "Is active flying different on modern wings?",
   "a": "在现代伞翼上，主动飞行有什么不同吗？",
@@ -2539,6 +2627,14 @@
   "date": "2026-12-23",
   "tr": "在影片、现场解说和成绩通讯中",
   "back": "In films, live commentary and results newsletters",
+  "check": "ok"
+ },
+ "0b9da0f37bd1": {
+  "en": "The {1} podcast",
+  "a": "{1}播客",
+  "date": "2026-12-24",
+  "tr": "{1}播客",
+  "back": "{1} Podcast",
   "check": "ok"
  },
  "0ba74d4a1b68": {
@@ -3972,6 +4068,14 @@
   "date": "2026-12-23",
   "tr": "NASA Glenn Research Center<x1>政府机构</x1>"
  },
+ "11a7b271113a": {
+  "en": "date to supply",
+  "a": "日期待补充",
+  "date": "2026-12-24",
+  "tr": "日期待补充",
+  "back": "Date to be added",
+  "check": "ok"
+ },
  "11af05b5323a": {
   "en": "Autumn at {1} drew around {2} visiting pilots in {3}, against about {4} when Jigish Gohil first arrived. We brief for traffic every morning and keep the group together on the radio.",
   "b": "{3}年秋季，{1}吸引了约 {2} 名外来飞行员，而 Jigish Gohil 刚来时只有约 {4} 名。我们每天早上都会就空中交通做简报，并通过无线电让团队保持在一起。",
@@ -4510,6 +4614,14 @@
   "back": "INR. {1} has only one or two ATMs, which may be emptied at weekends, so bring small-denomination cash for taxis, Indian tea, and the ride back after a landing out.",
   "check": "ok"
  },
+ "13b0816020a4": {
+  "en": "Newest · Ep {1} · Why We Race & How Can We Continue to do So<x1>Sebastian Ospina · {2}</x1>",
+  "a": "最新 · 第{1}期 · 我们为何比赛，又该如何继续比下去<x1>Sebastian Ospina · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "最新 · 第{1}期 · 我们为何比赛，又该如何继续比下去<x1>Sebastian Ospina · {2}</x1>",
+  "back": "Latest · Episode {1} · Why we compete, and how we should keep competing<x1>Sebastian Ospina · {2}</x1>",
+  "check": "ok"
+ },
  "13bc193bc72a": {
   "en": "Let the wing take what it needs",
   "a": "让伞翼取它所需",
@@ -4817,6 +4929,14 @@
    "glossary": "\"thermal bubble\" is a compound term. 热气泡 is the natural rendering and matches 气泡 used in the body text; 热气流气泡 would be clumsy."
   }
  },
+ "1550166f1566": {
+  "en": "Wing Design <x1>{1}</x1>",
+  "a": "伞翼设计 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "伞翼设计 <x1>{1}</x1>",
+  "back": "Wing design <x1>{1}</x1>",
+  "check": "ok"
+ },
  "155a4e859074": {
   "en": "The Real Truth About Reserve Parachutes: A Paragliding Survival Guide",
   "a": "备份伞的真相：滑翔伞生存指南",
@@ -4990,6 +5110,14 @@
   "back": "Bottom third",
   "check": "ok"
  },
+ "16653b163fe1": {
+  "en": "Below the ridge",
+  "a": "山脊之下",
+  "date": "2026-12-24",
+  "tr": "山脊之下",
+  "back": "Below the ridge",
+  "check": "ok"
+ },
  "1670f6758480": {
   "en": "Spinal Injury",
   "a": "脊柱损伤",
@@ -5006,6 +5134,14 @@
   "tr": "从空中看{1}",
   "tr_note": "same form as 'Kenya, from the air'",
   "back": "{1} seen from the air",
+  "check": "ok"
+ },
+ "168cbb2ea52b": {
+  "en": "clear",
+  "a": "清除",
+  "date": "2026-12-24",
+  "tr": "清除",
+  "back": "clear",
   "check": "ok"
  },
  "169024283600": {
@@ -5291,6 +5427,14 @@
    "glossary": "here 'paragliding' is a means of travel (靠滑翔伞), so 滑翔伞运动 would be unnatural"
   },
   "back": "Sandrine Roy: vol-biv and untethered freedom: human-powered expeditions around the world by paraglider, bicycle and sailboat",
+  "check": "ok"
+ },
+ "17e7aebf9715": {
+  "en": "Nothing matches",
+  "a": "没有匹配结果",
+  "date": "2026-12-24",
+  "tr": "没有匹配结果",
+  "back": "No matching results",
   "check": "ok"
  },
  "17f332cecaf2": {
@@ -5636,6 +5780,14 @@
   "date": "2026-12-23",
   "tr": "先无反应，然后陡升：加加速度高",
   "back": "No response at first, then a steep rise: high jerk",
+  "check": "ok"
+ },
+ "197101e9db29": {
+  "en": "Open menu",
+  "a": "打开菜单",
+  "date": "2026-12-24",
+  "tr": "打开菜单",
+  "back": "Open menu",
   "check": "ok"
  },
  "1972d64c83d8": {
@@ -6059,6 +6211,14 @@
   "back": "Turnpoint one",
   "check": "ok"
  },
+ "1aef5f946e8d": {
+  "en": "The industry",
+  "a": "行业",
+  "date": "2026-12-24",
+  "tr": "行业",
+  "back": "Industry",
+  "check": "ok"
+ },
  "1af42a7dda95": {
   "en": "Length, group, price",
   "a": "天数、团队、价格",
@@ -6259,6 +6419,14 @@
   "date": "2026-12-23",
   "tr": "冬季飞行季",
   "back": "Winter flying season",
+  "check": "ok"
+ },
+ "1bf5eaa62f36": {
+  "en": "Shelf",
+  "a": "书架",
+  "date": "2026-12-24",
+  "tr": "书架",
+  "back": "Bookshelf",
   "check": "ok"
  },
  "1bf830f38ef4": {
@@ -7132,6 +7300,14 @@
   "back": "Conversations on competition by date and length",
   "check": "ok"
  },
+ "1f9129c7c9d1": {
+  "en": "Voices along the years",
+  "a": "历年的声音",
+  "date": "2026-12-24",
+  "tr": "历年的声音",
+  "back": "Voices over the years",
+  "check": "ok"
+ },
  "1f987c2739c7": {
   "en": "If the circle gets too tight for your comfort, leave for the next ridge. There is a thermal on every knob along the front range.",
   "b": "如果圈子小到让你不舒服，就离开去飞下一道山脊。前山脉上每个山包都有热气流。",
@@ -7283,6 +7459,14 @@
   "date": "2026-12-23",
   "tr": "头盔和主锁应该多久更换一次？",
   "back": "How often should helmets and carabiners be replaced?",
+  "check": "ok"
+ },
+ "2061df7cee71": {
+  "en": "Building a Healthy Relationship with the Skies",
+  "a": "与天空建立健康的关系",
+  "date": "2026-12-24",
+  "tr": "与天空建立健康的关系",
+  "back": "Building a healthy relationship with the sky",
   "check": "ok"
  },
  "206c229a70e5": {
@@ -8156,6 +8340,14 @@
   "tr": "主动飞行，也叫主动驾驶，是飞行员为了在流动的空气中让伞翼保持在正头顶并完全充压而不断做出的细小修正。你通过刹车和座袋感受伞翼，当它前冲或失去压力时带刹车，当它向后落时放手让它飞。它是防范塌陷的主要手段，而现代伞翼正在改变它的做法。",
   "tr_note": "“让它飞起来”意为起飞，不对；let it fly 指松开刹车，改为“放手让它飞”。"
  },
+ "244ac394218b": {
+  "en": "{1} conversations, the first {2} here, all in the rows below",
+  "a": "{1}场对话，此处显示前{2}场，全部见下方列表",
+  "date": "2026-12-24",
+  "tr": "{1}场对话，此处显示前{2}场，全部见下方列表",
+  "back": "{1} conversations, the first {2} shown here, see the list below for all",
+  "check": "ok"
+ },
  "244c20ea947b": {
   "en": "Start a conversation",
   "a": "开始聊聊",
@@ -8462,6 +8654,14 @@
   "back": "<x1>#</x1>Physiology",
   "check": "ok"
  },
+ "26259ad52ded": {
+  "en": "BV",
+  "a": "BV",
+  "date": "2026-12-24",
+  "tr": "BV",
+  "back": "BV",
+  "check": "ok"
+ },
  "263ef96e6d23": {
   "en": "Shane Tighe went from engineering in the Australian flatlands to fifteen years of flying across the Himalayas and on to an X-Alps start line. He arrived relaxed, with friends as supporters, and only at the end wished he had <x1>checked out more of the route</x1>. He likes supporters who keep him company and feed him options, while making his own flying decisions. Erlend Ukvitne, who began flying in Trondheim in {1}, is candid that fitness was his strongest card but that these races are <x2>never won on the ground</x2>; he spent four summers in the Alps learning the air. In one prologue, slow conditions put him on the ground halfway and he had to hike back up and switch to <x3>patience</x3>. His {2}-hour vertical record attempt, he points out, has <x4>no official rules</x4> at all, not even a requirement to carry a reserve.",
   "a": "Shane Tighe从澳大利亚平原上的工程工作，走到纵横喜马拉雅的十五年飞行生涯，再站上X-Alps的起跑线。他轻松上阵，由朋友做后援，只是到最后才后悔没有<x1>多勘察一些路线</x1>。他喜欢后援陪着自己、为他提供各种选项，而飞行决定由他自己做。{1}在特隆赫姆开始飞行的Erlend Ukvitne坦言，体能是他最强的一张牌，但这类比赛<x2>从来不是在地面上赢下的</x2>；他在阿尔卑斯山度过了四个夏天来学习气流。在一次序章赛中，条件缓慢，他半途落地，只得徒步爬回去，转而靠<x3>耐心</x3>。他指出，他尝试的{2}小时垂直爬升纪录<x4>没有任何官方规则</x4>，连携带备份伞的要求都没有。",
@@ -8640,6 +8840,14 @@
   "date": "2026-12-23",
   "tr": "Joerg Ewald<x1>弃分制，以及为什么糟糕的一天会被舍弃</x1>",
   "back": "Joerg Ewald<x1>The discard system, and why a bad day gets thrown out</x1>",
+  "check": "ok"
+ },
+ "2736223a9fee": {
+  "en": "Understanding Skymate",
+  "a": "认识Skymate",
+  "date": "2026-12-24",
+  "tr": "认识Skymate",
+  "back": "Meet Skymate",
   "check": "ok"
  },
  "2741ad9bd4cf": {
@@ -9429,6 +9637,14 @@
   "back": "Normal",
   "check": "ok"
  },
+ "2a20c7503389": {
+  "en": "Conversation",
+  "a": "对话",
+  "date": "2026-12-24",
+  "tr": "对话",
+  "back": "Conversation",
+  "check": "ok"
+ },
  "2a21f3066ab7": {
   "en": "Every task day: Daily Highlights, a video each task day with social clips and a results newsletter.",
   "a": "每个任务日：每日精彩集锦，每个任务日一支视频，附社交媒体短片和成绩简报邮件。",
@@ -10196,11 +10412,27 @@
   "back": "What the brochure says",
   "check": "ok"
  },
+ "2d64c42dd61f": {
+  "en": "Show {1} more of {2}",
+  "a": "再显示{1}场（共{2}场）",
+  "date": "2026-12-24",
+  "tr": "再显示{1}场（共{2}场）",
+  "back": "Show {1} more ({2} in total)",
+  "check": "ok"
+ },
  "2d6bc85babd8": {
   "en": "Published figures are <x1>manufacturer claims</x1>, made in calm air by the maker's own method. Sol's EN A Prymus {1} is listed at {2} <x2><x3>[{3}]</x3></x2>. Mac Para claims more than {4} for both its EN A Muse {5} and its EN B Eden {6} <x4><x5>[{7}]</x5></x4><x6><x7>[{8}]</x7></x6>, and {9} for its EN C Elan {10} <x8><x9>[{11}]</x9></x8>. An EN B from {12}, Sky's Atis {13}, claimed more than {14} <x10><x11>[{15}]</x11></x10>. Wikipedia's summary runs from {16} for recreational wings to about {17} for competition models, and up to {18} in some cases <x12><x13>[{19}]</x13></x12>, but no maker publishes a measured figure for a current competition wing.",
   "a": "公开发布的数字都是<x1>厂商宣称值</x1>，是厂商用自己的方法在平静空气中得出的。Sol的EN-A级伞Prymus {1}标称为{2}<x2><x3>[{3}]</x3></x2>。Mac Para宣称其EN-A级伞Muse {5}和EN-B级伞Eden {6}都超过{4}<x4><x5>[{7}]</x5></x4><x6><x7>[{8}]</x7></x6>，其EN-C级伞Elan {10}为{9}<x8><x9>[{11}]</x9></x8>。一款{12}年的EN-B级伞，即Sky的Atis {13}，宣称超过{14}<x10><x11>[{15}]</x11></x10>。维基百科的概述是：从休闲伞的{16}到竞赛型号的约{17}，个别情况下可达{18}<x12><x13>[{19}]</x13></x12>，但没有任何厂商公布过现役竞赛伞的实测数据。",
   "date": "2026-12-23",
   "tr": "公开发布的数字都是<x1>厂商宣称值</x1>，是厂商用自己的方法在平静空气中得出的。Sol的EN-A级伞Prymus {1}标称为{2}<x2><x3>[{3}]</x3></x2>。Mac Para宣称其EN-A级伞Muse {5}和EN-B级伞Eden {6}都超过{4}<x4><x5>[{7}]</x5></x4><x6><x7>[{8}]</x7></x6>，其EN-C级伞Elan {10}为{9}<x8><x9>[{11}]</x9></x8>。一款{12}年的EN-B级伞，即Sky的Atis {13}，宣称超过{14}<x10><x11>[{15}]</x11></x10>。维基百科的概述是：从休闲伞的{16}到竞赛型号的约{17}，个别情况下可达{18}<x12><x13>[{19}]</x13></x12>，但没有任何厂商公布过现役竞赛伞的实测数据。"
+ },
+ "2d7975fac413": {
+  "en": "Certification <x1>{1}</x1>",
+  "a": "认证 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "认证 <x1>{1}</x1>",
+  "back": "Certification <x1>{1}</x1>",
+  "check": "ok"
  },
  "2d79c1cf5b41": {
   "en": "Time, compressed<x1><x2></x2></x1>",
@@ -10914,6 +11146,15 @@
   "back": "Flying seasons, and how far ahead you can plan",
   "check": "ok"
  },
+ "30bad441640e": {
+  "en": "at {1}",
+  "a": "位于{1}",
+  "date": "2026-12-24",
+  "tr": "在{1}处",
+  "tr_note": "位于 means a location; this is a time in the clip, matches 在{1}处",
+  "back": "At {1}",
+  "check": "ok"
+ },
  "30baea0ede33": {
   "en": "The approach that works",
   "b": "行之有效的做法",
@@ -11011,6 +11252,14 @@
   "b": "周日{1}",
   "tr": "周日{1}",
   "back": "Sunday {1}",
+  "check": "ok"
+ },
+ "3116a48f85f6": {
+  "en": "{1} conversations, in the rows below",
+  "a": "{1}场对话，见下方列表",
+  "date": "2026-12-24",
+  "tr": "{1}场对话，见下方列表",
+  "back": "{1} conversations, see the list below",
   "check": "ok"
  },
  "311f99a570b4": {
@@ -12002,6 +12251,14 @@
   "back": "Audience at a glance",
   "check": "ok"
  },
+ "34e53dac3491": {
+  "en": "Tom Lolies Explains The Science Of Wing Design and Evolution from ENC…",
+  "a": "Tom Lolies讲解伞翼设计的科学与演变，从ENC……",
+  "date": "2026-12-24",
+  "tr": "Tom Lolies讲解伞翼设计的科学与演变，从ENC……",
+  "back": "Tom Lolies explains the science and evolution of wing design, from ENC…",
+  "check": "ok"
+ },
  "34e7e09f6f55": {
   "en": "Warm air is less dense than cool air. Gravity pulls the cooler, denser air down; it spreads along the ground, undercuts the warm air and forces it upwards <x1><x2>[{1}]</x2></x1>. A thermal is the rising part of that small <x3>convection</x3> current, and the cool air sinking around it to feed the circulation is why pilots meet sinking air between thermals <x4><x5>[{2}]</x5></x4>.",
   "a": "暖空气的密度低于冷空气。重力把较冷、较密的空气向下拉；它沿地面铺开，楔入暖空气下方，迫使暖空气上升<x1><x2>[{1}]</x2></x1>。热气流就是这个小型<x3>对流</x3>环流中上升的部分，而周围的冷空气下沉补充环流，这就是飞行员在热气流之间会遇到下沉气流的原因<x4><x5>[{2}]</x5></x4>。",
@@ -12210,6 +12467,14 @@
   "date": "2026-12-23",
   "tr": "有问必答",
   "back": "Ask Me Anything",
+  "check": "ok"
+ },
+ "35a60218fb03": {
+  "en": "The Silent Mind In Screaming Winds",
+  "a": "呼啸风中的静默心灵",
+  "date": "2026-12-24",
+  "tr": "呼啸风中的静默心灵",
+  "back": "A quiet mind in the howling wind",
   "check": "ok"
  },
  "35b753b9ab63": {
@@ -12482,6 +12747,14 @@
   "date": "2026-12-23",
   "tr": "预热节目和复盘节目中的赞助片段",
   "back": "A sponsored segment in the preview and debrief episodes",
+  "check": "ok"
+ },
+ "3704f1f9dae9": {
+  "en": "MP",
+  "a": "MP",
+  "date": "2026-12-24",
+  "tr": "MP",
+  "back": "MP",
   "check": "ok"
  },
  "3724c9a200d5": {
@@ -12964,6 +13237,14 @@
   "back": "The falling spike must stop",
   "check": "ok"
  },
+ "398c1379fae5": {
+  "en": "Adventure <x1>{1}</x1>",
+  "a": "冒险 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "冒险 <x1>{1}</x1>",
+  "back": "Adventure <x1>{1}</x1>",
+  "check": "ok"
+ },
  "3997f7984076": {
   "en": "Parakites live above trim",
   "a": "Parakite常在配平速度以上飞行",
@@ -13406,6 +13687,14 @@
   "back": "Number of days",
   "check": "ok"
  },
+ "3bb4d9edd190": {
+  "en": "The Resilience Equation",
+  "a": "韧性方程式",
+  "date": "2026-12-24",
+  "tr": "韧性方程式",
+  "back": "The resilience equation",
+  "check": "ok"
+ },
  "3bb7473b0a96": {
   "en": "Your logo on the live tracking page",
   "a": "你的标志出现在实时追踪页面上",
@@ -13659,6 +13948,14 @@
   "back": "In {1}, Damien Lacaze won his first hike-and-fly race in Annecy, having done <x1>no training at all</x1>: he made a lucky move on the first day, hiked {2} km on the second, and then took a week to recover. He started training for the X-Alps in {3}, and in {4} ran a near-perfect race and <x2>came second</x2>, something he says he had never even dreamed of. When not racing, he flies the big mountains. He doesn't carry <x3>oxygen</x3>: after a week of acclimatisation, sleeping at {5} metres and going higher during the day, he says flying at {6} to {7} metres is no problem. His most memorable flight was in Pakistan, on an {8}-day self-supported trip with Antoine Girard near the Chinese border, when a {9} m/s thermal took them to <x4>{10} metres</x4> ({11} data), about {12} metres above the summit. It was like the moon up there.",
   "check": "ok"
  },
+ "3c7af5e39ae8": {
+  "en": "Paragliding Physiology & Safety Protocols | Dr Matt Wilkes Explains",
+  "a": "滑翔伞运动生理学与安全规程 | Matt Wilkes医生讲解",
+  "date": "2026-12-24",
+  "tr": "滑翔伞运动生理学与安全规程 | Matt Wilkes医生讲解",
+  "back": "Paragliding physiology and safety protocols | Explained by Doctor Matt Wilkes",
+  "check": "ok"
+ },
  "3c8275958990": {
   "en": "<x1>CCC</x1>, the {1} Competition Class, is the class for wings flown in top-level cross-country competitions. It builds on EN rather than replacing it: the wing must meet a {2} G load requirement, its flight tests are pass or fail rather than graded, and the speed system may shorten the front risers by no more than {3} mm <x2><x3>[{4}]</x3></x2>.",
   "a": "<x1>CCC</x1>，即{1}竞赛级，是顶级越野比赛所用伞翼的级别。它以EN为基础而非取而代之：伞翼必须满足{2} G的载荷要求，飞行测试只判通过或不通过、不分等级，加速系统缩短前组带的幅度不得超过{3} mm<x2><x3>[{4}]</x3></x2>。",
@@ -13694,6 +13991,17 @@
    "glossary": "modifier use: 滑翔伞教程 is the natural compound"
   },
   "back": "How to thermal like a pro: finding, centring and climbing | Brett Janaway paragliding tutorial",
+  "check": "ok"
+ },
+ "3c964b16d9c7": {
+  "en": "Frantisek Pavlousek (UP Paragliders)",
+  "a": "Frantisek Pavlousek（UP Paragliders）",
+  "date": "2026-12-24",
+  "tr": "Frantisek Pavlousek（UP Paragliders）",
+  "waive": {
+   "glossary": "UP Paragliders is a brand name"
+  },
+  "back": "Frantisek Pavlousek (UP Paragliders)",
   "check": "ok"
  },
  "3c9b6b204748": {
@@ -14066,6 +14374,14 @@
   "back": "Episode image: Flying and filming {1}: Andreas Lattner (hochzwei.media)",
   "check": "ok",
   "note": "image text made to match the episode title word for word (owner, 24 Dec)"
+ },
+ "3ddfbcb85a6d": {
+  "en": "World Cups · Sky Gods",
+  "a": "世界杯 · 天空之神",
+  "date": "2026-12-24",
+  "tr": "世界杯 · 天空之神",
+  "back": "World Cup · Gods of the sky",
+  "check": "ok"
  },
  "3de2bafb437b": {
   "en": "Stiegler's threshold: be ready to stop the pitch, then learn to feel it coming. Then you fly the wing, not the other way round.",
@@ -14977,6 +15293,14 @@
   "back": "Most days end with a return to {1}. If not, the pilots' {2} and {3} groups pool taxis, usually four pilots squeezed into one small car; in the morning the same network gets everyone up the mountain.",
   "check": "ok"
  },
+ "42065f0b7b64": {
+  "en": "Luc Armant talks about The Moment Coefficient, Enzo {1} Certification…",
+  "a": "Luc Armant谈力矩系数、Enzo {1}认证……",
+  "date": "2026-12-24",
+  "tr": "Luc Armant谈力矩系数、Enzo {1}认证……",
+  "back": "Luc Armant talks about pitching moment coefficient, Enzo {1} certification…",
+  "check": "ok"
+ },
  "42093aada8fc": {
   "en": "for {1}",
   "a": "（{1}）",
@@ -15286,6 +15610,14 @@
   "b": "探索人类摇篮",
   "tr": "探索人类摇篮",
   "back": "Explore the cradle of humankind",
+  "check": "ok"
+ },
+ "4392c0d62247": {
+  "en": "Just another day in Paradise",
+  "a": "天堂里又是寻常一天",
+  "date": "2026-12-24",
+  "tr": "天堂里又是寻常一天",
+  "back": "Just another day in paradise",
   "check": "ok"
  },
  "43a32077292d": {
@@ -15604,6 +15936,15 @@
   "back": "{1}: paragliding on the {2} plateau | {3}",
   "check": "ok"
  },
+ "44e18ad8347c": {
+  "en": "<x1>{1}</x1> of {2} · a different four each visit",
+  "a": "{2}部中的<x1>{1}</x1>部 · 每次访问看到不同的一组",
+  "date": "2026-12-24",
+  "tr": "共{2}部中的<x1>{1}</x1>部 · 每次访问换上不同的四部",
+  "tr_note": "'four' was dropped",
+  "back": "<x1>{1}</x1> of {2} · A different four on each visit",
+  "check": "ok"
+ },
  "44e36fe70704": {
   "en": "When people do something that they love versus doing something that they don't love, it is said that they are around {1} times more effective",
   "a": "人们做自己热爱的事与做不热爱的事相比，据说效率要高出大约{1}倍",
@@ -15853,6 +16194,14 @@
   "date": "2026-12-23",
   "tr": "天气模式与预报",
   "back": "Weather patterns and forecasting",
+  "check": "ok"
+ },
+ "46502e022da3": {
+  "en": "How to Thermal Like a Pro",
+  "a": "如何像高手一样盘热气流",
+  "date": "2026-12-24",
+  "tr": "如何像高手一样盘热气流",
+  "back": "How to circle in thermals like an expert",
   "check": "ok"
  },
  "4659fb30692d": {
@@ -16619,6 +16968,14 @@
   "back": "was really only three. The wing was open, but the brakes",
   "check": "ok"
  },
+ "493c67683058": {
+  "en": "Read it in the episode",
+  "a": "在节目中阅读",
+  "date": "2026-12-24",
+  "tr": "在节目中阅读",
+  "back": "Read in the show",
+  "check": "ok"
+ },
  "494275429cf9": {
   "en": "{1} {2} Super Final",
   "a": "{1}届{2}超级决赛",
@@ -16902,6 +17259,15 @@
   "date": "2026-12-23",
   "tr": "竞速、风险与清醒头脑：比赛 | {1}",
   "back": "Racing, risk and a clear head: competition | {1}",
+  "check": "ok"
+ },
+ "4a9edddc3d18": {
+  "en": "Survived {1} Years of Flying Then a Rescue Helicopter Changed Everything…",
+  "a": "熬过{1}年的飞行生涯，一架救援直升机却改变了一切……",
+  "date": "2026-12-24",
+  "tr": "飞行{1}年安然无恙，一架救援直升机却改变了一切……",
+  "tr_note": "熬过 implies hardship; English says survived",
+  "back": "{1} years of flying safe and sound, yet one rescue helicopter changed everything…",
   "check": "ok"
  },
  "4a9f6fbef7b0": {
@@ -17465,6 +17831,14 @@
   "back": "{1}, {2}, flying today, photos posted tonight",
   "check": "ok"
  },
+ "4ce901139f82": {
+  "en": "Consequence Over Probability",
+  "a": "后果重于概率",
+  "date": "2026-12-24",
+  "tr": "后果重于概率",
+  "back": "Consequences outweigh probability",
+  "check": "ok"
+ },
  "4cfce3db7e4a": {
   "en": "Policy number and rescue hotline, saved offline<x1>Essential</x1><x2>You will want these when you are down the back with no signal</x2>",
   "b": "保单号和救援热线，离线保存<x1>必备</x1><x2>当你降在后山、没有信号时，你会需要它们</x2>",
@@ -17600,6 +17974,14 @@
   "back": "<x1>The threshold</x1>varies from person to person, and is worse when tired, dehydrated or hung over. Sleeping high helps; sleeping in the valley doesn't.",
   "check": "ok"
  },
+ "4dba5d9cca84": {
+  "en": "All {1} conversations",
+  "a": "全部{1}场对话",
+  "date": "2026-12-24",
+  "tr": "全部{1}场对话",
+  "back": "All {1} conversations",
+  "check": "ok"
+ },
  "4dbb6a9d5c9c": {
   "en": "Air pressure does the job a rigid frame does on an aircraft. The cells fill through the front and the ribs hold the profile.",
   "a": "飞机靠刚性骨架做到的事，这里由气压完成。气室从前方充气，翼肋保持翼型。",
@@ -17666,6 +18048,14 @@
   "a": "飞行之前，以及要带什么",
   "tr": "飞行之前，以及要带什么",
   "back": "Before flying, and what to bring",
+  "check": "ok"
+ },
+ "4e19e4d49edb": {
+  "en": "Meteorology {1}",
+  "a": "气象学{1}",
+  "date": "2026-12-24",
+  "tr": "气象学{1}",
+  "back": "Meteorology {1}",
   "check": "ok"
  },
  "4e29c7187ca4": {
@@ -17931,6 +18321,14 @@
   "back": "Don't ground handle with a reserve. Haari has watched acro pilots airing a Rogallo on the grass at Garda, and says that on a freshly mown slope, lightweight fabric can be destroyed in <x1>two or three tugs</x1>; the damage only shows when the canopy is held up against strong light. Air it before repacking: pull it on a simulator to confirm it comes out smoothly, keep it away from all sharp edges, then hang it by the lines indoors at normal humidity for <x2>{1} hours</x2>. Pack it the way the manufacturer specifies: trash packing works for acro pilots carrying a second reserve, but careful packing opens more cleanly with fewer twists. If a reserve pack is more than <x3>four months</x3> old, skydivers won't board the plane. Paragliding has no such rule.",
   "check": "ok"
  },
+ "4f9f6aeebeee": {
+  "en": "Torsten Siegel on Glider Design, CCC Wings and {1} World Cups",
+  "a": "Torsten Siegel谈滑翔伞设计、CCC级伞翼和{1}场世界杯",
+  "date": "2026-12-24",
+  "tr": "Torsten Siegel谈滑翔伞设计、CCC级伞翼和{1}场世界杯",
+  "back": "Torsten Siegel talks about paraglider design, CCC class wings and {1} World Cups",
+  "check": "ok"
+ },
  "4fa8cc860c52": {
   "en": "Tools",
   "a": "工具",
@@ -18108,6 +18506,14 @@
   "back": "<x1>Boil it down to the essence</x1>In {1}, the goal was beyond his skills and finances, so it became a skateboard journey he could do.",
   "check": "ok"
  },
+ "50a279de829f": {
+  "en": "Show all",
+  "a": "显示全部",
+  "date": "2026-12-24",
+  "tr": "显示全部",
+  "back": "Show all",
+  "check": "ok"
+ },
  "50a75b785bcf": {
   "en": "Play. Pay attention, nothing more.",
   "a": "尽管玩。留点神就行。",
@@ -18189,6 +18595,14 @@
   "date": "2026-12-23",
   "tr": "上一个",
   "back": "Previous",
+  "check": "ok"
+ },
+ "50fbe3b819c3": {
+  "en": "Lives in the air <x1>{1}</x1>",
+  "a": "天空中的人生 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "天空中的人生 <x1>{1}</x1>",
+  "back": "Life in the sky <x1>{1}</x1>",
   "check": "ok"
  },
  "5103dd8a90eb": {
@@ -18707,6 +19121,14 @@
   "back": "Aspect ratio",
   "check": "ok"
  },
+ "533077a857fe": {
+  "en": "Bird’s-Eye View of {1}<x1>Part {2}</x1>",
+  "a": "鸟瞰{1}<x1>第{2}部分</x1>",
+  "date": "2026-12-24",
+  "tr": "鸟瞰{1}<x1>第{2}部分</x1>",
+  "back": "Bird's-eye view of {1}<x1>Part {2}</x1>",
+  "check": "ok"
+ },
  "5331260f4f8f": {
   "en": "For most people somewhere above {1} to {2} metres, though it varies with fitness, fatigue, dehydration and the altitude you sleep at. Dr Matt Wilkes uses the general aviation guide of thirty minutes above {3} or any time above {4}, watches for mood and thermalling changes, and warns that shivering multiplies your oxygen demand by about five.",
   "a": "对大多数人来说，大约从{1}到{2}米以上开始，不过也会因体能、疲劳、脱水和你睡觉地点的海拔而异。Matt Wilkes 博士采用通用航空的参考标准：在{3}米以上超过三十分钟，或在{4}米以上的任何时间；他会留意情绪和盘旋热气流表现的变化，并提醒说，发抖会让你的需氧量增加到约五倍。",
@@ -18860,6 +19282,14 @@
   "back": "Winter flying gloves<x1>Try them on in smooth air before you really need them</x1>",
   "check": "ok"
  },
+ "53a81edefe35": {
+  "en": "DL",
+  "a": "DL",
+  "date": "2026-12-24",
+  "tr": "DL",
+  "back": "DL",
+  "check": "ok"
+ },
  "53be879beee7": {
   "en": "Then and now",
   "a": "过去与现在",
@@ -18983,6 +19413,14 @@
   "date": "2026-12-23",
   "tr": "Julien Garcia",
   "back": "Julien Garcia",
+  "check": "ok"
+ },
+ "547bcdd8b730": {
+  "en": "No conversations match",
+  "a": "没有匹配的对话",
+  "date": "2026-12-24",
+  "tr": "没有匹配的对话",
+  "back": "No matching conversations",
   "check": "ok"
  },
  "547e4c87839a": {
@@ -19259,6 +19697,14 @@
   "b": "，{1}与安第斯山，计划于{2}",
   "tr": "，{1}与安第斯山脉，计划于{2}",
   "back": ", {1} and the Andes, planned for {2}",
+  "check": "ok"
+ },
+ "55952e708dac": {
+  "en": "Newest · Ep {1} · Torsten Siegel on Glider Design, CCC Wings and {2} World Cups<x1>Torsten Siegel · {3}</x1>",
+  "a": "最新 · 第{1}期 · Torsten Siegel谈滑翔伞设计、CCC级伞翼和{2}场世界杯<x1>Torsten Siegel · {3}</x1>",
+  "date": "2026-12-24",
+  "tr": "最新 · 第{1}期 · Torsten Siegel谈滑翔伞设计、CCC级伞翼和{2}场世界杯<x1>Torsten Siegel · {3}</x1>",
+  "back": "Latest · Episode {1} · Torsten Siegel talks about paraglider design, CCC class wings and {2} World Cups<x1>Torsten Siegel · {3}</x1>",
   "check": "ok"
  },
  "5595462b1a36": {
@@ -20274,6 +20720,14 @@
   "back": "Which equipment is recommended",
   "check": "ok"
  },
+ "59cab8e95aea": {
+  "en": "Bruce Goldsmith explains MRT scoring system and its impact on…",
+  "a": "Bruce Goldsmith讲解MRT计分系统及其对……的影响",
+  "date": "2026-12-24",
+  "tr": "Bruce Goldsmith讲解MRT计分系统及其对……的影响",
+  "back": "Bruce Goldsmith explains the MRT scoring system and its effect on…",
+  "check": "ok"
+ },
  "59d33e28570b": {
   "en": "Read it →",
   "a": "阅读 →",
@@ -20351,6 +20805,14 @@
   "tr": "EN-B级滑翔伞之间有真正的性能差异吗？",
   "tr_note": "Used EN-B, as the term sheet writes it (EN B → EN-B级伞).",
   "back": "Are there real performance differences between EN-B paragliders?",
+  "check": "ok"
+ },
+ "5a0c559de91e": {
+  "en": "Keep listening from {1}, in the episode",
+  "a": "在节目中从{1}处继续收听",
+  "date": "2026-12-24",
+  "tr": "在节目中从{1}处继续收听",
+  "back": "Continue listening from {1} in the show",
   "check": "ok"
  },
  "5a0eff6ce8f7": {
@@ -20496,6 +20958,14 @@
   "a": "用飞行员的话说，在静止空气中从离地{1}米的高度出发，滑翔比{2}比{3}的伞在落地前大约能飞{4} km。这只是一个演算示例，并不是保证：真实的空气很少静止，你相对地面的滑翔距离取决于风。",
   "date": "2026-12-23",
   "tr": "用飞行员的话说，在静止空气中从离地{1}米的高度出发，滑翔比{2}比{3}的伞在落地前大约能飞{4} km。这只是一个演算示例，并不是保证：真实的空气很少静止，你相对地面的滑翔距离取决于风。"
+ },
+ "5aaa65b9daa3": {
+  "en": "Fly better <x1>{1}</x1>",
+  "a": "飞得更好 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "飞得更好 <x1>{1}</x1>",
+  "back": "Fly better <x1>{1}</x1>",
+  "check": "ok"
  },
  "5ab768f3eca9": {
   "en": "After Marko Milutinovic, <x1>Episode {1}, chapters {2}</x1>, <x2>{3}</x2> and <x3>{4}</x3>. Heights as he gives them, above the ground.",
@@ -21054,6 +21524,14 @@
   "back": "Play",
   "check": "ok"
  },
+ "5d16be2fc41c": {
+  "en": "Risk Management <x1>{1}</x1>",
+  "a": "风险管理 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "风险管理 <x1>{1}</x1>",
+  "back": "Risk management <x1>{1}</x1>",
+  "check": "ok"
+ },
  "5d1947dbee3d": {
   "en": "The people",
   "a": "人物",
@@ -21158,6 +21636,14 @@
   "tr": "真方位{1}° · 距 Kijabe Hill {2}公里",
   "tr_note": "local name kept",
   "back": "True bearing {1}° · {2} km from Kijabe Hill",
+  "check": "ok"
+ },
+ "5dc631283041": {
+  "en": "Mental Game <x1>{1}</x1>",
+  "a": "心理素质 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "心理素质 <x1>{1}</x1>",
+  "back": "Mental qualities <x1>{1}</x1>",
   "check": "ok"
  },
  "5dcc97d20a97": {
@@ -21397,6 +21883,14 @@
   "back": "Cancelled (wind)",
   "check": "ok"
  },
+ "5f036ff3664a": {
+  "en": "Technical Masterclass by Brett Janaway | Science of Paraglider…",
+  "a": "Brett Janaway技术大师课 | 滑翔伞的科学……",
+  "date": "2026-12-24",
+  "tr": "Brett Janaway技术大师课 | 滑翔伞的科学……",
+  "back": "Brett Janaway technical masterclass | The science of paragliding…",
+  "check": "ok"
+ },
  "5f04f262b689": {
   "en": "Kijabe",
   "a": "Kijabe",
@@ -21550,6 +22044,14 @@
   "back": "{1} and Goa",
   "check": "ok"
  },
+ "5fa852a9404c": {
+  "en": "Newest · Ep {1} · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "a": "最新 · 第{1}期 · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "最新 · 第{1}期 · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "back": "Latest · Episode {1} · Jean-Baptiste Chandelier<x1>Jean-Baptiste Chandelier · {2}</x1>",
+  "check": "ok"
+ },
  "5fab6260ae1a": {
   "en": "A paraglider has no tail, so its pitch stability has to come from the shape of the profile. Luc Armant of Ozone explains it through the moment coefficient: on a stable profile, as the angle of attack falls, the lift moves forward and pulls the nose back up.",
   "a": "滑翔伞没有尾翼，所以俯仰稳定性必须来自翼型的形状。Ozone的Luc Armant用力矩系数来解释：在稳定的翼型上，当迎角减小时，升力作用点前移，把前缘重新抬起。",
@@ -21686,6 +22188,14 @@
   "date": "2026-12-23",
   "tr": "<x1>#</x1>伞翼设计",
   "back": "<x1>#</x1>Wing design",
+  "check": "ok"
+ },
+ "6032f0e3e1ef": {
+  "en": "Find a conversation <x1>↓</x1>",
+  "a": "查找对话 <x1>↓</x1>",
+  "date": "2026-12-24",
+  "tr": "查找对话 <x1>↓</x1>",
+  "back": "Find a conversation <x1>↓</x1>",
   "check": "ok"
  },
  "60355d1ea9f8": {
@@ -21841,6 +22351,15 @@
   "date": "2026-12-23",
   "tr": "比赛类{1}集",
   "back": "{1} competition episodes",
+  "check": "ok"
+ },
+ "60c94aa771e7": {
+  "en": "{1} conversations in {2}",
+  "a": "{2}分类下有{1}场对话",
+  "date": "2026-12-24",
+  "tr": "{2}书架中的{1}场对话",
+  "tr_note": "{2} is a shelf name; matches the page word for Shelf (书架); noun phrase like the sibling labels",
+  "back": "{1} conversations in the {2} bookshelf",
   "check": "ok"
  },
  "60cfeb4bbcb4": {
@@ -22233,6 +22752,14 @@
   "back": "Luke De Weert",
   "check": "ok"
  },
+ "62cdba2e20be": {
+  "en": "Search episodes, guests and topics",
+  "a": "搜索节目、嘉宾和话题",
+  "date": "2026-12-24",
+  "tr": "搜索节目、嘉宾和话题",
+  "back": "Search episodes, guests and topics",
+  "check": "ok"
+ },
  "62ef345f8bbb": {
   "en": "Check the wind where you will fly",
   "a": "查看你飞行高度的风",
@@ -22268,6 +22795,14 @@
   "back": "Paragliding knowledge base",
   "check": "ok"
  },
+ "62ff95a62f63": {
+  "en": "of pilots talking<x1>{1} conversations<x2>{2} to {3}</x2></x1>",
+  "a": "飞行员的畅谈<x1>{1}场对话<x2>{2}至{3}</x2></x1>",
+  "date": "2026-12-24",
+  "tr": "飞行员的畅谈<x1>{1}场对话<x2>{2}至{3}</x2></x1>",
+  "back": "Pilots talking freely<x1>{1} conversations<x2>{2} to {3}</x2></x1>",
+  "check": "ok"
+ },
  "63093c942e6f": {
   "en": "Let's help more pilots fly smarter and safer, together.",
   "a": "让我们一起帮助更多飞行员飞得更聪明、更安全。",
@@ -22298,6 +22833,14 @@
   "date": "2026-12-23",
   "tr": "运营Air Turquoise测试机构的Alain Zoller在安全课程中花在塌陷上的时间较少，因为人为诱发的塌陷并不能代表空中实际发生的情况。他转而训练飞行包线：最小速度、全失速、后退飞行和改出。",
   "tr_note": "'back-flying' means flying backwards in the stall. 倒飞 means inverted flight, so it is now 后退飞行."
+ },
+ "6321c191697f": {
+  "en": "Another draw",
+  "a": "换一批",
+  "date": "2026-12-24",
+  "tr": "换一批",
+  "back": "Another batch",
+  "check": "ok"
  },
  "632b1800ad27": {
   "en": "Tilt flatter",
@@ -22415,6 +22958,14 @@
   "date": "2026-12-23",
   "tr": "两项纪录均已认证，是{1}纪录名单中现行的世界纪录，组别为 General：{2} km，{3} km/h；{4} km，{5} km/h，均由 Gregory Knudson 在肯尼亚 Nyeru 飞出：<x1>{6} {7}纪录</x1>。",
   "back": "Both records are ratified and are the current world records in the {1} list of records, category General: {2} km, {3} km/h; {4} km, {5} km/h, both flown by Gregory Knudson at Nyeru, Kenya: <x1>{6} {7} records</x1>.",
+  "check": "ok"
+ },
+ "63a2dac76658": {
+  "en": "Hear {1} say it at {2}, a clip of {3} seconds",
+  "a": "在{2}处听{1}亲口讲述，片段时长{3}秒",
+  "date": "2026-12-24",
+  "tr": "在{2}处听{1}亲口讲述，片段时长{3}秒",
+  "back": "Hear {1} tell it in their own voice at {2}, clip length {3} seconds",
   "check": "ok"
  },
  "63a2fcffaeb0": {
@@ -23079,6 +23630,15 @@
   "back": "The most important thing is to be happy. If you're having a great time, you can surely do something amazing",
   "check": "ok"
  },
+ "665c66b21718": {
+  "en": "{1} voices",
+  "a": "{1}个声音",
+  "date": "2026-12-24",
+  "tr": "{1}位讲述者",
+  "tr_note": "consistent with 讲述者 for a voice",
+  "back": "{1} speakers",
+  "check": "ok"
+ },
  "665c672c22eb": {
   "en": "Today<x1>{1}</x1>",
   "a": "今天<x1>{1}</x1>",
@@ -23231,6 +23791,14 @@
   "back": "As told by Eddie Colfox, <x1>Episode {1}, Chapter {2}</x1> and <x2>Chapter {3}</x2>.",
   "check": "ok"
  },
+ "671640c3725f": {
+  "en": "All {1} guests <x1>↓</x1>",
+  "a": "全部{1}位嘉宾 <x1>↓</x1>",
+  "date": "2026-12-24",
+  "tr": "全部{1}位嘉宾 <x1>↓</x1>",
+  "back": "All {1} guests <x1>↓</x1>",
+  "check": "ok"
+ },
  "6717cd96c4bc": {
   "en": "For the rare hard crash, fine. A beginner gets more all-round protection from a classic protector.",
   "a": "应对罕见的重摔，没问题。新手用传统保护装置能获得更全面的防护。",
@@ -23245,6 +23813,14 @@
   "date": "2026-12-23",
   "tr": "一位特技飞行世界巡回赛冠军讲述了脊椎骨折后重返巅峰所付出的一切，从动作背后的体能和心理训练，到帮他建立起……的意象训练。",
   "back": "An Acro World Tour champion tells what it took to get back to the top after a spinal fracture, from the physical and mental training behind the manoeuvres to the visualisation training that helped him build…",
+  "check": "ok"
+ },
+ "672bce8cc12d": {
+  "en": "<x1>{1}</x1> conversations<x2>{2}h {3}m</x2>",
+  "a": "<x1>{1}</x1>场对话<x2>{2}小时{3}分钟</x2>",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1>场对话<x2>{2}小时{3}分钟</x2>",
+  "back": "<x1>{1}</x1> conversations<x2>{2} hours {3} minutes</x2>",
   "check": "ok"
  },
  "675695bf2184": {
@@ -24005,6 +24581,14 @@
   "back": "November to March",
   "check": "ok"
  },
+ "6ac3f54f9918": {
+  "en": "{1} conversation on {2}",
+  "a": "关于{2}的{1}场对话",
+  "date": "2026-12-24",
+  "tr": "关于{2}的{1}场对话",
+  "back": "{1} conversations about {2}",
+  "check": "ok"
+ },
  "6acbe758ac43": {
   "en": "What Is A Parachutal Stall?",
   "a": "深失速是什么？",
@@ -24456,6 +25040,14 @@
   "date": "2026-12-23",
   "tr": "滑翔伞的滑翔比是多少？"
  },
+ "6ce39373071a": {
+  "en": "Risk and safety <x1>{1}</x1>",
+  "a": "风险与安全 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "风险与安全 <x1>{1}</x1>",
+  "back": "Risk and safety <x1>{1}</x1>",
+  "check": "ok"
+ },
  "6cf67b53377c": {
   "en": "You take risks because you have the feeling your skills and your experience are enough to keep you alive. And this feeling is really amazing",
   "a": "你之所以冒险，是因为你感觉自己的技术和经验足以让你活下来。而这种感觉真的很奇妙",
@@ -24559,6 +25151,14 @@
   "date": "2026-12-23",
   "tr": "各协会能否弥合分歧",
   "back": "Whether the associations can close the divide",
+  "check": "ok"
+ },
+ "6d6f82958bf3": {
+  "en": "Five Shelves",
+  "a": "五个书架",
+  "date": "2026-12-24",
+  "tr": "五个书架",
+  "back": "Five bookshelves",
   "check": "ok"
  },
  "6d88b7d48046": {
@@ -25445,6 +26045,14 @@
   "date": "2026-12-23",
   "tr": "铝的疲劳悄无声息",
   "back": "Aluminium fatigues silently",
+  "check": "ok"
+ },
+ "711484b3385c": {
+  "en": "Stunning Nordic Cityscape",
+  "a": "令人惊叹的北欧城市风光",
+  "date": "2026-12-24",
+  "tr": "令人惊叹的北欧城市风光",
+  "back": "Stunning Nordic cityscapes",
   "check": "ok"
  },
  "711498b69545": {
@@ -27197,6 +27805,14 @@
   "back": "“Recovery” conversations: by date and length",
   "check": "ok"
  },
+ "7907aba58ffb": {
+  "en": "{1}h {2}m · {3} conversations",
+  "a": "{1}小时{2}分钟 · {3}场对话",
+  "date": "2026-12-24",
+  "tr": "{1}小时{2}分钟 · {3}场对话",
+  "back": "{1} hours {2} minutes · {3} conversations",
+  "check": "ok"
+ },
  "7927a7cec80a": {
   "en": "Open Class | {1} episodes",
   "a": "公开级 | {1}节目",
@@ -27761,6 +28377,14 @@
   "back": "can take up to {1}",
   "check": "ok"
  },
+ "7c4caa372c4c": {
+  "en": "Anatomy of a Dream with Damien Lacaze",
+  "a": "梦想的剖析：对话Damien Lacaze",
+  "date": "2026-12-24",
+  "tr": "梦想的剖析：对话Damien Lacaze",
+  "back": "Anatomy of a dream: a conversation with Damien Lacaze",
+  "check": "ok"
+ },
  "7c4dc3024a54": {
   "en": "Should you practise throwing your reserve?",
   "a": "你应该练习抛备份伞吗？",
@@ -27902,6 +28526,14 @@
   "date": "2026-12-23",
   "tr": "展位视频",
   "back": "Stand videos",
+  "check": "ok"
+ },
+ "7cd296823498": {
+  "en": "Episode {1} · {2} · {3} min",
+  "a": "第{1}期 · {2} · {3}分钟",
+  "date": "2026-12-24",
+  "tr": "第{1}期 · {2} · {3}分钟",
+  "back": "Issue {1} · {2} · {3} minutes",
   "check": "ok"
  },
  "7ce862d18707": {
@@ -28083,6 +28715,14 @@
   "a": "来自节目",
   "date": "2026-12-23",
   "tr": "来自节目"
+ },
+ "7d946ac0d274": {
+  "en": "The Real Truth About Reserve Parachutes",
+  "a": "备份伞的真相",
+  "date": "2026-12-24",
+  "tr": "备份伞的真相",
+  "back": "The truth about reserve parachutes",
+  "check": "ok"
  },
  "7dacb8065312": {
   "en": "Flybubble<x1>Retailer</x1>",
@@ -28904,6 +29544,14 @@
   "date": "2026-12-23",
   "tr": "UP Lhotse"
  },
+ "814dd0382e63": {
+  "en": "Storytime",
+  "a": "故事时间",
+  "date": "2026-12-24",
+  "tr": "故事时间",
+  "back": "Story time",
+  "check": "ok"
+ },
  "814e308f50c9": {
   "en": "Two pilots with paraglider rucksacks climbing a forest trail",
   "b": "两名背着滑翔伞背包的飞行员正攀登森林小径",
@@ -29009,6 +29657,14 @@
   "back": "Yvonne Dathe is a sports psychologist who helps pilots cope with tense moments in the air and stay focused when it counts. She deliberately champions mental flexibility over mental toughness, on the grounds that toughness fixes you at one point, while flying requires you to stay open to whatever is actually happening that day.",
   "check": "ok"
  },
+ "81cb20616d73": {
+  "en": "{1} · {2} · {3} min",
+  "a": "{1} · {2} · {3}分钟",
+  "date": "2026-12-24",
+  "tr": "{1} · {2} · {3}分钟",
+  "back": "{1} · {2} · {3} minutes",
+  "check": "ok"
+ },
  "81d7d9138409": {
   "en": "{1} Podcast: Episode Library",
   "a": "{1}播客：节目库",
@@ -29055,6 +29711,14 @@
   "a": "《Vector》十一月/{1}刊：生命线",
   "date": "2026-12-23",
   "tr": "《Vector》十一月/{1}刊：生命线"
+ },
+ "8200a23187c1": {
+  "en": "New Technologies {1}",
+  "a": "新技术{1}",
+  "date": "2026-12-24",
+  "tr": "新技术{1}",
+  "back": "New technology {1}",
+  "check": "ok"
  },
  "8201464a0e80": {
   "en": "Visa",
@@ -29423,6 +30087,22 @@
    "left in English": "competition name"
   },
   "back": "{1} Skywalk {2} Edition",
+  "check": "ok"
+ },
+ "838037d5a22b": {
+  "en": "Who Is Talking",
+  "a": "谁在讲述",
+  "date": "2026-12-24",
+  "tr": "谁在讲述",
+  "back": "Who is speaking",
+  "check": "ok"
+ },
+ "83842409508a": {
+  "en": "Science Backed Pre Flight Rituals to Unlock Laser Sharp Paragliding…",
+  "a": "有科学依据的飞行前仪式：解锁敏锐专注的滑翔伞运动……",
+  "date": "2026-12-24",
+  "tr": "有科学依据的飞行前仪式：解锁敏锐专注的滑翔伞运动……",
+  "back": "A science-based pre-flight ritual: unlocking sharp, focused paragliding…",
   "check": "ok"
  },
  "83912cf22209": {
@@ -29821,6 +30501,14 @@
   "a": "在偏远地区，你会露营或住在别人家里。脱鞋、洗脚、夸赞饭菜，至于该跟谁说话才合适，听从主人的引导。付钱要低调，通常是付给操持家务的女主人，价格大约是普通酒店的一半。",
   "tr": "在偏远地区，你会露营或住在别人家里。脱鞋、洗脚、夸赞饭菜，至于该跟谁说话才合适，听从主人的引导。付钱要低调，通常是付给操持家务的女主人，价格大约是普通酒店的一半。",
   "back": "In remote areas you will camp or stay in other people's homes. Take off your shoes, wash your feet, praise the meal, and as for whom it is appropriate to talk to, follow the host's lead. Pay discreetly, usually to the woman of the house who runs the household, at a price of about half that of an ordinary hotel.",
+  "check": "ok"
+ },
+ "85298e5a7858": {
+  "en": "Hear Vistasp say it",
+  "a": "听Vistasp亲口讲述",
+  "date": "2026-12-24",
+  "tr": "听Vistasp亲口讲述",
+  "back": "Hear Vistasp tell it in their own words",
   "check": "ok"
  },
  "8529e1908dbe": {
@@ -30546,12 +31234,36 @@
   "back": "Kenya is world-famous as a land of archaeological discoveries that tell the story of human evolution; and it can give you far more than a world-class wildlife trip. Flying a paraglider in the cradle of humankind, you can soar above magnificent landscapes, with rich culture and astonishing scenery beneath your feet. You can challenge the world speed record at {1}, or fly across the equator from the air and begin an endless adventure. This tropical paradise offers an experience that no flying destination known to humans can compare with",
   "check": "ok"
  },
+ "88c28ad1877d": {
+  "en": "The Uncomfortable Truth No One is Talking about in the Current Safety…",
+  "a": "当前安全问题中无人谈及的令人不安的真相……",
+  "date": "2026-12-24",
+  "tr": "当前安全问题中无人谈及的令人不安的真相……",
+  "back": "The uncomfortable truth nobody talks about in current safety issues…",
+  "check": "ok"
+ },
  "88c43a576d76": {
   "en": "Technical drawing of a paraglider in three views. Side view: the profile with its nose and trailing edge, the A lines, B lines and brake line to the pilot, the speed bar, the angle of attack, and the lift resultant, which moves forward as the angle of attack falls. The brake handle is shown hands fully up and again at the first tension, at least {1} cm lower. Front view: the canopy's arc and the lines to the risers. Plan view: the planform from above. Not to scale.",
   "a": "滑翔伞三视图技术图纸。侧视图：带前缘和后缘的翼型、通向飞行员的A组伞绳、B组伞绳和刹车绳、脚蹬加速系统、迎角，以及随迎角减小而前移的升力合力。图中刹车手柄分别显示在双手完全上举的位置，以及刚开始受力的位置，后者至少低{1} cm。前视图：伞翼弧形以及通向组带的伞绳。俯视图：从上方看的平面形状。未按比例绘制。",
   "date": "2026-12-23",
   "tr": "滑翔伞三视图技术图纸。侧视图：带前缘和后缘的翼型、通向飞行员的A组伞绳、B组伞绳和刹车绳、脚蹬加速系统、迎角，以及随迎角减小而前移的升力合力。图中刹车手柄分别显示在双手完全上举的位置，以及刚开始受力的位置，后者至少低{1} cm。前视图：伞翼弧形以及通向组带的伞绳。俯视图：从上方看的平面形状。未按比例绘制。",
   "back": "Three-view technical drawing of a paraglider. Side view: profile with leading and trailing edges, A lines, B lines and brake line leading to the pilot, the foot-operated speed system, angle of attack, and the resultant lift that moves forward as angle of attack decreases. The brake handle is shown both at the hands-fully-up position and where pressure first begins, the latter at least {1} cm lower. Front view: the wing's arc and the lines leading to the risers. Top view: the planform seen from above. Not to scale.",
+  "check": "ok"
+ },
+ "88c8a7f1754b": {
+  "en": "Task {1} Highlights | {2} {3} Super Final {4}…",
+  "a": "任务{1}精彩集锦 | {2}届{3}总决赛 {4}……",
+  "date": "2026-12-24",
+  "tr": "任务{1}精彩集锦 | {2}届{3}总决赛 {4}……",
+  "back": "Task {1} highlights | {2} edition {3} final {4}…",
+  "check": "ok"
+ },
+ "88cbc0445c2a": {
+  "en": "Demystifying The Science Behind Endless Fun Factor of Parakites With…",
+  "a": "揭秘Parakite乐趣无穷背后的科学，嘉宾……",
+  "date": "2026-12-24",
+  "tr": "揭秘Parakite乐趣无穷背后的科学，嘉宾……",
+  "back": "Revealing the science behind the endless fun of the Parakite, with guest…",
   "check": "ok"
  },
  "88d03328d24e": {
@@ -30610,6 +31322,14 @@
   "tr": "Mai Mahiu 上方的裂谷东侧崖壁，下方是旧的断崖公路。山脚下有一座小教堂，是意大利战俘在{1}年修筑这条公路时建造的。",
   "tr_note": "small town name kept",
   "back": "The eastern wall of the rift above Mai Mahiu, with the old escarpment road below. At the foot of the hill is a small chapel, built by Italian prisoners of war in {1} when they constructed this road.",
+  "check": "ok"
+ },
+ "8943cb753ea7": {
+  "en": "Lives in the air",
+  "a": "天空中的人生",
+  "date": "2026-12-24",
+  "tr": "天空中的人生",
+  "back": "Life in the sky",
   "check": "ok"
  },
  "894503e94369": {
@@ -30978,6 +31698,14 @@
   "back": "Enter the knowledge base",
   "check": "ok"
  },
+ "8a6b9c31855a": {
+  "en": "Harnesses <x1>{1}</x1>",
+  "a": "座袋 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "座袋 <x1>{1}</x1>",
+  "back": "Harness <x1>{1}</x1>",
+  "check": "ok"
+ },
  "8a73879de771": {
   "en": "How Do You Stop A Collapse Before It Happens?",
   "a": "如何在塌陷发生前阻止它？",
@@ -31004,6 +31732,14 @@
   "date": "2026-12-23",
   "tr": "地面与空中的小时数",
   "back": "Hours on the ground and in the air",
+  "check": "ok"
+ },
+ "8aaa54c12ee4": {
+  "en": "{1} · {2} min · Risk and safety",
+  "a": "{1} · {2}分钟 · 风险与安全",
+  "date": "2026-12-24",
+  "tr": "{1} · {2}分钟 · 风险与安全",
+  "back": "{1} · {2} minutes · Risk and safety",
   "check": "ok"
  },
  "8ac16f2559c4": {
@@ -31047,6 +31783,14 @@
   "tr": "{1}的降落场很大、长满草，而且很繁忙，这正是人们会在那里受伤的原因。在其他任何地方外场降落，主要危险就变成了梯田和电线，它们往往很晚才看得见：一直观察，直到双脚落地。",
   "tr_note": "merged a and b, wording and Han/Latin spacing as on live pages",
   "back": "The landing field at {1} is big, grassy and busy, which is precisely why people get hurt there. Landing out anywhere else, the main dangers become the terraces and power lines, which often become visible very late: keep watching until your feet touch the ground.",
+  "check": "ok"
+ },
+ "8ad0a3b658d2": {
+  "en": "Flying films and shorter pieces from the podcast's channel, outside the numbered episodes.",
+  "a": "来自播客频道的飞行影片和短片，不属于编号节目。",
+  "date": "2026-12-24",
+  "tr": "来自播客频道的飞行影片和短片，不属于编号节目。",
+  "back": "Flying films and shorts from the podcast channel, not part of the numbered episodes.",
   "check": "ok"
  },
  "8ade245a8584": {
@@ -31758,6 +32502,14 @@
   "date": "2026-12-23",
   "tr": "Christian Ciech, Gabriel Orsini"
  },
+ "8e2407733d59": {
+  "en": "Fly better",
+  "a": "飞得更好",
+  "date": "2026-12-24",
+  "tr": "飞得更好",
+  "back": "Fly better",
+  "check": "ok"
+ },
  "8e309c80e5b8": {
   "en": "Welcome, and how life is",
   "a": "欢迎，以及近况如何",
@@ -32252,6 +33004,14 @@
   "tr": "{1}本人在{2}拍摄的画面，沿{3}山脉飞行的三秒钟。滚动页面让它前进或后退，不会自动播放任何内容。",
   "tr_note": "merged a and b, wording and Han/Latin spacing as on live pages",
   "back": "Footage by {1} himself at {2}: three seconds of flying along the {3} mountains. Scrolling the page moves it forward or back; nothing plays automatically.",
+  "check": "ok"
+ },
+ "905d9b4933c2": {
+  "en": "Also on the channel",
+  "a": "频道上的其他内容",
+  "date": "2026-12-24",
+  "tr": "频道上的其他内容",
+  "back": "Other content on the channel",
   "check": "ok"
  },
  "905e6faa15df": {
@@ -32859,6 +33619,14 @@
   "back": "Because profiles got thicker. Nesler says wings forty years ago used sections about {1} to {2} percent of chord thick; today's are about {3} percent. Thick profiles suit a paraglider's low speed, and the added volume and internal pressure hold the shape between fewer attachment points. The remaining weak point is the long span between the front and rear rows, which can be squeezed during manoeuvres.",
   "check": "ok"
  },
+ "92de19787eb4": {
+  "en": "<x1>The {1} podcast · </x1>Episode Library",
+  "a": "<x1>{1}播客 · </x1>节目库",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}播客 · </x1>节目库",
+  "back": "<x1>{1} Podcast · </x1>Episode library",
+  "check": "ok"
+ },
  "92ebc6210c4d": {
   "en": "Episode still: PWCA",
   "a": "节目画面：PWCA",
@@ -33024,6 +33792,14 @@
   "date": "2026-12-23",
   "tr": "合作",
   "back": "Partnership",
+  "check": "ok"
+ },
+ "935bbe1ba87f": {
+  "en": "Keep listening<x1> from <x2>{1}</x2></x1>",
+  "a": "继续收听<x1>，从<x2>{1}</x2>开始</x1>",
+  "date": "2026-12-24",
+  "tr": "继续收听<x1>，从<x2>{1}</x2>开始</x1>",
+  "back": "Continue listening<x1>, starting from <x2>{1}</x2></x1>",
   "check": "ok"
  },
  "935d836f7ccd": {
@@ -33600,6 +34376,15 @@
    "glossary": "here \"landing\" is the act of touching down (着陆), not the landing field (降落场)"
   }
  },
+ "95ceb195ee02": {
+  "en": "Show {1} more",
+  "a": "再显示{1}个",
+  "date": "2026-12-24",
+  "tr": "再显示{1}场",
+  "tr_note": "measure word for conversations, as elsewhere",
+  "back": "Show {1} more",
+  "check": "ok"
+ },
  "95d250e28cb9": {
   "en": "What Gin Seok Song designs for is a slow, damped reopening, not an impulsive one that folds the other side.",
   "a": "Gin Seok Song的设计目标是缓慢、有阻尼的重新张开，而不是把另一侧折起来的冲击式张开。",
@@ -33960,6 +34745,15 @@
   "tr": "滑翔伞塌陷时你应该怎么做？",
   "back": "What should you do when your paraglider collapses?",
   "check": "ok"
+ },
+ "9792748a3f3d": {
+  "en": "Living the Dream · Navigators · Storytellers",
+  "a": "追梦人生 · Navigators · 讲故事的人",
+  "date": "2026-12-24",
+  "tr": "追梦人生 · Navigators · 讲故事的人",
+  "back": "Chasing dreams in life · Navigators · Storytellers",
+  "check": "ok",
+  "check_note": "\"Navigators\" is the topic's name, kept in English across the site (as on every other translated page); settled by hand, chat 37"
  },
  "979e25dd9941": {
   "en": "Say hello",
@@ -34423,6 +35217,14 @@
   "back": "Intuition",
   "check": "ok"
  },
+ "99a16ff70e0f": {
+  "en": "If you fly in the Himalayas, Alps, or above {1} mtrs, this episode is…",
+  "a": "如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这期节目……",
+  "date": "2026-12-24",
+  "tr": "如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这期节目……",
+  "back": "If you fly in the Himalayas, the Alps or above {1} meters of altitude, this episode…",
+  "check": "ok"
+ },
  "99a6df992004": {
   "en": "Why success, wealth and achievements never bring contentment",
   "a": "为什么成功、财富和成就从未带来满足",
@@ -34445,6 +35247,15 @@
   "date": "2026-12-23",
   "tr": "会折断椎骨的",
   "back": "The corner that",
+  "check": "ok"
+ },
+ "99cd32881e16": {
+  "en": "<x1>voice </x1><x2>{1}</x2> of {2}",
+  "a": "<x1>声音 </x1>第<x2>{1}</x2>位，共{2}位",
+  "date": "2026-12-24",
+  "tr": "<x1>讲述者</x1>第<x2>{1}</x2>位，共{2}位",
+  "tr_note": "same word as Previous/Next voice (讲述者); no stray space",
+  "back": "<x1>Speaker</x1> No. <x2>{1}</x2>, of {2}",
   "check": "ok"
  },
  "99cf9bf29a36": {
@@ -34646,6 +35457,15 @@
   "tr_note": "merged a and b, wording and Han/Latin spacing as on live pages",
   "back": "At the end of a long flight, you can choose your landing field early and fly the full approach pattern.",
   "check": "ok"
+ },
+ "9ac57d110a2b": {
+  "en": "Navigating {1} (Pre {2} India) : Vistasp Kharas · {3} min",
+  "a": "驾驭{1}（印度{2}预赛）：Vistasp Kharas · {3}分钟",
+  "date": "2026-12-24",
+  "tr": "驾驭{1}（印度{2}热身赛）：Vistasp Kharas · {3}分钟",
+  "back": "Navigating {1} (India {2} warm-up event): Vistasp Kharas · {3} minutes",
+  "check": "ok",
+  "check_note": "flagged by the comparer, set by hand to the site's existing term or the exact sense (chat 37)"
  },
  "9acce7f12a50": {
   "en": "Reserves, harnesses, helmets",
@@ -35045,6 +35865,14 @@
   "back": "I made my first tandem paraglider flight in the foothills of the Himalaya. I've been hooked ever since.",
   "check": "ok"
  },
+ "9c4cd273c8dd": {
+  "en": "Shelves",
+  "a": "书架",
+  "date": "2026-12-24",
+  "tr": "书架",
+  "back": "Bookshelf",
+  "check": "ok"
+ },
  "9c592111ce1c": {
   "en": "Atis {1} user's manual (EN B, {2})",
   "a": "Atis {1}使用手册（EN B，{2}）",
@@ -35243,6 +36071,14 @@
   "date": "2026-12-23",
   "tr": "{1}起",
   "back": "From {1}",
+  "check": "ok"
+ },
+ "9d2ac86d1109": {
+  "en": "The ridge: {1} conversations by date. Left and right arrow keys move between them, Enter opens one.",
+  "a": "山脊：按日期排列的{1}场对话。左右方向键可在各场之间移动，按回车键打开。",
+  "date": "2026-12-24",
+  "tr": "山脊：按日期排列的{1}场对话。左右方向键可在各场之间移动，按回车键打开。",
+  "back": "Ridge: {1} conversations arranged by date. Left and right arrow keys move between them, press Enter to open.",
   "check": "ok"
  },
  "9d498b6f0693": {
@@ -35959,6 +36795,14 @@
   "back": "Pick your coverage first, expand later",
   "check": "ok"
  },
+ "9ff5a7592ec4": {
+  "en": "Inside BGD",
+  "a": "走进BGD",
+  "date": "2026-12-24",
+  "tr": "走进BGD",
+  "back": "Inside BGD",
+  "check": "ok"
+ },
  "a00916b65ad7": {
   "en": "The results, by email",
   "a": "通过电子邮件发送成绩",
@@ -36208,6 +37052,14 @@
   "date": "2026-12-23",
   "tr": "Ziad Bassil",
   "back": "Ziad Bassil",
+  "check": "ok"
+ },
+ "a155313a2ff9": {
+  "en": "By topic",
+  "a": "按话题",
+  "date": "2026-12-24",
+  "tr": "按话题",
+  "back": "By topic",
   "check": "ok"
  },
  "a156c5be7ccb": {
@@ -36505,6 +37357,14 @@
   "back": "Greatly improved, and safer too",
   "check": "ok"
  },
+ "a24648f0a98c": {
+  "en": "Hear {1} say it at {2}, in the episode",
+  "a": "在节目{2}处听{1}亲口讲述",
+  "date": "2026-12-24",
+  "tr": "在节目{2}处听{1}亲口讲述",
+  "back": "Hear {1} tell it in their own voice at {2} of the show",
+  "check": "ok"
+ },
  "a25c23a13158": {
   "en": "In <x1>Full Event</x1>",
   "a": "包含于<x1>整场赛事</x1>",
@@ -36558,6 +37418,14 @@
   "date": "2026-12-23",
   "tr": "<x1>首页</x1> / <x2>话题</x2> / 撞击防护",
   "back": "<x1>Home</x1> / <x2>Topics</x2> / Impact protection",
+  "check": "ok"
+ },
+ "a29ae02f9dec": {
+  "en": "The Russell Ogden Interview",
+  "a": "Russell Ogden专访",
+  "date": "2026-12-24",
+  "tr": "Russell Ogden专访",
+  "back": "Interview with Russell Ogden",
   "check": "ok"
  },
  "a29f0256272e": {
@@ -37563,6 +38431,14 @@
   "back": "Countries reached",
   "check": "ok"
  },
+ "a65c8b351f01": {
+  "en": "Flight Mechanics · Know Your Equipment · Weather Patterns · Resources, Tools and Tips",
+  "a": "飞行力学 · 了解你的装备 · 天气规律 · 资源、工具与技巧",
+  "date": "2026-12-24",
+  "tr": "飞行力学 · 了解你的装备 · 天气规律 · 资源、工具与技巧",
+  "back": "Flight mechanics · Know your equipment · Weather patterns · Resources, tools and tips",
+  "check": "ok"
+ },
  "a6677a884623": {
   "en": "Sporting Code Section 7G: {1} Competition Class paraglider requirements, {2}",
   "a": "《体育法典》第7G节：{1}竞赛级滑翔伞要求，{2}",
@@ -37923,6 +38799,14 @@
   "a": "你的向导会提出当天的计划，尽可能多飞，并向你做任务简报，讲解天气预报、场地和条件。他会建议越野飞行的方向，以及在哪里回收比较现实。",
   "tr": "你的向导会提出当天的计划，尽可能多飞，并向你做任务简报，讲解天气预报、场地和条件。他会建议越野飞行的方向，以及在哪里回收比较现实。",
   "back": "Your guide will propose the day's plan, fly as much as possible, and give you a mission briefing, explaining the weather forecast, the sites and the conditions. He will suggest the direction for the cross-country flight and where retrieval is realistic.",
+  "check": "ok"
+ },
+ "a7e861eba105": {
+  "en": "{1} conversations with {2}",
+  "a": "与{2}的{1}场对话",
+  "date": "2026-12-24",
+  "tr": "与{2}的{1}场对话",
+  "back": "{1} conversations with {2}",
   "check": "ok"
  },
  "a80c7b8d0a45": {
@@ -38948,6 +39832,14 @@
   "back": "{1} episodes, {2} hours {3} minutes in total, each with a transcript",
   "check": "ok"
  },
+ "ad24ec4adcef": {
+  "en": "Vol Biv & Freedom Unfiltered",
+  "a": "Vol Biv与不加修饰的自由",
+  "date": "2026-12-24",
+  "tr": "Vol Biv与不加修饰的自由",
+  "back": "Vol Biv and unadorned freedom",
+  "check": "ok"
+ },
  "ad2e47c28ad1": {
   "en": "Nikolay Yotov <x1>Zebras below the crater</x1>",
   "a": "Nikolay Yotov <x1>火山口下的斑马</x1>",
@@ -39010,6 +39902,14 @@
   "date": "2026-12-23",
   "tr": "一段简短节选，讲在大山飞行时最关键的环境因素，归结起来就是氧气、寒冷、G力和日晒。",
   "back": "A short excerpt on the most critical environmental factors when flying big mountains, which come down to oxygen, cold, G-forces and sun exposure.",
+  "check": "ok"
+ },
+ "ad7258d79352": {
+  "en": "Playing the clip",
+  "a": "正在播放片段",
+  "date": "2026-12-24",
+  "tr": "正在播放片段",
+  "back": "Playing clip",
   "check": "ok"
  },
  "ad737d527e41": {
@@ -39083,6 +39983,15 @@
   "back": "Calendar",
   "check": "ok"
  },
+ "adb6c71fcfd2": {
+  "en": "Swipe the picture for the next voice, or <x1>drag along the ridge.</x1>",
+  "a": "滑动图片看下一位，或<x1>沿山脊拖动。</x1>",
+  "date": "2026-12-24",
+  "tr": "滑动图片看下一位讲述者，或<x1>沿山脊拖动。</x1>",
+  "tr_note": "'voice' was dropped",
+  "back": "Swipe the picture to see the next speaker, or <x1>drag along the ridge.</x1>",
+  "check": "ok"
+ },
  "adbfdf8bffb4": {
   "en": "Hippo spend the day in the clear pools, and their dung feeds the fish that live on it, a chain the filmmakers Alan and Joan Root followed underwater here.",
   "b": "河马白天泡在清澈的水潭里，它们的粪便养活了靠它为生的鱼，纪录片导演 Alan 和 Joan Root 曾在这里的水下追踪过这条食物链。",
@@ -39090,6 +39999,14 @@
   "a": "河马白天待在清澈的水池里，它们的粪便养活了以此为食的鱼，电影人Alan Root和Joan Root曾在这里的水下追踪拍摄这条食物链。",
   "tr": "河马白天待在清澈的水池里，它们的粪便养活了以此为食的鱼，电影人 Alan Root 和 Joan Root 曾在这里的水下追踪拍摄这条食物链。",
   "back": "Hippos stay in the clear pools by day, and their dung feeds the fish that eat it; the filmmakers Alan Root and Joan Root once filmed this food chain underwater here.",
+  "check": "ok"
+ },
+ "adc48e2b97d8": {
+  "en": "Cognitive Bias of Dunning Kruger Effect in Paragliding | Explained by…",
+  "a": "滑翔伞运动中的邓宁-克鲁格效应认知偏差 | 讲解人……",
+  "date": "2026-12-24",
+  "tr": "滑翔伞运动中的邓宁-克鲁格效应认知偏差 | 讲解人……",
+  "back": "The Dunning-Kruger effect cognitive bias in paragliding | Explained by…",
   "check": "ok"
  },
  "adc4e96a478b": {
@@ -39197,6 +40114,14 @@
   "a": "什么是动力气流？",
   "date": "2026-12-23",
   "tr": "什么是动力气流？"
+ },
+ "ae6d5dc690e8": {
+  "en": "Find a conversation",
+  "a": "查找对话",
+  "date": "2026-12-24",
+  "tr": "查找对话",
+  "back": "Find a conversation",
+  "check": "ok"
  },
  "ae73d0bccd74": {
   "en": "The Parakites conversations by date and length",
@@ -39406,6 +40331,14 @@
   "back": "Eric Roussel <x1>What Neo is, and where the name comes from</x1>",
   "check": "ok"
  },
+ "af81db403ce8": {
+  "en": "{1} conversations · {2}h {3}m",
+  "a": "{1}场对话 · {2}小时{3}分钟",
+  "date": "2026-12-24",
+  "tr": "{1}场对话 · {2}小时{3}分钟",
+  "back": "{1} conversations · {2} hours {3} minutes",
+  "check": "ok"
+ },
  "af8707e660e3": {
   "en": "After Brett Janaway, <x1>chapter {1}</x1> and <x2>chapter {2}</x2>. Wind blows left to right.",
   "a": "依据Brett Janaway的讲解，<x1>第{1}章</x1>和<x2>第{2}章</x2>。风从左向右吹。",
@@ -39565,12 +40498,28 @@
   "back": "Read these nine rules",
   "check": "ok"
  },
+ "b00288757db7": {
+  "en": "GS",
+  "a": "GS",
+  "date": "2026-12-24",
+  "tr": "GS",
+  "back": "GS",
+  "check": "ok"
+ },
  "b00fa5a4912b": {
   "en": "fly Mexico to Canada",
   "a": "从墨西哥飞到加拿大",
   "date": "2026-12-23",
   "tr": "从墨西哥飞到加拿大",
   "back": "fly from Mexico to Canada",
+  "check": "ok"
+ },
+ "b01166d33a93": {
+  "en": "By guest",
+  "a": "按嘉宾",
+  "date": "2026-12-24",
+  "tr": "按嘉宾",
+  "back": "By guest",
   "check": "ok"
  },
  "b01ebdae458c": {
@@ -39629,6 +40578,14 @@
   "date": "2026-12-23",
   "tr": "正在连接RSS订阅源……",
   "back": "Connecting to the RSS feed…",
+  "check": "ok"
+ },
+ "b06105ab7d4f": {
+  "en": "Identifying Passion Vs Obsession",
+  "a": "分辨热爱与痴迷",
+  "date": "2026-12-24",
+  "tr": "分辨热爱与痴迷",
+  "back": "Telling passion apart from obsession",
   "check": "ok"
  },
  "b06613236072": {
@@ -39729,6 +40686,15 @@
   "check_note": "为安全而定的规则，以及它们后来怎样了",
   "tr_note": "re-check: 'Where they went' asks what became of the rules; 走向 suggests a future trend.",
   "back": "Rules made for safety, and what became of them",
+  "check": "ok"
+ },
+ "b0b71dab3941": {
+  "en": "Hear it again, at {1}",
+  "a": "再听一遍，位于{1}处",
+  "date": "2026-12-24",
+  "tr": "在{1}处再听一遍",
+  "tr_note": "more natural; same shape as the other at-{n} labels",
+  "back": "Listen once more at {1}",
   "check": "ok"
  },
  "b0bb148149a0": {
@@ -40147,6 +41113,14 @@
   "back": "Above a gully, beside a stone wall",
   "check": "ok"
  },
+ "b290f68c59a7": {
+  "en": "Hear it again",
+  "a": "再听一遍",
+  "date": "2026-12-24",
+  "tr": "再听一遍",
+  "back": "Listen once more",
+  "check": "ok"
+ },
  "b29d891bbafc": {
   "en": "{1} has {2} conversations tagged srs, {3} of them with a complete transcript you can read and search on the page. Guests include Torsten Siegel, Miguel Gutiérrez and Bruce Goldsmith. The subject runs alongside competition, piedrahita, spain.",
   "a": "{1}上有{2}期带“SRS”标签的对话，其中{3}期配有完整文字记录，可在页面上阅读和搜索。嘉宾包括Torsten Siegel、Miguel Gutiérrez和Bruce Goldsmith。相关话题还有：比赛、Piedrahita、西班牙。",
@@ -40309,6 +41283,14 @@
   "date": "2026-12-23",
   "tr": "计划：从巴基斯坦到埃及，乘船到希腊，再到意大利和阿尔卑斯山",
   "back": "Planned: from Pakistan to Egypt, by boat to Greece, then to Italy and the Alps",
+  "check": "ok"
+ },
+ "b38507d1174a": {
+  "en": "Episode {1} · {2}",
+  "a": "第{1}期 · {2}",
+  "date": "2026-12-24",
+  "tr": "第{1}期 · {2}",
+  "back": "Issue {1} · {2}",
   "check": "ok"
  },
  "b3883f88eaf7": {
@@ -41054,6 +42036,14 @@
   "back": "Start over",
   "check": "ok"
  },
+ "b700cec20cb9": {
+  "en": "Risk and safety",
+  "a": "风险与安全",
+  "date": "2026-12-24",
+  "tr": "风险与安全",
+  "back": "Risk and safety",
+  "check": "ok"
+ },
  "b70244883208": {
   "en": "Episode still: {1} mins of Unhinged conversations with The Man Behind Ozone Paragliders",
   "a": "节目画面：与 Ozone 滑翔伞幕后人物{1}分钟的畅所欲言",
@@ -41112,6 +42102,14 @@
   "date": "2026-12-23",
   "tr": "个主题",
   "back": "topics",
+  "check": "ok"
+ },
+ "b72ed6174f9e": {
+  "en": "Himalayas <x1>{1}</x1>",
+  "a": "喜马拉雅 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "喜马拉雅 <x1>{1}</x1>",
+  "back": "Himalayas <x1>{1}</x1>",
   "check": "ok"
  },
  "b7339a5cc89c": {
@@ -41519,6 +42517,14 @@
   "back": "Number",
   "check": "ok"
  },
+ "b8c0993a1125": {
+  "en": "{1} conversations on {2}",
+  "a": "关于{2}的{1}场对话",
+  "date": "2026-12-24",
+  "tr": "关于{2}的{1}场对话",
+  "back": "{1} conversations about {2}",
+  "check": "ok"
+ },
  "b8ca69d08ecd": {
   "en": "You can spend a lifetime doing this job and you'll never get bored of it, because it's just endless.",
   "a": "你可以干这行干一辈子也永远不会厌倦，因为它根本没有止境。",
@@ -41921,6 +42927,14 @@
   "back": "What does the {1} Association do?",
   "check": "ok"
  },
+ "ba8f74f88559": {
+  "en": "From Cuba to Socotra",
+  "a": "从古巴到索科特拉",
+  "date": "2026-12-24",
+  "tr": "从古巴到索科特拉",
+  "back": "From Cuba to Socotra",
+  "check": "ok"
+ },
  "ba900922a212": {
   "en": "<x1>The first time</x1>A team of three.",
   "a": "<x1>第一次</x1>三人团队。",
@@ -42111,6 +43125,15 @@
   "date": "2026-12-23",
   "tr": "{1}小时候在喜马拉雅山麓完成了第一次双人伞飞行，此后已飞行十多年。他于{3}年创立{2}，并主持{4}播客。",
   "back": "{1} made a first tandem flight as a child in the foothills of the Himalaya, and has been flying for more than ten years since. He founded {2} in {3} and hosts the {4} podcast.",
+  "check": "ok"
+ },
+ "bb6a2c2c38da": {
+  "en": "{1} conversation in {2}",
+  "a": "{2}分类下有{1}场对话",
+  "date": "2026-12-24",
+  "tr": "{2}书架中的{1}场对话",
+  "tr_note": "{2} is a shelf name; matches the page word for Shelf (书架); noun phrase like the sibling labels",
+  "back": "{1} conversations in the {2} bookshelf",
   "check": "ok"
  },
  "bb8000c4f08b": {
@@ -43013,6 +44036,14 @@
   "date": "2026-12-23",
   "tr": "Aljaž Valič, Tilen Ceglar & Stan Radzikowski"
  },
+ "bf325acd457c": {
+  "en": "Frantisek Pavlousek · {1} · {2} min",
+  "a": "Frantisek Pavlousek · {1} · {2}分钟",
+  "date": "2026-12-24",
+  "tr": "Frantisek Pavlousek · {1} · {2}分钟",
+  "back": "Frantisek Pavlousek · {1} · {2} minutes",
+  "check": "ok"
+ },
  "bf36d4faa98d": {
   "en": "The sounding",
   "a": "探空图",
@@ -43640,6 +44671,22 @@
   "back": "Vol-biv | {1} show",
   "check": "ok"
  },
+ "c1fd90cc4885": {
+  "en": "Watch <x1>→</x1>",
+  "a": "观看 <x1>→</x1>",
+  "date": "2026-12-24",
+  "tr": "观看 <x1>→</x1>",
+  "back": "Watch <x1>→</x1>",
+  "check": "ok"
+ },
+ "c1ffa1e5747e": {
+  "en": "Previous voice",
+  "a": "上一位讲述者",
+  "date": "2026-12-24",
+  "tr": "上一位讲述者",
+  "back": "Previous speaker",
+  "check": "ok"
+ },
  "c20245bf5a5a": {
   "en": "The event in one highlights film",
   "a": "一部集锦影片呈现整场赛事",
@@ -43680,6 +44727,14 @@
   "date": "2026-12-23",
   "tr": "飞行影片",
   "back": "Flying films",
+  "check": "ok"
+ },
+ "c266373e2f18": {
+  "en": "How to Make a Living Out of Paragliding",
+  "a": "如何靠滑翔伞运动谋生",
+  "date": "2026-12-24",
+  "tr": "如何靠滑翔伞运动谋生",
+  "back": "How to make a living from paragliding",
   "check": "ok"
  },
  "c27a87e8ced9": {
@@ -44085,6 +45140,14 @@
   "back": "Photos: Nerdandnutella (CC BY-SA {1}), UnpetitproleX (CC BY-SA {2}), from Wikimedia Commons",
   "check": "ok"
  },
+ "c43a1c402a7e": {
+  "en": "Risk vs Reward · The Dark Side",
+  "a": "风险与回报 · 阴暗面",
+  "date": "2026-12-24",
+  "tr": "风险与回报 · 阴暗面",
+  "back": "Risk and reward · The dark side",
+  "check": "ok"
+ },
  "c43ba5d12b2c": {
   "en": "Still-air glide, three classes",
   "a": "静止空气滑翔，三个级别",
@@ -44125,6 +45188,14 @@
    "glossary": "\"launches\" is the act of taking off (起飞), not the launch site"
   },
   "back": "Because the feel you develop on the ground is the feel you use in the air. Maxime Pinot has noticed that the fastest-improving young pilots have usually played with a wing for many hours. Ground handling trains your sense of brake pressure, knowing when to use the brakes and when not to, and also makes launching safer. It sounds very old-fashioned, he says, but it's true.",
+  "check": "ok"
+ },
+ "c468670a9064": {
+  "en": "Hear Vistasp say it at {1}, a clip of {2} seconds",
+  "a": "在{1}处听Vistasp亲口讲述，片段时长{2}秒",
+  "date": "2026-12-24",
+  "tr": "在{1}处听Vistasp亲口讲述，片段时长{2}秒",
+  "back": "Hear Vistasp tell it in their own words at {1}, clip length {2} seconds",
   "check": "ok"
  },
  "c468d0ccbb30": {
@@ -44472,6 +45543,14 @@
   "date": "2026-12-23",
   "tr": "维护与保养方法",
   "back": "Maintenance and care methods",
+  "check": "ok"
+ },
+ "c602b071b2d5": {
+  "en": "{1} · {2} min · Lives in the air",
+  "a": "{1} · {2}分钟 · 天空中的人生",
+  "date": "2026-12-24",
+  "tr": "{1} · {2}分钟 · 天空中的人生",
+  "back": "{1} · {2} minutes · Life in the sky",
   "check": "ok"
  },
  "c6090c736ae3": {
@@ -44833,6 +45912,14 @@
   "tr": "从空中看肯尼亚",
   "tr_note": "'from the air' read as a view; same form as the {1} variant",
   "back": "Kenya seen from the air",
+  "check": "ok"
+ },
+ "c70f0c6edb73": {
+  "en": "Keep listening from the start, in the episode",
+  "a": "在节目中从头继续收听",
+  "date": "2026-12-24",
+  "tr": "在节目中从头继续收听",
+  "back": "Continue listening from the start in the show",
   "check": "ok"
  },
  "c72cdd2f54db": {
@@ -45220,6 +46307,14 @@
   "date": "2026-12-23",
   "tr": "地形背风面的转子乱流，新西兰调查的一起致命事故中，它是导致塌陷的最可能原因<x1><x2>[{1}]</x2></x1>。"
  },
+ "c8b6de3e513a": {
+  "en": "The industry <x1>{1}</x1>",
+  "a": "行业 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "行业 <x1>{1}</x1>",
+  "back": "Industry <x1>{1}</x1>",
+  "check": "ok"
+ },
  "c8bf0c9fd300": {
   "en": "An orange and black wing between white clouds, {1} {2} {3}",
   "a": "白云之间的一顶橙黑色伞翼，{1} {2} {3}",
@@ -45444,6 +46539,15 @@
   "tr": "没有哪个模型知道，午饭后Keepit湖会扼杀Manilla起飞场前方的热气流，也不知道保加利亚一个朝南的场地在北风天飞起来最棒。本地经验依然胜出，而实时数据能帮你对照天空检验预报。",
   "back": "No model knows that after lunch Lake Keepit will kill the thermals in front of Manilla's launch, or that a south-facing site in Bulgaria flies best on north-wind days. Local knowledge still wins, and live data helps you check the forecast against the sky.",
   "check": "ok"
+ },
+ "c9932fdfeb8b": {
+  "en": "Two Liners <x1>{1}</x1>",
+  "a": "双组带伞 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "两线伞 <x1>{1}</x1>",
+  "back": "Two-liners <x1>{1}</x1>",
+  "check": "ok",
+  "check_note": "flagged by the comparer, set by hand to the site's existing term or the exact sense (chat 37)"
  },
  "c994f113187f": {
   "en": "Pilots And The Industry<x1>{1} Questions</x1>",
@@ -45910,6 +47014,14 @@
   "date": "2026-12-23",
   "tr": "自由飞行",
   "back": "Free flight",
+  "check": "ok"
+ },
+ "cc09326e602b": {
+  "en": "The Art of Capturing Human Flight | Jake Holland's Guide to Filming…",
+  "a": "捕捉人类飞行的艺术 | Jake Holland的拍摄指南……",
+  "date": "2026-12-24",
+  "tr": "捕捉人类飞行的艺术 | Jake Holland的拍摄指南……",
+  "back": "The art of capturing human flight | Jake Holland's filming guide…",
   "check": "ok"
  },
  "cc19900a5a70": {
@@ -46722,6 +47834,14 @@
   "date": "2026-12-23",
   "tr": "Gin Seok Song <x1>Munjin及其由来</x1>",
   "back": "Gin Seok Song <x1>Munjin and how it came about</x1>",
+  "check": "ok"
+ },
+ "cf433068a4cc": {
+  "en": "Scoring in Paragliding Competitions",
+  "a": "滑翔伞运动比赛的计分方式",
+  "date": "2026-12-24",
+  "tr": "滑翔伞运动比赛的计分方式",
+  "back": "How paragliding competitions are scored",
   "check": "ok"
  },
  "cf4519586dd0": {
@@ -48104,6 +49224,14 @@
   "back": "A deep soda lake beneath the Siracho escarpment, with hot springs and geysers along its shore, which gather large flocks of lesser flamingos in good years. It belongs to the Kenya Lake System World Heritage site.",
   "check": "ok"
  },
+ "d68325c5e77d": {
+  "en": "Acro <x1>{1}</x1>",
+  "a": "特技飞行 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "特技飞行 <x1>{1}</x1>",
+  "back": "Acrobatic flying <x1>{1}</x1>",
+  "check": "ok"
+ },
  "d6981f74767d": {
   "en": "Subscribe",
   "a": "订阅",
@@ -48318,6 +49446,14 @@
    "glossary": "'paragliding' qualifies 'brands' here; 滑翔伞品牌 is the natural term"
   },
   "back": "Learn the history and innovation behind leading paragliding brands.",
+  "check": "ok"
+ },
+ "d79ddf250395": {
+  "en": "The Science of EN Certifications",
+  "a": "EN认证的科学",
+  "date": "2026-12-24",
+  "tr": "EN认证的科学",
+  "back": "The science of EN certification",
   "check": "ok"
  },
  "d79e79bb6ab6": {
@@ -48604,6 +49740,14 @@
   "date": "2026-12-23",
   "tr": "Ozone的架构，以及招到合适的人",
   "back": "Ozone's structure, and hiring the right people",
+  "check": "ok"
+ },
+ "d8c576b88ec4": {
+  "en": "Hear {1} say it",
+  "a": "听{1}亲口讲述",
+  "date": "2026-12-24",
+  "tr": "听{1}亲口讲述",
+  "back": "Hear {1} tell it in their own voice",
   "check": "ok"
  },
  "d8c6a939b3af": {
@@ -49335,6 +50479,15 @@
   "back": "Please hold us to account",
   "check": "ok"
  },
+ "dc77b173763b": {
+  "en": "{1} conversations for “{2}”",
+  "a": "“{2}”的相关对话共{1}场",
+  "date": "2026-12-24",
+  "tr": "与“{2}”相关的{1}场对话",
+  "tr_note": "same noun-phrase shape as the sibling labels",
+  "back": "{1} conversations related to “{2}”",
+  "check": "ok"
+ },
  "dc7faac4df62": {
   "en": "When we fly in extreme conditions, that's when you have to know, am I pushing my limits or the machine's limits? That's where experience speaks",
   "a": "在极端条件下飞行时，你必须清楚：我是在挑战自己的极限，还是在挑战器材的极限？这时就要靠经验说话",
@@ -49369,6 +50522,14 @@
    "glossary": "adjectival use (paragliding competitions): 滑翔伞比赛"
   },
   "back": "Should paragliding competitions be graded by risk?",
+  "check": "ok"
+ },
+ "dc8b361704ca": {
+  "en": "Newest · Ep {1} · Inside BGD<x1>Bruce Goldsmith · {2}</x1>",
+  "a": "最新 · 第{1}期 · 走进BGD<x1>Bruce Goldsmith · {2}</x1>",
+  "date": "2026-12-24",
+  "tr": "最新 · 第{1}期 · 走进BGD<x1>Bruce Goldsmith · {2}</x1>",
+  "back": "Latest · Episode {1} · Inside BGD<x1>Bruce Goldsmith · {2}</x1>",
   "check": "ok"
  },
  "dc96db6e85fb": {
@@ -49659,6 +50820,15 @@
   "back": "Beni Kälin does exactly that, clipping race kite risers into the carabiners of a paragliding harness, and says it is surprisingly simple. But it is still a kite: once collapsed it may not reopen, so it only makes sense at heights you can afford to fall from. Any higher, he says, is definitely not safe. There is a reason purpose-built closed-cell soaring wings exist.",
   "check": "ok"
  },
+ "dddf174dec78": {
+  "en": "<x1>{1}</x1>series",
+  "a": "<x1>{1}</x1>系列",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1>系列",
+  "back": "<x1>{1}</x1>series",
+  "check": "ok",
+  "note": "singular for a count of 1, set by hand (owner, 24 Dec)"
+ },
  "ddf548a8df1c": {
   "en": "<x1></x1>Task {1} Highlights",
   "a": "<x1></x1>任务{1}集锦",
@@ -49867,6 +51037,14 @@
   "back": "Coverage for your brand",
   "check": "ok"
  },
+ "ded04b52b97b": {
+  "en": "Safety <x1>{1}</x1>",
+  "a": "安全 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "安全 <x1>{1}</x1>",
+  "back": "Safety <x1>{1}</x1>",
+  "check": "ok"
+ },
  "deda6a9c8f20": {
   "en": "<x1>Too high: stall</x1>The airflow breaks away from the top surface and the wing stops flying, at any speed.",
   "a": "<x1>过高：失速</x1>气流从上翼面分离，伞翼停止飞行，在任何速度下都可能发生。",
@@ -49980,6 +51158,14 @@
   "tr": "每款认证座袋都公布了G值随时间变化的坠落测试曲线图。大多数飞行员查一下峰值就打住了。Ero建议看第一段上升的形状：平滑的曲线意味着弹簧式的护背，接近垂直的折角意味着溃缩结构，在垮掉之前什么也没做。峰值高低没有它来得多突然那么重要。",
   "tr_note": "最后一句原译语序别扭，改为通顺说法，意思不变。",
   "back": "Every certified harness has a published drop test graph of G against time. Most pilots check the peak and stop there. Ero advises looking at the shape of the first rise: a smooth curve means a springy protector, a near-vertical corner means a crush structure that does nothing until it gives way. How high the peak is matters less than how suddenly it arrives.",
+  "check": "ok"
+ },
+ "df59735e1f2b": {
+  "en": "SS",
+  "a": "SS",
+  "date": "2026-12-24",
+  "tr": "SS",
+  "back": "SS",
   "check": "ok"
  },
  "df61dbf91f4f": {
@@ -50344,6 +51530,14 @@
   "back": "Every round of the series",
   "check": "ok"
  },
+ "e0e4f782659c": {
+  "en": "{1} BGD Edition {2} | Day {3}",
+  "a": "{1} BGD版 {2} | 第{3}天",
+  "date": "2026-12-24",
+  "tr": "{1} BGD版 {2} | 第{3}天",
+  "back": "{1} BGD edition {2} | Day {3}",
+  "check": "ok"
+ },
  "e0f0349cbed1": {
   "en": "Send the event, its dates and its place, and we will reply about availability.",
   "a": "发送赛事名称、日期和地点，我们会回复你是否有档期。",
@@ -50526,6 +51720,14 @@
   "date": "2026-12-23",
   "tr": "为什么进阶没有捷径",
   "back": "Why there are no shortcuts in progression",
+  "check": "ok"
+ },
+ "e18eedf6bb8d": {
+  "en": "Another draw <x1>↻</x1>",
+  "a": "换一批 <x1>↻</x1>",
+  "date": "2026-12-24",
+  "tr": "换一批 <x1>↻</x1>",
+  "back": "Another batch <x1>↻</x1>",
   "check": "ok"
  },
  "e1a83e6eafd4": {
@@ -50842,6 +52044,14 @@
   "back": "Honorin Hamard <x1>Doing work that makes the sport safer</x1>",
   "check": "ok"
  },
+ "e32fe4dcfd43": {
+  "en": "Films and short pieces",
+  "a": "影片与短片",
+  "date": "2026-12-24",
+  "tr": "影片与短片",
+  "back": "Films and shorts",
+  "check": "ok"
+ },
  "e33245c1695f": {
   "en": "Why Does A Paraglider Collapse?",
   "a": "滑翔伞为什么会塌陷？",
@@ -51080,6 +52290,14 @@
   "b": "即将推出",
   "tr": "即将公布",
   "back": "To be announced soon",
+  "check": "ok"
+ },
+ "e41b5ba568c9": {
+  "en": "{1} · {2} min · Fly better",
+  "a": "{1} · {2}分钟 · 飞得更好",
+  "date": "2026-12-24",
+  "tr": "{1} · {2}分钟 · 飞得更好",
+  "back": "{1} · {2} minutes · Fly better",
   "check": "ok"
  },
  "e42a743a179d": {
@@ -51413,6 +52631,14 @@
   "back": "Pal Takats says he is no longer willing to accept air that can collapse a wing however good the pilot is, and believes competitions should reward the best pilot, not the one who is willing to…",
   "check": "ok"
  },
+ "e5825ec8e41b": {
+  "en": "Hear them say it",
+  "a": "听亲口讲述",
+  "date": "2026-12-24",
+  "tr": "听亲口讲述",
+  "back": "Hear it told in their own voice",
+  "check": "ok"
+ },
  "e5977f0788a2": {
   "en": "Flybubble<x1>School</x1>",
   "a": "Flybubble<x1>飞行学校</x1>",
@@ -51664,12 +52890,28 @@
   "back": "{1}<x1>km</x1>",
   "check": "ok"
  },
+ "e69a7bdcf98b": {
+  "en": "Community <x1>{1}</x1>",
+  "a": "社区 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "社区 <x1>{1}</x1>",
+  "back": "Community <x1>{1}</x1>",
+  "check": "ok"
+ },
  "e69f7c4a1397": {
   "en": "Safety First",
   "a": "安全第一",
   "date": "2026-12-23",
   "tr": "安全第一",
   "back": "Safety first",
+  "check": "ok"
+ },
+ "e69f90865487": {
+  "en": "All {1} Conversations",
+  "a": "全部{1}场对话",
+  "date": "2026-12-24",
+  "tr": "全部{1}场对话",
+  "back": "All {1} conversations",
   "check": "ok"
  },
  "e6a34c74a13b": {
@@ -51688,6 +52930,14 @@
   "back": "I think the key to why so many of the things I've done succeeded was finding a way to make people really care about it",
   "check": "ok"
  },
+ "e6aa4584b0f5": {
+  "en": "New Technologies · Brand Stories",
+  "a": "新技术 · 品牌故事",
+  "date": "2026-12-24",
+  "tr": "新技术 · 品牌故事",
+  "back": "New technology · Brand stories",
+  "check": "ok"
+ },
  "e6ac03668882": {
   "en": "Only three forces act on a glider: its weight, lift and drag. There is no thrust <x1><x2>[{1}]</x2></x1>. Lift acts at right angles to the flight path and drag acts straight back along it, so the only way to balance them is to fly a gently descending path. Along that path, part of the weight points forward and pulls the glider along; the FAA's glider handbook calls <x3>gravity</x3> the glider's external engine <x4><x5>[{2}]</x5></x4>.",
   "a": "作用在滑翔伞上的力只有三个：重量、升力和阻力。没有推力<x1><x2>[{1}]</x2></x1>。升力与飞行轨迹垂直，阻力沿轨迹直指后方，因此要让三者平衡，唯一的办法就是沿缓缓下降的轨迹飞行。沿着这条轨迹，重量的一部分指向前方，拉着滑翔伞前进；FAA的滑翔机手册把<x3>重力</x3>称为滑翔机的外部发动机<x4><x5>[{2}]</x5></x4>。",
@@ -51703,6 +52953,15 @@
    "glossary": "'滑翔伞向导之旅' follows the site's 滑翔伞之旅 wording for tours"
   },
   "back": "Guided paragliding tour of Norway, {1}: {2}, Grefsen, Hvittingfoss, Vågå, Voss, Loen and the Lofoten islands.",
+  "check": "ok"
+ },
+ "e6b6315bd696": {
+  "en": "Show all {1} <x1>↓</x1>",
+  "a": "显示全部{1}个 <x1>↓</x1>",
+  "date": "2026-12-24",
+  "tr": "显示全部{1}部 <x1>↓</x1>",
+  "tr_note": "measure word for films",
+  "back": "Show all {1} <x1>↓</x1>",
   "check": "ok"
  },
  "e6b8805a42fd": {
@@ -51859,6 +53118,14 @@
   "date": "2026-12-23",
   "tr": "抛伞开伞",
   "back": "Reserve deployment",
+  "check": "ok"
+ },
+ "e7495dc803d9": {
+  "en": "{1} · {2} min · Competition",
+  "a": "{1} · {2}分钟 · 比赛",
+  "date": "2026-12-24",
+  "tr": "{1} · {2}分钟 · 比赛",
+  "back": "{1} · {2} minutes · Competition",
   "check": "ok"
  },
  "e75e05e831f0": {
@@ -52304,6 +53571,15 @@
   "date": "2026-12-23",
   "tr": "我被困在山后的下风处，吃了三次正塌。我追不上他了，所以就到此为止，总比可能把命搭上强。有时候你得说不，回到地面，改天再试。",
   "back": "I got stuck in the lee behind the mountain and took three frontals. I couldn't catch him, so I called it there; better than maybe losing my life. Sometimes you have to say no, get back on the ground, and try again another day.",
+  "check": "ok"
+ },
+ "e8cf34a39822": {
+  "en": "{1} conversation for “{2}”",
+  "a": "“{2}”的相关对话共{1}场",
+  "date": "2026-12-24",
+  "tr": "与“{2}”相关的{1}场对话",
+  "tr_note": "same noun-phrase shape as the sibling labels",
+  "back": "{1} conversations related to “{2}”",
   "check": "ok"
  },
  "e8ddcc3b4766": {
@@ -53037,6 +54313,14 @@
   "date": "2026-12-23",
   "tr": "每个项目都为下一个练就本领；最后完成的正是最初的想法",
   "back": "Each project built the skills for the next; the last one completed was the original idea",
+  "check": "ok"
+ },
+ "ebed47ceb2ff": {
+  "en": "Read it at {1} in the episode",
+  "a": "在节目{1}处阅读",
+  "date": "2026-12-24",
+  "tr": "在节目{1}处阅读",
+  "back": "Read at {1} in the show",
   "check": "ok"
  },
  "ec069caf9e27": {
@@ -53825,6 +55109,14 @@
   "a": "野生动物",
   "tr": "野生动物",
   "back": "Wildlife",
+  "check": "ok"
+ },
+ "f01949343960": {
+  "en": "Why Paragliding’s Safety Future Looks Different",
+  "a": "为什么滑翔伞运动的安全未来会有所不同",
+  "date": "2026-12-24",
+  "tr": "为什么滑翔伞运动的安全未来会有所不同",
+  "back": "Why the safety future of paragliding will be different",
   "check": "ok"
  },
  "f029e09d4383": {
@@ -55037,6 +56329,14 @@
   "back": "Peru · {1}",
   "check": "ok"
  },
+ "f5a130a77a65": {
+  "en": "Competition <x1>{1}</x1>",
+  "a": "比赛 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "比赛 <x1>{1}</x1>",
+  "back": "Competition <x1>{1}</x1>",
+  "check": "ok"
+ },
  "f5a9ebd6a32f": {
   "en": "His numbers from reading the published test files: the older race harnesses came in under the NASA limit without anyone having designed for it. Measuring <x1>jerk</x1> properly would push protectors from <x2>about {1} cm back to about {2}</x2>, which is why the manufacturers' group has resisted it, and why he argues safety-critical gear should be governed independently of the people who sell it, as helmets are in motorsport. For the rest of us, the report on the test database shows the G curve for every harness; look at <x3>the shape of the rise</x3>, not just the peak. And once glide starts to matter, at around {3} hours, a stable pod is safer to progress in than a chair you are tiring of.",
   "a": "他研读公开的测试文件得出的数字是：较老的竞赛座袋虽然没有人专门为此设计，却都低于NASA的上限。如果认真测量<x1>加加速度</x1>，护背就得<x2>从约{1} cm加回到约{2} cm</x2>，这正是制造商团体一直抵制它的原因，也是他主张关乎安全的装备应当像赛车运动中的头盔那样，由独立于卖家的机构来监管的原因。对我们其他人来说，测试数据库里的报告给出了每款座袋的G值曲线；要看<x3>上升段的形状</x3>，而不只是峰值。另外，当滑翔性能开始变得重要时，大约在飞行{3}小时左右，在稳定的茧式座袋里进步，比在一个让你越坐越累的坐式座袋里更安全。",
@@ -55830,6 +57130,14 @@
   "back": "Each bar represents one of the {1} conversations tagged “Impact protection”, arranged by publication date, with bar height showing length; the longest is {2} minutes.",
   "check": "ok"
  },
+ "f8956be7b739": {
+  "en": "Episode {1}, {2}",
+  "a": "第{1}期，{2}",
+  "date": "2026-12-24",
+  "tr": "第{1}期，{2}",
+  "back": "Issue {1}, {2}",
+  "check": "ok"
+ },
  "f896529c4116": {
   "en": "The competition of that generation",
   "a": "那一代的比赛",
@@ -56173,6 +57481,14 @@
   "date": "2026-12-23",
   "tr": "在一项没有退役年龄的运动中参赛",
   "back": "Competing in a sport with no retirement age",
+  "check": "ok"
+ },
+ "fa2d54a7ad34": {
+  "en": "Training <x1>{1}</x1>",
+  "a": "训练 <x1>{1}</x1>",
+  "date": "2026-12-24",
+  "tr": "训练 <x1>{1}</x1>",
+  "back": "Training <x1>{1}</x1>",
   "check": "ok"
  },
  "fa30bcaa8e2b": {
@@ -56664,6 +57980,14 @@
   "back": "How does a paraglider fly?",
   "check": "ok"
  },
+ "fc800743ebf9": {
+  "en": "Episode {1}, {2}, {3}",
+  "a": "第{1}期，{2}，{3}",
+  "date": "2026-12-24",
+  "tr": "第{1}期，{2}，{3}",
+  "back": "Issue {1}, {2}, {3}",
+  "check": "ok"
+ },
  "fc83339f31af": {
   "en": "Luke de Weert finished fifth in his first Acro World Tour season and set out to win it, which he did in {1}, a year after a crash in a storm. He trained <x1>core and forearms</x1> above all, and used <x2>visualisation</x2> to rehearse every step from leaving hospital to winning. On bodies and gear he is measured: very short arms are a disadvantage, heavy pilots make a wing more dynamic and break lines sooner, light pilots tend to downsize too far, but genetics do not decide titles. It is <x3>not Formula One</x3>, he says, where the best car wins.",
   "a": "Luke de Weert在自己第一个特技飞行世界巡回赛（Acro World Tour）赛季获得第五名，随后立志夺冠，并在{1}做到了，距他在风暴中坠机仅一年。他最注重训练<x1>核心和前臂</x1>，并用<x2>意象训练</x2>预演从出院到夺冠的每一步。对身体条件和装备，他的看法很有分寸：手臂很短是劣势，重的飞行员会让伞动作更激烈、也更快把伞绳拉断，轻的飞行员往往把伞选得过小，但基因决定不了冠军。他说，这<x3>不是一级方程式</x3>，不是车最好的人就能赢。",
@@ -56782,6 +58106,14 @@
   "date": "2026-12-23",
   "tr": "<x1>首页</x1> / <x2>话题</x2> / 导师指导",
   "back": "<x1>Home</x1> / <x2>Topics</x2> / Mentorship",
+  "check": "ok"
+ },
+ "fd393ee8820a": {
+  "en": "{1} · {2} min · The industry",
+  "a": "{1} · {2}分钟 · 行业",
+  "date": "2026-12-24",
+  "tr": "{1} · {2}分钟 · 行业",
+  "back": "{1} · {2} minutes · Industry",
   "check": "ok"
  },
  "fd3cbc434696": {
@@ -57138,6 +58470,14 @@
   "back": "According to manufacturers' published figures, a paraglider flies at about {1} to {2} km/h with the brakes released, and its minimum speed with brakes applied is roughly {3} to {4} km/h.",
   "check": "ok"
  },
+ "fed745314f65": {
+  "en": "{1} conversation with {2}",
+  "a": "与{2}的{1}场对话",
+  "date": "2026-12-24",
+  "tr": "与{2}的{1}场对话",
+  "back": "{1} conversations with {2}",
+  "check": "ok"
+ },
  "feda8bc5d7ef": {
   "en": "Maxime Pinot <x1>Soaring, thermalling, and keeping them separate</x1>",
   "a": "Maxime Pinot <x1>动力气流飞行、盘热气流，以及把两者分开</x1>",
@@ -57460,14 +58800,5 @@
   "tr": "Coupe Icare {1}上的Advance：新双人伞、Iota {2}与全系列座袋讲解",
   "back": "Advance at Coupe Icare {1}: new tandem, Iota {2} and the full harness range explained",
   "check": "ok"
- },
- "dddf174dec78": {
-  "en": "<x1>{1}</x1>series",
-  "a": "<x1>{1}</x1>系列",
-  "date": "2026-12-24",
-  "tr": "<x1>{1}</x1>系列",
-  "back": "<x1>{1}</x1>series",
-  "check": "ok",
-  "note": "singular for a count of 1, set by hand (owner, 24 Dec)"
  }
 }

@@ -576,9 +576,16 @@ def translate_attrs(t, name, page, visit_attr, skip):
     return t
 
 
+def en_path(page):
+    """The English file a page is translated from (chat 37): config "source" names a page published from another
+    v4 file (tools/v2_site.py LIVE_FROM: the live library.html is library-live.html, the immersion design), so the
+    translation, its English menu and hreflang follow the page that is really live."""
+    return os.path.join(V4, CFG.get("source", {}).get(page, page))
+
+
 def page_segments(page):
     """Every segment of an English page, in order."""
-    src = I18N_BLOCK.sub("", open(os.path.join(V4, page), encoding="utf-8").read())
+    src = I18N_BLOCK.sub("", open(en_path(page), encoding="utf-8").read())
     segs = []
 
     def vt(body, where):
@@ -1026,7 +1033,7 @@ def head_links(page, avail):
 
 def mark_english(page, avail, write=True):
     """hreflang links and the language menu on the English page (taken out again when no language has it)."""
-    p = os.path.join(V4, page)
+    p = en_path(page)
     src = open(p, encoding="utf-8").read()
     new = I18N_BLOCK.sub("", src)
     if avail:
@@ -1089,7 +1096,7 @@ def js_dict(page, lang, mem):
 
 
 def build_page(page, lang, avail_by_page, mem):
-    src = I18N_BLOCK.sub("", open(os.path.join(V4, page), encoding="utf-8").read())
+    src = I18N_BLOCK.sub("", open(en_path(page), encoding="utf-8").read())
     L = LANGS[lang]
     # <option>: the form keeps sending, and its script keeps matching, the English (data-en; value when it had none)
     src = re.sub(r"<option(\s[^>]*)?>([^<]*)</option>", lambda m: "<option%s data-en=\"%s\">%s</option>" % (
@@ -1284,7 +1291,7 @@ def cmd_check():
                 lines.append("- `%s/%s`: **not written** (segments not ready)" % (LANGS[lang]["dir"], page))
                 fails += 1
                 continue
-            en_src = I18N_BLOCK.sub("", open(os.path.join(V4, page), encoding="utf-8").read())
+            en_src = I18N_BLOCK.sub("", open(en_path(page), encoding="utf-8").read())
             tr_src = open(dst, encoding="utf-8").read()
             en_t, tr_t = visible_text(en_src), visible_text(I18N_BLOCK.sub("", tr_src))
             tr_raw = " ".join(html.unescape(tr_src).split())     # a loader's or episode card's JSON, spaces as one
