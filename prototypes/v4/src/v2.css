@@ -3393,6 +3393,18 @@ html .cd-v2 .cd-rail .cd-chap.active{background-size:2px 100%;}
 html .cd-v2 .cd-quote{position:relative;border-left-color:transparent;padding-left:3rem;}
 html .cd-v2 .cd-quote::before{content:"\201C";position:absolute;left:0;top:-.08em;font-family:var(--font-display);font-weight:700;
   font-size:3.4rem;line-height:1;color:var(--orange);opacity:.7;pointer-events:none;}
+/* audit 7.4: the episode's pull quote reads as one: the big mark alone (no small marks round the words), the words
+   larger and about 28 characters a line, balanced */
+html .cd-v2 .ep2-quote.cd-quote{padding-left:clamp(2.6rem,4.4vw,3.8rem);}
+html .cd-v2 .ep2-quote.cd-quote::before{font-size:clamp(3.4rem,5.4vw,5rem);top:-.1em;}
+html .cd-v2 .ep2-quote.cd-quote blockquote p{max-width:28ch;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.28;letter-spacing:-.012em;text-wrap:balance;}
+html .cd-v2 .ep2-quote.cd-quote blockquote p::before,html .cd-v2 .ep2-quote.cd-quote blockquote p::after{content:none;}
+html .cd-v2 .ep2-quote.cd-quote cite{margin-top:1.1rem;}
+/* audit 7.4: one chip style for an episode's topics, the site's soft chip (.tg-chip, .v2-chip): a topic with a page
+   is a chip, the rest a plain line under them, "Also: Colombia, Roldanillo, Tourism" (tools/v4_pass.py) */
+html .cd-tags a.cd-tag{border-color:transparent;}
+html .cd-tags-also{margin:0;font-size:var(--fs-small);line-height:1.55;color:var(--gray);}
+html .cd-tags + .cd-tags-also{margin-top:.85rem;}
 html .nx-rows .sl-row>a:hover,html .nx-rows .sl-row.is-on>a{box-shadow:none;border-radius:6px;
   background:color-mix(in srgb,var(--orange) 9%,transparent);}
 /* ORANGE BAR, THE OTHER PLACES (owner, 16 Dec 2026, chat 33 picking sheet: 1A 2C 3C 4B 5D 6A). About facts and the

@@ -34,6 +34,8 @@ What it does
   video    an episode's film is its sharp still and the site's play button
            until it is pressed; then the YouTube embed takes its place
            (episode_video, audit 7.3).
+  tags     an episode's topics with a page are chips; the rest one plain
+           line under them, "Also: ..." (episode_tags, audit 7.4).
 """
 import html
 import os
@@ -349,6 +351,22 @@ def episode_video(src):
     return YT_PLAYER.sub(one, src, count=1)
 
 
+def episode_tags(src):
+    """Audit 22 Dec 2026, 7.4: an episode's topics were chips of two kinds, an outlined one for a topic with a page
+    and a filled one, that looked the same to a finger but went nowhere, for a topic without. A topic with a page
+    stays a chip (one style, src/v2.css); the rest are a plain line under them, "Also: Colombia, Roldanillo,
+    Tourism" (only the line, unlabelled, where no topic has a page). Idempotent."""
+    m = re.search(r'(<div class="cd-tags[^"]*">)(.*?)(\n?[ \t]*</div>)', src, re.S)
+    if not m or '<span class="cd-tag">' not in m.group(2):
+        return src
+    names = re.findall(r'<span class="cd-tag">([^<]*)</span>', m.group(2))
+    rest = re.sub(r'\n?[ \t]*<span class="cd-tag">[^<]*</span>', "", m.group(2))
+    line = '<p class="cd-tags-also">%s%s</p>' % ("Also: " if "<a " in rest else "", ", ".join(n.strip() for n in names))
+    if "<a " in rest:
+        return src[:m.start()] + m.group(1) + rest + m.group(3) + "\n        " + line + src[m.end():]
+    return src[:m.start()] + line + src[m.end():]
+
+
 def episode_extras(rel, src):
     """The phone bar (Play, Next) and, where the place is a trip's, the bridge."""
     slug = rel.split("/")[-1][:-5]
@@ -647,7 +665,7 @@ def main(args):
             n["titles"] += out != src
             g = episode_globe(rel, out)
             n["globes"] += g != out
-            out = episode_video(episode_extras(rel, g))
+            out = episode_tags(episode_video(episode_extras(rel, g)))
         if rel == "404.html":
             out = not_found(out)
         if rel == "knowledge-base.html":
