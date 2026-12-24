@@ -440,7 +440,7 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
 <!-- ======================= PART 1: FLY ======================= -->
 <!-- ======================= DEPARTURES: the next departure and the season chart (owner, 14 Dec 2026) ======================= -->
 <style>
-#destinations.sl{--nx-hair:color-mix(in srgb,var(--white) 10%,transparent);--nx-dim:color-mix(in srgb,var(--white) 58%,transparent);--nx-green:#5fd38a;--nx-ease:cubic-bezier(.16,1,.3,1);--nx-name:150px}
+#destinations.sl{--nx-hair:color-mix(in srgb,var(--white) 10%,transparent);--nx-dim:color-mix(in srgb,var(--white) 58%,transparent);--nx-green:#5fd38a;--nx-ease:cubic-bezier(.16,1,.3,1);--nx-name:150px;--nx-price:150px}
 #destinations.sl *,#destinations.sl *::before,#destinations.sl *::after{box-sizing:border-box}
 .sl .sl-head{margin:0 0 clamp(2rem,4vw,3rem);max-width:none;scroll-margin-top:5rem}
 .sl a{color:inherit;text-decoration:none}
@@ -486,29 +486,30 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
 .nx-today b{color:var(--white);font-weight:600}
 .nx-today .nx-open[hidden]{display:none}
 .nx-today .nx-open::before{content:"\00b7";margin:0 .5em}
-.nx-top{display:grid;grid-template-columns:var(--nx-name) 1fr;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--nx-hair)}
+.nx-top{display:grid;grid-template-columns:var(--nx-name) 1fr var(--nx-price);align-items:end;padding-bottom:12px;border-bottom:1px solid var(--nx-hair)}
 .nx-m{position:relative;display:grid;grid-template-columns:repeat(var(--nx-n),1fr);padding-top:16px;font:500 .62rem/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--nx-dim)}
 .nx-m span{padding-left:4px;border-left:1px solid var(--nx-hair);white-space:nowrap}
 .nx-m span.is-y{border-left-color:var(--nx-dim)}
 .nx-m i{position:absolute;top:0;font:600 .62rem/1 var(--font-body);font-style:normal;color:var(--white);padding-left:4px}
 .nx-rows{list-style:none;margin:0;padding:0}
-.nx-rows .sl-row>a{display:grid;grid-template-columns:var(--nx-name) 1fr;align-items:center;min-height:58px;border-bottom:1px solid var(--nx-hair);transition:background .2s,box-shadow .2s}
+.nx-rows .sl-row>a{display:grid;grid-template-columns:var(--nx-name) 1fr var(--nx-price);align-items:center;min-height:58px;border-bottom:1px solid var(--nx-hair);transition:background .2s,box-shadow .2s}
 .nx-rows .sl-row>a:hover,.nx-rows .sl-row.is-on>a{background:color-mix(in srgb,var(--orange) 7%,transparent);box-shadow:inset 2px 0 0 var(--orange)}
 .nx-rows .sl-row.is-on .nx-n{padding-left:10px}
 .nx-n{font:400 .85rem/1.3 var(--font-body);color:var(--white);transition:padding .2s}
 .nx-n b{font:700 1.02rem/1.2 var(--font-display)}
 .nx-n em{font-style:normal;color:var(--gray-light);font-size:.82rem}
-.nx-n .nx-d{display:block;margin-top:2px;color:var(--nx-dim)}
+.nx-n .nx-d{display:block;margin-top:2px;color:var(--nx-dim);white-space:nowrap}
 .nx-tr{position:relative;height:58px;background:repeating-linear-gradient(90deg,var(--nx-hair) 0 1px,transparent 1px calc(100% / var(--nx-n)))}
 .nx-bar{position:absolute;top:23px;height:12px;border-radius:2px}
 .nx-bar.go{background:var(--orange);box-shadow:0 0 18px color-mix(in srgb,var(--orange) 45%,transparent)}
 .nx-bar.open{background:var(--white)}
 .nx-bar.set{border:1.5px solid var(--white)}
 .nx-bar.soon{border:1.5px dashed var(--nx-dim)}
-.nx-tag{position:absolute;top:50%;translate:0 -50%;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.nx-tag.is-l{flex-direction:row-reverse}
-.nx-pr{font:600 .92rem/1 var(--font-body);color:var(--white)}
-.nx-tag .nx-st{font-size:.6rem}
+/* the price and the status: a column of their own at the right, the figures in step; only the bar moves along the
+   season (audit 22 Dec 2026, 3.9: home-27) */
+.nx-tag{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;padding-left:10px;white-space:nowrap;text-align:right}
+.nx-pr{font:600 .92rem/1 var(--font-body);color:var(--white);font-variant-numeric:tabular-nums}
+.nx-tag .nx-st{font-size:.6rem;white-space:normal;line-height:1.25;text-wrap:balance}   /* a longer language's status ("Durchführung garantiert") takes two lines, never the track */
 .nx-key{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;font:500 .64rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--nx-dim)}
 .nx-key i{display:inline-block;width:18px;height:7px;margin-right:7px;border-radius:2px}
 .nx-key .go{background:var(--orange)}.nx-key .open{background:var(--white)}.nx-key .set{border:1.5px solid var(--white)}.nx-key .soon{border:1.5px dashed var(--nx-dim)}
@@ -516,15 +517,31 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
   .nx{grid-template-columns:1fr}
   .nx-cards{min-height:440px}
 }
-@media (max-width:759px){
-  .nx-cards{min-height:500px}
-  .nx-top{grid-template-columns:1fr}
-  .nx-top>span{display:none}
+/* a narrow laptop: the card beside the chart leaves the season less room, so the columns are a little narrower and the
+   months smaller (the price column's English status may take two lines) */
+@media (min-width:1080px) and (max-width:1279px){
+  #destinations.sl{--nx-name:136px;--nx-price:124px}
   .nx-m{font-size:.56rem;letter-spacing:0}.nx-m span{padding-left:2px}
-  .nx-rows .sl-row>a{grid-template-columns:1fr;padding:12px 0 4px}
-  .nx-tr{height:54px}
-  .nx-bar{top:6px;height:10px}
-  .nx-tag,.nx-tag.is-l{left:0!important;right:auto!important;top:auto;bottom:6px;translate:0 0;flex-direction:row}
+}
+@media (max-width:759px){
+  #destinations.sl{--nx-name:140px;--nx-price:136px}
+  .nx-n .nx-d{font-size:.8rem}
+  .nx-m{font-size:.56rem;letter-spacing:0}.nx-m span{padding-left:2px}
+}
+/* a phone (audit 22 Dec 2026, 3.1: home-8): no line of months; each departure in two lines, its name and dates, then
+   its price and status, about 64px a row; the next departure's card shorter */
+@media (max-width:599px){
+  .nx-cards{min-height:380px}
+  .nx-top,.nx-tr,.nx-key{display:none}
+  .nx-rows .sl-row>a{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t d" "p s";align-items:baseline;gap:8px 14px;min-height:64px;padding:12px 0}
+  .nx-rows .sl-row.is-on>a{padding-left:10px;padding-right:10px}
+  .nx-rows .sl-row.is-on .nx-n{padding-left:0}
+  .nx-n,.nx-tag{display:contents}
+  .nx-tag{text-align:left}
+  .nx-t{grid-area:t;min-width:0}
+  .nx-n .nx-d{grid-area:d;margin:0;font-size:.85rem;text-align:right;white-space:nowrap}
+  .nx-pr{grid-area:p}
+  .nx-tag .nx-st{grid-area:s;justify-self:end;text-align:right}
 }
 @media (prefers-reduced-motion:reduce){.sl .nx-card,.sl .nx-card img{transition:none!important}}
 /* the call at the foot of the season (owner, 25 Oct: keep the lit panel, make it arrive): the words on the
@@ -609,17 +626,17 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
     </div>
     <div class="nx-chart">
       <p class="nx-today"><b>Today</b> <b data-today></b><span class="nx-open">The season opens in <b data-days>0</b> days</span></p>
-      <div class="nx-top" aria-hidden="true" style="--nx-n:12"><span></span><div class="nx-m"><i style="left:0.0000%">2027</i><i style="left:83.3333%">2028</i><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span class="is-y">Jan</span><span>Feb</span></div></div>
+      <div class="nx-top" aria-hidden="true" style="--nx-n:12"><span></span><div class="nx-m"><i style="left:0.0000%">2027</i><i style="left:83.3333%">2028</i><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span class="is-y">Jan</span><span>Feb</span></div><span></span></div>
       <ol class="nx-rows" style="--nx-n:12">
-      <li class="sl-row" data-dest="india" data-start="2027-03-15" data-end="2027-03-24"><a href="../../destinations/india.html"><span class="nx-n"><b>India</b> <em>Tour 1</em><span class="nx-d">15 to 24 Mar 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:3.83%;width:2.73%"></i><span class="nx-tag" style="left:8.06%"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></span></a></li>
-      <li class="sl-row" data-dest="india" data-start="2027-03-25" data-end="2027-04-03"><a href="../../destinations/india.html"><span class="nx-n"><b>India</b> <em>Tour 2</em><span class="nx-d">25 Mar to 3 Apr 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:6.56%;width:2.73%"></i><span class="nx-tag" style="left:10.79%"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></span></a></li>
-      <li class="sl-row" data-dest="kazakhstan" data-start="2027-06-01" data-end="2027-06-30"><a href="../../enquire.html?trip=kazakhstan"><span class="nx-n"><b>Kazakhstan</b><span class="nx-d">June 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar soon" style="left:25.14%;width:8.20%"></i><span class="nx-tag" style="left:34.83%"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>Small group</span><span class="nx-pr">&euro;2,100</span><span class="nx-st is-soon">Register interest</span></span></span></a></li>
-      <li class="sl-row" data-dest="india" data-start="2027-10-21" data-end="2027-10-30"><a href="../../destinations/india.html"><span class="nx-n"><b>India</b> <em>Tour 3</em><span class="nx-d">21 to 30 Oct 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:63.93%;width:2.73%"></i><span class="nx-tag is-l" style="right:37.57%"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></span></a></li>
-      <li class="sl-row" data-dest="india" data-start="2027-11-03" data-end="2027-11-12"><a href="../../destinations/india.html"><span class="nx-n"><b>India</b> <em>Tour 4</em><span class="nx-d">3 to 12 Nov 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:67.49%;width:2.73%"></i><span class="nx-tag is-l" style="right:34.01%"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></span></a></li>
-      <li class="sl-row" data-dest="peru" data-start="2027-11-01" data-end="2027-11-30"><a href="../../enquire.html?trip=peru"><span class="nx-n"><b>Peru</b><span class="nx-d">November 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar soon" style="left:66.94%;width:8.20%"></i><span class="nx-tag is-l" style="right:34.56%"><span class="nx-len" hidden>14 days</span><span class="nx-grp" hidden>Small group</span><span class="nx-pr">&euro;1,850</span><span class="nx-st is-soon">Register interest</span></span></span></a></li>
-      <li class="sl-row" data-dest="kenya" data-start="2028-01-18" data-end="2028-01-29"><a href="../../destinations/kenya.html"><span class="nx-n"><b>Kenya</b> <em>Tour 1</em><span class="nx-d">18 to 29 Jan 2028</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar open" style="left:88.25%;width:3.28%"></i><span class="nx-tag is-l" style="right:13.25%"><span class="nx-len" hidden>12 days</span><span class="nx-grp" hidden>8 places</span><span class="nx-pr">US$2,100</span><span class="nx-st">Booking open</span></span></span></a></li>
-      <li class="sl-row" data-dest="kenya" data-start="2028-02-01" data-end="2028-02-12"><a href="../../destinations/kenya.html"><span class="nx-n"><b>Kenya</b> <em>Tour 2</em><span class="nx-d">1 to 12 Feb 2028</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar open" style="left:92.08%;width:3.28%"></i><span class="nx-tag is-l" style="right:9.42%"><span class="nx-len" hidden>12 days</span><span class="nx-grp" hidden>8 places</span><span class="nx-pr">US$2,100</span><span class="nx-st">Booking open</span></span></span></a></li>
-      <li class="sl-row" data-dest="panchgani" data-start="2028-02-14" data-end="2028-02-21"><a href="../../destinations/panchgani.html"><span class="nx-n"><b>Panchgani</b><span class="nx-d">14 to 21 Feb 2028</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar set" style="left:95.63%;width:2.19%"></i><span class="nx-tag is-l" style="right:5.87%"><span class="nx-len" hidden>8 days</span><span class="nx-grp" hidden><i class="v2-tbd">[to supply]</i></span><span class="nx-pr"><i class="v2-tbd">[to supply]</i></span><span class="nx-st">Dates set</span></span></span></a></li>
+      <li class="sl-row" data-dest="india" data-start="2027-03-15" data-end="2027-03-24"><a href="../../destinations/india.html"><span class="nx-n"><span class="nx-t"><b>India</b> <em>Tour 1</em></span><span class="nx-d">15 to 24 Mar 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:3.83%;width:2.73%"></i></span><span class="nx-tag"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></a></li>
+      <li class="sl-row" data-dest="india" data-start="2027-03-25" data-end="2027-04-03"><a href="../../destinations/india.html"><span class="nx-n"><span class="nx-t"><b>India</b> <em>Tour 2</em></span><span class="nx-d">25 Mar to 3 Apr 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:6.56%;width:2.73%"></i></span><span class="nx-tag"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></a></li>
+      <li class="sl-row" data-dest="kazakhstan" data-start="2027-06-01" data-end="2027-06-30"><a href="../../enquire.html?trip=kazakhstan"><span class="nx-n"><span class="nx-t"><b>Kazakhstan</b></span><span class="nx-d">June 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar soon" style="left:25.14%;width:8.20%"></i></span><span class="nx-tag"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>Small group</span><span class="nx-pr">&euro;2,100</span><span class="nx-st is-soon">Register interest</span></span></a></li>
+      <li class="sl-row" data-dest="india" data-start="2027-10-21" data-end="2027-10-30"><a href="../../destinations/india.html"><span class="nx-n"><span class="nx-t"><b>India</b> <em>Tour 3</em></span><span class="nx-d">21 to 30 Oct 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:63.93%;width:2.73%"></i></span><span class="nx-tag"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></a></li>
+      <li class="sl-row" data-dest="india" data-start="2027-11-03" data-end="2027-11-12"><a href="../../destinations/india.html"><span class="nx-n"><span class="nx-t"><b>India</b> <em>Tour 4</em></span><span class="nx-d">3 to 12 Nov 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar go" style="left:67.49%;width:2.73%"></i></span><span class="nx-tag"><span class="nx-len" hidden>10 days</span><span class="nx-grp" hidden>6 places</span><span class="nx-pr">&euro;1,300</span><span class="nx-st is-go">Guaranteed to run</span></span></a></li>
+      <li class="sl-row" data-dest="peru" data-start="2027-11-01" data-end="2027-11-30"><a href="../../enquire.html?trip=peru"><span class="nx-n"><span class="nx-t"><b>Peru</b></span><span class="nx-d">November 2027</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar soon" style="left:66.94%;width:8.20%"></i></span><span class="nx-tag"><span class="nx-len" hidden>14 days</span><span class="nx-grp" hidden>Small group</span><span class="nx-pr">&euro;1,850</span><span class="nx-st is-soon">Register interest</span></span></a></li>
+      <li class="sl-row" data-dest="kenya" data-start="2028-01-18" data-end="2028-01-29"><a href="../../destinations/kenya.html"><span class="nx-n"><span class="nx-t"><b>Kenya</b> <em>Tour 1</em></span><span class="nx-d">18 to 29 Jan 2028</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar open" style="left:88.25%;width:3.28%"></i></span><span class="nx-tag"><span class="nx-len" hidden>12 days</span><span class="nx-grp" hidden>8 places</span><span class="nx-pr">US$2,100</span><span class="nx-st">Booking open</span></span></a></li>
+      <li class="sl-row" data-dest="kenya" data-start="2028-02-01" data-end="2028-02-12"><a href="../../destinations/kenya.html"><span class="nx-n"><span class="nx-t"><b>Kenya</b> <em>Tour 2</em></span><span class="nx-d">1 to 12 Feb 2028</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar open" style="left:92.08%;width:3.28%"></i></span><span class="nx-tag"><span class="nx-len" hidden>12 days</span><span class="nx-grp" hidden>8 places</span><span class="nx-pr">US$2,100</span><span class="nx-st">Booking open</span></span></a></li>
+      <li class="sl-row" data-dest="panchgani" data-start="2028-02-14" data-end="2028-02-21"><a href="../../destinations/panchgani.html"><span class="nx-n"><span class="nx-t"><b>Panchgani</b></span><span class="nx-d">14 to 21 Feb 2028</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar set" style="left:95.63%;width:2.19%"></i></span><span class="nx-tag"><span class="nx-len" hidden>8 days</span><span class="nx-grp" hidden><i class="v2-tbd">[to supply]</i></span><span class="nx-pr"><i class="v2-tbd">[to supply]</i></span><span class="nx-st">Dates set</span></span></a></li>
       </ol>
       <ul class="nx-key" aria-hidden="true"><li><i class="go"></i><span>Guaranteed to run</span></li><li><i class="open"></i><span>Booking open</span></li><li><i class="set"></i><span>Dates set</span></li><li><i class="soon"></i><span>Register interest</span></li></ul>
     </div>

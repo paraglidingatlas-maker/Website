@@ -42,8 +42,8 @@ OLD_ROW = re.compile(
     r'<span data-l="Length"><span class="sl-l">Length</span>(.*?)</span><span data-l="Group"><span class="sl-l">Group</span>(.*?)</span>'
     r'<span data-l="Price" class="v2-price"><span class="sl-l">Price</span>(.*?)</span><span class="v2-status ?([^"]*)">([^<]+)</span>')
 NEW_ROW = re.compile(
-    r'<li class="sl-row" data-dest="([a-z]+)"[^>]*><a href="([^"]+)"[^>]*><span class="nx-n"><b>([^<]+)</b>(?: <em>([^<]+)</em>)?'
-    r'<span class="nx-d">([^<]+)</span></span>.*?<span class="nx-len" hidden>(.*?)</span><span class="nx-grp" hidden>(.*?)</span>'
+    r'<li class="sl-row" data-dest="([a-z]+)"[^>]*><a href="([^"]+)"[^>]*><span class="nx-n">(?:<span class="nx-t">)?<b>([^<]+)</b>(?: <em>([^<]+)</em>)?'
+    r'(?:</span>)?<span class="nx-d">([^<]+)</span></span>.*?<span class="nx-len" hidden>(.*?)</span><span class="nx-grp" hidden>(.*?)</span>'
     r'<span class="nx-pr">(.*?)</span><span class="nx-st ?([^"]*)">([^<]+)</span>', re.S)
 
 
@@ -88,7 +88,7 @@ def rows_from(sec):
 
 
 CSS = r"""
-#destinations.sl{--nx-hair:color-mix(in srgb,var(--white) 10%,transparent);--nx-dim:color-mix(in srgb,var(--white) 58%,transparent);--nx-green:#5fd38a;--nx-ease:cubic-bezier(.16,1,.3,1);--nx-name:150px}
+#destinations.sl{--nx-hair:color-mix(in srgb,var(--white) 10%,transparent);--nx-dim:color-mix(in srgb,var(--white) 58%,transparent);--nx-green:#5fd38a;--nx-ease:cubic-bezier(.16,1,.3,1);--nx-name:150px;--nx-price:150px}
 #destinations.sl *,#destinations.sl *::before,#destinations.sl *::after{box-sizing:border-box}
 .sl .sl-head{margin:0 0 clamp(2rem,4vw,3rem);max-width:none;scroll-margin-top:5rem}
 .sl a{color:inherit;text-decoration:none}
@@ -134,29 +134,30 @@ CSS = r"""
 .nx-today b{color:var(--white);font-weight:600}
 .nx-today .nx-open[hidden]{display:none}
 .nx-today .nx-open::before{content:"\00b7";margin:0 .5em}
-.nx-top{display:grid;grid-template-columns:var(--nx-name) 1fr;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--nx-hair)}
+.nx-top{display:grid;grid-template-columns:var(--nx-name) 1fr var(--nx-price);align-items:end;padding-bottom:12px;border-bottom:1px solid var(--nx-hair)}
 .nx-m{position:relative;display:grid;grid-template-columns:repeat(var(--nx-n),1fr);padding-top:16px;font:500 .62rem/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--nx-dim)}
 .nx-m span{padding-left:4px;border-left:1px solid var(--nx-hair);white-space:nowrap}
 .nx-m span.is-y{border-left-color:var(--nx-dim)}
 .nx-m i{position:absolute;top:0;font:600 .62rem/1 var(--font-body);font-style:normal;color:var(--white);padding-left:4px}
 .nx-rows{list-style:none;margin:0;padding:0}
-.nx-rows .sl-row>a{display:grid;grid-template-columns:var(--nx-name) 1fr;align-items:center;min-height:58px;border-bottom:1px solid var(--nx-hair);transition:background .2s,box-shadow .2s}
+.nx-rows .sl-row>a{display:grid;grid-template-columns:var(--nx-name) 1fr var(--nx-price);align-items:center;min-height:58px;border-bottom:1px solid var(--nx-hair);transition:background .2s,box-shadow .2s}
 .nx-rows .sl-row>a:hover,.nx-rows .sl-row.is-on>a{background:color-mix(in srgb,var(--orange) 7%,transparent);box-shadow:inset 2px 0 0 var(--orange)}
 .nx-rows .sl-row.is-on .nx-n{padding-left:10px}
 .nx-n{font:400 .85rem/1.3 var(--font-body);color:var(--white);transition:padding .2s}
 .nx-n b{font:700 1.02rem/1.2 var(--font-display)}
 .nx-n em{font-style:normal;color:var(--gray-light);font-size:.82rem}
-.nx-n .nx-d{display:block;margin-top:2px;color:var(--nx-dim)}
+.nx-n .nx-d{display:block;margin-top:2px;color:var(--nx-dim);white-space:nowrap}
 .nx-tr{position:relative;height:58px;background:repeating-linear-gradient(90deg,var(--nx-hair) 0 1px,transparent 1px calc(100% / var(--nx-n)))}
 .nx-bar{position:absolute;top:23px;height:12px;border-radius:2px}
 .nx-bar.go{background:var(--orange);box-shadow:0 0 18px color-mix(in srgb,var(--orange) 45%,transparent)}
 .nx-bar.open{background:var(--white)}
 .nx-bar.set{border:1.5px solid var(--white)}
 .nx-bar.soon{border:1.5px dashed var(--nx-dim)}
-.nx-tag{position:absolute;top:50%;translate:0 -50%;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.nx-tag.is-l{flex-direction:row-reverse}
-.nx-pr{font:600 .92rem/1 var(--font-body);color:var(--white)}
-.nx-tag .nx-st{font-size:.6rem}
+/* the price and the status: a column of their own at the right, the figures in step; only the bar moves along the
+   season (audit 22 Dec 2026, 3.9: home-27) */
+.nx-tag{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;padding-left:10px;white-space:nowrap;text-align:right}
+.nx-pr{font:600 .92rem/1 var(--font-body);color:var(--white);font-variant-numeric:tabular-nums}
+.nx-tag .nx-st{font-size:.6rem;white-space:normal;line-height:1.25;text-wrap:balance}   /* a longer language's status ("Durchführung garantiert") takes two lines, never the track */
 .nx-key{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;font:500 .64rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--nx-dim)}
 .nx-key i{display:inline-block;width:18px;height:7px;margin-right:7px;border-radius:2px}
 .nx-key .go{background:var(--orange)}.nx-key .open{background:var(--white)}.nx-key .set{border:1.5px solid var(--white)}.nx-key .soon{border:1.5px dashed var(--nx-dim)}
@@ -164,15 +165,31 @@ CSS = r"""
   .nx{grid-template-columns:1fr}
   .nx-cards{min-height:440px}
 }
-@media (max-width:759px){
-  .nx-cards{min-height:500px}
-  .nx-top{grid-template-columns:1fr}
-  .nx-top>span{display:none}
+/* a narrow laptop: the card beside the chart leaves the season less room, so the columns are a little narrower and the
+   months smaller (the price column's English status may take two lines) */
+@media (min-width:1080px) and (max-width:1279px){
+  #destinations.sl{--nx-name:136px;--nx-price:124px}
   .nx-m{font-size:.56rem;letter-spacing:0}.nx-m span{padding-left:2px}
-  .nx-rows .sl-row>a{grid-template-columns:1fr;padding:12px 0 4px}
-  .nx-tr{height:54px}
-  .nx-bar{top:6px;height:10px}
-  .nx-tag,.nx-tag.is-l{left:0!important;right:auto!important;top:auto;bottom:6px;translate:0 0;flex-direction:row}
+}
+@media (max-width:759px){
+  #destinations.sl{--nx-name:140px;--nx-price:136px}
+  .nx-n .nx-d{font-size:.8rem}
+  .nx-m{font-size:.56rem;letter-spacing:0}.nx-m span{padding-left:2px}
+}
+/* a phone (audit 22 Dec 2026, 3.1: home-8): no line of months; each departure in two lines, its name and dates, then
+   its price and status, about 64px a row; the next departure's card shorter */
+@media (max-width:599px){
+  .nx-cards{min-height:380px}
+  .nx-top,.nx-tr,.nx-key{display:none}
+  .nx-rows .sl-row>a{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t d" "p s";align-items:baseline;gap:8px 14px;min-height:64px;padding:12px 0}
+  .nx-rows .sl-row.is-on>a{padding-left:10px;padding-right:10px}
+  .nx-rows .sl-row.is-on .nx-n{padding-left:0}
+  .nx-n,.nx-tag{display:contents}
+  .nx-tag{text-align:left}
+  .nx-t{grid-area:t;min-width:0}
+  .nx-n .nx-d{grid-area:d;margin:0;font-size:.85rem;text-align:right;white-space:nowrap}
+  .nx-pr{grid-area:p}
+  .nx-tag .nx-st{grid-area:s;justify-self:end;text-align:right}
 }
 @media (prefers-reduced-motion:reduce){.sl .nx-card,.sl .nx-card img{transition:none!important}}
 """
@@ -246,17 +263,15 @@ def build(rows, call, call_script):
         a, b, month = dates(r["d"])
         k = kind(r["cls"], r["lab"])
         l, w = pc(a), pc(b + dt.timedelta(days=1)) - pc(a)
-        left = l + w > 52
         st = '<span class="nx-st%s">%s</span>' % ({"go": " is-go", "soon": " is-soon"}.get(k, ""), r["lab"])
         tour = " <em>%s</em>" % r["tour"] if r["tour"] else ""
-        pos = ("right:%.2f%%" % (100 - l + 1.5)) if left else ("left:%.2f%%" % (l + w + 1.5))
         lanes.append(
-            '      <li class="sl-row" data-dest="%s" data-start="%s" data-end="%s"><a href="%s"><span class="nx-n"><b>%s</b>%s'
-            '<span class="nx-d">%s</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar %s" style="left:%.2f%%;width:%.2f%%"></i>'
-            '<span class="nx-tag%s" style="%s">'
-            '<span class="nx-len" hidden>%s</span><span class="nx-grp" hidden>%s</span><span class="nx-pr">%s</span>%s</span></span></a></li>'
+            '      <li class="sl-row" data-dest="%s" data-start="%s" data-end="%s"><a href="%s"><span class="nx-n"><span class="nx-t"><b>%s</b>%s</span>'
+            '<span class="nx-d">%s</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar %s" style="left:%.2f%%;width:%.2f%%"></i></span>'
+            '<span class="nx-tag">'
+            '<span class="nx-len" hidden>%s</span><span class="nx-grp" hidden>%s</span><span class="nx-pr">%s</span>%s</span></a></li>'
             % (r["dest"], a.isoformat(), b.isoformat(), r["href"], r["place"], tour, r["d"], k, l, w,
-               " is-l" if left else "", pos, r["len"], r["grp"], r["pr"], st))
+               r["len"], r["grp"], r["pr"], st))
         btn = "Register interest" if k == "soon" else "See the tour"
         img = '<img src="../../img/opening/%s" alt="" decoding="async"%s>' % (PHOTO[r["dest"]], "" if i == 0 else ' loading="lazy"')
         cards.append(
@@ -290,7 +305,7 @@ def build(rows, call, call_script):
     </div>
     <div class="nx-chart">
       <p class="nx-today"><b>Today</b> <b data-today></b><span class="nx-open">The season opens in <b data-days>0</b> days</span></p>
-      <div class="nx-top" aria-hidden="true" style="--nx-n:%d"><span></span><div class="nx-m">%s%s</div></div>
+      <div class="nx-top" aria-hidden="true" style="--nx-n:%d"><span></span><div class="nx-m">%s%s</div><span></span></div>
       <ol class="nx-rows" style="--nx-n:%d">
 %s
       </ol>
