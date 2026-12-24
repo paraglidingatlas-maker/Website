@@ -35,9 +35,23 @@
   text-underline-offset:.2em}
 
 /* long words: German and French headings break where the language allows, never past the edge */
-html[lang="de"] :is(h1,h2,h3,h4,.kit-kicker,.btn-solid,.btn-lines,legend,label,dt,th),
-html[lang="fr"] :is(h1,h2,h3,h4),html[lang="es"] :is(h1,h2,h3,h4){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
+html[lang="de"] :is(h3,h4,.kit-kicker,.btn-solid,.btn-lines,legend,label,dt,th),
+html[lang="fr"] :is(h3,h4),html[lang="es"] :is(h3,h4){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
   hyphenate-limit-chars:10 4 4}   /* chat 36: only long words break ("dei-nen", "ap-prendre" did) */
+/* the big titles (h1, h2) break a word only where it is written to (a hyphen or a soft hyphen), never where the
+   browser guesses ("unverbindli-ches" in the booking band's title). Audit 22 Dec 2026, 3.6 (home-11). Below 600px a
+   phone's line is narrower than the longest compounds ("Geschwindigkeitsrekordversuch", "Wissensdatenbank"), which
+   would otherwise break with no hyphen at all: there only a word of 16 letters or more may be hyphenated, with at
+   least 7 letters before the break and 6 after, so "unverbindliches" still never is */
+html:is([lang="de"],[lang="fr"],[lang="es"]) :is(h1,h2){hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+@media (max-width:599px){
+  html:is([lang="de"],[lang="fr"],[lang="es"]) :is(h1,h2){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:16 7 6}
+}
+/* the booking band's title in German: room for its compounds, 40 characters where English has 30 (3.6) */
+html[lang="de"] .v4-call-title{max-width:40ch}
+/* a footer link is one long word in German ("Teilnahmevereinbarung") with its EN mark: it may break where German
+   breaks, so a phone's narrow footer column never runs past the screen (360px: 8px sideways) */
+html:not([lang="en"]) footer a{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 /* Chinese: the system's own Chinese face (no web font download, which mainland China may block) */
 html[lang="zh-Hans"] body{font-synthesis:none}
 html[lang="zh-Hans"] :is(h1,h2,h3,h4){letter-spacing:0;line-break:strict}

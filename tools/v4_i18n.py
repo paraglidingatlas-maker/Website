@@ -164,7 +164,42 @@ def fmt_num(v, lang):
     out = format_decimal(n, format="#,##0" + ("." + "0" * dec if dec else ""), locale=LANGS[lang]["babel"])
     if lang == "es" and "." not in s and re.match(r"^\d,\d{3}$", s):
         out = s.replace(",", ".")          # 1.200: Spanish groups four digits too in prices and heights (RAE)
-    return cur + out
+    return with_currency(out, cur, lang) if cur else out
+
+
+def with_currency(num, cur, lang):
+    """A price the language's way (audit 22 Dec 2026, 3.6: home-26): the symbol where the language's own currency
+    pattern puts it (CLDR, via babel), with its own space: 1.300 € in German, 1 300 € in French, 1.300 € in Spanish,
+    €1,300 in Chinese. The symbol stays as the English page writes it (€, US$), so a dollar stays a US dollar."""
+    from babel import Locale
+    pat = Locale.parse(LANGS[lang]["babel"]).currency_formats["standard"].pattern.split(";")[0]
+    k = pat.find("\u00a4")
+    if k < 0:
+        return cur + num
+    if k == 0:                                         # before the number, and the space the pattern gives it
+        gap = pat[1] if len(pat) > 1 and pat[1] in " \u00a0\u202f" else ""
+        return cur + gap + num
+    gap = pat[k - 1] if pat[k - 1] in " \u00a0\u202f" else ""
+    return num + gap + cur
+
+
+def local_months(src, lang):
+    """The home opening's season line (<ol class="rt-m">, not a segment) in the language's own month words (audit 3.6:
+    home-10, home-11): CLDR's abbreviated months (babel), the same words the departures' chart has from the
+    translations (März, Apr., Sept.; mars, avr., sept.), each as its first letter and the rest (the line's narrow
+    widths show the first letter or the whole word); the year beside a month and the quarter class stay."""
+    from babel.dates import get_month_names
+    names = get_month_names("abbreviated", context="format", locale=LANGS[lang]["babel"])
+
+    def ol(m):
+        def li(x):
+            mo = MON3.get((x.group(2) + x.group(3)).lower())
+            if not mo:
+                return x.group(0)
+            w = names[mo]
+            return "%s%s<span class=\"l\">%s</span>" % (x.group(1), w[:1], w[1:])
+        return re.sub(r'(<li(?: class="q")?>)([A-Z])<span class="l">([a-z]+)</span>', li, m.group(0))
+    return re.sub(r'<ol class="rt-m".*?</ol>', ol, src, flags=re.S)
 
 
 def fmt_date(kind, v, lang):
@@ -1040,6 +1075,7 @@ def build_page(page, lang, avail_by_page, mem):
         out = walk(src, page, vt, va)
     finally:
         FACTS_LANG[0] = None
+    out = local_months(out, lang)
     here_pages = {p for p, av in avail_by_page.items() if lang in av}
     out = relink(out, page, lang, here_pages)
     out, binding = mark_binding(out, lang)
