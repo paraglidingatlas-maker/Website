@@ -3873,6 +3873,25 @@ html body .clb-close-a em{font-style:normal;font-size:var(--fs-small);line-heigh
 }
 @media (max-width:600px){ html body .clb-close-in{grid-template-columns:minmax(0,1fr);} }
 
+/* ===== THE SITE-WIDE SYSTEM, ROUND 10 (audit 22 Dec 2026, docs/v4-audit-plan-2026-12-22.md) ===== */
+/* 10.1 The in-page bars (the trips' chapters, the knowledge base's "On this page"). The first chapter starts on the
+   page's edge, under the logo. A bar that runs past the screen fades where more of it follows, over as much as is
+   hidden there, 40px at most (src/v2-immersive.js, part 22, writes --fl and --fr and marks the sides is-l, is-r), so
+   the end of the bar and a word whole in view are never faded; a link reached by Tab or brought into view stops at
+   the page's edge. The knowledge base's chapter being read is white over the orange rule its hover has. On a wide
+   trip page the price and Hold a place hold the bar's right end over their own fade, so the bar takes none there. */
+html .dst-jump-in{scroll-padding-inline:var(--edge-x);}
+html .dst-jump-in > a:first-child{padding-left:0;}
+html.v4-calm .dst-jump-in > a:first-child .v4c-bar{left:0;}
+html .dst-jump-in:is(.is-l,.is-r){
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent);}
+@media (min-width:821px){
+  html .dst-jump-in:is(.is-l,.is-r):has(> .v4u-jbook){-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px));
+    mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px));}
+}
+html .v4u-jump a[aria-current]{color:var(--white);border-bottom-color:var(--orange);}
+
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);

@@ -279,15 +279,22 @@ def links():
             if i < 0 or j < 0:
                 fail("Flight Mechanics has no questions section")
             j += len("</section>")
-            block = (STRIP[0] + NEED[0] + "<style>%s</style>" % STRIP_CSS + strip.replace(
-                "</section>", '<p class="az-link"><a href="encyclopedia/index.html">'
-                "Every question in the Knowledge Base, A to Z &rarr;</a></p></section>", 1) + NEED[1] + STRIP[1])
+            # the review copy's strip carries its own link to the A to Z now; it is added only where it has none
+            # (the page showed "Every question in the Knowledge Base, A to Z" twice, one under the other)
+            if 'class="az-link"' not in strip:
+                strip = strip.replace("</section>", '<p class="az-link"><a href="encyclopedia/index.html">'
+                                      "Every question in the Knowledge Base, A to Z &rarr;</a></p></section>", 1)
+            block = STRIP[0] + NEED[0] + "<style>%s</style>" % STRIP_CSS + strip + NEED[1] + STRIP[1]
             out = out[:j] + block + out[j:]
         if rel == "knowledge-base.html":
             i = out.rfind("</main>")
             if i < 0:
                 fail("the knowledge base page has no </main>")
-            # after the climb's last level, inside <main>
+            # after the climb's last level, inside <main>, before the page's closing band (search, ask, listen:
+            # audit 22 Dec 2026, 8.8), which stays the last thing on the page
+            c = out.rfind('<section class="clb-close"', 0, i)
+            if c >= 0:
+                i = c
             out = out[:i] + band(cards).replace(NEED[0], NEED[0] + "<style>%s</style>" % BAND_CSS, 1) + "\n" + out[i:]
         if out != src:
             open(fp, "w", encoding="utf-8").write(out)

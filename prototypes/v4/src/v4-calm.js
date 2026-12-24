@@ -79,8 +79,10 @@
       cur = c;
       links.forEach(function (a, k) { if (k === c) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       // on a phone the bar scrolls; bring the chapter being read into view, eased by the loop, with
-      // the one before it whole at the bar's left inset (never a word cut at the edge)
-      if (sc.scrollWidth > sc.clientWidth + 1) {
+      // the one before it whole at the bar's left inset (never a word cut at the edge). A chapter already
+      // whole in view moves nothing (audit 22 Dec 2026, 10.1: a bar 10px too wide slid off the page's edge)
+      var a = links[c], l = a.offsetLeft - sc.scrollLeft;
+      if (sc.scrollWidth > sc.clientWidth + 1 && (l < 0 || l + a.offsetWidth > sc.clientWidth)) {
         sx = sc.scrollLeft;
         tx = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, links[Math.max(0, c - 1)].offsetLeft - links[0].offsetLeft));
         kick();

@@ -48,7 +48,8 @@ function set(c) {
 if (c === cur) return;
 cur = c;
 links.forEach(function (a, k) { if (k === c) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-if (sc.scrollWidth > sc.clientWidth + 1) {
+var a = links[c], l = a.offsetLeft - sc.scrollLeft;
+if (sc.scrollWidth > sc.clientWidth + 1 && (l < 0 || l + a.offsetWidth > sc.clientWidth)) {
 sx = sc.scrollLeft;
 tx = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, links[Math.max(0, c - 1)].offsetLeft - links[0].offsetLeft));
 kick();

@@ -66,11 +66,8 @@ html.v4-calm .v4c-bar{position:absolute;left:.95rem;right:.95rem;bottom:.55rem;h
   opacity:0;transition:opacity var(--dur-s) var(--ease);}
 html.v4-calm .dst-jump a[aria-current] .v4c-bar{opacity:1;}
 html.v4-calm .v4c-bar::after{content:"";position:absolute;inset:0;background:var(--orange);transform:scaleX(var(--p,0));transform-origin:0 50%;}
-@media (max-width:820px){
-  /* the left fade covers the bar's own inset, where the label before the one in view would show a sliver */
-  html.v4-calm .dst-jump-in{-webkit-mask-image:linear-gradient(90deg,transparent 1rem,var(--white) 2.4rem,var(--white) calc(100% - 2.75rem),transparent);
-    mask-image:linear-gradient(90deg,transparent 1rem,var(--white) 2.4rem,var(--white) calc(100% - 2.75rem),transparent);}
-}
+/* its edges fade only where more of it follows (src/v2.css, audit 22 Dec 2026, 10.1): the static fade on both sides
+   faded the first chapter's first letters at the start and the last chapter's at the end */
 /* the phone's booking bar slides away and back, it does not vanish */
 html.v4-calm .dst-mobar{transition:transform var(--dur-m) var(--ease),visibility 0s linear var(--dur-m);}
 html.v4-calm .dst-mobar.show{transition-delay:0s;}

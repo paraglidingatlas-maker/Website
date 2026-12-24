@@ -1716,3 +1716,71 @@
   function all() { [].forEach.call(d.querySelectorAll('img[src*="i.ytimg.com/vi/"],img[srcset*="i.ytimg.com/vi/"]'), arm); }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", all); else all();
 })();
+
+/* 22. THE IN-PAGE BARS (audit 22 Dec 2026, 10.1): the trips' chapters and the knowledge base's "On this page".
+   A bar that runs past the screen fades only where more of it follows, over as much as is hidden there (is-l, is-r,
+   --fl, --fr; src/v2.css), so a word whole in view is never faded and the bar's end shows it is the end. The knowledge base's bar marks the chapter being read
+   and brings it into view with the one before it whole at the bar's left inset, as the trips' bar does
+   (src/v4-calm.js), and it lets go when its last chapter ends: past the questions it leaves with the page, as if
+   its box ended with the article, and comes back on the way up. Reduced motion: the bar jumps instead of gliding. */
+(function () {
+  "use strict";
+  var d = document, w = window;
+  function init() {
+    var bar = d.querySelector(".dst-jump"), sc = bar && bar.querySelector(".dst-jump-in");
+    if (!sc) return;
+    // the fade on each side as wide as what is hidden there, 40px at most (src/v2.css)
+    function edges() {
+      var max = sc.scrollWidth - sc.clientWidth, l = max > 1 ? Math.max(0, sc.scrollLeft) : 0, r = max > 1 ? Math.max(0, max - sc.scrollLeft) : 0;
+      sc.classList.toggle("is-l", l > 1);
+      sc.classList.toggle("is-r", r > 1);
+      sc.style.setProperty("--fl", Math.round(Math.min(40, l)) + "px");
+      sc.style.setProperty("--fr", Math.round(Math.min(40, r)) + "px");
+    }
+    sc.addEventListener("scroll", edges, { passive: true });
+    w.addEventListener("resize", edges, { passive: true });
+    w.addEventListener("load", edges);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(edges);
+    edges();
+    // the trips' bar marks its chapter itself (src/v4-calm.js)
+    if (!bar.classList.contains("v4u-jump") || d.documentElement.classList.contains("v4-calm")) return;
+    var reduce = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var secs = [], links = [].slice.call(sc.querySelectorAll('a[href^="#"]')).filter(function (a) {
+      var s = d.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      if (s) secs.push(s);
+      return !!s;
+    });
+    if (!links.length) return;
+    var cur = -1, off = 0, queued = false;
+    function set(c) {
+      if (c === cur) return;
+      cur = c;
+      links.forEach(function (a, k) { if (k === c) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      var max = sc.scrollWidth - sc.clientWidth, a = links[c], l = a.offsetLeft - sc.scrollLeft;
+      if (max <= 1 || (l >= 0 && l + a.offsetWidth <= sc.clientWidth)) return;   // already whole in view
+      var to = Math.max(0, Math.min(max, links[Math.max(0, c - 1)].offsetLeft - links[0].offsetLeft));
+      if (Math.abs(to - sc.scrollLeft) > 1) sc.scrollTo({ left: to, behavior: reduce ? "auto" : "smooth" });
+    }
+    function frame() {
+      queued = false;
+      // the chapter being read: the last whose top is above the middle of the screen (before the first, the first)
+      var mid = w.innerHeight * 0.5, c = 0;
+      for (var k = 0; k < secs.length; k++) if (secs[k].getBoundingClientRect().top <= mid) c = k;
+      set(c);
+      // past the last chapter the bar goes up with it
+      var h = bar.offsetHeight, end = secs[secs.length - 1].getBoundingClientRect().bottom;
+      var to = Math.max(-h - 2, Math.min(0, Math.round(end - h)));
+      if (to !== off) {
+        off = to;
+        bar.style.transform = off ? "translate3d(0," + off + "px,0)" : "";
+        bar.style.visibility = off <= -h - 2 ? "hidden" : "";
+      }
+    }
+    function kick() { if (!queued) { queued = true; w.requestAnimationFrame(frame); } }
+    w.addEventListener("scroll", kick, { passive: true });
+    w.addEventListener("resize", kick, { passive: true });
+    d.addEventListener("toggle", kick, true);
+    frame();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+})();
