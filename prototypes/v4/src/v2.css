@@ -3951,6 +3951,7 @@ html .page-wrap > nav.v4-tight > .v4-open{display:none;}
 @media (max-width:600px){
   :root{--nav-h:73px;}
   html .page-wrap > nav{padding-top:14px;padding-bottom:14px;}
+  html .page-wrap > nav.v2-nav-pinned{padding-top:14px;padding-bottom:14px;}   /* the header that comes back on the way up: not taller than at the top */
   html .v4-menu-bar{min-height:72px;padding-block:14px;}
 }
 
