@@ -26,7 +26,7 @@ import * as THREE from "./lib/three.module.min.js";
   function measureKeep() { KR.read = rectOf(readBox); KR.ctl = rectOf(ctlBox); KR.head = rectOf(head); KR.ch = rectOf(s.querySelector(".v4i-fl-c.is-on")); KR.top = head ? head.offsetHeight + (head.offsetTop || 0) + 10 : 120; KR.gut = head ? head.offsetLeft || 24 : 24;
     function extra(list, on) { var out = []; if (on) list.forEach(function (sel) { var el = s.querySelector(sel); if (!el || el.hidden || !el.getClientRects().length) return; var r = rectOf(el); if (r[2] - r[0] > 17 && r[3] - r[1] > 17) out.push(r); }); return out; }
     if (D.keepFree || D.keepFlight) { KR.free = extra(D.keepFree || [], free); KR.flight = extra(D.keepFlight || [], !free); dirty = true; } }   // a page may keep its own controls clear of the names too, by hand or in flight
-  var KP = [], kpT = 0, LB = [];                          // LB: the boxes of the names shown this frame, which the figures keep off (audit 4.3)                                   // a page may keep the names clear of its own bars over the stage too (D.keepPage), looked at a few times a second
+  var KP = [], kpT = 0, LB = [];                          // LB: the plates and the boxes of the names shown this frame, which the figures keep off (audit 4.3)                                   // a page may keep the names clear of its own bars over the stage too (D.keepPage), looked at a few times a second
   function measurePage() { KP = []; (D.keepPage || []).forEach(function (sel) { var el = document.querySelector(sel); if (!el) return; var cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < 0.05) return; var r = rectOf(el); if (r[2] - r[0] > 17 && r[3] - r[1] > 17 && r[3] > 0 && r[1] < Hh) KP.push(r); }); }
   var ctl = s.querySelector(".v4i-fl-ctl"), dlg = document.getElementById("v4i-fl-dlg"), hint = s.querySelector(".v4i-fl-hint");
   var G = D.grid, mpp = G.mpp, exag = G.exag, base = G.base_m, sizeX = G.w * mpp, sizeY = G.h * mpp;
@@ -672,7 +672,9 @@ import * as THREE from "./lib/three.module.min.js";
     });
     /* the pins: priority order, in frame, near enough, not behind the ground, not on another label or a plate */
     var best = null, bd = 99, boxes = cardBoxes.slice(), shown = 0, cx = W / 2, cy = Hh / 2, keep = [KR.ch, KR.read, KR.ctl, KR.head].concat(free && KR.free ? KR.free : [], !free && KR.flight ? KR.flight : [], KP).filter(Boolean);
-    boxes = boxes.concat(keep); LB = [];
+    // the figures keep off the same plates as the names (the step card, its readout, the controls, the heading, the
+    // page's own bars), not only off the names: a flamingo stood across "Rift Valley" on a phone (audit 4.3, repair)
+    boxes = boxes.concat(keep); LB = keep.slice();
     function inKeep(x, y) { for (var q = 0; q < keep.length; q++) { var o = keep[q]; if (x > o[0] && x < o[2] && y > o[1] && y < o[3]) return true; } return false; }
     pls.forEach(function (g) {
       var c = g.getAttribute("data-c"), pt = wpWorld[c], pr = project(pt), dist = pt.distanceTo(p.cam), x = pr[0], y = pr[1], tw = g._tw || 60, show = false, side = 0, far = false;
