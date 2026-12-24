@@ -314,6 +314,10 @@ html.e-move .e-stage.is-done .e-cam{visibility:hidden}
 .e-run em{font-style:normal;font-size:var(--fs-small);line-height:1.5;color:var(--gray-light);margin-top:.15rem}
 .e-pk-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:clamp(1.2rem,2.4vw,1.6rem)}
 .e-pk-foot .btn-solid{margin:0;transform-origin:100% 0}   /* it ends on the card's right edge: the slant leans in from there (audit 1.5) */
+/* every card's foot one height, its words and its button centred on one line: the solid Check dates and the outlined
+   one both 48px tall (audit 22 Dec 2026, 5.10, media-21: the solid one stood 5px taller, its label 3px higher) */
+.e-pk-foot{min-height:3rem}
+.e-pk-foot :is(.btn-solid,.btn-lines){display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-top:0;padding-bottom:0}
 .e-pk-price{font-size:var(--fs-micro);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-light)}
 .e-addons{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.6rem;margin:clamp(1.4rem,3vw,2rem) 0 0;font-size:var(--fs-body-s);color:var(--gray-light)}
 .e-addons b{font-size:var(--fs-micro);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
@@ -715,6 +719,9 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
   .e-plus{display:flex;align-items:center;gap:.9rem;padding:0;font-size:1.35rem}
   .e-plus::before,.e-plus::after{content:"";flex:1 1 0;height:1px;background:var(--line)}
   .e-tl{height:3.2rem}
+  /* a phone: each pill on its own dates, without the rounded ends that reach past them, so May's two events (PWC, then
+     Bassano five days later) keep 4px or more apart down to a 320px screen (audit 22 Dec 2026, 5.8, media-16) */
+  .e-tl-k{left:calc(var(--x) * 100%);width:max(8px,calc(var(--w,0) * 100%))}
   .e-tl-m{padding-left:.3rem;font-size:.6875rem;letter-spacing:.06em}
   .e-tl-today i{font-size:.6875rem;letter-spacing:.08em}
   /* the edition and the place each on their own line, no middot at a line's start (critic-1-8) */
