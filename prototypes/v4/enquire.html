@@ -147,12 +147,14 @@ legend{font-family:var(--font-display);font-weight:600;color:var(--white);font-s
   outline:none;border-color:var(--orange);}
 .enq-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0 1.1rem;}
 
-.enq-consent{display:flex;gap:.75rem;align-items:flex-start;border:0;border-top:1px solid;
+/* the consent: the box and its sentence are one label, so a tap anywhere on the sentence ticks it, and the box is
+   22px, on the sentence's first line (audit 22 Dec 2026, 4.6) */
+.enq-consent{display:flex;gap:.85rem;align-items:flex-start;border:0;border-top:1px solid;cursor:pointer;
   border-image:linear-gradient(90deg,var(--rule),transparent) 1;
   background:radial-gradient(120% 140% at 0% 0%,rgba(180,180,180,.05),transparent 75%);
   padding:1.1rem 1.2rem;margin:0 0 1.5rem;}
-.enq-consent input{margin-top:.25rem;flex:0 0 auto;width:1rem;height:1rem;accent-color:var(--orange);}
-.enq-consent label{color:var(--gray-light);font-size:.88rem;line-height:1.7;}
+.enq-consent input{margin:.05rem 0 0;flex:0 0 auto;width:22px;height:22px;accent-color:var(--orange);cursor:pointer;}
+.enq-consent-t{color:var(--gray-light);font-size:.88rem;line-height:1.7;}
 .enq-consent a{color:var(--orange);}
 .enq-status{color:var(--gray-light);font-size:.9rem;line-height:1.7;margin:1rem 0 0;min-height:1.2rem;}
 .enq-status.bad{color:var(--orange);}
@@ -417,10 +419,10 @@ if (/[?&]trip=media(?:&|$)/i.test(location.search)) { document.documentElement.c
         </div>
       </fieldset>
 
-      <div class="enq-consent">
+      <label class="enq-consent">
         <input type="checkbox" id="consent" name="consent" required>
-        <label for="consent">I am happy for Paragliding Atlas to use these details to answer my enquiry. I understand they are kept for up to 24 months <span data-enq="trip">if this does not become a booking</span><span data-enq="media">if no coverage is agreed</span>, that they are not sold or shared for marketing, and that I can ask for them to be deleted at any time. See the <a href="privacy-policy.html">Privacy Policy</a>.</label>
-      </div>
+        <span class="enq-consent-t">I am happy for Paragliding Atlas to use these details to answer my enquiry. I understand they are kept for up to 24 months <span data-enq="trip">if this does not become a booking</span><span data-enq="media">if no coverage is agreed</span>, that they are not sold or shared for marketing, and that I can ask for them to be deleted at any time. See the <a href="privacy-policy.html">Privacy Policy</a>.</span>
+      </label>
       <!-- Media mode, arriving from the Media page's dates form with the event already filled: the second of two steps -->
       <div class="enq-step" id="enqStep" hidden>
         <p><b>Step 2 of 2.</b> Your event is filled in from the Media page: check it, tick the box and send.</p>
