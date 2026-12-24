@@ -2091,6 +2091,11 @@ html.v4-menu-open{overflow:hidden;}
 .v4-next-a{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:var(--fs-h2);line-height:1.15;
   color:var(--white);text-decoration:none;letter-spacing:-.015em;transition:color .2s var(--ease);max-width:26ch;}
 .v4-next-a i{display:inline-block;font-style:normal;color:var(--orange);transition:translate .25s var(--ease);}
+/* a page whose link still has its arrow as the link's own child (the translated pages made before 9.7, the samples)
+   keeps the layout that markup was made for, the words one block and the arrow beside them, until it is made again
+   from its English page */
+.v4-next-a:has(> i){display:inline-flex;align-items:center;gap:.8rem;}
+.v4-next-a:has(> i) .v4-nw{display:contents;}
 .v4-next-a:hover{color:var(--orange);}
 .v4-next-a:hover i{translate:.3rem 0;}
 /* a topic: its two links become the page's last word */

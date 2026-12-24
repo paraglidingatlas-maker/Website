@@ -132,7 +132,7 @@ def build():
         '</div></div></div></section>')
 
     main = ('<main id="v4-main">\n<script type="application/json" id="v4l-data">%s</script>\n' % data_js + flight + "\n" + finder + "\n" + browse + "\n" +
-            '<section class="v4-next"><div class="v4-next-in"><span class="kit-kicker">Browse by subject</span><a class="v4-next-a" href="tags.html">Topics <i aria-hidden="true">&rarr;</i></a></div></section>\n</main>')
+            '<section class="v4-next"><div class="v4-next-in"><span class="kit-kicker">Browse by subject</span><a class="v4-next-a" href="tags.html"><span class="v4-nw">Topics&nbsp;<i aria-hidden="true">&rarr;</i></span></a></div></section>\n</main>')
     i = t.index('<main id="v4-main">'); j = t.index("</main>") + len("</main>")
     t = t[:i] + main + t[j:]
     for js in ("library-episodes.js", "episode-modal.js", "v2-library.js"):              # the old rows' scripts: nothing for them here

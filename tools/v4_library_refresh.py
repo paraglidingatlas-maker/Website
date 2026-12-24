@@ -196,7 +196,9 @@ def main():
     ng = len(guest_list(eps))
     sub(r'data-all="All \d+ guests" data-few="Fewer guests">All \d+ guests', 'data-all="All %d guests" data-few="Fewer guests">All %d guests' % (ng, ng))
     sub(r'<div class="v4l-topics">.*?</div>', lambda _m: '<div class="v4l-topics">%s</div>' % topics(eps), 1)
-    sub(r'(<a class="v4-next-a" href="tags.html">Topics <i aria-hidden="true">&rarr;</i></a>)(?:<div class="v4l-next-t">.*?</div>)?',
+    # (the link as tools/v4_pass.py next_arrow writes it, the arrow on its word, audit 22 Dec 2026, 9.7; or as before)
+    sub(r'(<a class="v4-next-a" href="tags.html">(?:<span class="v4-nw">Topics&nbsp;<i aria-hidden="true">&rarr;</i></span>|'
+        r'Topics <i aria-hidden="true">&rarr;</i>)</a>)(?:<div class="v4l-next-t">.*?</div>)?',
         lambda _m: _m.group(1) + next_topics(eps), 1)
     sub(r'(<span class="v4l-hn">All )\d+( Conversations</span>)', r"\g<1>%d\2" % N)
     sub(r'<div class="v4l-list">.*?</div><button class="v4l-more" type="button">Show \d+ more</button>',
