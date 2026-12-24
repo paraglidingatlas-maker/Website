@@ -28,6 +28,7 @@ import datetime as dt
 import html as H
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "prototypes", "v4", "samples", "departures", "index.html")
@@ -40,6 +41,22 @@ PHOTO = {"india": "opening/india-ground.webp", "kenya": "opening/kenya-9492-grou
          "panchgani": "opening/panchgani-ground.webp", "kazakhstan": "opening/kazakhstan-ground.webp",
          "peru": "opening/peru-ground.webp", "norway": "norway/lofoten.webp"}
 TBD = "[to supply]"
+
+
+def photo(rel, first):
+    """A card's photograph. An opening photograph comes as the opening has it (tools/v4_home_opening.py ground_sources):
+    the copy a screen takes, so the place's photograph is fetched once for the opening and its card, and a phone takes
+    the 1280 copy, not the 1,600px file (audit 22 Dec 2026, 3.10, rounds 2 to 4 repair). Only the first card's comes
+    with the page; the others wait (data-v4-srcset, data-v4-src) until the script below wakes them."""
+    a = "" if first else "data-v4-"
+    tag = '<img %ssrc="../../img/%s" alt="" decoding="async">' % (a, rel)
+    if rel.startswith("opening/"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import v4_home_opening as O
+        srcs = O.ground_sources(rel.split("/", 1)[1], "../../img/opening/", a + "srcset")
+        if srcs:
+            tag = "<picture>" + srcs + tag + "</picture>"
+    return tag
 
 
 def plain(v):
@@ -268,7 +285,10 @@ SCRIPT = r"""<script>
   var on = -1, back = 0;
   /* a card's photograph waits until the card is about to show: the one shown, and all of them once the visitor points
      at the chart (audit 3.10) */
-  function wake(c) { var im = c.querySelector('img[data-v4-src]'); if (im) { im.src = im.getAttribute('data-v4-src'); im.removeAttribute('data-v4-src'); } }
+  function wake(c) {
+    [].forEach.call(c.querySelectorAll('source[data-v4-srcset]'), function (so) { so.srcset = so.getAttribute('data-v4-srcset'); so.removeAttribute('data-v4-srcset'); });
+    var im = c.querySelector('img[data-v4-src]'); if (im) { im.src = im.getAttribute('data-v4-src'); im.removeAttribute('data-v4-src'); }
+  }
   function show(i) {
     if (i === on) return; on = i; wake(cards[i]);
     cards.forEach(function (c, k) {
@@ -336,8 +356,7 @@ def build(rows, call, call_script):
         btn = "Register interest" if k == "soon" else "See the tour"
         # only the first card's photograph comes with the page (it shows without script); the others wait until their card
         # is about to show (the script below), so the page does not fetch every place's photograph for one card (audit 3.10)
-        img = ('<img src="../../img/%s" alt="" decoding="async">' % PHOTO[r["dest"]] if i == 0 else
-               '<img data-v4-src="../../img/%s" alt="" decoding="async">' % PHOTO[r["dest"]])
+        img = photo(PHOTO[r["dest"]], i == 0)
         cards.append(
             '      <a class="nx-card%s" href="%s"%s>%s<p class="nx-k"><span class="nx-next">Next departure</span><span class="nx-up">Coming up</span></p>'
             '<h3><b>%s</b>%s</h3><p class="nx-when">%s</p>'

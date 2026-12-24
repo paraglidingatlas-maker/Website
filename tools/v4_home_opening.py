@@ -6,7 +6,9 @@ route over a giant place name with the wing cut out in front of it, and E's move
 Its source is the sample the owner reviews, prototypes/v4/samples/opening/index.html. This copies that sample into the
 v4 home page in place of the old hero (the footage, the ridge drawing and the headline):
 
-  - its photo layers into prototypes/v4/img/opening/ (only the files that differ are written);
+  - its photo layers into prototypes/v4/img/opening/ (only the files that differ are written), and each place's
+    photograph in smaller copies beside them, the copy a screen takes chosen by the page and the script alike
+    (ground_copies, ground_tiers);
   - its hero markup between marks in prototypes/v4/index.html, the page links made the home page's own;
   - its styles fenced to #held (every rule scoped, its classes on <html> renamed op-*, its keyframes op-*), so the
     site's styles and the opening's leave each other alone; the sample's own header, body and font rules stay out;
@@ -29,6 +31,12 @@ MARK = ("<!-- v4-home-opening: tools/v4_home_opening.py -->", "<!-- /v4-home-ope
 HEAD = ("<!-- v4-home-opening-head -->", "<!-- /v4-home-opening-head -->")
 TAIL = ("<!-- v4-home-opening-script -->", "<!-- /v4-home-opening-script -->")
 MEDIA = (".webp", ".jpg", ".png", ".mp4", ".webm")
+# each place's photograph in smaller copies (audit 22 Dec 2026, 3.10, rounds 2 to 4 repair): see ground_copies()
+COPY_W = (800, 1280, 1920)     # a copy only where the photograph is wider
+COPY_Q = 80                    # WebP quality of a copy
+SLACK = 1.15                   # a copy serves while the photograph is drawn at most 15% wider than the copy
+PHONE_MAX = 860                # the opening's phone and tablet layout: up to 860px, its stage at least 560px tall
+STAGE_MIN = (560, 680)         # the stage's least height: phone and tablet layout, wider (max(100svh,560px); 680px)
 HTML_CLASSES = ("js", "arrive", "fine", "gl", "gl-on")        # the classes the opening puts on <html>
 KEYFRAMES = ("settle", "glide-away", "glide", "draw", "rise", "bump")
 SKIP = re.compile(r"^(\*|html|body|a|img|button|:root|\.nav\b|\.nav-|\.cta\b|\.menu\b|\.band\b|\.figs\b|\.logo\b)")
@@ -322,6 +330,142 @@ def first_frame(css):
                   'background:url(%s) var(--gx) var(--gy)/cover no-repeat;filter:saturate(.95) brightness(var(--dim))}' % uri)
 
 
+def px(v):
+    return "%gpx" % round(v, 1)
+
+
+def ground_copies():
+    """Each place's photograph in smaller copies, 800, 1280 and 1920px wide where the photograph is wider (audit 22 Dec
+    2026, 3.10, rounds 2 to 4 repair: every screen fetched the 1,600px India photograph, 351 KB, phones included), as
+    <stem>-<width>.webp in img/opening/, made from the sample's own file (its JPEG where it has one, so a WebP is not
+    encoded twice). A copy that exists at its size is left alone, so a second run writes nothing; a photograph that
+    changes shape gets new copies (delete the copies to remake them after a same-size change).
+    Returns {photograph's WebP name: [(width, copy name)]}, narrowest first."""
+    from PIL import Image
+    out = {}
+    for f in sorted(os.listdir(SRC)):
+        m = re.match(r"(.+-ground)\.webp$", f)
+        if not m:
+            continue
+        stem = m.group(1)
+        best = stem + ".jpg" if os.path.exists(os.path.join(SRC, stem + ".jpg")) else f
+        with Image.open(os.path.join(SRC, best)) as im:
+            im = im.convert("RGB")
+            for w in COPY_W:
+                # never larger than the photograph, nor one no screen would take (ground_tiers: Panchgani's wide
+                # photograph is drawn at least 1,111px wide, so it has no 800)
+                if w >= im.width or STAGE_MIN[0] * im.width / im.height > w * SLACK:
+                    continue
+                h = round(im.height * w / im.width)
+                name, ok = "%s-%d.webp" % (stem, w), False
+                p = os.path.join(IMG, name)
+                if os.path.exists(p):
+                    with Image.open(p) as c:
+                        ok = c.size == (w, h)
+                if not ok:
+                    im.resize((w, h), Image.LANCZOS).save(p, "WEBP", quality=COPY_Q, method=6)
+                out.setdefault(f, []).append((w, name))
+    return out
+
+
+def ground_tiers(name):
+    """Which copy of a place's photograph a screen takes: [((max width, max height), copy name)], narrowest first, each
+    screen box inside the next (the rest take the photograph itself). The photograph covers the opening's stage, the
+    width of the screen and its height (at least 560px tall up to 860px wide, 680px wider), so it is drawn
+    max(width, height x its shape) wide; a copy serves while that is at most 15% wider than the copy (India's 1280
+    copy drawn 1,440px wide is hard to tell from the photograph: 34.7 dB). The copies count the screen's CSS pixels,
+    not its device pixels: the photograph lies under the dim, the mist and the words, and a laptop's sharp screen has
+    always had the 1,600px photograph on a 2,880px canvas. On a phone held upright that is the 1280 copy (the 1,600px
+    file was drawn about 1,270px wide there), a phone on its side the 800, a laptop up to 1,472 by 981px the 1280, a
+    wider screen the photograph, or Kenya's 1920.
+    tools/v4_departures_next.py gives Every Departure's cards the same copies, so a place's photograph comes once."""
+    from PIL import Image
+    with Image.open(os.path.join(IMG, name)) as im:
+        a = im.width / im.height
+    stem = name[:-len(".webp")]
+    ws = sorted(int(m.group(1)) for m in (re.match(re.escape(stem) + r"-(\d+)\.webp$", f) for f in os.listdir(IMG)) if m)
+    out = []
+    for w in ws:
+        mw, mh = w * SLACK, w * SLACK / a
+        if STAGE_MIN[0] * a > mw:          # even the phone's shortest stage draws it wider: this copy never serves
+            continue
+        if STAGE_MIN[1] * a > mw:          # the wider layout's stage would: phones and tablets only
+            mw = min(mw, PHONE_MAX)
+        box = (round(mw, 1), round(mh, 1))
+        if out and (box[0] < out[-1][0][0] or box[1] < out[-1][0][1]):
+            raise SystemExit("v4_home_opening: %s: a copy's screens are not inside the next one's" % name)
+        out.append((box, "%s-%d.webp" % (stem, w)))
+    return out
+
+
+def tier_media(box):
+    return "(max-width: %s) and (max-height: %s)" % (px(box[0]), px(box[1]))
+
+
+def ground_sources(name, path, attr="srcset"):
+    """A place's photograph's copies as <source>s, narrowest first, for a <picture> before its own file (path: the
+    folder as the page writes it; attr: data-v4-srcset for a picture that waits)."""
+    return "".join('<source media="%s" %s="%s%s" type="image/webp">' % (tier_media(box), attr, path, c)
+                   for box, c in ground_tiers(name))
+
+
+def ground_pictures(held):
+    """Every place's photograph in the opening as a <picture>: its copies (ground_sources), then the WebP and JPEG it had,
+    so the browser fetches one file, the one its screen takes. The script draws the same file (groundOf)."""
+    def one(m):
+        inner = m.group(2)
+        f = re.search(r'(?:src|srcset)="img/opening/([\w.-]+-ground)\.(?:webp|jpg)"', inner)
+        tags = ground_sources(f.group(1) + ".webp", "img/opening/") if f else ""
+        if not tags:
+            return m.group(0)
+        inner = "<picture>" + tags + inner[len("<picture>"):] if inner.startswith("<picture>") else "<picture>" + tags + inner + "</picture>"
+        return m.group(1) + inner + m.group(3)
+    out, n = re.subn(r'(<div class="layer ground" aria-hidden="true">)(.*?)(</div>)', one, held)
+    if n != 5:
+        raise SystemExit("v4_home_opening: %d photographs in the opening, not 5" % n)
+    return out
+
+
+def ground_preloads(name):
+    """The opening place's photograph fetched first, as before, but the copy the screen takes (ground_tiers): one
+    preload per file, each for the screens that take it and no other, so a screen preloads one. (Not imagesrcset: a
+    width-described set is taken at the screen's device pixels, so a phone would preload the largest, and the
+    switch-over, tools/v2_switch.py, rewrites href and srcset but not imagesrcset.)"""
+    def link(f, media):
+        return ('<link rel="preload" as="image" href="img/opening/%s" type="image/webp" media="%s" fetchpriority="high">'
+                % (f, media))
+    out, prev = [], None
+    for box, f in ground_tiers(name):
+        if prev is None:
+            media = tier_media(box)
+        else:            # inside this box and outside the one before
+            media = ("(min-width: %s) and (max-width: %s) and (max-height: %s), (max-width: %s) and (min-height: %s) and"
+                     " (max-height: %s)" % (px(prev[0] + .1), px(box[0]), px(box[1]), px(box[0]), px(prev[1] + .1),
+                                            px(box[1])))
+        out.append(link(f, media))
+        prev = box
+    out.append(link(name, "(min-width: %s), (min-height: %s)" % (px(prev[0] + .1), px(prev[1] + .1)) if prev else "all"))
+    return "".join(out)
+
+
+def ground_loader(js):
+    """The script draws the copy of a place's photograph the page fetched (ground_pictures): the file the browser chose
+    for the place's <img>, or, before it has chosen (a place not yet shown), the first of its sources whose media the
+    screen matches, as the browser would; the folder only before a bare name (the copies' paths carry theirs)."""
+    a = "var list = [d.ground, "
+    b = "function img(src) {"
+    if js.count(a) != 1 or js.count(b) != 1:
+        raise SystemExit("v4_home_opening: the script's photo loader moved")
+    js = js.replace(a, "var list = [groundOf(key), ")
+    return js.replace(b, "function groundOf(key) {\n"
+                      "      var g = scenes[key] && scenes[key].querySelector('.ground'), im = g && g.querySelector('img');\n"
+                      "      if (im && im.currentSrc) return im.currentSrc;\n"
+                      "      var s = g ? g.querySelectorAll('source[media]') : [];\n"
+                      "      for (var i = 0; i < s.length; i++) if (matchMedia(s[i].media).matches) return s[i].getAttribute('srcset');\n"
+                      "      return DESTS[key].ground;\n"
+                      "    }\n    " + b)
+
+
 def page_edge(js):
     """The place's giant name fits between the page's two edges (audit of 22 Dec 2026, rounds 2 to 4 repair:
     KAZAKHSTAN ran 18px past a 390px phone and 28px past an 820px tablet, its N cut; Panchgani, sized as Kazakhstan,
@@ -355,13 +499,15 @@ def main():
         a, b = os.path.join(SRC, f), os.path.join(IMG, f)
         if not os.path.exists(b) or open(a, "rb").read() != open(b, "rb").read():
             shutil.copyfile(a, b)
+    copies = [c for cs in ground_copies().values() for _, c in cs]
     for f in os.listdir(IMG):
-        if f not in names:
+        if f not in names and f not in copies:
             os.remove(os.path.join(IMG, f))
 
     # the markup: the home page's own links and photo paths
     held = held.replace('href="../../', 'href="')
     held = re.sub(r'((?:src|srcset)=")([\w.-]+\.(?:webp|jpg|png))"', r'\1img/opening/\2"', held)
+    held = ground_pictures(held)
     held = held.replace('<a href="#listen" class="btn-lines">', '<a href="#listen" class="btn-lines" data-hover>')
     # the site styles every .kicker outside its heroes in grey; the opening's stays its own
     held = held.replace('class="kicker"', 'class="op-kicker"')
@@ -390,14 +536,14 @@ def main():
     scoped = scoped.replace("var(--sp-4)", "calc(var(--sp-4) + var(--sp-1))")
 
     # the script: photo paths under img/opening/, its classes on <html> renamed
-    js = page_edge(next_only(hold_on_card(rename_html_classes(main_js))))
+    js = ground_loader(page_edge(next_only(hold_on_card(rename_html_classes(main_js)))))
     if "(function () {\n  'use strict';" not in js:
         raise SystemExit("v4_home_opening: the script's start changed")
     # the folder from the page's own photo, whose src the switch-over rewrites (live: assets/v4/img/opening/);
     # a fixed 'img/opening/' 404'd on the live home (27 Oct)
     js = js.replace("'use strict';", "'use strict';\n  var OP = (function () { var i = document.querySelector('#held img[src*=\"opening/\"]');"
                     " return i ? i.getAttribute('src').replace(/[^\\/]*$/, '') : 'img/opening/'; })();", 1)
-    for a, b in (("i.src = src;", "i.src = OP + src;"), ("so.src = s;", "so.src = OP + s;")):
+    for a, b in (("i.src = src;", "i.src = (/\\//.test(src) ? '' : OP) + src;"), ("so.src = s;", "so.src = OP + s;")):
         if js.count(a) != 1:
             raise SystemExit("v4_home_opening: the script's loader changed (%r)" % a)
         js = js.replace(a, b)
@@ -420,7 +566,8 @@ def main():
         page = page[:m.start()] + block + page[m.end():]
     # the place that opens is India (since 14 Dec): its photograph and its wing are what the first screen waits for
     # (the wing is the largest paint), so they are fetched first; Kenya's photograph was preloaded and not shown
-    headblock = (HEAD[0] + '<link rel="preload" as="image" href="img/opening/india-ground.webp" type="image/webp" fetchpriority="high">'
+    # (its photograph the copy the screen takes, ground_preloads: audit 3.10, rounds 2 to 4 repair)
+    headblock = (HEAD[0] + ground_preloads("india-ground.webp") +
                  '<link rel="preload" as="image" href="img/opening/india-wing.webp" type="image/webp" fetchpriority="high">'
                  "<script>" + head + "</script><style>" + scoped + "</style>" + HEAD[1])
     if HEAD[0] in page:
