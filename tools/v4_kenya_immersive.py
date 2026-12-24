@@ -64,10 +64,11 @@ def main():
     jump = re.search(r'<a [^>]*href="#flight"[^>]*>.*?</a>', e, re.S)
     if not jump:
         fail("kenya-e.html's jump link to #flight not found")
-    # the terrain engine loads when the flight is a screen away, as on India's page (audit 3.11)
+    # the terrain engine loads when the flight is two screens away (India's waits for one: audit 3.11); Kenya's terrain
+    # arrived after the visitor did, so it starts a screen earlier (audit 4.3)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from v4_india_immersive import fly_later
-    blocks = {"sections": e[span[0]:span[1]], "jump": jump.group(0), "css": styles[0], "js": fly_later(fly.group(0)) + "\n" + rail[0]}
+    blocks = {"sections": e[span[0]:span[1]], "jump": jump.group(0), "css": styles[0], "js": fly_later(fly.group(0), "200%") + "\n" + rail[0]}
 
     if "<!--v4ke:" in s:
         for name, body in blocks.items():

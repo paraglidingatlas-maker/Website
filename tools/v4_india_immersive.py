@@ -46,16 +46,17 @@ def mark(name, body):
     return "<!--v4ie:%s-->%s<!--/v4ie:%s-->" % (name, body, name)
 
 
-def fly_later(tag):
+def fly_later(tag, ahead="100%"):
     """The terrain engine (fly.js and the three.js it imports, about 730 KB) loads when the flight is a screen away,
     not with the page (audit 22 Dec 2026, 3.11: sw-23): its module tag waits in a <template> (so the switch-over,
     the ?v= hashes and the translations still read its src) and a few lines put it in the page then. Until it
-    runs the section shows its still, as it does without WebGL. Kenya's page takes the same (v4_kenya_immersive)."""
+    runs the section shows its still, as it does without WebGL. Kenya's page takes the same (v4_kenya_immersive), two
+    screens ahead (`ahead`, audit 4.3: its terrain arrived after the visitor did)."""
     return ('<template id="v4FlyJs">%s</template><script>(function () { var s = document.getElementById("flight"), '
             't = document.getElementById("v4FlyJs"); if (!s || !t) return; function go() { document.body.appendChild(t.content.cloneNode(true)); } '
             'if (!("IntersectionObserver" in window)) { go(); return; } var io = new IntersectionObserver(function (es) { '
-            'if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: "100%% 0px" }); '
-            'io.observe(s); })();</script>' % tag)
+            'if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: "%s 0px" }); '
+            'io.observe(s); })();</script>' % (tag, ahead))
 
 
 def main():

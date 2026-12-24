@@ -100,6 +100,15 @@ KCSS = (
     ".v4i-fl-tk{padding:.5rem .75rem}"
     ".v4i-fl.is-free .v4i-fl-hint{display:none}"
     "}"
+    # the names, the figures and the chapter rail wait for the terrain (audit 4.3), the rail on a soft pool of the page's dark
+    ".v4i-fl.is-live:not(.is-ready) :is(.v4i-fl-ov,.v4i-fl-mks,.v4i-fl-jump){opacity:0;visibility:hidden;pointer-events:none}"
+    ".v4i-fl.is-live :is(.v4i-fl-ov,.v4i-fl-mks){transition:opacity .6s var(--ease)}"
+    ".v4i-fl.is-live .v4i-fl-jump{isolation:isolate}"
+    ".v4i-fl.is-live .v4i-fl-jump::before{content:\"\";position:absolute;z-index:-1;inset:-1.4rem -.9rem -1.4rem -1.6rem;pointer-events:none;"
+    "background:rgba(20,21,25,.62);-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent)}"
+    # the map's credit folded under "About this map" (audit 4.10)
+    ".v4i-fl-credf{margin:var(--sp-3) var(--edge-x) 0;max-width:46rem}"
+    ".v4i-fl-credf .v4i-fl-cred{margin:var(--sp-2) 0 0}"
 )
 
 
@@ -283,7 +292,12 @@ def build():
         '<li><button type="button" data-k="%d" aria-label="Chapter %d of 6: %s"><span class="l" aria-hidden="true">%s</span><span class="n" aria-hidden="true">%02d</span><span class="t" aria-hidden="true"></span></button></li>'
         % (i, i + 1, n, n, i + 1) for i, n in enumerate(names)) + '</ol></nav>')
     chapters = "".join('<li class="v4i-fl-c" data-i="%d"><div class="tm-card-t">%s</div></li>' % (i, c) for i, c in enumerate(cards))
-    still = ('<img src="../../../assets/destinations/kenya/gallery/kerio-valley.webp" width="1152" height="768" alt="The Kerio Valley from the air" loading="lazy" decoding="async">')
+    # the still under the canvas is the flight's own opening frame, rendered from the terrain (img/kenya/fly/, 1600 and
+    # 800 px, cut from the engine at the top of the section), as India's is its f023: no photograph of another place
+    # stands under the names before the terrain is ready (audit 4.3)
+    still = ('<picture><source media="(max-width: 700px)" srcset="../img/kenya/fly/800/opening.webp" type="image/webp">'
+             '<img src="../img/kenya/fly/1600/opening.webp" width="1600" height="900" alt="The Rift Valley from high above Kenya, the lakes and '
+             'volcanoes down its floor, rendered from open terrain data" loading="lazy" decoding="async"></picture>')
     flight = "\n".join([
         '<section class="dst-sec is-loud v4i-fl" id="flight" aria-labelledby="flight-h" data-src="">',
         '<script type="application/json" id="v4i-fl-data">%s</script>' % data_js,
@@ -302,7 +316,7 @@ def build():
         '<div class="v4i-fl-read" aria-hidden="true"><span class="v4i-fl-km"><b>160</b>km wide</span><span class="v4i-fl-at"><i>over</i> the Rift</span><span class="v4i-fl-alt">camera <b>95,000</b> m</span></div>',
         '<a class="v4i-fl-skip" href="#dates">Skip the flight <i aria-hidden="true">&darr;</i></a>',
         '</div></div>',
-        '<p class="v4i-fl-cred">%s</p>' % CREDIT,
+        '<details class="v4-fold v4i-fl-credf"><summary>About this map</summary><p class="v4i-fl-cred">%s</p></details>' % CREDIT,   # folded (audit 4.10)
         dialog,
         '<script>%s</script>' % JUMP_JS,
         '</section>',

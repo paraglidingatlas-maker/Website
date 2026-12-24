@@ -244,6 +244,10 @@ CSS = r"""
 .v4i-fl-mks{position:absolute;inset:0;pointer-events:none;z-index:3}
 .v4i-fl-mk{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--orange);background:rgba(20,21,25,.55);pointer-events:auto;cursor:pointer;padding:0;display:grid;place-items:center;transition:background .25s var(--ease)}
 .v4i-fl-mk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(255,117,23,.25)}
+/* a 44px target round each 30px ring, without changing how it looks; from 701 to 820px the step card and the readouts
+   stand above the phone's booking bar (audit 22 Dec 2026, 4.10) */
+.v4i-fl-mk::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+@media (min-width:701px) and (max-width:820px){.v4i-fl.is-live .v4i-fl-ch,.v4i-fl.is-live .v4i-fl-read{bottom:calc(var(--sp-4) + 4.5rem + env(safe-area-inset-bottom,0px))}}
 .v4i-fl-mk:hover,.v4i-fl-mk:focus-visible{background:rgba(255,117,23,.28);outline:none}
 .v4i-fl-mk[hidden]{display:none}
 /* a landmark: no ring, a dotted line under its name, the name itself the button */
