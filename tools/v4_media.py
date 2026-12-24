@@ -328,6 +328,8 @@ def viewer_files(out, base):
 def shell(title, desc, canon, og_img, name, main, enquire=None):
     """the About page's head, nav and footer around main; enquire: where the header's Enquire Now goes (H5)"""
     s = open(SHELL).read()
+    # the About page's language block (hreflang, menu) is About's own; v4_i18n build marks each page itself
+    s = re.sub(r'<!--i18n-->.*?<!--/i18n-->\n?', "", s, flags=re.S)
 
     def rep(a, b, k=1):
         nonlocal s
