@@ -240,6 +240,16 @@ mob.classList.toggle("show", !seen.length);
 watch.forEach(function (el) { io.observe(el); });
 if (call) new IO(note, { rootMargin: "0px 0px -35% 0px", threshold: 0 }).observe(call);
 }
+var p1 = d.querySelector(".kfly-slide.is-on picture");
+if (p1) {
+var wake1 = function () {
+[].forEach.call(p1.querySelectorAll("[data-v4-src],[data-v4-srcset]"), function (x) {
+if (x.dataset.v4Srcset) { x.srcset = x.dataset.v4Srcset; x.removeAttribute("data-v4-srcset"); }
+if (x.dataset.v4Src) { x.loading = "eager"; x.src = x.dataset.v4Src; x.removeAttribute("data-v4-src"); }
+});
+};
+if (d.readyState === "complete") wake1(); else w.addEventListener("load", wake1, { once: true });
+}
 var kf = d.getElementById("kfly");
 if (kf && IO) {
 var steps = [].slice.call(kf.querySelectorAll(".kfly-step")), slides = kf.querySelectorAll(".kfly-slide"), marks = kf.querySelectorAll(".kfly-marks i"), at = 0;

@@ -730,20 +730,39 @@ function init() {
 var sec = d.querySelector(".gxa");
 if (!sec || (w.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
 var track = sec.querySelector(".gxa-track"), figs = [].slice.call(sec.querySelectorAll(".gxa-f"));
-var count = sec.querySelector(".gxa-count b"), rail = sec.querySelector(".gxa-rail"), n = figs.length, at = -1, raf = 0;
+var count = sec.querySelector(".gxa-count b"), rail = sec.querySelector(".gxa-rail"), n = figs.length, at = -1, want = -1, raf = 0;
 if (!n) return;
+function warm(k) {
+var im = figs[k] && figs[k].querySelector("img");
+if (!im || im._warm) return;
+im._warm = 1;
+if (im.loading === "lazy") im.loading = "eager";
+var go = function () { if (im.decode) im.decode().catch(function () {}); };
+if (im.complete) go(); else im.addEventListener("load", go, { once: true });
+}
+function show(i) {
+figs.forEach(function (f, k) { f.classList.toggle("is-on", k === i); });
+count.textContent = (i < 9 ? "0" : "") + (i + 1);
+at = i;
+}
+function swap(i) {
+var im = figs[i].querySelector("img");
+if (at < 0 || !im || (im.complete && im.naturalWidth)) { show(i); return; }
+var done = function () { if (want === i) show(i); };
+im.addEventListener("load", done, { once: true });
+im.addEventListener("error", done, { once: true });
+}
 function frame() {
 raf = 0;
 var r = track.getBoundingClientRect(), span = r.height - w.innerHeight;
+if (r.top < w.innerHeight * 2.5 && r.bottom > 0) { warm(0); warm(1); warm(2); }
 if (r.bottom < -200 || r.top > w.innerHeight + 200) return;
 var p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
 var x = Math.min(n - .0001, p * n), i = Math.floor(x), t = x - i;
-if (i !== at) {
-figs.forEach(function (f, k) { f.classList.toggle("is-on", k === i); });
-var nx = figs[i + 1] && figs[i + 1].querySelector("img");
-if (nx && nx.loading === "lazy") nx.loading = "eager";
-count.textContent = (i < 9 ? "0" : "") + (i + 1);
-at = i;
+if (i !== want) {
+want = i;
+warm(i); warm(i + 1); warm(i + 2);
+swap(i);
 }
 figs[i].style.setProperty("--t", t.toFixed(3));
 rail.style.setProperty("--p", (n > 1 ? x / n : 1).toFixed(4));
