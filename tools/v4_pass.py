@@ -444,20 +444,33 @@ TEXT_PAGES = ("terms.html", "privacy-policy.html", "cookie-policy.html", "partic
               "corrections.html", "safety-and-disclosure.html", "mission.html")
 
 
+NEXT_ARROW = re.compile(r'(<a class="v4-next-a"[^>]*>(?:(?!</a>).)*?)(?:<span class="v4-nw">)?([^\s<>]+)(?:</span>)?\s*'
+                        r'(<i aria-hidden="true">(?:&rarr;|\u2192)</i>)</a>', re.S)
+
+
+def next_arrow(rel, src):
+    """The next step's arrow goes with its last word (audit 22 Dec 2026, 9.7): the link is set as running text, so a
+    line breaks between words, and the last word and the arrow share a nowrap span (the arrow stood apart, beside the
+    words, as a flex item of its own). English pages only: a translated page is made from its English page."""
+    if rel.split("/")[0] in ("de", "fr", "es", "zh"):
+        return src
+    return NEXT_ARROW.sub(lambda m: '%s<span class="v4-nw">%s&nbsp;%s</span></a>' % m.groups(), src)
+
+
 def next_step(rel, src):
     """Every page ends on one clear next step (step 5), in words the site
     already uses: the text pages on the call, the library on the topics, a
     topic on the library."""
     if "v4-next" in src:
-        return src
+        return next_arrow(rel, src)
     up = "../" * rel.count("/")
     if rel in TEXT_PAGES:
         band = ('<section class="v4-next"><div class="v4-next-in"><span class="kit-kicker">Ready To Touch The Sky With Glory?</span>'
                 '<a class="v4-next-a" href="https://calendar.app.google/HaJMYuiomt5Db9eh8" target="_blank" rel="noopener">'
-                'Book a free 30-minute, no obligation virtual call <i aria-hidden="true">&rarr;</i></a></div></section>')
+                'Book a free 30-minute, no obligation virtual <span class="v4-nw">call&nbsp;<i aria-hidden="true">&rarr;</i></span></a></div></section>')
     elif rel == "library.html":
         band = ('<section class="v4-next"><div class="v4-next-in"><span class="kit-kicker">Browse by subject</span>'
-                '<a class="v4-next-a" href="tags.html">Topics <i aria-hidden="true">&rarr;</i></a></div></section>')
+                '<a class="v4-next-a" href="tags.html"><span class="v4-nw">Topics&nbsp;<i aria-hidden="true">&rarr;</i></span></a></div></section>')
     elif rel.startswith("tags"):
         def conv(m):
             inner = re.sub(r'<a href="([^"]*library\.html)">', r'<a class="is-next" href="\1">', m.group(2))

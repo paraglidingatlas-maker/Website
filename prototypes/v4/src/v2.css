@@ -2086,9 +2086,11 @@ html.v4-menu-open{overflow:hidden;}
 /* ---- every page ends on one clear next step ---- */
 .v4-next{padding:var(--sp-5) var(--edge-x) var(--sp-4);}
 .v4-next-in{border-top:1px solid;border-image:linear-gradient(90deg,var(--orange) 0 2.5rem,var(--edge-hi) 2.5rem,var(--line) 55%,transparent) 1;padding-top:var(--sp-3);}
-.v4-next-a{display:inline-flex;align-items:baseline;gap:.8rem;font-family:var(--font-display);font-weight:700;font-size:var(--fs-h2);line-height:1.15;
+/* set as running text, so a line breaks between words; the last word and the arrow share a nowrap span
+   (tools/v4_pass.py next_arrow), so the arrow never stands apart or alone (audit 22 Dec 2026, 9.7) */
+.v4-next-a{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:var(--fs-h2);line-height:1.15;
   color:var(--white);text-decoration:none;letter-spacing:-.015em;transition:color .2s var(--ease);max-width:26ch;}
-.v4-next-a i{font-style:normal;color:var(--orange);transition:translate .25s var(--ease);}
+.v4-next-a i{display:inline-block;font-style:normal;color:var(--orange);transition:translate .25s var(--ease);}
 .v4-next-a:hover{color:var(--orange);}
 .v4-next-a:hover i{translate:.3rem 0;}
 /* a topic: its two links become the page's last word */
@@ -2204,7 +2206,7 @@ html body.v4-lib-log .v2-eps .ep-tile::after{display:block;content:attr(data-s);
 
 /* Tap targets at least 44 px on a phone (v2_check's warnings): the next
    step, the knowledge base's category titles, the sitemap's two buttons. */
-.v4-next-a{min-height:44px;align-items:center;}
+.v4-next-a{min-height:44px;}
 .clb-body h2 a{display:inline-flex;align-items:center;min-height:44px;}
 html .sm-ctrl button{min-width:44px;}
 
@@ -3161,8 +3163,8 @@ html .tm-head::before{content:"";position:absolute;z-index:-1;left:calc(-1 * var
 }
 @media (prefers-reduced-motion: reduce){ html .tm-head::before{display:none;} }
 /* ---- the regression review (5 Oct): fixes to the visual build list ---- */
-/* the closing "Book a free 30-minute..." link: one text block again */
-html .v4-next-a .v4-nw{display:contents;}
+/* the closing "Book a free 30-minute..." link: one text block again (it is running text now, audit 9.7; its
+   nowrap spans are plain inline words) */
 /* partners: the in-page labels get their short rule (the old block display hid it) */
 html body[data-v2="pg"] :is(.pw-chapter,.pw-air-copy,.pw-contact-copy,.pw-trust,.pw-node) .kicker{display:flex;align-items:center;gap:.7rem;}
 html body[data-v2="pg"] .pw-trust h2{max-width:20ch;}
