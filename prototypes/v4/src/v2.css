@@ -1525,11 +1525,38 @@ html .ep2-listen .cd-lbtn:not(:first-child){transform:none;border-left:0;border-
 html .ep2-listen .cd-lbtn:not(:first-child) span{transform:none;}
 html .ep2-listen .cd-lbtn:not(:first-child):hover{background:none;color:var(--orange);border-color:var(--orange);}
 html .ep2-listen .cd-lbtn:first-child{font-weight:600;}
-/* knowledge base: with its paragraphs folded, a section's right column (Read
-   more, the sources) sits level with the foot of the summary beside it */
-html body[data-v2="kb"] .band:has(.k-more){align-items:end;}
+/* knowledge base: a section's right column starts at the top, with its first
+   paragraph open (.k-lead, tools/v4_pass.py kb_fold) and the rest under Read
+   more, then the sources; it used to sit at the foot beside the summary, Read
+   more and the chips alone under an empty half (audit 22 Dec 2026, 8.1) */
+html body[data-v2="kb"] .band{align-items:start;}
+html body[data-v2="kb"] .band .r > .k-lead{font-size:var(--fs-body);line-height:1.8;max-width:31rem;margin:0 0 var(--sp-1);}
 html body[data-v2="kb"] .k-more{margin:0 0 var(--sp-2);}
 html body[data-v2="kb"] .k-more[open]{margin-bottom:var(--sp-3);}
+html body[data-v2="kb"] .k-more > p:first-of-type{margin-top:var(--sp-1);}
+/* opened, the rest runs on level with the open paragraph above it: no rule or step in (those are the FAQ's) */
+html body[data-v2="kb"] .band .k-more[open]{border-left:0;padding-left:0;margin-left:0;}
+/* the ghost numeral stands above its kicker, in the flow (it sat behind the
+   kicker's words); its drift only ever lifts it, so it never comes down onto
+   them (audit 8.3) */
+html body[data-v2="kb"] .band .num{position:static;display:block;line-height:.8;margin:0 0 .4rem;
+  transform:translate3d(0,min(0px,var(--py,0px)),0);}
+html body[data-v2="kb"] .band .l{padding-top:0;}
+@media (min-width:821px){
+  /* two columns: the open paragraph (or the encyclopedia's answer) starts level with the kicker, under the
+     numeral's height, and the title and summary stay beside it while it is read (under the page's jump row) */
+  html body[data-v2="kb"] .band:has(> .l > .num) > .r{padding-top:calc(7rem * .8 + .4rem);}
+  html body[data-v2="kb"] .band:has(> .l > .num) > .l{position:sticky;top:5.5rem;}
+  /* a lit section clips its light without becoming a scroll box of its own, so the column can stick in it */
+  html body[data-v2="kb"] .k-sec.card{overflow:clip;}
+}
+@media (max-width:820px){
+  /* one column: the open paragraph shows its first four lines, the last fading, until Read more opens the rest */
+  html body[data-v2="kb"] .band .r > .k-lead{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.8em),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 1.8em),transparent);}
+  html body[data-v2="kb"] .band .r:has(> .k-more[open]) > .k-lead{display:block;-webkit-line-clamp:none;line-clamp:none;-webkit-mask-image:none;mask-image:none;}
+}
+@media (prefers-reduced-motion:reduce){ html body[data-v2="kb"] .band .num{transform:none;} }
 /* podcast: what you can expect, five titles that open (icon above the title) */
 .v2-expect .v4-expect-item{padding:0;align-self:start;}
 .v4-expect-item > summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ic ic" "t ch";row-gap:.9rem;padding:var(--sp-3);}

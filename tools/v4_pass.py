@@ -112,16 +112,32 @@ def titles(src):
     return src[:m.start(2)] + h2 + src[m.end(2):]
 
 
+KB_FOLD = re.compile(r'\s*(?:<p class="k-lead">(.*?)</p>)?\s*<details class="v4-fold k-more"><summary>Read more</summary>'
+                     r'(.*)</details>\s*', re.S)
+
+
 def kb_fold(src):
-    """A knowledge base section shows its title and its one-line summary; the
-    long paragraphs fold under "Read more" (still in the HTML). The sources
-    (the "From" chips) stay in view."""
+    """A knowledge base section shows its title and its one-line summary on the
+    left; on the right its first paragraph is open (.k-lead), so the column
+    beside the summary is never an empty half, and the rest folds under "Read
+    more" (still in the HTML; audit 22 Dec 2026, 8.1). The sources (the "From"
+    chips) stay in view. Idempotent: an earlier fold, with or without its lead
+    taken out, is opened up and folded again the same way."""
     def one(m):
         body = m.group(2)
-        if not body.strip() or "v4-fold" in body:
+        if not body.strip() or "</section>" in body or '<div class="r">' in body:
+            return m.group(0)     # empty, or a column without sources reaching into the next section
+        f = KB_FOLD.fullmatch(body)
+        if f:
+            body = ("<p>%s</p>" % f.group(1) if f.group(1) is not None else "") + f.group(2)
+        p = re.match(r"\s*<p>(.*?)</p>", body, re.S)
+        if not p:
             return m.group(0)
-        return (m.group(1) + '<details class="v4-fold k-more"><summary>Read more</summary>' +
-                body + '</details>' + m.group(3))
+        rest = body[p.end():]
+        out = '<p class="k-lead">%s</p>' % p.group(1)
+        if rest.strip():
+            out += '<details class="v4-fold k-more"><summary>Read more</summary>' + rest.strip() + '</details>'
+        return m.group(1) + out + m.group(3)
     return re.sub(r'(<div class="r">)(.*?)(<div class="chips">)', one, src, flags=re.S)
 
 
