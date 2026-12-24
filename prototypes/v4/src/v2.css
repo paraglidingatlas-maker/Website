@@ -3954,6 +3954,28 @@ html .page-wrap > nav.v4-tight > .v4-open{display:none;}
   html .v4-menu-bar{min-height:72px;padding-block:14px;}
 }
 
+/* 10.3 The search's results (src/v4-menu.js): the words found marked on a soft orange wash (readable when the row is
+   the highlighted one, its title orange); under the list the count and the way to the rest of the episodes in the
+   library; when nothing is found, a line and the topics with the most conversations as the site's soft chips. While
+   there are results, the menu's sections and its Now strip step aside, as they did for the results alone. */
+html mark.v4-hit-m{background:color-mix(in srgb,var(--orange) 24%,transparent);color:inherit;padding:0 .06em;border-radius:2px;}
+html .v4-hits-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1.5rem;
+  padding:.85rem 0 0;border-top:1px solid var(--line);font-size:var(--fs-small);color:var(--gray);}
+html .v4-hits-foot[hidden]{display:none;}
+html .v4u-find .v4-hits-foot{background:rgba(20,21,25,.96);padding:.85rem .75rem .35rem;}   /* the knowledge base's own field: on its list's ground */
+html .v4-hits-all{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--orange);text-decoration:none;font-weight:600;}
+html .v4-hits-all:is(:hover,:focus-visible){color:var(--white);}
+html .v4-hit-none p{margin:0;max-width:40rem;line-height:1.55;}
+/* the empty line's links are words and chips, not result rows (the rows' grid, padding and rule are for those) */
+html .v4-hits .v4-hit-none a{display:inline;min-height:0;padding:0;border:0;}
+html .v4-hit-none p a{color:var(--white);text-decoration:underline;text-decoration-color:var(--edge-hi);text-underline-offset:.2em;}
+html .v4-hit-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;}
+html .v4-hits .v4-hit-chips a{display:inline-flex;align-items:center;min-height:36px;padding:.4rem .85rem;background:rgba(255,255,255,.05);
+  color:var(--gray-light);font-size:var(--fs-small);text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease);}
+html .v4-hit-chips a:is(:hover,:focus-visible){background:rgba(255,255,255,.09);color:var(--white);}
+@media (pointer:coarse){ html .v4-hits .v4-hit-chips a{min-height:44px;} }
+html .v4-menu-in:has(.v4-hits:not(:empty)) .v4-menu-now{display:none;}
+
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
