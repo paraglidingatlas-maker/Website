@@ -27,6 +27,7 @@ No scale bar without a real scale: a title block says "Not to scale".
     d.dim((x1, y1), (x2, y2), 18, "7 cm")
     svg = d.svg()
 """
+import contextlib
 import html
 import math
 import re
@@ -124,10 +125,29 @@ class Drawing:
         self.compact = compact          # a phone drawing: labels a size smaller
         self.title, self.desc, self.cls = title, desc, cls
         self.el = []
+        self.notes = False              # True: the furniture its words need is grouped as notes (note())
+        self._in_note = False
 
     # ---- primitives -------------------------------------------------------
     def raw(self, s):
         self.el.append(s)
+
+    @contextlib.contextmanager
+    def note(self):
+        """Furniture that only serves the words: a leader, a dimension, a scale, a view's rule, a title block. In a
+        drawing that keeps notes (self.notes), what is drawn inside this goes in a <g class="kn">, so a page can leave
+        it out together with the words: a knowledge base opening on a phone shows its drawing without its words,
+        and without lines that point at nothing (audit 22 Dec 2026, 8.6). Elsewhere it changes nothing."""
+        if not self.notes or self._in_note:
+            yield
+            return
+        self._in_note = True
+        self.el.append('<g class="kn">')
+        try:
+            yield
+        finally:
+            self.el.append('</g>')
+            self._in_note = False
 
     def path(self, d, w="detail", fill=None, extra=""):
         c = {"outline": "o", "detail": "d", "hair": "h", "ghost": "g", "centre": "c", "accent": "a"}[w]
@@ -196,45 +216,47 @@ class Drawing:
     def callout(self, target, at, label, sub=None, anchor=None, accent=False, elbow=True):
         """A dot on the part, a leader (with a short horizontal shoulder) to the
         label. anchor: 'start' puts the text right of the shoulder, 'end' left."""
-        if anchor is None:
-            anchor = "start" if at[0] >= target[0] else "end"
-        sh = 14 if anchor == "start" else -14
-        knee = at
-        end = (at[0] + sh, at[1]) if elbow else at
-        self.poly([target, knee, end], "hair")
-        self.dot(target, 2.4, accent)
-        tx = end[0] + (5 if anchor == "start" else -5)
-        self.text((tx, end[1] + 4), label, "lab", anchor)
-        if sub:
-            for i, line in enumerate(sub if isinstance(sub, (list, tuple)) else [sub]):
-                self.text((tx, end[1] + 19 + 14 * i), line, "sub", anchor)
+        with self.note():
+            if anchor is None:
+                anchor = "start" if at[0] >= target[0] else "end"
+            sh = 14 if anchor == "start" else -14
+            knee = at
+            end = (at[0] + sh, at[1]) if elbow else at
+            self.poly([target, knee, end], "hair")
+            self.dot(target, 2.4, accent)
+            tx = end[0] + (5 if anchor == "start" else -5)
+            self.text((tx, end[1] + 4), label, "lab", anchor)
+            if sub:
+                for i, line in enumerate(sub if isinstance(sub, (list, tuple)) else [sub]):
+                    self.text((tx, end[1] + 19 + 14 * i), line, "sub", anchor)
 
     def dim(self, p, q, offset, label, sub=None, ext=True, gap=4, side_label=None):
         """A dimension: extension lines from p and q, offset along the normal,
         a hairline with arrowheads, the value in orange at its middle."""
-        u = unit((q[0] - p[0], q[1] - p[1]))
-        n = (-u[1], u[0])
-        a, b = add(p, n, offset), add(q, n, offset)
-        if ext:
-            s = 1 if offset > 0 else -1
-            self.line(add(p, n, s * gap), add(a, n, s * 6), "hair")
-            self.line(add(q, n, s * gap), add(b, n, s * 6), "hair")
-        self.line(add(a, u, 1), add(b, u, -1), "hair")
-        self.head(a, (-u[0], -u[1]), 7)
-        self.head(b, u, 7)
-        m = lerp(a, b, .5)
-        ang = math.degrees(math.atan2(u[1], u[0]))
-        if ang > 90 or ang < -90:
-            ang += 180
-        if side_label:          # value beside a short dimension instead of on it
-            self.text(side_label, label, "val")
+        with self.note():
+            u = unit((q[0] - p[0], q[1] - p[1]))
+            n = (-u[1], u[0])
+            a, b = add(p, n, offset), add(q, n, offset)
+            if ext:
+                s = 1 if offset > 0 else -1
+                self.line(add(p, n, s * gap), add(a, n, s * 6), "hair")
+                self.line(add(q, n, s * gap), add(b, n, s * 6), "hair")
+            self.line(add(a, u, 1), add(b, u, -1), "hair")
+            self.head(a, (-u[0], -u[1]), 7)
+            self.head(b, u, 7)
+            m = lerp(a, b, .5)
+            ang = math.degrees(math.atan2(u[1], u[0]))
+            if ang > 90 or ang < -90:
+                ang += 180
+            if side_label:          # value beside a short dimension instead of on it
+                self.text(side_label, label, "val")
+                if sub:
+                    self.text((side_label[0], side_label[1] + 15), sub, "sub")
+                return
+            off = add(m, n, -7 if offset >= 0 else 14)
+            self.text(off, label, "val", "middle", rotate=ang if abs(ang) > 1 else None)
             if sub:
-                self.text((side_label[0], side_label[1] + 15), sub, "sub")
-            return
-        off = add(m, n, -7 if offset >= 0 else 14)
-        self.text(off, label, "val", "middle", rotate=ang if abs(ang) > 1 else None)
-        if sub:
-            self.text(add(off, n, -14), sub, "sub", "middle", rotate=ang if abs(ang) > 1 else None)
+                self.text(add(off, n, -14), sub, "sub", "middle", rotate=ang if abs(ang) > 1 else None)
 
     def angle(self, c, r, a0, a1, label, lab_r=None, accent=True):
         self.arc(c, r, r, a0, a1, "accent" if accent else "hair")
@@ -245,24 +267,26 @@ class Drawing:
 
     def view(self, p, number, name):
         """A view label under a view: its letter in orange, the name spaced out."""
-        self.text(p, number, "vn")
-        self.text((p[0] + 16, p[1] - 1), name, "vw")
-        self.line((p[0], p[1] + 8), (p[0] + 150, p[1] + 8), "hair")
+        with self.note():
+            self.text(p, number, "vn")
+            self.text((p[0] + 16, p[1] - 1), name, "vw")
+            self.line((p[0], p[1] + 8), (p[0] + 150, p[1] + 8), "hair")
 
     def title_block(self, x, y, w, title, rows):
         """Bottom-right title block: a title, then label / value rows."""
-        rh = 17
-        h = 30 + rh * len(rows)
-        self.el.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#141519" fill-opacity=".6" '
-                       'stroke="#737373" stroke-opacity=".55" stroke-width=".75" vector-effect="non-scaling-stroke"/>'
-                       % (f(x), f(y), f(w), f(h)))
-        self.line((x, y + 28), (x + w, y + 28), "hair")
-        self.el.append('<rect class="fa" x="%s" y="%s" width="3" height="28"/>' % (f(x), f(y)))
-        self.text((x + 12, y + 19), title, "tt")
-        for i, (k, v) in enumerate(rows):
-            yy = y + 28 + rh * (i + 1) - 5
-            self.text((x + 12, yy), k, "tb")
-            self.text((x + 88, yy), v, "tv")
+        with self.note():
+            rh = 17
+            h = 30 + rh * len(rows)
+            self.el.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#141519" fill-opacity=".6" '
+                           'stroke="#737373" stroke-opacity=".55" stroke-width=".75" vector-effect="non-scaling-stroke"/>'
+                           % (f(x), f(y), f(w), f(h)))
+            self.line((x, y + 28), (x + w, y + 28), "hair")
+            self.el.append('<rect class="fa" x="%s" y="%s" width="3" height="28"/>' % (f(x), f(y)))
+            self.text((x + 12, y + 19), title, "tt")
+            for i, (k, v) in enumerate(rows):
+                yy = y + 28 + rh * (i + 1) - 5
+                self.text((x + 12, yy), k, "tb")
+                self.text((x + 88, yy), v, "tv")
 
     def backdrop(self, glow=None, grid=40, glow_r=None, sheet=True):
         """The drawing sheet: a faint drafting grid that fades out towards the

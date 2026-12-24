@@ -100,6 +100,7 @@ def sky_hero():
     W, H = 1600, 600
     s = W / 2400
     d = K.Drawing(W, H, "pt-sg", "The record climb: thermals, then wave", SG_DESC, inline_css=False)
+    d.notes = True      # the altitude scale goes with its heights where a page leaves the words out (audit 8.6)
     Y = lambda m: (840 - (m - 2000) / 7000 * 720) * s
     glow(d, "pt-sg-sun", 1180, 120, 420, "#ff7517", .16)
     # three ranges, far to near
@@ -125,11 +126,12 @@ def sky_hero():
     # snow light on the near range: short strokes down the sunlit faces
     # altitude scale: inside the page's right edge (it ran to the screen's edge, past the column), its heights in one
     # style, "8,000 m" (they were "8,000 M" in spaced capitals beside "8,400 m"); the climb's own two in orange (8.4)
-    for m in (2000, 5000, 7600, 8000, 8400):
-        acc = m in (7600, 8400)
-        d.line((1473, Y(m)), (1500, Y(m)), "accent" if acc else "hair")
-        d.text((1466, Y(m) + 4), "{:,} m".format(m), "val" if acc else "sub", "end")
-    d.line((1500, Y(2000)), (1500, Y(8600)), "hair")
+    with d.note():
+        for m in (2000, 5000, 7600, 8000, 8400):
+            acc = m in (7600, 8400)
+            d.line((1473, Y(m)), (1500, Y(m)), "accent" if acc else "hair")
+            d.text((1466, Y(m) + 4), "{:,} m".format(m), "val" if acc else "sub", "end")
+        d.line((1500, Y(2000)), (1500, Y(8600)), "hair")
     # the climb
     cx = 1630 * s
     pts = []
@@ -624,6 +626,7 @@ def wp_hero():
     W, H = 1600, 600
     s = W / 2400
     d = K.Drawing(W, H, "pt-wph", "A sounding, read the simple way", WPH_DESC, inline_css=False)
+    d.notes = True      # the two leaders go with their words where a page leaves the words out (audit 8.6)
     X0, X1, Y0, Y1 = 1060 * s, 2300 * s, 800 * s, 110 * s
     T0, T1, Z1 = -2, 30, 3500
     Pt = lambda t, z: (X0 + (t - T0) / (T1 - T0) * (X1 - X0), Y0 - z / Z1 * (Y0 - Y1))
@@ -649,7 +652,8 @@ def wp_hero():
     morn = [(16, 0), (13, 800), (14, 1050), (11.8, 1700)]
     d.path("M" + " L".join("%s,%s" % tuple(f(v) for v in Pt(t, z)) for t, z in morn), "detail", extra=' style="stroke-dasharray:5 4"')
     q0, q1 = Pt(14, 1050), Pt(21, 1150)
-    d.line((q0[0] + 5, q0[1]), (q1[0] - 5, q1[1]), "hair")
+    with d.note():
+        d.line((q0[0] + 5, q0[1]), (q1[0] - 5, q1[1]), "hair")
     d.text((q1[0], q1[1] - 2), "8 am: warmer above than below", "tv")
     d.text((q1[0], q1[1] + 14), "an inversion, the thermal killer", "sub")
     mid = [(27.5, 0), (21, 700), (14.5, 1400), (8.3, 2100), (5.3, 2550), (5.8, 2800), (2.5, 3500)]
@@ -665,7 +669,8 @@ def wp_hero():
     d.text((cx + 60, cy - 4), "lines within 3 to 4 degrees", "sub")
     kx, ky = Pt(5.3, 2550)
     d.circle((kx, ky), 8, "accent")
-    d.line((kx + 9, ky - 4), (kx + 80, ky - 26), "hair")
+    with d.note():
+        d.line((kx + 9, ky - 4), (kx + 80, ky - 26), "hair")
     d.text((kx + 86, ky - 22), "the kink: climbs stop here", "val")     # between the 2,500 and 3,000 m lines (8.4)
     p = Pt(17, 1800)
     d.text(p, "midday: the more it leans,", "tv")

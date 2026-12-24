@@ -141,6 +141,7 @@ NTH_DESC = ("A two-liner section drawn as a technical sheet: a thick modern airf
 
 def nt_hero():
     d = K.Drawing(1600, 600, "rs-nth", "A two-liner section", NTH_DESC, inline_css=False)
+    d.notes = True      # its leader and dimension go with their words where a page leaves the words out (audit 8.6)
     glow(d, "rs-nth-g", *T(1640, 300), 380, "#ff7517", .1)
     X0, Y0, C = 1080, 300, 1120
     up, lo = naca(.18, .035, .35, 200)
@@ -160,7 +161,8 @@ def nt_hero():
         d.path("M" + " L".join("%s,%s" % (f(a), f(b)) for a, b in pts), "accent", extra=' style="stroke-dasharray:6 5"')
     d.text(T(X0 - 10, Y0 - 200), "the nose may flex:", "val")
     d.text(T(X0 - 10, Y0 - 178), "the wing pitches and speeds up", "val")
-    d.line(T(X0 + 10, Y0 - 166), T(X0 + 40, Y0 - 70), "hair")
+    with d.note():
+        d.line(T(X0 + 10, Y0 - 166), T(X0 + 40, Y0 - 70), "hair")
 
     def lp(fr):
         return min(Lo, key=lambda q: abs((q[0] / S - X0) / C - fr))
@@ -174,8 +176,6 @@ def nt_hero():
     d.circle(old, 3.5, "detail", fill="card")
     d.text((aa[0] + 10, aa[1] + 24), "AA", "vn")
     d.text((bb[0] + 10, bb[1] + 24), "BB", "vn")
-    d.text((old[0] - 10, old[1] + 26), "old A point:", "sub", "end")
-    d.text((old[0] - 10, old[1] + 40), "no load, kept for launch", "sub", "end")
     d.text((R[0] + 20, R[1] + 4), "two load-bearing groups", "sub")
     it = min(range(len(up)), key=lambda i: abs(up[i][0] - .30))
     d.dim(Lo[it], U[it], -18, "about 18% of chord")
@@ -190,6 +190,9 @@ def nt_hero():
     stroke_path(d, tr, "#ff7517", 1, .8)
     d.text(T(2320, 828), "100 readings a second", "tb", "end")
     fade_left(d, 660, 60)
+    # after the fade, which dissolved the start of its second line ("no load" came out dim)
+    d.text((old[0] - 10, old[1] + 26), "old A point:", "sub", "end")
+    d.text((old[0] - 10, old[1] + 40), "no load, kept for launch", "sub", "end")
     return d
 
 
@@ -246,6 +249,7 @@ BSH_DESC = ("Brand stories as a design sheet: a paraglider planform with tubercl
 
 def bs_hero():
     d = K.Drawing(1600, 600, "rs-bsh", "A design sheet: tubercles and a crushable protector", BSH_DESC, inline_css=False)
+    d.notes = True      # the span's dimension goes with its words where a page leaves the words out (audit 8.6)
     glow(d, "rs-bsh-g", *T(1690, 260), 360, "#ff7517", .1)
     for x in range(1000, 2400, 80):
         d.raw('<path d="M%s,%s V%s" stroke="#fff" stroke-opacity=".05" vector-effect="non-scaling-stroke"/>' % (f(x * S), f(60 * S), f(860 * S)))

@@ -2189,18 +2189,12 @@ html body.v4-lib-log .v2-eps .ep-tile::after{display:block;content:attr(data-s);
 .k-hero-media .kbd-tv{left:auto;right:3%;width:58%;height:100%;}
 .kr-on .kr-wipe .kbd{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s var(--ease) .15s;}
 .kr-on .kr-wipe.in .kbd{clip-path:inset(0 0 0 0);}
-@media (max-width:980px){
-  .k-hero-media .kbd-hero{left:62%;width:auto;min-width:100%;transform:translateX(-62%);}
-  .k-hero-media .kbd-tv{left:0;right:0;top:4.5rem;width:100%;height:auto;}
-  .k-hero-media .kbd{opacity:.6;}                 /* behind the copy on a phone: the drawing, not its labels */
-  .k-hero-media .kbd text{display:none;}
-}
+/* up to 980px the opening's drawing stands above the title, cut to its subject: THE KNOWLEDGE BASE, ROUND 8 (8.6) */
 @media (max-width:760px){.band-draw .kbd{min-width:720px;}}
 /* a drawing's own phone version (tools/v4_lens.py): stacked, at reading size, instead of 720px scrolled sideways */
 .kbd-p{display:none;}
 @media (max-width:760px){.kbd.has-p{display:none;} .band-draw .kbd.kbd-p{display:block;min-width:0;max-width:480px;margin:0 auto;}}
 @media (prefers-reduced-motion:reduce){.k-hero-media .kbd{transform:none;} .kr-on .kr-wipe .kbd{clip-path:none;transition:none;}}
-@media (max-width:980px) and (prefers-reduced-motion:reduce){.k-hero-media .kbd-hero{transform:translateX(-62%);}}
 
 /* The trips' dials, finished with the kit's hairlines (tools/v4_pass.py). */
 .v4k-h{fill:none;stroke:#8d8d8d;stroke-opacity:.55;stroke-width:.75;vector-effect:non-scaling-stroke;}
@@ -3592,16 +3586,55 @@ html .kb-cols h3 + .kb-lbl{margin-top:1.1rem;}
   html body[data-v2="kb"] .k-hero-copy > *{margin-left:var(--edge-x);margin-right:var(--edge-x);}
   html body[data-v2="kb"] .k-hero-copy > .breadcrumb{order:-2;margin-top:var(--sp-3);margin-bottom:0;}
   html body[data-v2="kb"] .k-hero-copy > :last-child{margin-bottom:var(--sp-4);}
-  html body[data-v2="kb"] .k-hero-media{order:-1;position:relative;inset:auto;z-index:0;flex:none;height:clamp(190px,46vw,320px);
-    margin:var(--sp-2) var(--edge-x) var(--sp-3);overflow:hidden;transform:none;
-    -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  /* The box is the drawing's own subject, cut from the desktop composition (whose left 40% is kept empty for the
+     words): the crop below, in the drawing's viewBox units (--x0 --y0 from its top left, --cw x --ch in size, of a
+     --vw x --vh drawing). The box takes the crop's shape at the screen's width, so the drawing fills it edge to edge
+     and never ends inside it (at 821-980px it was a strip in the middle, its fills cut off in vertical lines); on a
+     tablet it is at most about half a screen tall. All four sides fade (the glow was cut flat along the top). On a
+     tablet the words show, at about the size a laptop shows them; on a phone they would be 4 to 6px, so there the
+     drawing shows without its words, and without the lines that only serve them (leaders, dimensions, a scale, view
+     rules, a title block: .kn, tools/v4_draw.py note()). */
+  html body[data-v2="kb"] .k-hero-media{--vw:1600;--vh:600;--x0:600;--y0:0;--cw:1000;--ch:600;--hmax:min(56vh,520px);
+    order:-1;position:relative;inset:auto;z-index:0;flex:none;align-self:center;width:min(100%,calc(var(--hmax) * var(--cw) / var(--ch)));
+    height:auto;aspect-ratio:var(--cw) / var(--ch);margin:var(--sp-2) auto var(--sp-3);overflow:hidden;transform:none;background:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
     -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(180deg,#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
     mask-composite:intersect;}
-  /* a wide drawing is drawn for the right of a desktop opening: its subject, about 60% across, at the middle */
-  html body[data-v2="kb"] .k-hero-media > svg.kbd{position:absolute;top:0;bottom:0;left:50%;right:auto;width:auto;height:100%;
-    min-width:0;max-width:none;opacity:1;transform:translateX(-60%);translate:none;}
-  html body[data-v2="kb"] .k-hero-media > svg.kbd-tv{left:0;right:0;width:100%;transform:none;}
+  html body[data-v2="kb"] .k-hero-media > svg.kbd{position:absolute;inset:auto;right:auto;bottom:auto;
+    left:calc(-100% * var(--x0) / var(--cw));top:calc(-100% * var(--y0) / var(--ch));
+    width:calc(100% * var(--vw) / var(--cw));height:calc(100% * var(--vh) / var(--ch));min-width:0;max-width:none;
+    opacity:1;transform:none;translate:none;}
+  html body[data-v2="kb"] .k-hero-media > svg.kbd text{display:inline;}
+  /* each drawing's subject (measured from its lines and words), with room for the fades */
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-brand-stories"]){--x0:600;--y0:0;--cw:1000;--ch:600;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-competitions"]){--vw:2400;--vh:900;--x0:900;--y0:0;--cw:1500;--ch:900;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-core-series"]){--vw:2400;--vh:900;--x0:900;--y0:0;--cw:1500;--ch:900;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-flight-mechanics"]){--vw:1200;--vh:660;--x0:-60;--y0:-40;--cw:1320;--ch:740;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-industry"]){--vw:2400;--vh:900;--x0:960;--y0:150;--cw:1440;--ch:750;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-know-your-equipment"]){--x0:620;--y0:20;--cw:980;--ch:580;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-living-the-dream"]){--vw:2400;--vh:900;--x0:890;--y0:110;--cw:1550;--ch:690;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-meteorology"]){--x0:640;--y0:0;--cw:960;--ch:600;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-navigators"]){--vh:640;--x0:400;--y0:0;--cw:1280;--ch:710;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-new-technologies"]){--x0:570;--y0:10;--cw:1030;--ch:600;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-resources-tools-tips"]){--x0:620;--y0:140;--cw:980;--ch:460;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-risk-vs-reward"]){--x0:620;--y0:30;--cw:980;--ch:570;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-sky-gods"]){--x0:620;--y0:40;--cw:980;--ch:560;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-storytellers"]){--vw:2400;--vh:900;--x0:900;--y0:60;--cw:1540;--ch:860;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-technical"]){--vw:2400;--vh:900;--x0:930;--y0:80;--cw:1470;--ch:780;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-the-dark-side"]){--vw:1200;--vh:450;--x0:500;--y0:20;--cw:740;--ch:470;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-weather-patterns"]){--x0:600;--y0:0;--cw:1020;--ch:640;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-world-cups"]){--x0:640;--y0:110;--cw:1020;--ch:530;}
+}
+@media (max-width:760px){
+  html body[data-v2="kb"] .k-hero-media{width:100%;margin:var(--sp-1) 0 var(--sp-2);}
+  html body[data-v2="kb"] .k-hero-media > svg.kbd :is(text,.kn){display:none;}
+  /* without its words a drawing keeps to its picture: the maps lose the legend row under them, the sounding its
+     axes' margins, the Dark Side's two events the rows of words over and under them */
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-living-the-dream"]){--x0:940;--cw:1460;--y0:130;--ch:580;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-storytellers"]){--x0:940;--cw:1460;--y0:70;--ch:760;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-weather-patterns"]){--x0:650;--cw:950;--y0:40;--ch:540;}
+  html body[data-v2="kb"] .k-hero-media:has(> [data-kb="kb-the-dark-side"]){--x0:510;--cw:690;--y0:110;--ch:220;}
 }
 
 /* 8.4 the drawings' words. Each label sits on a halo of the page's ground (the stroke painted under its letters),

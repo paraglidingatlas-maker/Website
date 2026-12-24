@@ -50,11 +50,13 @@ def opening():
                   "and several close calls. At a hike-and-fly race with weather briefings and no launch-condition rules, "
                   "pilots chose for themselves, and the only incident was a reserve throw with no injury. "
                   "Bill Belcourt, Episode 59, chapter 11. Schematic.", inline_css=False)
+    d.notes = True      # the rules under and over its words go with them where a page leaves the words out (audit 8.6)
     d.backdrop(glow=(1010, 240), glow_r=260, sheet=False)
     d.text((540, 64), "Two events a week apart", "vw")
     for i, (x0, head, sub) in enumerate(((540, "Organisers made the calls", "many of them, for the field"),
                                           (880, "Pilots chose for themselves", "weather briefings, no launch-condition rules"))):
-        d.line((x0, 84), (x0 + 300, 84), "hair")
+        with d.note():
+            d.line((x0, 84), (x0 + 300, 84), "hair")
         d.text((x0, 112), head, "lab")
         d.text((x0, 130), sub, "sub")
         xs = [x0 + 30 + 60 * k for k in range(5)]
@@ -71,7 +73,8 @@ def opening():
                 d.arrow((x, 212), (x + dx, 176), "accent", 8)
         for x in xs:
             wing(d, (x, 244))
-        d.line((x0, 318), (x0 + 300, 318), "hair")
+        with d.note():
+            d.line((x0, 318), (x0 + 300, 318), "hair")
     d.text((540, 346), "A serious accident", "tv")
     d.text((540, 364), "and several close calls", "tv")
     d.text((880, 346), "The only incident: a reserve throw,", "tv")

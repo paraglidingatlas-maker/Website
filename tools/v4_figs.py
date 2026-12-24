@@ -126,7 +126,8 @@ def side_view(d, o, s=1.0, labels=True, narrow=False):
     mid_a = math.radians((180 + a_ch) / 2)
     ap = (le[0] + (RA + 4 * s) * math.cos(mid_a), le[1] + (RA + 4 * s) * math.sin(mid_a))
     d.text(K.add(ap, (-2 * s, -30 * s)), "Angle of attack", "val", "start")
-    d.line(K.add(ap, (0, -4 * s)), K.add(ap, (0, -24 * s)), "hair")
+    with d.note():
+        d.line(K.add(ap, (0, -4 * s)), K.add(ap, (0, -24 * s)), "hair")
     return ret
 
 
@@ -248,7 +249,8 @@ SOURCE = ("Tom Lolies", "Episode 66, chapter 12")
 def three_view(layout="wide"):
     if layout == "wide":
         d = K.Drawing(1200, 660, "tv", TITLE, DESC)
-        d.frame()
+        d.notes = True      # leaders, dimensions, view rules and the title block go with the words where a page
+        d.frame()           # leaves the words out: a knowledge base opening on a phone (audit 8.6)
         sv = side_view(d, (70, 40), 1.0)
         d.backdrop(glow=sv["lp"], glow_r=330)
         detail_mark(d, K.add(sv["hand"], (0, 4)), 26, "D")
