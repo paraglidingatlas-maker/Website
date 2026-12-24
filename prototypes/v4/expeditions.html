@@ -393,6 +393,16 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
 .ex-fly .ex-plate::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88.0%,transparent) 0.00%,color-mix(in srgb,var(--bg) 87.6%,transparent) 4.17%,color-mix(in srgb,var(--bg) 84.9%,transparent) 8.33%,color-mix(in srgb,var(--bg) 78.9%,transparent) 12.50%,color-mix(in srgb,var(--bg) 69.5%,transparent) 16.67%,color-mix(in srgb,var(--bg) 57.5%,transparent) 20.83%,color-mix(in srgb,var(--bg) 44.0%,transparent) 25.00%,color-mix(in srgb,var(--bg) 30.5%,transparent) 29.17%,color-mix(in srgb,var(--bg) 18.5%,transparent) 33.33%,color-mix(in srgb,var(--bg) 9.1%,transparent) 37.50%,color-mix(in srgb,var(--bg) 3.1%,transparent) 41.67%,color-mix(in srgb,var(--bg) 0.4%,transparent) 45.83%,transparent 50.00%),linear-gradient(180deg,transparent 0%,transparent 74.00%,color-mix(in srgb,var(--bg) 1.3%,transparent) 77.25%,color-mix(in srgb,var(--bg) 8.3%,transparent) 80.50%,color-mix(in srgb,var(--bg) 22.0%,transparent) 83.75%,color-mix(in srgb,var(--bg) 40.0%,transparent) 87.00%,color-mix(in srgb,var(--bg) 58.0%,transparent) 90.25%,color-mix(in srgb,var(--bg) 71.7%,transparent) 93.50%,color-mix(in srgb,var(--bg) 78.7%,transparent) 96.75%,color-mix(in srgb,var(--bg) 80.0%,transparent) 100.00%);
   opacity:var(--ex-shade,1);}
 .ex-fly .ex-pins{z-index:3;}
+/* while a stop's words are read on a wide screen, the map, its route and its names fade out under them: clear to 38%
+   of the width, whole again by 52% (audit 4.5: the route and the coasts ran behind the words); between stops the
+   whole map is back. The strength eases (a registered number, so it can) */
+@property --ex-mk{syntax:"<number>";inherits:true;initial-value:1;}
+@media (min-width:1000px){
+  .ex-fly .ex-plate{--ex-mk:1;transition:--ex-mk .8s var(--ease);}
+  .ex-fly .ex-atlas:has(.ex-stop.is-on:is(.ex-world,.ex-place)) .ex-plate{--ex-mk:0;}
+  .ex-fly :is(.ex-plate .ex-map,.ex-gl,.ex-pins){-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--ex-mk)) 0,rgba(0,0,0,var(--ex-mk)) 38%,#000 52%);
+    mask-image:linear-gradient(90deg,rgba(0,0,0,var(--ex-mk)) 0,rgba(0,0,0,var(--ex-mk)) 38%,#000 52%);}
+}
 .ex-fly .ex-pin{left:0;top:0;opacity:0;transition:opacity .5s var(--ease),color .3s var(--ease);will-change:transform;}
 .ex-fly .ex-pin.is-l{transform:none;}
 .ex-fly.ex-ready .ex-pin:not(.is-off){opacity:1;}
@@ -697,6 +707,7 @@ html.ex-fly .ex-year,html.ex-fly.v2-nav-up .ex-year{position:absolute;left:0;rig
   var regs = [], panelR = 0, cur = null, P = 0, raf = 0, tween = null, lastT = 0, words = -2, curPlace = -2, quiet = null, near = false, gone = null;
   var R = null, hint = "", prev = {}, lamp = { x: 0, y: 0, a: 0, tx: 0, ty: 0, ta: 0 }, photosWanted = false;
   var DWELL = .5, HOLD = .45;        /* HOLD: a little more scroll at the close before the page moves on */
+  var yearH = 76;                    /* the timeline along the foot, measured: the names keep above it (audit 4.5) */
 
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function sstep(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
@@ -757,6 +768,8 @@ html.ex-fly .ex-year,html.ex-fly.v2-nav-up .ex-year{position:absolute;left:0;rig
       return r;
     });
     panelR = stops[2] ? stops[2].getBoundingClientRect().right : W * .45;
+    yearH = yearEl.offsetHeight || 76;
+    pins.forEach(function (el) { var l = el.classList.contains("is-l"); if (l && !el.hasAttribute("data-l")) el.setAttribute("data-l", ""); el._w = el.offsetWidth; });
     if (PH.matches) {   /* phone: the camera and the photographs own the screen above each stop's words */
           PT = S.map(function (s, i) {
             var el = stops[i], pn = el && el.querySelector(".ex-panel");
@@ -1231,11 +1244,15 @@ html.ex-fly .ex-year,html.ex-fly.v2-nav-up .ex-year{position:absolute;left:0;rig
                route: routeAt(P), glows: glows, lamp: [lamp.x, lamp.y, 300, lamp.a * map * .9] });
     } else if (R && R.gl) canvas.style.opacity = "0";
     Air.draw(phs);
-    /* the pins, where the camera puts them (hidden under the words) */
+    /* the pins, where the camera puts them (hidden under the words, and above the timeline along the foot, its
+       name's own half height clear of it); a name that would run past the right edge turns to the left of its dot
+       (audit 4.5; Peru's always does) */
     for (var i = 0; i < pins.length; i++) {
       var pl = PL[i], x = (pl.x - v[0]) * k, y = (pl.y - v[1]) * k;
-      var out = x < Math.min(W * .46, W * .4 + 80) || x > W + 40 || y < 30 || y > H - 40;
-      pins[i].style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (pins[i].classList.contains("is-l") ? " translateX(-100%)" : "");
+      var out = x < Math.min(W * .46, W * .4 + 80) || x > W + 40 || y < 30 || y > H - yearH - 24;
+      var left = pins[i].hasAttribute("data-l") || x + (pins[i]._w || 0) > W - 12;
+      if (left !== pins[i].classList.contains("is-l")) pins[i].classList.toggle("is-l", left);
+      pins[i].style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (left ? " translateX(-100%)" : "");
       pins[i].classList.toggle("is-off", out);
     }
     return moving;
