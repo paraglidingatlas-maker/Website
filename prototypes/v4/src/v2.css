@@ -4173,7 +4173,6 @@ html body :is(.nx-bar,.kkit-ess):not(#v4-r){border-radius:var(--r-1);}
    reads it); the booking band's own, larger clamp (up to 88px) goes */
 :root{--section-y:clamp(3rem,7vw,5rem);--sp-section:var(--section-y);}
 html .cta-band{padding-top:var(--section-y);padding-bottom:var(--section-y);}
-
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
