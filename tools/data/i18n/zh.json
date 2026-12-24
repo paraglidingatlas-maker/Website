@@ -441,10 +441,11 @@
  "023fa696ab6f": {
   "en": "Episode still: New Technologies {1} : Beni Kälin (speedflyingschool.com)",
   "a": "单集画面：新技术第{1}集：Beni Kälin（speedflyingschool.com）",
-  "date": "2026-12-23",
-  "tr": "单集画面：新技术第{1}集：Beni Kälin（speedflyingschool.com）",
+  "date": "2026-12-24",
+  "tr": "节目画面：新技术{1}：Beni Kälin (speedflyingschool.com)",
   "back": "Episode image: New technology episode {1}: Beni Kälin (speedflyingschool.com)",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "0241d92fd420": {
   "en": "A range of moorland and forest where in {1} Princess Elizabeth went up to Treetops lodge a princess and came down a queen.",
@@ -1727,13 +1728,14 @@
  "089c4b45ceeb": {
   "en": "Episode still: Scoring in Paragliding Competitions: A New Pilot's Guide to the GAP Formula & Strategy",
   "a": "节目画面：滑翔伞比赛计分：GAP公式与策略新手指南",
-  "date": "2026-12-23",
-  "tr": "节目画面：滑翔伞比赛计分：GAP公式与策略新手指南",
+  "date": "2026-12-24",
+  "tr": "节目画面：滑翔伞比赛计分：新飞行员的 GAP 公式与策略指南",
   "waive": {
    "glossary": "'paragliding' is a modifier in 滑翔伞比赛, the standard compound; 'A New Pilot's Guide' means a beginner's guide, and 新手指南 is the natural rendering"
   },
   "back": "Episode frame: Paragliding competition scoring: a beginner's guide to the GAP formula and strategy",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "089f86351096": {
   "en": "Her whole flying kit weighs under three kilograms, and every piece is more than six years old.",
@@ -2793,13 +2795,14 @@
  "0cd55c537bb3": {
   "en": "Episode still: Modernizing {1} Courses: How This New Training Method Can Help You Master Glider Control and Improve Paragliding Safety",
   "a": "节目画面：{1}课程现代化：这种新训练方法如何帮你掌握伞翼操控、提升滑翔伞安全",
-  "date": "2026-12-23",
-  "tr": "节目画面：{1}课程现代化：这种新训练方法如何帮你掌握伞翼操控、提升滑翔伞安全",
+  "date": "2026-12-24",
+  "tr": "节目画面：{1}课程的现代化：这种新训练方法如何帮你掌握伞翼操控、提升滑翔伞安全",
   "waive": {
    "glossary": "adjectival use (paragliding safety): 滑翔伞安全"
   },
   "back": "Episode image: Modernising the {1} course: how this new training method helps you master wing control and improve paragliding safety",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "0cd99bbe4d74": {
   "en": "<x1>The rule of thumb</x1>Every {1} millibars less is about {2} metres higher, starting from {3} at sea level.",
@@ -3079,10 +3082,11 @@
  "0e112db66fe6": {
   "en": "Episode still: The Resilience Equation: Erlend Ukvitne’s Unrelenting Path to X-Alps and the Brink of a World Record",
   "a": "节目画面：韧性方程式：Erlend Ukvitne通往X-Alps、逼近世界纪录的不懈之路",
-  "date": "2026-12-23",
-  "tr": "节目画面：韧性方程式：Erlend Ukvitne通往X-Alps、逼近世界纪录的不懈之路",
+  "date": "2026-12-24",
+  "tr": "节目画面：韧性方程式：Erlend Ukvitne 通往 X-Alps 的不懈之路与世界纪录的边缘",
   "back": "Episode frame: The resilience equation: Erlend Ukvitne's relentless road to the X-Alps and closing in on a world record",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "0e143d9587c2": {
   "en": "Guaranteed to run",
@@ -3243,10 +3247,11 @@
  "0e6b2e277bf6": {
   "en": "Episode still: If you fly in the Himalayas, Alps, or above {1} mtrs, this episode is for you",
   "a": "节目画面：如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这一期就是为你准备的",
-  "date": "2026-12-23",
-  "tr": "节目画面：如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这一期就是为你准备的",
+  "date": "2026-12-24",
+  "tr": "节目画面：如果你在喜马拉雅、阿尔卑斯或海拔{1}米以上飞行，这一集就是为你准备的",
   "back": "Episode frame: If you fly in the Himalayas, the Alps or above {1} metres, this episode is for you",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "0e6f5f5ba5d7": {
   "en": "Seven conversations. The inventor of RAST on his own two-liner, Niviuk's R&D team, designers from AirDesign, UP and Supair, an acro pilot who builds harnesses, and the man who took a kite to the mountains.",
@@ -3695,10 +3700,11 @@
  "102493a95898": {
   "en": "Episode still: Demystifying The Science Behind Endless Fun Factor of Parakites With Bryan Van Ostheim",
   "a": "节目画面：与Bryan Van Ostheim一起揭开Parakite无尽乐趣背后的科学",
-  "date": "2026-12-23",
-  "tr": "节目画面：与Bryan Van Ostheim一起揭开Parakite无尽乐趣背后的科学",
+  "date": "2026-12-24",
+  "tr": "节目画面：揭秘风筝滑翔伞（parakite）无穷乐趣背后的科学，对话 Bryan Van Ostheim",
   "back": "Episode image: Uncovering the science behind the endless fun of the Parakite with Bryan Van Ostheim",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "10251ddfc1ec": {
   "en": "A short answer from the guests, on the Flight Mechanics page.",
@@ -4537,10 +4543,11 @@
  "13dc49539727": {
   "en": "Episode still: Survived {1} Years of Flying Then a Rescue Helicopter Changed Everything | A Talk With Nick Neynes",
   "a": "单集画面：飞了{1}年都挺过来了，然后一架救援直升机改变了一切 | 对话 Nick Neynes",
-  "date": "2026-12-23",
-  "tr": "单集画面：飞了{1}年都挺过来了，然后一架救援直升机改变了一切 | 对话 Nick Neynes",
+  "date": "2026-12-24",
+  "tr": "节目画面：平安飞过{1}年，随后一架救援直升机改变了一切 | 对话 Nick Neynes",
   "back": "Episode frame: He survived {1} years of flying, then a rescue helicopter changed everything | A conversation with Nick Neynes",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "13e324c13c43": {
   "en": "Four paraglider planforms of the same area drawn to scale, from a short, broad EN A wing to a long, slender competition wing",
@@ -5874,10 +5881,11 @@
  "1a73c828833c": {
   "en": "Episode still: Navigating {1} (Pre {2} India)",
   "a": "节目画面：探路{1}（{2}印度站赛前）",
-  "date": "2026-12-23",
-  "tr": "节目画面：探路{1}（{2}印度站赛前）",
+  "date": "2026-12-24",
+  "tr": "节目画面：《探路{1}》（{2}印度测试赛）",
   "back": "Episode image: Navigating {1} (ahead of the {2} India round)",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "1a7704787510": {
   "en": "Woody Valley",
@@ -6944,10 +6952,11 @@
  "1eb0c18382a1": {
   "en": "Episode still: The Inside Story of Sports Racing Series ({1}) by Brett Janaway",
   "a": "节目画面：Brett Janaway讲述Sports Racing Series（{1}）的幕后故事",
-  "date": "2026-12-23",
-  "tr": "节目画面：Brett Janaway讲述Sports Racing Series（{1}）的幕后故事",
+  "date": "2026-12-24",
+  "tr": "节目画面：Brett Janaway 讲述 Sports Racing Series（{1}）的内幕故事",
   "back": "Episode frame: Brett Janaway on the story behind the Sports Racing Series ({1})",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "1ec5fd94dbdc": {
   "en": "Brand Stories",
@@ -7243,10 +7252,11 @@
  "205232cffb9d": {
   "en": "Episode still: Anatomy of a Dream with Damien Lacaze: A Lifestyle Full of Grit, Grace and Vertical Freedom",
   "a": "节目画面：梦想的解剖，对话Damien Lacaze：充满坚韧、优雅与垂直自由的生活方式",
-  "date": "2026-12-23",
-  "tr": "节目画面：梦想的解剖，对话Damien Lacaze：充满坚韧、优雅与垂直自由的生活方式",
+  "date": "2026-12-24",
+  "tr": "节目画面：梦想的解剖，对话 Damien Lacaze：充满毅力、优雅与垂直自由的生活方式",
   "back": "Episode image: Anatomy of a dream, with Damien Lacaze: a lifestyle full of grit, grace and vertical freedom",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "2054df61594d": {
   "en": "The Cross Country conversations by date and length",
@@ -8548,13 +8558,14 @@
  "26b6258f4918": {
   "en": "Episode still: Finest Paragliding Reviews & Superpower of Changing Wings as A Human",
   "a": "节目画面：最精彩的滑翔伞测评与人类更换伞翼的超能力",
-  "date": "2026-12-23",
-  "tr": "节目画面：最精彩的滑翔伞测评与人类更换伞翼的超能力",
+  "date": "2026-12-24",
+  "tr": "节目画面：最出色的滑翔伞评测，以及身为人类能够换翼的超能力",
   "waive": {
    "glossary": "Adjective use in an episode title (\"paragliding reviews\"); 滑翔伞测评 is correct"
   },
   "back": "Episode image: The best paraglider reviews and the human superpower of changing wings",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "26dd5c5732e2": {
   "en": "Thermal structure and behavior (W. M. Angevine, {1})",
@@ -8707,10 +8718,11 @@
  "277f707651b5": {
   "en": "Episode still: Can we Steer a Round Reserve Parachute? Urs Haari Answers!",
   "a": "节目画面：圆形备份伞能操控吗？Urs Haari解答！",
-  "date": "2026-12-23",
-  "tr": "节目画面：圆形备份伞能操控吗？Urs Haari解答！",
+  "date": "2026-12-24",
+  "tr": "节目画面：圆形备份伞能操控方向吗？Urs Haari 来解答！",
   "back": "Episode image: Can a round reserve be steered? Urs Haari answers!",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "27818380a8ec": {
   "en": "If there's one thing that I think every single pilot on this planet will unanimously agree on, it's that when we get into the sport of paragliding, the allure of the sky is so compelling that almost every one of us dreams of turning it into a way of life",
@@ -9998,10 +10010,11 @@
  "2cb126610f91": {
   "en": "Episode still: The Uncomfortable Truth No One is Talking about in the Current Safety Paradox",
   "a": "单集画面：当前安全悖论中无人谈及的令人不安的真相",
-  "date": "2026-12-23",
-  "tr": "单集画面：当前安全悖论中无人谈及的令人不安的真相",
+  "date": "2026-12-24",
+  "tr": "节目画面：当前安全悖论中无人提及的令人不安的真相",
   "back": "Episode frame: The uncomfortable truth nobody talks about in the current safety paradox",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "2cb36665ff87": {
   "en": "Is it safe to land out in Colombia when paragliding?",
@@ -11072,13 +11085,14 @@
  "3167df346563": {
   "en": "Episode still: Bruce Goldsmith explains MRT scoring system and its impact on Paragliding Competitions",
   "a": "节目画面：Bruce Goldsmith讲解MRT计分系统及其对滑翔伞比赛的影响",
-  "date": "2026-12-23",
-  "tr": "节目画面：Bruce Goldsmith讲解MRT计分系统及其对滑翔伞比赛的影响",
+  "date": "2026-12-24",
+  "tr": "节目画面：Bruce Goldsmith 讲解 MRT 计分系统及其对滑翔伞比赛的影响",
   "waive": {
    "glossary": "modifier in 'Paragliding Competitions'; 滑翔伞比赛 is the standard compound"
   },
   "back": "Episode frame: Bruce Goldsmith explains the MRT scoring system and its effect on paragliding competition",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "316c07ce0745": {
   "en": "Each bar is one of the {1} conversations tagged Physiology, placed by the date it was published and as tall as it is long; the longest is {2} minutes.",
@@ -11281,10 +11295,11 @@
  "3234cc6e8092": {
   "en": "Episode still: Cognitive Bias of Dunning Kruger Effect in Paragliding | Explained by Beni Kalin & Heli Schrempf",
   "a": "节目画面：滑翔伞运动中邓宁-克鲁格效应的认知偏差 | Beni Kalin & Heli Schrempf解读",
-  "date": "2026-12-23",
-  "tr": "节目画面：滑翔伞运动中邓宁-克鲁格效应的认知偏差 | Beni Kalin & Heli Schrempf解读",
+  "date": "2026-12-24",
+  "tr": "节目画面：滑翔伞运动中的邓宁-克鲁格效应认知偏差 | Beni Kalin 与 Heli Schrempf 讲解",
   "back": "Episode frame: The Dunning-Kruger cognitive bias in paragliding | Explained by Beni Kalin & Heli Schrempf",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "323fa1496f40": {
   "en": "The People, And The Dog, Who Make It Work",
@@ -13836,13 +13851,14 @@
  "3d326153f719": {
   "en": "Episode still: Watch this Before you Buy a Paragliding Harness | A Talk with Zsolt Ero",
   "a": "节目画面：买滑翔伞座袋前先看这个 | 对话Zsolt Ero",
-  "date": "2026-12-23",
-  "tr": "节目画面：买滑翔伞座袋前先看这个 | 对话Zsolt Ero",
+  "date": "2026-12-24",
+  "tr": "节目画面：买滑翔伞座袋前先看这期 | 与Zsolt Ero一席谈",
   "waive": {
    "glossary": "'paragliding harness' is the equipment, so 滑翔伞座袋 is right"
   },
   "back": "Episode image: Watch this before buying a paragliding harness | With Zsolt Ero",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "3d3a620e8377": {
   "en": "This is really good. I've learned a lot and it has completely changed my understanding of harness protection.",
@@ -14042,10 +14058,11 @@
  "3dda78d68376": {
   "en": "Episode still: Flying & Filming {1} : Andreas Lattner (hochzwei.media)",
   "a": "节目画面：飞行与拍摄{1}：Andreas Lattner（hochzwei.media）",
-  "date": "2026-12-23",
-  "tr": "节目画面：飞行与拍摄{1}：Andreas Lattner（hochzwei.media）",
+  "date": "2026-12-24",
+  "tr": "节目画面：飞行与拍摄{1}：Andreas Lattner (hochzwei.media)",
   "back": "Episode image: Flying and filming {1}: Andreas Lattner (hochzwei.media)",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "3de2bafb437b": {
   "en": "Stiegler's threshold: be ready to stop the pitch, then learn to feel it coming. Then you fly the wing, not the other way round.",
@@ -14693,13 +14710,14 @@
  "4129c13cf217": {
   "en": "Episode still: The Art of Capturing Human Flight | Jake Holland's Guide to Filming Passion Projects in Paragliding",
   "a": "节目画面：捕捉人类飞行的艺术 | Jake Holland的滑翔伞热爱项目拍摄指南",
-  "date": "2026-12-23",
-  "tr": "节目画面：捕捉人类飞行的艺术 | Jake Holland的滑翔伞热爱项目拍摄指南",
+  "date": "2026-12-24",
+  "tr": "节目画面：捕捉人类飞行的艺术 | Jake Holland 的滑翔伞个人拍摄项目指南",
   "waive": {
    "glossary": "Adjective use in an episode title; 滑翔伞热爱项目 reads naturally"
   },
   "back": "Episode image: Capturing the art of human flight | Jake Holland's guide to filming paragliding passion projects",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "412abd3a73fd": {
   "en": "How distance, speed and leading points decide the winner",
@@ -15050,10 +15068,11 @@
  "424961add608": {
   "en": "Episode still: Mastering the Unknown: Neuroscience of Crisis Management & Neuroplasticity Training",
   "a": "节目画面：掌控未知：危机管理的神经科学与神经可塑性训练",
-  "date": "2026-12-23",
-  "tr": "节目画面：掌控未知：危机管理的神经科学与神经可塑性训练",
+  "date": "2026-12-24",
+  "tr": "节目画面：驾驭未知：危机管理的神经科学与神经可塑性训练",
   "back": "Episode image: Mastering the unknown: the neuroscience of crisis management and neuroplasticity training",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "42498a018c64": {
   "en": "Rule {1}, Over the back",
@@ -15783,13 +15802,14 @@
  "45d6a0233f18": {
   "en": "Episode still: New Technologies {1} : Frantisek Pavlousek (UP Paragliders)",
   "a": "单集画面：新技术第{1}集：Frantisek Pavlousek（UP Paragliders）",
-  "date": "2026-12-23",
-  "tr": "单集画面：新技术第{1}集：Frantisek Pavlousek（UP Paragliders）",
+  "date": "2026-12-24",
+  "tr": "节目画面：新技术（{1}）：Frantisek Pavlousek（UP Paragliders）",
   "waive": {
    "glossary": "'Paragliders' is part of the company name UP Paragliders"
   },
   "back": "Episode image: New technology episode {1}: Frantisek Pavlousek (UP Paragliders)",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "45e86ef757aa": {
   "en": "Julien Garcia is France's delegate to {1}, the {2} commission that runs category one events and sets the sport's competition guidelines, and one of the people behind CIVLRESIGN. He is explicit that it <x1>targets no individual</x1>: the people on the ground, he says, supported the injured pilot's family and did everything they could. The failure he describes is <x2>institutional</x2>. Organiser, {3} and {4} share responsibility, nobody has a defined workflow for a situation like this, and so <x3>nobody feels entitled to take it</x3>. The movement asks the Bureau to resign and stand for new elections, which he stresses is not a lifetime ban, and insists that an organiser should <x4>always say what happened</x4>, whatever the liability.",
@@ -16314,10 +16334,11 @@
  "48a9a8fe3d81": {
   "en": "Episode still: From Tents to Trophies: Understanding Acro Champion's Mindset on Ego, Glory & Drugs",
   "a": "节目画面：从帐篷到奖杯：认识特技飞行冠军对自我、荣耀与药物的心态",
-  "date": "2026-12-23",
-  "tr": "节目画面：从帐篷到奖杯：认识特技飞行冠军对自我、荣耀与药物的心态",
+  "date": "2026-12-24",
+  "tr": "节目画面：从帐篷到奖杯：了解特技冠军对自我、荣耀与药物的看法",
   "back": "Episode frame: From tent to trophy: an acro champion's attitude to ego, glory and drugs",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "48b354073d00": {
   "en": "{1} broadcasts",
@@ -16378,10 +16399,11 @@
  "48c932dc70ab": {
   "en": "Episode still: Risk Vs Reward {1} : Gabriel Orsini (partytillimpact)",
   "a": "节目画面：风险与回报{1}：Gabriel Orsini（partytillimpact）",
-  "date": "2026-12-23",
-  "tr": "节目画面：风险与回报{1}：Gabriel Orsini（partytillimpact）",
+  "date": "2026-12-24",
+  "tr": "节目画面：风险与回报{1}：Gabriel Orsini (partytillimpact)",
   "back": "Episode image: Risk and reward {1}: Gabriel Orsini (partytillimpact)",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "48ca926552ca": {
   "en": "Reliable thermals, big distances, flyable almost every day of the trip.",
@@ -19338,12 +19360,13 @@
  "55e60946d7f2": {
   "en": "Episode still: Shane Tighe’s Road to X-Alps : Engineering Conquests In The Sky from Australia’s Flatlands to the Pinnacle of Hike and Fly",
   "a": "节目画面：Shane Tighe的X-Alps之路：从澳大利亚平原到徒步飞行之巅的空中征服工程",
-  "date": "2026-12-23",
-  "tr": "节目画面：Shane Tighe的X-Alps之路：以工程思维征服天空，从澳大利亚平原到徒步飞行之巅",
+  "date": "2026-12-24",
+  "tr": "节目画面：Shane Tighe 的 X-Alps 之路：从澳大利亚平原到徒步飞行的巅峰，缔造空中征服",
   "tr_note": "re-check: 'Engineering' is a verb (achieving conquests the way an engineer would); keeps the nod to his profession without making him the subject.",
   "check_note": "节目画面：Shane Tighe的X-Alps之路：打造空中征服，从澳大利亚平原到徒步飞行之巅",
   "back": "Episode image: Shane Tighe's road to the X-Alps: conquering the sky with an engineer's mindset, from the Australian plains to the pinnacle of hike-and-fly",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "55e7dba923ab": {
   "en": "Test pilot Russell Ogden at the Ozone stand on Black Sheep Technology, the new parakite range and his {1} Coupe Icare in a row.",
@@ -20270,10 +20293,11 @@
  "59dcb382d7c2": {
   "en": "Episode still: Legacy and Lifetimes of Gin Seok Song: {1} Decades of Pioneering the Art of Free Flight",
   "a": "节目画面：Gin Seok Song的传承与一生：开拓自由飞行艺术的{1}个十年",
-  "date": "2026-12-23",
-  "tr": "节目画面：Gin Seok Song的传承与一生：开拓自由飞行艺术的{1}个十年",
+  "date": "2026-12-24",
+  "tr": "节目画面：Gin Seok Song 的传承与人生：开拓自由飞行艺术的{1}个十年",
   "back": "Episode image: Gin Seok Song's legacy and life: {1} decades of pioneering the art of free flight",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "59dec9ff9c39": {
   "en": "The Journey Within",
@@ -21947,10 +21971,11 @@
  "613feee2dc2f": {
   "en": "Episode still: Tom Lolies Explains The Science Of Wing Design and Evolution from ENC to CSC",
   "a": "节目画面：Tom Lolies讲解伞翼设计的科学以及从ENC到CSC的演进",
-  "date": "2026-12-23",
-  "tr": "节目画面：Tom Lolies讲解伞翼设计的科学以及从ENC到CSC的演进",
+  "date": "2026-12-24",
+  "tr": "节目画面：Tom Lolies讲解伞翼设计的科学以及从ENC到CSC的演变",
   "back": "Episode image: Tom Lolies explains the science of wing design and the evolution from ENC to CSC",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "614065b1e075": {
   "en": "Per pilot",
@@ -22806,10 +22831,11 @@
  "654ac7cab4db": {
   "en": "Episode still: Snippet: A Reserve Parachute Trick Every Pilot Should Know, by Urs Haari",
   "a": "节目画面：片段：每个飞行员都该知道的备份伞技巧，Urs Haari讲解",
-  "date": "2026-12-23",
-  "tr": "节目画面：片段：每个飞行员都该知道的备份伞技巧，Urs Haari讲解",
+  "date": "2026-12-24",
+  "tr": "节目画面：片段：每位飞行员都该知道的一个备份伞技巧，Urs Haari 分享",
   "back": "Episode image: Clip: reserve tips every pilot should know, explained by Urs Haari",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "6555583d609d": {
   "en": "The {1} conversations by date and length",
@@ -24736,10 +24762,11 @@
  "6e533edbf63b": {
   "en": "Episode still: The Silent Mind In Screaming Winds : Unlocking Peak Focus To Attain Flow State In Paragliding",
   "a": "节目画面：呼啸风中的静默心智：在滑翔伞运动中激发巅峰专注、进入心流状态",
-  "date": "2026-12-23",
-  "tr": "节目画面：呼啸风中的静默心智：在滑翔伞运动中激发巅峰专注、进入心流状态",
+  "date": "2026-12-24",
+  "tr": "节目画面：呼啸风中的静心：在滑翔伞运动中激发极致专注、进入心流状态",
   "back": "Episode image: A quiet mind in the howling wind: sparking peak focus and getting into flow in paragliding",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "6e556cc1559a": {
   "en": "Michael Nesler",
@@ -24985,10 +25012,11 @@
  "6f758fa1ef7c": {
   "en": "Episode still: Pal Takats on Challenges, Change & The Future of Paragliding",
   "a": "节目画面：Pal Takats谈挑战、变化与滑翔伞运动的未来",
-  "date": "2026-12-23",
-  "tr": "节目画面：Pal Takats谈挑战、变化与滑翔伞运动的未来",
+  "date": "2026-12-24",
+  "tr": "节目画面：Pal Takats 谈挑战、变化与滑翔伞运动的未来",
   "back": "Episode image: Pal Takats on challenges, change and the future of paragliding",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "6f89238d106c": {
   "en": "Art directing the shot you need",
@@ -25347,13 +25375,14 @@
  "70e1db43e48b": {
   "en": "Episode still: New Technologies {1} : Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
   "a": "单集画面：新技术第{1}集：Guillem Batlle & Adrià Grau（Niviuk Paragliders）",
-  "date": "2026-12-23",
-  "tr": "单集画面：新技术第{1}集：Guillem Batlle & Adrià Grau（Niviuk Paragliders）",
+  "date": "2026-12-24",
+  "tr": "节目画面：新技术{1}：Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
   "waive": {
    "glossary": "'Paragliders' is part of the company name Niviuk Paragliders"
   },
   "back": "Episode image: New technology episode {1}: Guillem Batlle & Adrià Grau (Niviuk Paragliders)",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "70efc1092a9e": {
   "en": "India, {1}, Himalaya, next {2}",
@@ -25366,13 +25395,14 @@
  "70f598bb16c9": {
   "en": "Episode still: The Russell Ogden Interview: Decoding Paragliding Mastery Protocols: Progression, Fear & Competition",
   "a": "节目画面：Russell Ogden访谈：解读滑翔伞精进之道：进步、恐惧与比赛",
-  "date": "2026-12-23",
-  "tr": "节目画面：Russell Ogden访谈：解读滑翔伞精进之道：进步、恐惧与比赛",
+  "date": "2026-12-24",
+  "tr": "节目画面：Russell Ogden 专访：解读滑翔伞精通之道：进步、恐惧与比赛",
   "waive": {
    "glossary": "episode-title phrase \"Paragliding Mastery\"; 滑翔伞精进之道 reads naturally"
   },
   "back": "Episode image: Russell Ogden interview: decoding the path to paragliding mastery: progression, fear and competition",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "70f8bb9a8a53": {
   "en": "Home",
@@ -27451,13 +27481,14 @@
  "7b09956f479a": {
   "en": "Episode still: The Unfiltered Truth About Paragliding Governance",
   "a": "单集画面：滑翔伞治理的未经修饰的真相",
-  "date": "2026-12-23",
-  "tr": "单集画面：滑翔伞治理的未经修饰的真相",
+  "date": "2026-12-24",
+  "tr": "节目画面：滑翔伞运动管理的直白真相",
   "waive": {
    "glossary": "'paragliding' is an adjective modifying 'governance'; 滑翔伞治理 is the natural form"
   },
   "back": "Episode frame: The unvarnished truth about paragliding governance",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "7b0a223418a3": {
   "en": "In short",
@@ -29757,10 +29788,11 @@
  "850469ef1fae": {
   "en": "Episode still: Identifying Passion Vs Obsession: An Aviator’s Approach to Overcoming Adversity, Rebuilding Trust and Finding Joy in the Skies",
   "a": "节目画面：辨别热爱与痴迷：一位飞行员战胜逆境、重建信任、在天空中找回快乐的方法",
-  "date": "2026-12-23",
-  "tr": "节目画面：辨别热爱与痴迷：一位飞行员战胜逆境、重建信任、在天空中找回快乐的方法",
+  "date": "2026-12-24",
+  "tr": "节目画面：分辨热爱与痴迷：一位飞行者如何战胜逆境、重建信任并在天空中找到快乐",
   "back": "Episode image: Telling passion from obsession: one pilot's way to overcome adversity, rebuild trust and find joy in the sky again",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "85198e5ba7fb": {
   "en": "After Brett Janaway, <x1>Episode {1}, chapters {2}</x1> and <x2>{3}</x2>. Wind blows left to right.",
@@ -30580,13 +30612,14 @@
  "894503e94369": {
   "en": "Episode still: New Technologies {1} : Stephan Stiegler (AirDesign Paragliders)",
   "a": "单集画面：新技术第{1}集：Stephan Stiegler（AirDesign Paragliders）",
-  "date": "2026-12-23",
-  "tr": "单集画面：新技术第{1}集：Stephan Stiegler（AirDesign Paragliders）",
+  "date": "2026-12-24",
+  "tr": "节目画面：新技术{1}：Stephan Stiegler (AirDesign Paragliders)",
   "waive": {
    "glossary": "'Paragliders' is part of the company name AirDesign Paragliders"
   },
   "back": "Episode image: New technology episode {1}: Stephan Stiegler (AirDesign Paragliders)",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "894c1358a067": {
   "en": "Vertical elevation in {1} hours",
@@ -31257,12 +31290,13 @@
  "8c0f2a63f6e8": {
   "en": "Episode still: A Note of Thanks",
   "a": "节目画面：一封感谢信",
-  "date": "2026-12-23",
-  "tr": "节目画面：一段致谢",
+  "date": "2026-12-24",
+  "tr": "节目画面：一封感谢信",
   "check_note": "节目画面：致谢寄语",
   "tr_note": "re-check: 'A Note of Thanks' is a short word of thanks, not a letter.",
   "back": "Episode image: a thank-you",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "8c0f5970d5b1": {
   "en": "Malaria pre-medication<x1>Low risk in the dry season above {1}m. Can be bought locally</x1>",
@@ -32307,13 +32341,14 @@
  "90a2f4085279": {
   "en": "Episode still: Paragliding’s Slovenian Mavericks Redefining the EN B Class And Elevating Free Flight Performance",
   "a": "节目画面：重新定义EN B级并提升自由飞行性能的斯洛文尼亚滑翔伞特立独行者",
-  "date": "2026-12-23",
-  "tr": "节目画面：重新定义EN B级并提升自由飞行性能的斯洛文尼亚滑翔伞特立独行者",
+  "date": "2026-12-24",
+  "tr": "节目画面：重新定义 EN B 级、提升自由飞行性能的斯洛文尼亚滑翔伞特立独行者",
   "waive": {
    "glossary": "possessive/adjectival use (Paragliding's ... mavericks): 斯洛文尼亚滑翔伞特立独行者"
   },
   "back": "Episode image: The Slovenian paragliding mavericks redefining EN B and raising free-flight performance",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "90a35a6c0f5a": {
   "en": "Equipment | {1} episodes",
@@ -32892,10 +32927,11 @@
  "931866e0a420": {
   "en": "Episode still: Storytellers : Marko Milutinovic (Mid-Air Collision)",
   "a": "节目剧照：讲故事的人：Marko Milutinovic（空中相撞）",
-  "date": "2026-12-23",
-  "tr": "节目剧照：讲故事的人：Marko Milutinovic（空中相撞）",
+  "date": "2026-12-24",
+  "tr": "节目画面：讲故事的人：Marko Milutinovic（空中相撞）",
   "back": "Episode still: Storytellers: Marko Milutinovic (mid-air collision)",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "9327fa9aadc9": {
   "en": "{1} has {2} conversations tagged recovery, {3} of them with a complete transcript you can read and search on the page. Guests include Tom de Dorlodot, Nick Neynes and Luke De Weert. The subject runs alongside accidents, sponsorship, x-alps.",
@@ -33295,13 +33331,14 @@
  "946a5fad8e5c": {
   "en": "Episode still: Why Paragliding’s Safety Future Looks Different: RAST Inventor Michael Nesler & the LeelooX Effect",
   "a": "单集画面：为什么滑翔伞安全的未来会大不一样：RAST发明者Michael Nesler与LeelooX效应",
-  "date": "2026-12-23",
-  "tr": "单集画面：为什么滑翔伞安全的未来会大不一样：RAST发明者Michael Nesler与LeelooX效应",
+  "date": "2026-12-24",
+  "tr": "节目画面：为什么滑翔伞安全的未来看起来不一样：RAST 发明者 Michael Nesler 与 LeelooX 效应",
   "waive": {
    "glossary": "adjective use: 滑翔伞安全 is natural"
   },
   "back": "Episode image: Why the future of paragliding safety will be very different: RAST inventor Michael Nesler and the LeelooX effect",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "94735078de89": {
   "en": "{1}, India",
@@ -34217,10 +34254,11 @@
  "98eb9aa91819": {
   "en": "Episode still: New Technologies {1} : Veselin Ovcharov (Fly The Earth)",
   "a": "单集画面：新技术第{1}集：Veselin Ovcharov（Fly The Earth）",
-  "date": "2026-12-23",
-  "tr": "单集画面：新技术第{1}集：Veselin Ovcharov（Fly The Earth）",
+  "date": "2026-12-24",
+  "tr": "节目画面：新技术{1}：Veselin Ovcharov (Fly The Earth)",
   "back": "Episode image: New technology episode {1}: Veselin Ovcharov (Fly The Earth)",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "9906127bc763": {
   "en": "Two Departures, Back To Back",
@@ -37356,10 +37394,11 @@
  "a5789d67da26": {
   "en": "Episode still: Meteorology {1}: A beginner’s Guide to Understanding Weather Apps and Decoding Endless Forecasting Options",
   "a": "节目画面：气象学{1}：看懂天气应用、解读无数预报选项的入门指南",
-  "date": "2026-12-23",
-  "tr": "节目画面：气象学{1}：看懂天气应用、解读无数预报选项的入门指南",
+  "date": "2026-12-24",
+  "tr": "节目画面：气象学{1}：新手解读天气应用、看懂海量预报选项的指南",
   "back": "Episode frame: Meteorology {1}: a beginner's guide to reading weather apps and interpreting countless forecast options",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "a57dd6fdbf13": {
   "en": "{1} began with one tandem flight: mine, as a child, in the foothills of the Himalaya.",
@@ -38170,13 +38209,14 @@
  "a96834192086": {
   "en": "Episode still: Understanding Skymate: Paragliding Worlds First AI Driven Smart Harness System with Roman Barthelemy",
   "a": "单集画面：了解Skymate：与Roman Barthelemy聊全球首个AI驱动的滑翔伞智能座袋系统",
-  "date": "2026-12-23",
-  "tr": "单集画面：了解Skymate：与Roman Barthelemy聊全球首个AI驱动的滑翔伞智能座袋系统",
+  "date": "2026-12-24",
+  "tr": "节目画面：认识 Skymate：滑翔伞界首个 AI 驱动的智能座袋系统，对话 Roman Barthelemy",
   "waive": {
    "glossary": "adjective use: 滑翔伞智能座袋 is natural"
   },
   "back": "Episode image: Getting to know Skymate: talking with Roman Barthelemy about the world's first AI-driven smart harness system for paragliding",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "a968f8308b48": {
   "en": "Adrià Grau",
@@ -41014,10 +41054,11 @@
  "b70244883208": {
   "en": "Episode still: {1} mins of Unhinged conversations with The Man Behind Ozone Paragliders",
   "a": "节目画面：与 Ozone 滑翔伞幕后人物{1}分钟的畅所欲言",
-  "date": "2026-12-23",
-  "tr": "节目画面：与 Ozone 滑翔伞幕后人物{1}分钟的畅所欲言",
+  "date": "2026-12-24",
+  "tr": "节目画面：与 Ozone Paragliders 幕后人物{1}分钟的畅所欲言",
   "back": "Episode frame: A {1}-minute free-ranging talk with a figure behind Ozone paragliders",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "b7078fe626d9": {
   "en": "Build-Up Episodes",
@@ -44772,10 +44813,11 @@
  "c703d1a9194a": {
   "en": "Episode still: What is #CIVLRESIGN with Julien Garcia",
   "a": "单集画面：什么是 #CIVLRESIGN，对话 Julien Garcia",
-  "date": "2026-12-23",
-  "tr": "单集画面：什么是 #CIVLRESIGN，对话 Julien Garcia",
+  "date": "2026-12-24",
+  "tr": "节目画面：什么是 #CIVLRESIGN，对话 Julien Garcia",
   "back": "Episode frame: What is #CIVLRESIGN, with Julien Garcia",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "c70893d3bd66": {
   "en": "Kenya, from the air",
@@ -44831,10 +44873,11 @@
  "c760fc9389f4": {
   "en": "Episode still: Luc Armant talks about Debunking the Myths and Upgrading Enzo {1}",
   "a": "节目画面：Luc Armant谈破除迷思与Enzo {1}的升级",
-  "date": "2026-12-23",
-  "tr": "节目画面：Luc Armant谈破除迷思与Enzo {1}的升级",
+  "date": "2026-12-24",
+  "tr": "节目画面：Luc Armant 谈破除迷思与升级 Enzo {1}",
   "back": "Episode image: Luc Armant on busting myths and the Enzo {1} upgrade",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "c76174402a46": {
   "en": "For race organisers and sponsors. Send the event, its dates and its place, and the coverage you have in mind, and we will reply about availability. Coverage is priced per event, after a call.",
@@ -47327,10 +47370,11 @@
  "d24e38b1ef96": {
   "en": "Episode still: Pre {1} Kenya",
   "a": "节目画面：{1}肯尼亚站赛前",
-  "date": "2026-12-23",
-  "tr": "节目画面：{1}肯尼亚站赛前",
+  "date": "2026-12-24",
+  "tr": "节目画面：{1}肯尼亚预赛",
   "back": "Episode image: Ahead of the {1} Kenya round",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "d256ae820088": {
   "en": "(orange)",
@@ -47531,10 +47575,11 @@
  "d36abd378d48": {
   "en": "Episode still: Insights From The Gaggle with Tilen Ceglar & Stan Radzikowski",
   "a": "单集画面：来自伞群的洞见，对话 Tilen Ceglar & Stan Radzikowski",
-  "date": "2026-12-23",
-  "tr": "单集画面：来自伞群的洞见，对话 Tilen Ceglar & Stan Radzikowski",
+  "date": "2026-12-24",
+  "tr": "节目画面：来自伞群的见解：对话 Tilen Ceglar 与 Stan Radzikowski",
   "back": "Episode frame: Insights from the gaggle, with Tilen Ceglar & Stan Radzikowski",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "d37df8d46596": {
   "en": "Live on {1}",
@@ -48303,13 +48348,14 @@
  "d7bdb29ea01f": {
   "en": "Episode still: How to Thermal Like a Pro: Find, Center & Climb | Paragliding Tutorial with Brett Janaway",
   "a": "节目画面：如何像高手一样盘热气流：寻找、对中与爬升 | 与Brett Janaway一起的滑翔伞教程",
-  "date": "2026-12-23",
-  "tr": "节目画面：如何像高手一样盘热气流：寻找、对中与爬升 | 与Brett Janaway一起的滑翔伞教程",
+  "date": "2026-12-24",
+  "tr": "节目画面：如何像高手一样盘热气流：寻找、对中与爬升 | Brett Janaway 滑翔伞教程",
   "waive": {
    "glossary": "adjectival use (paragliding tutorial): 滑翔伞教程"
   },
   "back": "Episode image: How to thermal like a pro: finding, centring and climbing | A paragliding tutorial with Brett Janaway",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "d7ce74466d54": {
   "en": "wave",
@@ -48790,13 +48836,14 @@
  "da2a715d4caf": {
   "en": "Episode still: Paragliding Physiology & Safety Protocols | Dr Matt Wilkes Explains: Biophysics in the Art of Flight",
   "a": "节目画面：滑翔伞生理学与安全规程 | Matt Wilkes 博士解读：飞行艺术中的生物物理学",
-  "date": "2026-12-23",
-  "tr": "节目画面：滑翔伞生理学与安全规程 | Matt Wilkes 博士解读：飞行艺术中的生物物理学",
+  "date": "2026-12-24",
+  "tr": "节目画面：滑翔伞生理学与安全规程 | Matt Wilkes 博士讲解：飞行艺术中的生物物理学",
   "waive": {
    "glossary": "compound \"Paragliding Physiology\"; 滑翔伞生理学 is natural"
   },
   "back": "Episode frame: Paragliding physiology and safety protocols | Dr Matt Wilkes explains: the biophysics of the art of flying",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "da2d4951417b": {
   "en": "What Is Worth Reporting",
@@ -49406,13 +49453,14 @@
  "dcf9fd158ab2": {
   "en": "Episode still: Vol Biv & Freedom Unfiltered : A Human-Powered Odyssey By Paragliding, Biking & Sailing Around The Globe",
   "a": "节目画面：露营越野飞行与无拘无束的自由：靠滑翔伞、自行车和帆船环游世界的人力远征",
-  "date": "2026-12-23",
-  "tr": "节目画面：露营越野飞行与无拘无束的自由：靠滑翔伞、自行车和帆船环游世界的人力远征",
+  "date": "2026-12-24",
+  "tr": "节目画面：徒步露营飞行与无拘无束的自由：靠滑翔伞、骑行和帆船环游世界的人力远征",
   "waive": {
    "glossary": "节目标题，这里的“滑翔伞”指交通工具（靠滑翔伞、自行车和帆船），说法自然"
   },
   "back": "Episode image: Vol-biv and unbound freedom: a human-powered expedition around the world by paraglider, bicycle and sailboat",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "dd0bd1f058dd": {
   "en": "How do you read wind barbs on a weather chart?",
@@ -51903,10 +51951,11 @@
  "e79dc73b6771": {
   "en": "Episode still: Metacognition: Paragliding's Hidden Psychology with Beni Kalin & Heli Schrempf",
   "a": "节目画面：元认知：滑翔伞运动的隐藏心理学，与Beni Kalin & Heli Schrempf对谈",
-  "date": "2026-12-23",
-  "tr": "节目画面：元认知：滑翔伞运动的隐藏心理学，与Beni Kalin & Heli Schrempf对谈",
+  "date": "2026-12-24",
+  "tr": "节目画面：元认知：滑翔伞运动中隐藏的心理学，对话Beni Kalin与Heli Schrempf",
   "back": "Episode frame: Metacognition: The Hidden Psychology of Paragliding, with Beni Kalin & Heli Schrempf",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "e79e5d8923e9": {
   "en": "Rolling hills south east of Nairobi, and a change of character from the Rift walls.",
@@ -52634,11 +52683,12 @@
  "ea988859d97b": {
   "en": "Episode still: Storytime : Chasing Adventure With the Real OG John Silvester & {1} Decades of Making Memories Across The Globe",
   "a": "节目剧照：故事时间：与真正的元老John Silvester一起追逐冒险，以及{1}十年走遍全球的回忆",
-  "date": "2026-12-23",
-  "tr": "节目剧照：故事时间：与真正的元老John Silvester一起追逐冒险，{1}个十年间走遍全球的回忆",
+  "date": "2026-12-24",
+  "tr": "节目画面：故事时间：与真正的元老 John Silvester 一起追逐冒险，以及跨越{1}个十年、走遍全球的回忆",
   "tr_note": "With {1}=3, \"{1}十年\" would print as \"3十年\". Changed to \"{1}个十年\" so the line reads correctly with the digit.",
   "back": "Episode still: Story time: chasing adventure with true veteran John Silvester, memories from travelling the globe over {1} decades",
-  "check": "ok"
+  "check": "ok",
+  "note": "one label per language for episode stills (owner, 24 Dec)"
  },
  "ea9aaecf9bde": {
   "en": "Ozone's manuals put it bluntly: no pilot and no glider are immune to collapses, but correct active flying reduces the chances significantly <x1><x2>[{1}]</x2></x1>. Schools say the same <x3><x4>[{2}]</x4></x3><x5><x6>[{3}]</x6></x5>. The DHV's descriptions of the higher classes assume it: C-class wings are for pilots who fly actively and regularly, D-class wings for those who fly very actively <x7><x8>[{4}]</x8></x7>.",
@@ -53817,10 +53867,11 @@
  "f03b8a7f5107": {
   "en": "Episode still: Sports Psychology for Paragliding: Train Your Mind to Fly Better with Yvonne Dathe",
   "a": "节目画面：滑翔伞运动心理学：与Yvonne Dathe一起训练心智，飞得更好",
-  "date": "2026-12-23",
-  "tr": "节目画面：滑翔伞运动心理学：与Yvonne Dathe一起训练心智，飞得更好",
+  "date": "2026-12-24",
+  "tr": "节目画面：滑翔伞运动心理学：跟 Yvonne Dathe 一起训练心智，飞得更好",
   "back": "Episode image: Paragliding psychology: training your mind with Yvonne Dathe to fly better",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "f04f0173a604": {
   "en": "Knowing the limits",
@@ -54501,10 +54552,11 @@
  "f37724090245": {
   "en": "Episode still: Consequence Over Probability: Will Gadd on Why True Safety Lies in Clarity",
   "a": "节目画面：后果重于概率：Will Gadd谈为何真正的安全在于清醒",
-  "date": "2026-12-23",
-  "tr": "节目画面：后果重于概率：Will Gadd谈为何真正的安全在于清醒",
+  "date": "2026-12-24",
+  "tr": "节目画面：后果重于概率：Will Gadd 谈为什么真正的安全在于清醒",
   "back": "Episode image: Consequences over probability: Will Gadd on why real safety lies in being clear-headed",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "f3798f81c7b6": {
   "en": "Models",
@@ -55657,10 +55709,11 @@
  "f819a741b2be": {
   "en": "Episode still: The Journey Within : Mapping our Quest to {1}",
   "a": "节目画面：内心之旅：描绘我们对{1}的追寻",
-  "date": "2026-12-23",
-  "tr": "节目画面：内心之旅：描绘我们对{1}的追寻",
+  "date": "2026-12-24",
+  "tr": "节目画面：内心之旅：描绘我们追寻{1}的历程",
   "back": "Episode frame: An inner journey: portraying our pursuit of {1}",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "f824cff889aa": {
   "en": "{1} views",
@@ -57046,13 +57099,14 @@
  "fec1b7d6ec4e": {
   "en": "Episode still: Science Backed Pre Flight Rituals to Unlock Laser Sharp Paragliding Clarity: On Demand",
   "a": "节目画面：有科学依据的飞行前仪式，随时解锁敏锐清晰的滑翔伞飞行状态",
-  "date": "2026-12-23",
-  "tr": "节目画面：有科学依据的飞行前仪式，随时解锁敏锐清晰的滑翔伞飞行状态",
+  "date": "2026-12-24",
+  "tr": "节目画面：有科学依据的飞行前仪式，让你在滑翔伞飞行中随时拥有敏锐清晰的头脑",
   "waive": {
    "glossary": "Adjective use in an episode title (\"paragliding clarity\"); 滑翔伞飞行状态 is natural"
   },
   "back": "Episode image: A science-backed pre-flight ritual to unlock a sharp, clear paragliding state any time",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "fec915a795fc": {
   "en": "Honorin Hamard carries two so that if one handle is blocked, a line snags or he throws one into the glider by mistake, he still has the other, on either side. He uses square reserves because they have opened fastest in his experience, and in a race he expects to throw close to the ground. Under a reserve, he neutralises the wing by pulling one brake.",
@@ -57097,10 +57151,11 @@
  "fee93144fb12": {
   "en": "Episode still: Technical Masterclass by Brett Janaway | Science of Paraglider Trimming,Performance & New Legalities",
   "a": "节目画面：Brett Janaway技术大师课 | 滑翔伞配平科学、性能与新的合法性规定",
-  "date": "2026-12-23",
-  "tr": "节目画面：Brett Janaway技术大师课 | 滑翔伞配平科学、性能与新的合法性规定",
+  "date": "2026-12-24",
+  "tr": "节目画面：Brett Janaway 技术大师课 | 滑翔伞配平、性能与新法规的科学",
   "back": "Episode image: Brett Janaway technical masterclass | Paraglider trim science, performance and the new legality rules",
-  "check": "ok"
+  "check": "ok",
+  "note": "image text made to match the episode title word for word (owner, 24 Dec)"
  },
  "feee4cb99d58": {
   "en": "Is a two-liner paraglider safe for a B pilot?",
