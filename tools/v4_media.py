@@ -354,7 +354,9 @@ def shell(title, desc, canon, og_img, name, main, enquire=None):
         % (json.dumps(ld, ensure_ascii=False), ver("v4-media.css"), ver("v4-share.css")))
     # owner, 12 Nov: a Share button on every photo and film (v4-share.js; the device's own share sheet where there is one)
     rep("</body>", '<script defer src="v4-share.js?v=%s"></script>\n</body>' % ver("v4-share.js"))
-    rep('<a href="about.html" aria-current="page" class="is-here">About</a>', '<a href="about.html">About</a>')
+    # Media and the event pages sit under About (the menu lists Media there), so the header keeps About marked as
+    # the section you are in, as Mission and Partners do (audit 22 Dec 2026, 10.5); the About page's frame carries it
+    assert s.count('<a href="about.html" aria-current="page" class="is-here">About</a>') == 1, "the header's About mark has moved"
     if enquire:
         rep('<a href="enquire.html" class="nav-cta" data-hover><span>Enquire Now</span></a>',
             '<a href="%s" class="nav-cta" data-hover><span>Enquire Now</span></a>' % enquire)
