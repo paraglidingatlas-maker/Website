@@ -3565,6 +3565,14 @@ html body[data-v2="kb"] .breadcrumb a{white-space:nowrap;}
   html body[data-v2="kb"] .k-stats > span{display:flex;flex-direction:column;gap:.2rem;}
   html body[data-v2="kb"] .k-stats b{margin-right:0;}
 }
+/* from a large phone up, on one row: a column each, as wide as its words, gaps a little closer on a laptop, where
+   the words' column is 500px ("59,750 words transcribed" went to a second row alone at 1440 and 1920). Where a
+   longer label would not fit (a translation), its words break inside their own column, never onto a row. */
+@media (min-width:601px){
+  html body[data-v2="kb"] .k-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,max-content);justify-content:start;
+    column-gap:2.2rem;row-gap:0;}
+}
+@media (min-width:981px){ html body[data-v2="kb"] .k-stats{column-gap:1.75rem;} }
 /* a figure's source links ("Episode 50, chapters 3, 4 and 12"): on a touch screen the caption's lines open up and
    each link takes the whole line's height, so a finger finds it; the targets of two lines never overlap */
 @media (pointer:coarse){
