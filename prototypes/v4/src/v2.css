@@ -2580,9 +2580,12 @@ html main.nf{position:relative;min-height:clamp(620px,100svh,980px);display:grid
 .na-t{stroke:rgba(246,244,244,.45);stroke-width:1.2;} .na-t.is-maj{stroke:#f6f4f4;stroke-width:2;}
 .na-labels text{font:600 18px var(--font-body);fill:rgba(246,244,244,.65);}
 .na-sink{fill:none;stroke:#ff7517;stroke-width:6;stroke-linecap:round;opacity:.85;}
-.na-needle{transform-origin:300px 300px;transform:rotate(-55deg);animation:na-sink 2.6s var(--ease) .3s forwards, na-wob 3.2s ease-in-out 3s infinite;}
+.na-needle{transform-origin:300px 300px;transform:rotate(-55deg);animation:na-sink 2.6s var(--ease) .3s forwards, na-wob 7.6s ease-in-out 2.9s infinite;}
 @keyframes na-sink{from{transform:rotate(30deg);}to{transform:rotate(-116deg);}}
-@keyframes na-wob{0%,100%{transform:rotate(-116deg);}50%{transform:rotate(-112deg);}}
+/* the vario's flutter (audit 22 Dec 2026, 9.10): once in the sink the needle trembles slowly and unevenly round
+   -4.04, as a real one does in moving air, never further than three degrees; still with reduced motion (below) */
+@keyframes na-wob{0%,100%{transform:rotate(-116deg);}13%{transform:rotate(-113.8deg);}27%{transform:rotate(-115.3deg);}
+  42%{transform:rotate(-113deg);}55%{transform:rotate(-114.7deg);}71%{transform:rotate(-112.9deg);}86%{transform:rotate(-115.6deg);}}
 .na-nd{stroke:#ff7517;stroke-width:5;stroke-linecap:round;} .na-hub{fill:#141519;stroke:#ffcf94;stroke-width:2;}
 .na-read{font:700 64px var(--font-display);fill:var(--white);letter-spacing:-.02em;} .na-unit{font:600 13px var(--font-body);letter-spacing:.3em;fill:rgba(246,244,244,.55);}
 .na-trace{position:absolute;right:0;bottom:-1rem;width:42%;height:120px;}
@@ -2592,6 +2595,25 @@ html main.nf{position:relative;min-height:clamp(620px,100svh,980px);display:grid
 @keyframes na-draw{to{stroke-dashoffset:0;}}
 .na-tl{display:block;font-size:var(--fs-micro);letter-spacing:.18em;text-transform:uppercase;color:var(--gray);margin-top:.4rem;}
 @media (prefers-reduced-motion:reduce){ .na-needle{animation:none;transform:rotate(-116deg);} .na-b{animation:none;stroke-dashoffset:0;} }
+/* The 404 in one screen (audit 22 Dec 2026, 9.10): the opening as tall as its words and a smaller instrument, so
+   on a 900px-tall screen the four doors already start in view, with a clear step down to them; the barogram under
+   the gauge, its caption on one line; the way home, the orange button, beside Search; on a phone the gauge at
+   240px. */
+html main.nf{min-height:0;align-items:center;padding-top:clamp(2.25rem,4.5vw,3.75rem);padding-bottom:clamp(1.5rem,3vw,2.5rem);
+  --na-w:clamp(320px,30vw,460px);}
+html .nf-a .nf-art{width:var(--na-w);max-width:100%;justify-self:center;margin-bottom:2.2rem;}
+html .nf-a .na-svg{width:100%;}
+/* the barogram tucked under the bezel's lower right, as before, scaled with the gauge; its line stays clear of the dial */
+html .nf-a .na-trace{right:-4%;bottom:-6%;width:52%;height:22%;}
+html .nf-a .na-tl{position:absolute;right:0;top:100%;white-space:nowrap;}   /* one line, held at the trace's right end */
+html .v2-nf-links{padding-top:clamp(2.5rem,5vw,4rem);}
+html .v4-404-find{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem 1.25rem;}
+html .v4-404-find > :is(.btn-solid,.btn-lines){display:inline-flex;align-items:center;justify-content:center;min-height:3.32rem;}
+@media (max-width:900px){ html main.nf{padding-top:clamp(2rem,6vw,3rem);--na-w:min(340px,100%);} }
+@media (max-width:600px){
+  html main.nf{--na-w:240px;gap:var(--sp-4);}
+  html .nf-a .na-tl{letter-spacing:.14em;}
+}
 /* ===========================================================================
    LISTENING MODE (v4-listen.js, opened from the episode page). One screen:
    the player, the chapter dial (the header globe in a ring of chapters that

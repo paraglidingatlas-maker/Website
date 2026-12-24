@@ -643,13 +643,17 @@ def icon(rel, src):
                   '<link rel="icon" type="image/png" href="%simg/favicon-96.png">' % up, src)
 
 
+NF_FIND = ('<p class="v4-404-find"><a class="btn-solid" href="index.html" data-hover><span>Back to the home page</span></a>'
+           '<a class="btn-lines" href="sitemap.html" data-v4-search>Search the site</a></p>')
+
+
 def not_found(src):
-    """The 404 page: search is the quickest way to a page that moved. The button opens it (a plain link to
-    the sitemap without JavaScript)."""
-    if "data-v4-search" in src:
-        return src
-    return src.replace("through the doors below.</p>", 'through the doors below.</p>\n<p class="v4-404-find">'
-                       '<a class="btn-lines" href="sitemap.html" data-v4-search>Search the site</a></p>', 1)
+    """The 404 page: the way home as the orange button (audit 22 Dec 2026, 9.10), and beside it search, the
+    quickest way to a page that moved (the button opens it; a plain link to the sitemap without JavaScript).
+    The row is written whole each run."""
+    if '<p class="v4-404-find">' in src:
+        return re.sub(r'<p class="v4-404-find">.*?</p>', lambda m: NF_FIND, src, count=1, flags=re.S)
+    return src.replace("through the doors below.</p>", "through the doors below.</p>\n" + NF_FIND, 1)
 
 
 _facts = None
