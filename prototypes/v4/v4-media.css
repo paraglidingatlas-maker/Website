@@ -563,6 +563,10 @@ html body .cta-band .e-dates-card h2{margin:0;font-size:var(--fs-h2)}
 .e-nl{padding:0 var(--edge-x) var(--sp-section)}
 html body .e-nl .v2-nl{position:static;margin:0 auto;max-width:var(--measure);padding:var(--sp-3) 0 0;background:none;border:0;border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;animation:none}
+/* the line has no panel, so no panel's warm light either: the panel's glow (src/v2.css, audit 1.10) hung from the
+   page instead of this static line, lit a patch mid-page and ran 64px past the screen's right edge (sideways scroll
+   from 700px up) */
+html body .e-nl .v2-nl::before{content:none}
 .e-nl-t{margin:0;flex:1 1 18rem;font-size:var(--fs-body-s);color:var(--gray-light)}
 .e-nl-t b{color:var(--white);font-weight:600}
 html body .e-nl .v2-nl-row{flex:1 1 24rem;max-width:30rem;flex-wrap:nowrap}
@@ -820,7 +824,11 @@ html body .e-nl .v2-nl-row input{min-height:44px;min-width:0}
 .v4i-fl-lbf .v4i-fl-lbsh:hover,.v4i-fl-lbf .v4i-fl-lbsh:focus-visible{box-shadow:inset 0 0 0 1px var(--orange)}
 .v4i-fl-lbcr{font-size:var(--fs-micro);letter-spacing:.04em;color:var(--gray-light)}
 @media (max-width:700px){
-  .md-meta .md-ep{flex-basis:100%}
+  /* a phone's actions on two lines, never Share alone on a third: the episode on its own line, then Watch on YouTube
+     and Share together (audit 5.9, repair). The break is an empty item after the episode, so the link keeps its own
+     width and its underline never runs across the row. */
+  .md-acts::after{content:"";order:1;flex-basis:100%;height:0}
+  .md-acts .md-yt,.md-acts [data-share]{order:2}
   .v4i-fl-lbh{display:none}.v4i-fl-lb img{max-width:100vw;max-height:78vh;border-radius:0}.v4i-fl-lbc{bottom:1rem;max-width:calc(100vw - 2.5rem)}
   .v4i-fl-lbn{top:auto;bottom:4rem;transform:none}.v4i-fl-lbp{left:auto;right:4.4rem}.v4i-fl-lbnx{right:1rem}.v4i-fl-lbx,.v4i-fl-lbn{width:2.75rem;height:2.75rem}
 }
