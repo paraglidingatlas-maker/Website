@@ -16,6 +16,9 @@ counts. Without JavaScript the first departure's card shows, without counts.
 
 It reads the departures (place, tour, dates, length, group, price, status, link) from the section it replaces in
 prototypes/v4/samples/departures/index.html, so no fact is typed here; the dates are parsed from their own text.
+A place of the trip data (tools/v4_expeditions.py PLACES, which Enquire's list also reads) that the rows lack joins
+them from there, by date (Norway, audit 22 Dec 2026, 2.2). A price still to come reads "Price to follow" (in the card,
+"To follow" under "Price"); a group still to come is left out of the card (audit 2.3, 2.9).
 Run it once on the old section, then tools/v4_home_departures.py copies the sample into the home page.
 A second run finds its own section and reads the rows from it (idempotent).
 
@@ -31,8 +34,26 @@ SRC = os.path.join(ROOT, "prototypes", "v4", "samples", "departures", "index.htm
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
         "November", "December"]
-PHOTO = {"india": "india-ground.webp", "kenya": "kenya-9492-ground.webp", "panchgani": "panchgani-ground.webp",
-         "kazakhstan": "kazakhstan-ground.webp", "peru": "peru-ground.webp"}
+# each place's photograph, under prototypes/v4/img/: the opening's own, and for Norway, which has no place in the opening
+# yet (its scene waits for the owner's photographs), the owner's Lofoten photograph that heads its trip page
+PHOTO = {"india": "opening/india-ground.webp", "kenya": "opening/kenya-9492-ground.webp",
+         "panchgani": "opening/panchgani-ground.webp", "kazakhstan": "opening/kazakhstan-ground.webp",
+         "peru": "opening/peru-ground.webp", "norway": "norway/lofoten.webp"}
+TBD = "[to supply]"
+
+
+def plain(v):
+    return H.unescape(re.sub(r"<[^>]+>", "", v or "")).strip()
+
+
+def no_price(v):
+    """A price still to come: no figure in it (the owner's [to supply], or "Price to follow" as this writes it)."""
+    return not re.search(r"\d", plain(v))
+
+
+def no_fact(v):
+    """A fact still to come: empty, or the owner's [to supply]."""
+    return not plain(v) or TBD in plain(v)
 BLOCK = re.compile(r"<!-- =+ DEPARTURES:[^\n]*-->\n<style>\n.*?</style>\n<section id=\"destinations\".*?\n</section>", re.S)
 
 # the old rows (tools/v4_home_departures.py) and this script's own lanes
@@ -44,7 +65,7 @@ OLD_ROW = re.compile(
 NEW_ROW = re.compile(
     r'<li class="sl-row" data-dest="([a-z]+)"[^>]*><a href="([^"]+)"[^>]*><span class="nx-n">(?:<span class="nx-t">)?<b>([^<]+)</b>(?: <em>([^<]+)</em>)?'
     r'(?:</span>)?<span class="nx-d">([^<]+)</span></span>.*?<span class="nx-len" hidden>(.*?)</span><span class="nx-grp" hidden>(.*?)</span>'
-    r'<span class="nx-pr">(.*?)</span><span class="nx-st ?([^"]*)">([^<]+)</span>', re.S)
+    r'<span class="nx-pr(?: is-tbf)?">(.*?)</span><span class="nx-st ?([^"]*)">([^<]+)</span>', re.S)
 
 
 def dates(text):
@@ -85,6 +106,31 @@ def rows_from(sec):
         dest, href, place, tour, d, ln, grp, pr, cls, lab = m.groups()
         out.append(dict(dest=dest, href=href, place=place, tour=tour or "", d=d, len=ln, grp=grp, pr=pr, cls=cls.strip(), lab=lab))
     return out
+
+
+def with_trips(rows):
+    """Every place of the trip data (tools/v4_expeditions.py PLACES, which Enquire's list of destinations also reads)
+    has its departures here: a place the rows lack is added from it, each departure in its place by date, and from
+    then on it is one of the rows (audit 22 Dec 2026, 2.2: Norway, 7 to 17 June 2027, was missing). A fact the owner
+    has still to give stays out of the card (the group) or reads as still to come (the price)."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import v4_expeditions as X
+    have = {r["dest"] for r in rows}
+    for p in X.PLACES:
+        if p["id"] in have:
+            continue
+        facts = dict(p["facts"])
+        tours = p["dates"] or [p["when"]]
+        for k, d in enumerate(tours):
+            row = dict(dest=p["id"], href="../../" + (p["more"] or p["book"])[1], place=p["name"],
+                       tour=("Tour %d" % (k + 1)) if len(tours) > 1 else "", d=d, len=facts.get("Length", ""),
+                       grp=facts.get("Group", ""), pr=facts.get("Price", ""),
+                       cls="is-soon" if p["status"] == "planned" else "",
+                       lab=p["state"] or ("Register interest" if p["status"] == "planned" else "Dates set"))
+            start = dates(d)[0]
+            rows.insert(next((j for j, r in enumerate(rows) if dates(r["d"])[0] > start), len(rows)), row)
+    return rows
 
 
 CSS = r"""
@@ -157,6 +203,7 @@ CSS = r"""
    season (audit 22 Dec 2026, 3.9: home-27) */
 .nx-tag{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;padding-left:10px;white-space:nowrap;text-align:right}
 .nx-pr{font:600 .92rem/1 var(--font-body);color:var(--white);font-variant-numeric:tabular-nums}
+.nx-pr.is-tbf,.nx-fx .nx-tbf{font-weight:500;color:var(--nx-dim)}   /* "Price to follow": words, not a figure, in the note's grey (audit 2.3) */
 .nx-tag .nx-st{font-size:.6rem;white-space:normal;line-height:1.25;text-wrap:balance}   /* a longer language's status ("Durchführung garantiert") takes two lines, never the track */
 .nx-key{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;font:500 .64rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--nx-dim)}
 .nx-key i{display:inline-block;width:18px;height:7px;margin-right:7px;border-radius:2px}
@@ -271,27 +318,35 @@ def build(rows, call, call_script):
         l, w = pc(a), pc(b + dt.timedelta(days=1)) - pc(a)
         st = '<span class="nx-st%s">%s</span>' % ({"go": " is-go", "soon": " is-soon"}.get(k, ""), r["lab"])
         tour = " <em>%s</em>" % r["tour"] if r["tour"] else ""
+        # a price still to come reads "Price to follow" in the price column and "To follow" under the card's "Price";
+        # a group still to come is left out of the card (audit 22 Dec 2026, 2.3 and 2.9: they read "[to supply]")
+        grp = "" if no_fact(r["grp"]) else r["grp"]
+        pr = '<span class="nx-pr is-tbf">Price to follow</span>' if no_price(r["pr"]) else '<span class="nx-pr">%s</span>' % r["pr"]
+        fx = '<div><dt>Length</dt><dd>%s</dd></div>' % r["len"]
+        if grp:
+            fx += '<div><dt>Group</dt><dd>%s</dd></div>' % grp
+        fx += '<div><dt>Price</dt><dd%s</dd></div>' % (' class="nx-tbf">To follow' if no_price(r["pr"]) else ">" + r["pr"])
         lanes.append(
             '      <li class="sl-row" data-dest="%s" data-start="%s" data-end="%s"><a href="%s"><span class="nx-n"><span class="nx-t"><b>%s</b>%s</span>'
             '<span class="nx-d">%s</span></span><span class="nx-tr" aria-hidden="true"><i class="nx-bar %s" style="left:%.2f%%;width:%.2f%%"></i></span>'
             '<span class="nx-tag">'
-            '<span class="nx-len" hidden>%s</span><span class="nx-grp" hidden>%s</span><span class="nx-pr">%s</span>%s</span></a></li>'
+            '<span class="nx-len" hidden>%s</span><span class="nx-grp" hidden>%s</span>%s%s</span></a></li>'
             % (r["dest"], a.isoformat(), b.isoformat(), r["href"], r["place"], tour, r["d"], k, l, w,
-               r["len"], r["grp"], r["pr"], st))
+               r["len"], grp, pr, st))
         btn = "Register interest" if k == "soon" else "See the tour"
         # only the first card's photograph comes with the page (it shows without script); the others wait until their card
         # is about to show (the script below), so the page does not fetch every place's photograph for one card (audit 3.10)
-        img = ('<img src="../../img/opening/%s" alt="" decoding="async">' % PHOTO[r["dest"]] if i == 0 else
-               '<img data-v4-src="../../img/opening/%s" alt="" decoding="async">' % PHOTO[r["dest"]])
+        img = ('<img src="../../img/%s" alt="" decoding="async">' % PHOTO[r["dest"]] if i == 0 else
+               '<img data-v4-src="../../img/%s" alt="" decoding="async">' % PHOTO[r["dest"]])
         cards.append(
             '      <a class="nx-card%s" href="%s"%s>%s<p class="nx-k"><span class="nx-next">Next departure</span><span class="nx-up">Coming up</span></p>'
             '<h3><b>%s</b>%s</h3><p class="nx-when">%s</p>'
             '<p class="nx-cd%s"><span class="nx-next">Next one in <b data-days>0</b> days</span><span class="nx-up">Starts in <b data-days>0</b> days</span></p>'
-            '<dl class="nx-fx"><div><dt>Length</dt><dd>%s</dd></div><div><dt>Group</dt><dd>%s</dd></div><div><dt>Price</dt><dd>%s</dd></div></dl>'
+            '<dl class="nx-fx">%s</dl>'
             '<span class="nx-act"><span class="nx-btn%s">%s</span>%s</span></a>'
             % (" is-on" if i == 0 else "", r["href"], "" if i == 0 else ' aria-hidden="true" tabindex="-1"', img,
                r["place"], (" <em>%s</em>" % r["tour"]) if r["tour"] else "", r["d"], " is-month" if month else "",
-               r["len"], r["grp"], r["pr"], " is-alt" if k == "soon" else "", btn, st))
+               fx, " is-alt" if k == "soon" else "", btn, st))
     used = []
     for k in ("go", "open", "set", "soon"):
         lab = {"go": "Guaranteed to run", "open": "Booking open", "set": "Dates set", "soon": "Register interest"}[k]
@@ -338,7 +393,7 @@ def main():
     blk = m.group(0)
     style = re.search(r"<style>\n(.*?)</style>", blk, re.S).group(1)
     sec = blk[blk.index('<section id="destinations"'):]
-    rows = rows_from(sec)
+    rows = with_trips(rows_from(sec))
     if len(rows) < 2:
         raise SystemExit("v4_departures_next: found %d departures" % len(rows))
     call = re.search(r'  <div class="v4-call">.*?\n  </div>\n', sec, re.S).group(0).rstrip("\n")
