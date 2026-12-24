@@ -1369,6 +1369,7 @@ def mark():
       <p>Both marks are ratified, current world records in the FAI list, category General: 200&nbsp;km at 36.22&nbsp;km/h and 100&nbsp;km at 42.34&nbsp;km/h, both flown by Gregory Knudson at Nyeru, Kenya: <a class="wr-u" href=\"""" + FAI_LIST + """\" target="_blank" rel="noopener">FAI CIVL records</a>.</p>
       <p>My 198.86&nbsp;km flight, about 36&nbsp;km/h on a UP Trango X (EN C), was logged on XContest. It was not a record course: <a class="wr-u" href=\"""" + UP_NEWS + """\" target="_blank" rel="noopener">UP Paragliders</a>.</p>
       <p>The claim goes to the FAI under the <a class="wr-u" href=\"""" + FAI_CODE + """\" target="_blank" rel="noopener">Sporting Code, Section 7D</a>.</p>
+      <p>The flight at the top of the page is drawn from open terrain data (AWS Terrain Tiles, Mapzen Terrarium, from SRTM and other open sources) as contour relief; its line of flight is my own tracklog of 6&nbsp;Feb&nbsp;2025.</p>
     </details>
   </div>
 </section>
