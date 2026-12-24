@@ -80,6 +80,16 @@ def phone(h):
     .ex-phone .ex-pic .ex-sky-ph{width:100%;left:0!important;right:0!important;}
     .ex-phone .ex-pic.is-india{-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 62%);mask-image:linear-gradient(180deg,#000 40%,transparent 62%);}
     .ex-phone .ex-pic.is-kenya{-webkit-mask-image:linear-gradient(0deg,#000 45%,transparent 66%);mask-image:linear-gradient(0deg,#000 45%,transparent 66%);}
+    /* the map's places on a phone stay above "Where And When": the index under it is one line a place, its name and
+       its months (a place with several departures names them once; its own stop gives the dates and the facts), so
+       the words start under the map's names (six places put the heading over them; audit 22 Dec 2026, 4.5, repair) */
+    @media (max-width:759px){
+      .ex-phone .ex-world .ex-ix-f,.ex-phone .ex-world .ex-ix-d:has(+.ex-ix-s){display:none;}
+      .ex-phone .ex-world .ex-ix-s{display:block;}
+      /* the names a little closer to their dots and to each other, so on a 360px phone they keep to the right of
+         their dots too (a name turned to the left sat beside its neighbour's dot) */
+      .ex-phone .ex-pin{gap:.75rem;letter-spacing:.1em;}
+    }
     /* the landed place's caption and Share: over the photograph, just above the stop's words (audit 1.15) */
     .ex-phone .ex-phcap{bottom:auto;top:calc(var(--ex-pt,60%) - 2.9rem);}
     </style>'''

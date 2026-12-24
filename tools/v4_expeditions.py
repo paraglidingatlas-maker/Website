@@ -609,10 +609,12 @@ def pct(v, a, n):
 def pin(p, i):
     kind = "is-set" if p["status"] == "set" else "is-planned"
     when = ("next " + p["dates"][0]) if p["dates"] else ("planned " + p["when"])
+    # Peru's name always reads to the left of its dot (data-l, which the flight keeps); any other turns only where its
+    # words would leave the screen
     side = " is-l" if p["id"] in ("peru",) else ""
-    return ('<a class="ex-pin %s%s" href="#%s" data-i="%d" tabindex="-1" style="--x:%s;--y:%s" aria-label="%s, %s, %s">'
+    return ('<a class="ex-pin %s%s"%s href="#%s" data-i="%d" tabindex="-1" style="--x:%s;--y:%s" aria-label="%s, %s, %s">'
             '<i class="ex-dot" aria-hidden="true"></i><span class="ex-pl" aria-hidden="true">%s</span></a>'
-            % (kind, side, p["id"], i + 2, pct(p["x"], OVER[0], OVER[2]), pct(p["y"], OVER[1], OVER[3]),
+            % (kind, side, " data-l" if side else "", p["id"], i + 2, pct(p["x"], OVER[0], OVER[2]), pct(p["y"], OVER[1], OVER[3]),
                esc(p["name"]), esc(p["region"]), esc(when), esc(p["name"])))
 
 
@@ -692,7 +694,8 @@ def dep_end(y, m, d0, d1):
 
 def year_strip():
     links, bars, seasons = [], [], []
-    slots = {}          # labels that start in the same month share one slot, side by side (Kazakhstan and Norway, June)
+    slots = {}          # labels that start in the same month share one slot, one above the other (Kazakhstan and Norway, June)
+    lane2 = set()       # the second place of a shared slot draws its bars in a lane of their own, just over the line
     for i, p in enumerate(PLACES):
         x0 = frac(*p["deps"][0][:3])
         x1 = frac(*dep_end(*p["deps"][-1]), end=True)
@@ -709,6 +712,7 @@ def year_strip():
         month = (p["deps"][0][0], p["deps"][0][1])
         if not right and month in slots and links[slots[month]][2] > x0 - 1.0 / NMONTHS:
             k = slots[month]                      # one slot, at the earlier start: the earlier name first
+            lane2.add(p["id"])
             links[k] = (links[k][0], links[k][1] + a, min(links[k][2], x0)) if links[k][2] <= x0 else \
                        ("left:%.3f%%" % (x0 * 100), a + links[k][1], x0)
         else:
@@ -717,8 +721,9 @@ def year_strip():
             links.append((anchor, a, x0))
         for (y, m, d0, d1) in p["deps"]:
             s, e = frac(y, m, d0), frac(*dep_end(y, m, d0, d1), end=True)
-            bars.append('<i class="ex-ybar%s" data-t="%s" style="left:%.3f%%;width:%.3f%%"></i>'
-                        % (" is-plan" if p["status"] == "planned" else "", p["id"], s * 100, (e - s) * 100))
+            bars.append('<i class="ex-ybar%s%s" data-t="%s" style="left:%.3f%%;width:%.3f%%"></i>'
+                        % (" is-plan" if p["status"] == "planned" else "", " is-lane2" if p["id"] in lane2 else "",
+                           p["id"], s * 100, (e - s) * 100))
         if p["season"]:
             (ya, ma), (yb, mb) = p["season"]
             s = max(0.0, frac(ya, ma, 1))
@@ -744,13 +749,19 @@ def year_strip():
 def world():
     rows = []
     for i, p in enumerate(PLACES):
+        short = ""
         if p["dates"]:
             when = "".join('<span>%s</span>' % esc(d) for d in one_year(p["dates"]))
+            if len(p["dates"]) > 1:
+                # a phone's map needs the room: there a place with several departures names its months in one line
+                # (its own stop, next, gives every date), and the facts wait for the stop (audit 4.5, repair)
+                ys = sorted({d[0] for d in p["deps"]})
+                short = '<span class="ex-ix-s">%s %s</span>' % (esc(p["pick"]), ys[0] if len(ys) == 1 else "%d to %d" % (ys[0], ys[-1]))
         else:
             when = '<span>Planned, %s</span>' % esc(p["when"])
         rows.append('<li><a href="#%s" data-i="%d"><span class="ex-ix-n">%s</span><span class="ex-ix-t">%s</span>'
-                    '<span class="ex-ix-m"><span class="ex-ix-d">%s</span><span class="ex-ix-f">%s · %s</span></span>'
-                    '</a></li>' % (p["id"], i + 2, p["n"], esc(p["name"]), when, esc(p["ix"][0]), val(p["ix"][1])))
+                    '<span class="ex-ix-m"><span class="ex-ix-d">%s</span>%s<span class="ex-ix-f">%s · %s</span></span>'
+                    '</a></li>' % (p["id"], i + 2, p["n"], esc(p["name"]), when, short, esc(p["ix"][0]), val(p["ix"][1])))
     return ('<section class="ex-stop ex-world" data-i="1" aria-labelledby="ex-world-h"><div class="ex-panel">'
             '<h2 class="ex-h2" id="ex-world-h">Where And When</h2>'
             '<ol class="ex-ix">%s</ol></div></section>' % "".join(rows))
@@ -1068,7 +1079,15 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
 .ex-ymonths i{display:none;font-style:normal;}
 .ex-yplaces{list-style:none;padding:0;}
 .ex-yplaces li{position:absolute;top:0;}
-.ex-yplaces li.is-two{display:flex;gap:1.1rem;}
+/* two names in one month (Kazakhstan and Norway, June): one above the other over their month at every width, the
+   earlier first, so each name stands over its own month (side by side, Norway's ran over July) and the summer keeps its
+   room for Peru; the second place's bar runs in a lane of its own just over the line, under its name, so the two bars
+   never read as one (Norway's 7 to 17 June sat inside Kazakhstan's hollow June; audit 22 Dec 2026, 2.2, repair) */
+.ex-yplaces li.is-two{display:flex;flex-direction:column;gap:0;top:1px;}
+.ex-yplaces li.is-two a{height:auto;min-height:0;padding-top:0;}
+.ex-yplaces li.is-two b{line-height:1.05;}
+.ex-yplaces li.is-two .ex-mo{line-height:1;}
+.ex-ybar.is-lane2{top:-8px;height:3px;}
 .ex-yplaces a{display:flex;align-items:baseline;gap:.55rem;box-sizing:border-box;min-width:44px;height:var(--ex-yh);padding-top:14px;text-decoration:none;white-space:nowrap;}
 .ex-yplaces b{font:600 var(--fs-body-s)/1.2 var(--font-display);color:var(--gray-light);transition:color .5s var(--ease);}
 .ex-mo{font-size:var(--fs-small);color:var(--gray-light);font-variant-numeric:tabular-nums;}
@@ -1127,6 +1146,7 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
 .ex-ix-m{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:.15rem;font-size:var(--fs-body-s);line-height:1.45;font-variant-numeric:tabular-nums;}
 .ex-ix-d{display:flex;flex-direction:column;align-items:flex-end;color:var(--white);}
 .ex-ix-f{color:var(--gray-light);}
+.ex-ix-s{display:none;color:var(--white);}
 
 /* ---- the photographs ---- */
 .ex-photo{margin:0;position:relative;}
@@ -1202,9 +1222,9 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
   .ex-yplaces b{font-size:var(--fs-small);}
   /* two names in one month (Kazakhstan and Norway, June): one above the other over their month, so the summer
      keeps its room for Peru on a phone's line (audit 2.2) */
-  .ex-yplaces li.is-two{flex-direction:column;gap:2px;top:3px;}
-  .ex-yplaces li.is-two a{height:auto;min-height:15px;padding-top:0;}
-  .ex-yplaces li.is-two b{line-height:1.1;}
+  .ex-yplaces li.is-two{gap:1px;top:1px;}
+  .ex-yplaces li.is-two a{min-height:12px;}
+  .ex-ybar.is-lane2{top:-6px;height:3px;}
 }
 @media (max-width:479px){
   /* five names on a phone's line: Kazakhstan and India, a few weeks apart, need the smaller size (chat 11) */
@@ -1223,6 +1243,8 @@ html.v2-nav-up .ex-year{top:var(--v2-nav-h,77px);}
 }
 @media (min-width:760px) and (max-width:1023px){
   .ex-yplaces a{flex-direction:column;gap:0;padding-top:8px;}
+  .ex-yplaces li.is-two{top:4px;}
+  .ex-yplaces li.is-two a{flex-direction:row;gap:.45rem;padding-top:0;}
   .ex-yplaces b{line-height:1.25;}
   .ex-mo{font-size:var(--fs-micro);line-height:1.3;}
   .ex-yline,.ex-ymonths{top:50px;}
@@ -1501,7 +1523,8 @@ SCRIPT = r"""<script>
     });
     panelR = stops[2] ? stops[2].getBoundingClientRect().right : W * .45;
     yearH = yearEl.offsetHeight || 76;
-    pins.forEach(function (el) { var l = el.classList.contains("is-l"); if (l && !el.hasAttribute("data-l")) el.setAttribute("data-l", ""); el._w = el.offsetWidth; });
+    /* each name's reach to the right of its dot: the dot's half, the gap and the words (the pin's own padding left out) */
+    pins.forEach(function (el) { var cs = w.getComputedStyle(el); el._w = el.offsetWidth; el._tw = el._w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4.5; });
     step = Math.max(1, (atlas.offsetHeight - H) / (N - 1 + HOLD));
     cams = S.map(fit);
     zs = [];
@@ -1962,12 +1985,13 @@ SCRIPT = r"""<script>
     } else if (R && R.gl) canvas.style.opacity = "0";
     Air.draw(phs);
     /* the pins, where the camera puts them (hidden under the words, and above the timeline along the foot, its
-       name's own half height clear of it); a name that would run past the right edge turns to the left of its dot
-       (audit 4.5; Peru's always does) */
+       name's own half height clear of it); a name stays to the right of its dot and turns to its left only where its
+       words would leave the screen (audit 4.5 and its repair: turned whenever its box came near the edge, a phone's
+       world map turned four names left, into the heading under it; Peru's always reads left) */
     for (var i = 0; i < pins.length; i++) {
       var pl = PL[i], x = (pl.x - v[0]) * k, y = (pl.y - v[1]) * k;
       var out = x < Math.min(W * .46, W * .4 + 80) || x > W + 40 || y < 30 || y > H - yearH - 24;
-      var left = pins[i].hasAttribute("data-l") || x + (pins[i]._w || 0) > W - 12;
+      var left = pins[i].hasAttribute("data-l") || x + (pins[i]._tw || 0) > W - 6;
       if (left !== pins[i].classList.contains("is-l")) pins[i].classList.toggle("is-l", left);
       pins[i].style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (left ? " translateX(-100%)" : "");
       pins[i].classList.toggle("is-off", out);
