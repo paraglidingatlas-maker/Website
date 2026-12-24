@@ -24,21 +24,48 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V4 = os.path.join(ROOT, "prototypes", "v4")
 SKIP = {"404.html", "styleguide.html", "fly-options.html"}
 LISTS = ("tags", "library.html", "podcast.html", "index.html", "sitemap.html", "knowledge-base.html")
-GENERIC = {"read more", "more", "about", "chapters", "full transcript", "in short", "the guest", "topics", "up next"}
+GENERIC = {"read more", "more", "about", "chapters", "full transcript", "in short", "the guest", "topics", "up next",
+           # the furniture every page of a kind repeats, which says nothing of that page: with word endings matched,
+           # "flying" found "Fly With Us" on all 99 episodes, "audio" "Download Audio" and "related" "Related Episodes"
+           # (those sit in the episode's side column, which is left out below; listed too, should they move)
+           "fly with us", "the host", "download audio", "related episodes", "knowledge base", "introduction",
+           "worth remembering", "questions these conversations answer", "questions across these series",
+           "the three series", "on this page", "policies", "what pilots ask before booking", "about these questions",
+           "we'll break down", "book a free 30-minute, no obligation virtual call", "coverage like this for your event"}
+
+
+def asides_out(body):
+    """The page without its side columns (<aside>, nested ones inside the outer): an episode's Fly With Us, The Host,
+    Download Audio, Knowledge Base and Related Episodes boxes, a legal page's list of policies, the enquiry form's
+    notes. Only the article's own headings are the page's."""
+    out, depth, last = [], 0, 0
+    for m in re.finditer(r"<(/?)aside\b[^>]*>", body):
+        if not m.group(1):
+            if depth == 0:
+                out.append(body[last:m.start()])
+            depth += 1
+        elif depth:
+            depth -= 1
+            if depth == 0:
+                last = m.end()
+    return "".join(out) + (body[last:] if depth == 0 else "")
 
 
 def headings(rel, src):
-    """The page's own h2/h3 headings and <summary> questions, in order, once each."""
+    """The page's own h2/h3 headings and <summary> questions, in order, once each: not its side columns, not the
+    furniture its kind of page repeats (GENERIC), not the "More From <series>" row under an episode."""
     if rel.startswith(LISTS):
         return ""
     a = src.find("<main")
     body = src[a if a >= 0 else 0:]
-    body = re.split(r"<footer\b", body)[0]
+    body = asides_out(re.split(r"<footer\b", body)[0])
     found = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", body, re.S) + re.findall(r"<summary[^>]*>(.*?)</summary>", body, re.S)
     out = []
     for x in found:
         t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
-        if 3 < len(t) < 140 and t.lower() not in GENERIC and t not in out:
+        t = re.sub(r"\s+([,.;:!?])", r"\1", t)        # "30-Minute , No" where a tag closed before the comma
+        n = norm(t)
+        if 3 < len(t) < 140 and n not in GENERIC_N and not n.startswith("more from ") and t not in out:
             out.append(t)
     return " · ".join(out)
 
@@ -58,6 +85,9 @@ def kind(rel):
 def norm(t):
     """As v2-library.js normalises: lower case, letters and digits, single spaces."""
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", html.unescape(t).lower())).strip()
+
+
+GENERIC_N = {norm(g) for g in GENERIC}
 
 
 def library_find():
