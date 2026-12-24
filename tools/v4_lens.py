@@ -145,11 +145,103 @@ def build(name):
     return _CACHE[name]
 
 
+# The drawings a page paints as a picture behind a block, as a CSS background: the hub's levels (--art), the Next
+# card (--nx-art) and the menu's Knowledge Base card. A background is drawn on its own: the page's fonts and the kit's
+# styles (src/v2.css, shared_css()) do not reach it, so its words came out in the browser's serif ("one thermal ahead
+# is what leading points pay for" in Times on the World Cups card, the meteorology "L" on the hub) and its kit lines
+# black (audit 22 Dec 2026, 8.7). These copies, <name>-art.svg, carry no words and none of the lines that only serve
+# them (the kit's notes, tools/v4_draw.py note()), and bring the kit's styles with them.
+ART = ("kb-core-series", "kb-competitions", "kb-meteorology", "kb-industry", "kb-technical", "kb-weather-patterns",
+       "kb-flight-mechanics", "kb-risk-vs-reward", "kb-sky-gods", "kb-navigators", "kb-storytellers",
+       "kb-living-the-dream", "kb-world-cups", "kb-resources-tools-tips", "kb-know-your-equipment",
+       "kb-new-technologies", "kb-brand-stories", "kb-the-dark-side")
+ART_VIEW = {"kb-living-the-dream": "0 0 2400 712", "kb-storytellers": "0 0 2400 832"}   # the maps without their legend row
+
+
+def art(svg, view=None):
+    """A drawing as a wordless picture: no text, no notes, no title (it is decoration there), the kit's styles in."""
+    import re
+    s = re.sub(r"<text\b.*?</text>", "", svg, flags=re.S)
+    s = re.sub(r'<g class="kn">.*?</g>', "", s, flags=re.S)
+    s = re.sub(r"<title\b.*?</title>|<desc\b.*?</desc>", "", s, flags=re.S)
+    s = re.sub(r'\s(?:role|aria-labelledby)="[^"]*"', "", s)
+    if view:
+        s = re.sub(r'viewBox="[^"]*"', 'viewBox="%s"' % view, s, count=1)
+    s = unpaint(s)
+    root = s[:s.index(">") + 1]
+    if re.search(r'class="dk\b', root) and "<style" not in s:
+        import v4_draw
+        s = root + "<style>%s</style>" % " ".join(v4_draw.shared_css().split()) + s[len(root):]
+    import v4_ux                       # in relative steps, as the pages carry them (a third lighter)
+    return v4_ux.drawings_relative(s.strip()) + "\n"
+
+
+def unpaint(s):
+    """A drawing that dissolves part of itself into the page by painting the page's colour over it (a rect filled
+    with a gradient of #141519, as v4_painted.fade_left and the meteorology low do): behind a card that paint is a
+    dark block. Here what it covered is made transparent over the same span instead (a mask, the paint's opacity
+    turned round), and the paint goes, with the solid page-coloured rect that may follow it."""
+    import re
+    grads = {m.group(1): m for m in re.finditer(r'<linearGradient id="([\w-]+)"([^>]*)>(.*?)</linearGradient>', s, re.S)}
+    num = lambda a, k, dflt: float((re.search(r'\b%s="([\d.-]+)%%?"' % k, a) or [None, dflt])[1])
+    n = 0
+    while True:
+        hit = None
+        for m in re.finditer(r'<rect ([^>]*)fill="url\(#([\w-]+)\)"([^>]*)/>', s):
+            g = grads.get(m.group(2))
+            if g and re.findall(r'stop-color="([^"]+)"', g.group(3)) and \
+                    set(re.findall(r'stop-color="([^"]+)"', g.group(3))) == {"#141519"} and "mask=" not in m.group(0):
+                hit = (m, g)
+                break
+        if not hit:
+            return s
+        m, g = hit
+        ra = m.group(1) + m.group(3)
+        vw, vh = re.search(r'viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"', s).groups()
+        rx, ry = num(ra, "x", 0), num(ra, "y", 0)
+        rw = float(vw) if 'width="100%"' in ra else num(ra, "width", vw)
+        rh = float(vh) if 'height="100%"' in ra else num(ra, "height", vh)
+        ga = g.group(2)
+        if "userSpaceOnUse" in ga:
+            x1, y1, x2, y2 = num(ga, "x1", 0), num(ga, "y1", 0), num(ga, "x2", 1), num(ga, "y2", 0)
+        else:
+            x1, y1, x2, y2 = (rx + num(ga, "x1", 0) * rw, ry + num(ga, "y1", 0) * rh,
+                              rx + num(ga, "x2", 1) * rw, ry + num(ga, "y2", 0) * rh)
+        stops = "".join('<stop offset="%s" stop-color="#fff" stop-opacity="%g"/>' % (
+            st.group(1), round(1 - float((re.search(r'stop-opacity="([\d.]+)"', st.group(0)) or [0, 1])[1]), 4))
+            for st in re.finditer(r'<stop offset="([\d.%]+)"[^>]*/>', g.group(3)))
+        mid = "art-up%d" % n
+        mask = ('<linearGradient id="%s-g" gradientUnits="userSpaceOnUse" x1="%g" y1="%g" x2="%g" y2="%g">%s</linearGradient>'
+                '<mask id="%s" maskUnits="userSpaceOnUse" x="0" y="0" width="%s" height="%s">'
+                '<rect width="%s" height="%s" fill="url(#%s-g)"/></mask>' % (mid, x1, y1, x2, y2, stops, mid, vw, vh, vw, vh, mid))
+        after = m.end()
+        solid = re.match(r'<rect x="0" y="0" width="[\d.]+" height="[\d.]+" fill="#141519"/>', s[after:])
+        if solid:
+            after += solid.end()
+        body0 = s.index("</defs>") + len("</defs>") if "</defs>" in s else s.index(">") + 1
+        s = (s[:body0] + '<g mask="url(#%s)">' % mid + s[body0:m.start()] + "</g>" + s[after:])
+        s = s.replace("</defs>", mask + "</defs>", 1) if "</defs>" in s else s.replace(">", "><defs>%s</defs>" % mask, 1)
+        n += 1
+
+
+def art_source(name):
+    """The drawing as the page shows it: a lens drawing built here, the three views from tools/v4_figs.py, the rest
+    as tools/v4_kbsvg.py wrote them."""
+    if name in names():
+        return build(name)[0]
+    if name == "kb-flight-mechanics":
+        import v4_figs
+        return v4_figs.three_view("wide")
+    return open(os.path.join(OUT, name + ".svg"), encoding="utf-8").read()
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name in names():
         open(os.path.join(OUT, name + ".svg"), "w", encoding="utf-8").write(build(name)[0] + "\n")
-    print("v4 lens: %d drawings written" % len(names()))
+    for name in ART:
+        open(os.path.join(OUT, name + "-art.svg"), "w", encoding="utf-8").write(art(art_source(name), ART_VIEW.get(name)))
+    print("v4 lens: %d drawings written, %d wordless copies for backgrounds" % (len(names()), len(ART)))
 
 
 if __name__ == "__main__":

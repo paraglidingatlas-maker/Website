@@ -1217,6 +1217,11 @@ def hub_art(src):
     arrives as its altitude comes near. Without script the altitudes show without their faint drawing."""
     out = re.sub(r'(<section class="clb-station"[^>]*?) style="(--i:\d+);--art:url\(\'(img/kb/[^\']+)\'\)"',
                  r'\1 style="\2" data-v4-art="\3"', src)
+    # each drawing as its wordless copy (tools/v4_lens.py ART): the meteorology level's "L" came out in the
+    # browser's serif behind level 03's feature (audit 22 Dec 2026, 8.7)
+    out = re.sub(r'data-v4-art="img/kb/(kb-[a-z0-9-]+?)(?<!-art)\.svg"',
+                 lambda m: 'data-v4-art="img/kb/%s-art.svg"' % m.group(1)
+                 if os.path.exists(os.path.join(V4, "img", "kb", m.group(1) + "-art.svg")) else m.group(0), out)
     if "data-v4-art=" in out:
         out = put_block(out, ART_MARK, ART_JS, "</body>")
     return out

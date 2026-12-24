@@ -631,10 +631,11 @@ def trip_dials(src):
 
 def kb_index_art(src):
     """The knowledge base index paints each category's picture faintly behind it (--art): the kit's drawing
-    in place of the old picture, where one exists."""
+    in place of the old picture, where one exists, as its wordless copy (img/kb/*-art.svg, tools/v4_lens.py):
+    a background cannot use the page's fonts or the kit's styles (audit 22 Dec 2026, 8.7)."""
     def swap(m):
-        fp = os.path.join(KBSVG, m.group(2) + ".svg")
-        return "--art:url('img/kb/%s.svg')" % m.group(2) if os.path.exists(fp) else m.group(0)
+        fp = os.path.join(KBSVG, m.group(2) + "-art.svg")
+        return "--art:url('img/kb/%s-art.svg')" % m.group(2) if os.path.exists(fp) else m.group(0)
     return re.sub(r"--art:url\('([^']*?)assets/images/(kb-[a-z0-9-]+)\.webp'\)", swap, src)
 
 

@@ -30,7 +30,7 @@
     ["Expeditions", "expeditions.html", "@img/menu/expeditions.webp", [["India", "destinations/india.html"], ["Kenya", "destinations/kenya.html"],
       ["Panchgani", "destinations/panchgani.html"], ["Norway", "destinations/norway.html"]], [["Kazakhstan", "enquire.html?trip=kazakhstan"], ["Peru", "enquire.html?trip=peru"]]],
     ["Podcast", "podcast.html", "@img/menu/podcast.webp", [["Library", "library.html"], ["Topics", "tags.html"]]],
-    ["Knowledge Base", "knowledge-base.html", "@kb/kb-flight-mechanics.svg", [["Questions A to Z", "knowledge-base/encyclopedia/index.html"],
+    ["Knowledge Base", "knowledge-base.html", "@kb/kb-flight-mechanics-art.svg", [["Questions A to Z", "knowledge-base/encyclopedia/index.html"],
       ["Flight Mechanics", "knowledge-base/flight-mechanics.html"], ["Meteorology", "knowledge-base/meteorology.html"]]],
     ["About", "about.html", "assets/images/partners-aninder.webp", [["Mission Statement", "mission.html"], ["Partner With Me", "partners.html"], ["Media", "media.html"]]]
   ];

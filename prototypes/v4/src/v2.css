@@ -3745,33 +3745,62 @@ html body .clb-strip > .clb-face:only-of-type:is(:hover,:focus-visible) > .md-pl
   html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .md-play{width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;}
 }
 /* the hub's level 03, one series and one episode: the episode as a feature, its still large with the video button
-   (here it is the way to the episode page, as every still on the hub is), its title, guest, length and chapters beside
-   it, and its Share. The still keeps the hub's grey until the pointer is on it. */
-html body .clb-face .md-play,html body .clb-face .clb-face-m,html body .clb-strip > .clb-share{display:none;}
+   (here it is the way to the episode page, as every still on the hub is), its title, guest, length, chapters and what
+   it covers beside it, on a card of its own, and its Share. The still keeps the hub's grey until the pointer is on it.
+   From 900px the level is two columns: the level's name and words over the still, its one series over the episode's
+   words (the series card sat alone in a row two thirds empty, and the episode's words on the level's drawing, which
+   the card now covers; the feature filled 45% of a 1920 screen). */
+html body .clb-face .md-play,html body .clb-face .clb-face-m,html body .clb-face .clb-face-d,html body .clb-strip > .clb-share{display:none;}
+@media (min-width:900px){
+  html body .clb-body:has(> .clb-strip > .clb-face:only-of-type){display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+    column-gap:clamp(1.5rem,3vw,2.75rem);align-items:start;}
+  html body .clb-body:has(> .clb-strip > .clb-face:only-of-type) > *{grid-column:1;}
+  html body .clb-body:has(> .clb-strip > .clb-face:only-of-type) > .clb-topics{grid-column:2;grid-row:1 / span 4;align-self:end;
+    grid-template-columns:minmax(0,1fr);margin-top:0;}
+  html body .clb-body:has(> .clb-strip > .clb-face:only-of-type) > .clb-topics > .clb-topic{max-width:none;}
+  html body .clb-body:has(> .clb-strip > .clb-face:only-of-type) > .clb-strip{grid-column:1 / -1;}
+}
 html body .clb-strip:has(> .clb-face:only-of-type){display:grid;grid-auto-flow:row;grid-auto-columns:auto;
-  grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(1.5rem,3vw,2.75rem);overflow:visible;
-  -webkit-mask-image:none;mask-image:none;}
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:clamp(1.5rem,3vw,2.75rem);
+  overflow:visible;-webkit-mask-image:none;mask-image:none;transform:none;}
 html body .clb-strip > .clb-face:only-of-type{grid-column:1 / -1;grid-row:1 / -1;display:grid;grid-template-columns:subgrid;
-  grid-template-rows:subgrid;align-items:start;}
-html body .clb-strip > .clb-face:only-of-type > img{grid-column:1;grid-row:1 / -1;width:100%;}
+  grid-template-rows:subgrid;align-items:start;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--card);
+  border:1px solid var(--line);border-radius:var(--r-2);}
+html body .clb-strip > .clb-face:only-of-type > img{grid-column:1;grid-row:1 / -1;align-self:stretch;width:100%;height:100%;min-height:0;
+  object-fit:cover;border:0;border-radius:var(--r-2) 0 0 var(--r-2);}
 html body .clb-strip > .clb-face:only-of-type > .md-play{grid-column:1;grid-row:1 / -1;align-self:center;justify-self:center;position:relative;z-index:1;}
-html body .clb-strip > .clb-face:only-of-type > .clb-face-t{grid-column:2;grid-row:1;padding:.15rem 0 0;display:block;-webkit-line-clamp:unset;
-  overflow:visible;font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.25;color:var(--white);}
-html body .clb-strip > .clb-face:only-of-type > .clb-face-m{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.1rem;grid-column:2;grid-row:2;
-  padding:.7rem 0 0;color:var(--gray-light);font-size:var(--fs-body-s);line-height:1.5;}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-t{grid-column:2;grid-row:2;padding:0 clamp(1.2rem,2.4vw,2.2rem) 0 0;display:block;
+  -webkit-line-clamp:unset;overflow:visible;font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.25;
+  color:var(--white);}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-m{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.1rem;grid-column:2;grid-row:3;
+  padding:.7rem clamp(1.2rem,2.4vw,2.2rem) 0 0;color:var(--gray-light);font-size:var(--fs-body-s);line-height:1.5;}
 html body .clb-strip > .clb-face:only-of-type > .clb-face-m b{flex-basis:100%;font-weight:500;color:var(--white);font-size:var(--fs-body);}
 html body .clb-strip > .clb-face:only-of-type > .clb-face-m i{font-style:normal;}
 html body .clb-strip > .clb-face:only-of-type > .clb-face-m i + i::before{content:"·";margin-right:1.1rem;color:var(--gray);}
-html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share{display:inline-flex;grid-column:2;grid-row:3;justify-self:start;align-self:start;
-  position:relative;z-index:1;margin:.6rem 0 0 -.2rem;color:var(--gray-light);}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-d{display:block;grid-column:2;grid-row:4;max-width:34rem;
+  padding:.9rem clamp(1.2rem,2.4vw,2.2rem) 0 0;color:var(--gray-light);font-size:var(--fs-body-s);line-height:1.65;}
+/* Share at the end of the guest's line, so the words stay within the still's height */
+html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share{display:inline-flex;grid-column:2;grid-row:3;justify-self:end;align-self:end;
+  position:relative;z-index:1;margin:0 clamp(.7rem,1.8vw,1.6rem) -.55rem 0;color:var(--gray-light);}
 html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share:hover{color:var(--orange);}
-@media (max-width:899px){
-  html body .clb-strip:has(> .clb-face:only-of-type){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;}
-  html body .clb-strip > .clb-face:only-of-type > img{grid-column:1 / -1;grid-row:1;}
+/* on a wide screen the words' column is far wider than the words: Share under them, not at its far end */
+@media (min-width:1600px){
+  html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share{grid-row:5;justify-self:start;align-self:start;margin:.9rem 0 0 -.2rem;}
+}
+/* a level with one series: its card as wide as the column it stands in (it stood 336px wide in a row of its own) */
+html body .clb-topics:has(> .clb-topic:only-child) > .clb-topic{max-width:none;}
+/* up to 1099px the feature stands as one card, the still across its top and the words under it: beside a still
+   349px wide the words ran twice its height */
+@media (max-width:1099px){
+  html body .clb-strip:has(> .clb-face:only-of-type){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;column-gap:1rem;}
+  html body .clb-strip > .clb-face:only-of-type > img{grid-column:1 / -1;grid-row:1;border-radius:var(--r-2) var(--r-2) 0 0;}
   html body .clb-strip > .clb-face:only-of-type > .md-play{grid-column:1 / -1;grid-row:1;}
-  html body .clb-strip > .clb-face:only-of-type > .clb-face-t{grid-column:1 / -1;grid-row:2;padding-top:.8rem;}
-  html body .clb-strip > .clb-face:only-of-type > .clb-face-m{grid-column:1;grid-row:3;}
-  html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share{grid-column:2;grid-row:3;align-self:end;margin:0;}
+  html body .clb-strip > .clb-face:only-of-type > .clb-face-t{grid-column:1 / -1;grid-row:2;padding:clamp(1rem,3vw,1.4rem) clamp(1rem,3vw,1.5rem) 0;}
+  html body .clb-strip > .clb-face:only-of-type > img{height:auto;align-self:start;}
+  html body .clb-strip > .clb-face:only-of-type > .clb-face-m{grid-column:1;grid-row:3;padding:.6rem 0 0 clamp(1rem,3vw,1.5rem);}
+  html body .clb-strip > .clb-face:only-of-type > .clb-face-d{grid-column:1 / -1;grid-row:4;max-width:none;
+    padding:.8rem clamp(1rem,3vw,1.5rem) clamp(1rem,3vw,1.4rem);}
+  html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share{grid-column:2;grid-row:3;align-self:end;margin:0 clamp(.6rem,2vw,1rem) -.5rem 0;}
 }
 @media (max-width:760px){
   html body .clb-strip > .clb-face:only-of-type > .md-play{width:68px;height:48px;border-radius:12px;}
@@ -3812,40 +3841,59 @@ html body[data-v2="kb"] .series-feat .series-points a:is(:hover,:focus-visible):
 @media (prefers-reduced-motion:reduce){
   html body :is(.ep-tile,.clb-face) .md-play,html body[data-v2="kb"] .series-feat :is(h3,span),html body[data-v2="kb"] .series-feat .series-points a::after{transition:none;}
 }
-/* the Next block: its large card carries the next page's drawing, faint, towards its lower right, under a veil of the
-   card's own colour that is solid where the words are and clears towards that corner; and the small cards have an
-   edge all round, not only a fading top line (they read as loose words) */
+/* the Next block: its large card carries the next page's drawing, faint, in its lower right corner, under a veil of
+   the card's own colour; and the small cards have an edge all round, not only a fading top line (they read as loose
+   words). The drawing is its wordless copy (img/kb/*-art.svg, tools/v4_lens.py): a background cannot use the page's
+   fonts or the kit's styles, so the drawings' own words came out in a serif ("one thermal ahead is what leading points
+   pay for" on the World Cups card) and their kit lines black. The copies are 8 by 3 or flatter, their subject at the
+   right (the three views, a 1200 x 660 sheet, take two thirds of the width, --nx-size); at most 70% of the card's
+   width (28rem), low in the corner, the drawing stays clear of the title, the sentence and "Read it" at every width
+   (the three views ran behind "collapses and recovery." on Weather Patterns). */
 html body[data-v2="kb"] .nx > a.nx-main{background:linear-gradient(135deg,rgba(255,117,23,.14) 0%,rgba(255,117,23,0) 60%),
-  radial-gradient(120% 110% at 88% 82%,rgba(32,33,39,.66) 0%,rgba(32,33,39,.84) 38%,var(--card) 68%),
-  var(--nx-art,none) right 3% bottom 8% / auto 82% no-repeat,var(--card)!important;}
+  linear-gradient(rgba(32,33,39,.6),rgba(32,33,39,.6)),
+  var(--nx-art,none) right 3% bottom -6% / var(--nx-size,min(70%,28rem) auto) no-repeat,var(--card)!important;}
+/* a tablet's card runs the whole width and is short: the drawing stands at its right, the words keep clear of it */
+@media (min-width:601px) and (max-width:980px){
+  html body[data-v2="kb"] .nx > a.nx-main{background:linear-gradient(135deg,rgba(255,117,23,.14) 0%,rgba(255,117,23,0) 60%),
+    linear-gradient(rgba(32,33,39,.6),rgba(32,33,39,.6)),
+    var(--nx-art,none) right 1.25rem center / var(--nx-size,13rem auto) no-repeat,var(--card)!important;}
+  html body[data-v2="kb"] .nx > a.nx-main > :is(strong,em){max-width:calc(100% - 15.5rem);}
+}
 @media (max-width:600px){
   html body[data-v2="kb"] .nx > a.nx-main{background:linear-gradient(135deg,rgba(255,117,23,.14) 0%,rgba(255,117,23,0) 60%),
-    radial-gradient(130% 120% at 92% 88%,rgba(32,33,39,.7) 0%,rgba(32,33,39,.86) 40%,var(--card) 70%),
-    var(--nx-art,none) right -12% bottom 6% / auto 70% no-repeat,var(--card)!important;}
+    linear-gradient(rgba(32,33,39,.6),rgba(32,33,39,.6)),
+    var(--nx-art,none) right -10% bottom -4% / var(--nx-size,62% auto) no-repeat,var(--card)!important;}
 }
-html body[data-v2="kb"] .nx > a.nx-main[href$="core-series.html"]{--nx-art:url(img/kb/kb-core-series.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="competitions.html"]{--nx-art:url(img/kb/kb-competitions.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="meteorology.html"]{--nx-art:url(img/kb/kb-meteorology.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="industry.html"]{--nx-art:url(img/kb/kb-industry.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="technical.html"]{--nx-art:url(img/kb/kb-technical.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="weather-patterns.html"]{--nx-art:url(img/kb/kb-weather-patterns.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="flight-mechanics.html"]{--nx-art:url(img/kb/kb-flight-mechanics.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="risk-vs-reward.html"]{--nx-art:url(img/kb/kb-risk-vs-reward.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="sky-gods.html"]{--nx-art:url(img/kb/kb-sky-gods.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="navigators.html"]{--nx-art:url(img/kb/kb-navigators.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="storytellers.html"]{--nx-art:url(img/kb/kb-storytellers.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="living-the-dream.html"]{--nx-art:url(img/kb/kb-living-the-dream.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="world-cups.html"]{--nx-art:url(img/kb/kb-world-cups.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="resources-tools-tips.html"]{--nx-art:url(img/kb/kb-resources-tools-tips.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="know-your-equipment.html"]{--nx-art:url(img/kb/kb-know-your-equipment.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="new-technologies.html"]{--nx-art:url(img/kb/kb-new-technologies.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="brand-stories.html"]{--nx-art:url(img/kb/kb-brand-stories.svg);}
-html body[data-v2="kb"] .nx > a.nx-main[href$="the-dark-side.html"]{--nx-art:url(img/kb/kb-the-dark-side.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="core-series.html"]{--nx-art:url(img/kb/kb-core-series-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="competitions.html"]{--nx-art:url(img/kb/kb-competitions-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="meteorology.html"]{--nx-art:url(img/kb/kb-meteorology-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="industry.html"]{--nx-art:url(img/kb/kb-industry-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="technical.html"]{--nx-art:url(img/kb/kb-technical-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="weather-patterns.html"]{--nx-art:url(img/kb/kb-weather-patterns-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="flight-mechanics.html"]{--nx-art:url(img/kb/kb-flight-mechanics-art.svg);--nx-size:min(48%,19rem) auto;}
+@media (min-width:601px) and (max-width:980px){
+  html body[data-v2="kb"] .nx > a.nx-main[href$="flight-mechanics.html"]{--nx-size:8.8rem auto;}
+}
+@media (max-width:600px){ html body[data-v2="kb"] .nx > a.nx-main[href$="flight-mechanics.html"]{--nx-size:42% auto;} }
+html body[data-v2="kb"] .nx > a.nx-main[href$="risk-vs-reward.html"]{--nx-art:url(img/kb/kb-risk-vs-reward-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="sky-gods.html"]{--nx-art:url(img/kb/kb-sky-gods-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="navigators.html"]{--nx-art:url(img/kb/kb-navigators-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="storytellers.html"]{--nx-art:url(img/kb/kb-storytellers-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="living-the-dream.html"]{--nx-art:url(img/kb/kb-living-the-dream-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="world-cups.html"]{--nx-art:url(img/kb/kb-world-cups-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="resources-tools-tips.html"]{--nx-art:url(img/kb/kb-resources-tools-tips-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="know-your-equipment.html"]{--nx-art:url(img/kb/kb-know-your-equipment-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="new-technologies.html"]{--nx-art:url(img/kb/kb-new-technologies-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="brand-stories.html"]{--nx-art:url(img/kb/kb-brand-stories-art.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="the-dark-side.html"]{--nx-art:url(img/kb/kb-the-dark-side-art.svg);}
 /* above 1440 the block and the lone series keep the page's own edges (72px, ONE LEFT EDGE), like every other block on
    these pages: the Next block sat in a 1300px column in the middle, starting at 310 on a 1920 screen */
 @media (min-width:1441px){
   html body[data-v2="kb"] .k-next .nx,html body[data-v2="kb"] .series-grid:has(> .series-feat){max-width:none;}
 }
+/* up to 1440px those blocks are 1300px columns in the middle; the series grid sat at the column's left instead (the
+   page's own "#series .series-grid{margin:0}"), 6px off the heading above it at 1429 to 1440px: 64 against 70 */
+@media (max-width:1440px){ html body[data-v2="kb"] #series .series-grid{margin-left:auto;margin-right:auto;} }
 html body[data-v2="kb"] .nx > a:not(.nx-main){border:1px solid var(--line);border-top-color:var(--edge);border-image:none;}
 html body[data-v2="kb"] .nx > a:not(.nx-main):hover{border-color:var(--live);}
 
@@ -3876,6 +3924,9 @@ html body .clb-rail{display:none;}
    follows after an ordinary gap, not two */
 @media (min-width:981px){ html body .clb-hero{min-height:calc(100vh - 93px);min-height:calc(100svh - 93px);} }
 html body .clb-stations{padding-top:clamp(.5rem,2vh,1.5rem);}
+/* a row of episodes slides in 48px from the right as it arrives (html.v4-kbm); up to about 960px that slide reached
+   past the screen and widened the page by a few pixels, so the levels clip it at their edge */
+html body .clb-stations{overflow-x:clip;}
 /* under a level's row of episodes: the way to all of its episodes, the level's own page with its series, and the
    site's rail arrows (as on the home page's rail), shown only when the row has more than fits and a mouse to press
    them with (a finger swipes the row); the row's fade at its right goes once its end is in view */
