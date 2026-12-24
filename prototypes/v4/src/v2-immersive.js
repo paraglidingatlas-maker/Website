@@ -192,8 +192,11 @@
       d.addEventListener("pointerleave", function () { if (cur) { leave(cur); cur = null; } }, true);
 
     }
-    // rails: drag with the mouse; data-auto rails also drift on their own,
-    // but only while on screen, untouched and unhovered, and never for reduced motion
+    // rails: drag with the mouse; data-auto rails also drift on their own (audit 22 Dec 2026, 3.7: home-6,
+    // podcast-2, home-m3): only once the rail has been fully in view for about 2 s, never for reduced motion;
+    // a pointer resting on it, a finger on it or the keyboard in it holds it, and it drifts on 2.5 s after
+    // they leave; a pause button you can see, beside its arrows (or under a rail that has none), stops it until
+    // it is pressed again (WCAG 2.2.2). Held, it settles on the nearest card's edge, as a scroll snap would.
     d.querySelectorAll(".v2-rail").forEach(function (rail) {
       var down = false, sx = 0, sl = 0, moved = 0, dragged = 0;
       rail.addEventListener("dragstart", function (e) { e.preventDefault(); });
@@ -219,36 +222,76 @@
         rail.appendChild(c);
       });
       rail.classList.add("is-auto");
-      var x = rail.scrollLeft, set = x, seen = false, hold = 0, raf = 0, resume = 0;
+      var x = rail.scrollLeft, set = x, seen = false, hold = 0, raf = 0, resume = 0, ready = 0, mine = false;
       var half = function () { return rail.scrollWidth / 2; };
       var go = function () {
         raf = 0;
-        if (!seen || hold || down || d.hidden) return;   // down: being dragged
+        if (!seen || hold || mine || down || d.hidden) return;   // down: being dragged; mine: paused by its button
         if (Math.abs(rail.scrollLeft - set) > 2) x = rail.scrollLeft;   // the visitor moved it
         x += 0.45; if (x >= half()) x -= half();
         rail.scrollLeft = x; set = rail.scrollLeft;
         raf = requestAnimationFrame(go);
       };
       var wake = function () { if (!raf) raf = requestAnimationFrame(go); };
+      // the snap points: every card's start (the elements the stylesheet snaps), measured from the rail's padding
+      var snaps = null;
+      var settle = function () {
+        if (down) return;
+        if (!snaps) snaps = [].filter.call(rail.querySelectorAll("*"), function (el) { return /start/.test(getComputedStyle(el).scrollSnapAlign || ""); });
+        if (!snaps.length) return;
+        var r0 = rail.getBoundingClientRect().left + (parseFloat(getComputedStyle(rail).paddingLeft) || 0), cur = rail.scrollLeft, best = null;
+        snaps.forEach(function (el) {
+          var at = cur + el.getBoundingClientRect().left - r0;
+          if (at >= 0 && at <= rail.scrollWidth - rail.clientWidth + 1 && (best === null || Math.abs(at - cur) < Math.abs(best - cur))) best = at;
+        });
+        if (best !== null && Math.abs(best - cur) > 1) rail.scrollTo({ left: best, behavior: "smooth" });
+      };
       var pause = function () { hold = 1; clearTimeout(resume); };
       var later = function () { clearTimeout(resume); resume = setTimeout(function () { hold = 0; x = rail.scrollLeft; wake(); }, 2500); };
-      // hovering does not stop it; grabbing or pressing it does, and it drifts on again after
+      rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { pause(); settle(); } });
+      rail.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") later(); });
       rail.addEventListener("pointerdown", pause);
-      w.addEventListener("pointerup", function () { if (hold) later(); });
+      w.addEventListener("pointerup", function () { if (hold && !rail.matches(":hover")) later(); });
       rail.addEventListener("touchstart", pause, { passive: true }); rail.addEventListener("touchend", later);
-      rail.addEventListener("focusin", pause); rail.addEventListener("focusout", later);
+      rail.addEventListener("focusin", function () { pause(); settle(); }); rail.addEventListener("focusout", later);
       rail.addEventListener("wheel", function () { pause(); later(); }, { passive: true });
+      // a scroll of its own while it is held ends on a card's edge too
+      var quiet = 0;
+      rail.addEventListener("scroll", function () {
+        if (hold && rail.scrollLeft >= half()) rail.scrollLeft -= half();   // manual scrolling past the clones wraps, so the strip never runs out
+        if (hold || mine) { clearTimeout(quiet); quiet = setTimeout(settle, 160); }
+      }, { passive: true });
+      // the pause button: beside the rail's arrows, or in a row of its own under the rail (the podcast's listeners)
+      var sec = rail.closest("section") || rail.parentNode, nav = sec.querySelector(".v2-rail-nav");
+      var pp = d.createElement("button");
+      pp.type = "button"; pp.className = "v2-rail-btn v2-rail-pp";
+      var mark = function () {
+        pp.setAttribute("aria-label", mine ? "Play" : "Pause");
+        pp.innerHTML = mine
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7l-10.2-6.4A1 1 0 0 0 8.5 5.6z"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>';
+      };
+      pp.addEventListener("click", function () { mine = !mine; mark(); if (mine) settle(); else { hold = 0; clearTimeout(resume); x = rail.scrollLeft; wake(); } });
+      mark();
+      if (nav) nav.insertBefore(pp, nav.firstChild);
+      else { nav = d.createElement("div"); nav.className = "v2-rail-nav is-pp"; nav.appendChild(pp); rail.parentNode.insertBefore(nav, rail.nextSibling); }
       // its arrow buttons sit outside the rail: a press pauses the drift so their smooth scroll can run
-      var sec = rail.closest("section") || rail.parentNode;
       sec.addEventListener("click", function (e) {
         var b = e.target.closest && e.target.closest("button");
-        if (b && !rail.contains(b)) { pause(); later(); }
+        if (b && b !== pp && !rail.contains(b)) { pause(); later(); }
       }, true);
-      // manual scrolling past the clones wraps too, so the strip never runs out
-      rail.addEventListener("scroll", function () { if (hold && rail.scrollLeft >= half()) rail.scrollLeft -= half(); }, { passive: true });
       d.addEventListener("visibilitychange", wake);
-      if ("IntersectionObserver" in w) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; if (seen) wake(); }).observe(rail);
-      else { seen = true; wake(); }
+      // it starts only once the whole rail (or the whole screen's height of it) has been in view for about 2 s
+      var inView = function (on) {
+        clearTimeout(ready);
+        if (!on) { seen = false; return; }
+        if (!seen) ready = setTimeout(function () { seen = true; x = rail.scrollLeft; wake(); }, 2000);
+      };
+      if ("IntersectionObserver" in w) new IntersectionObserver(function (en) {
+        var e = en[0], vis = e.intersectionRect.height, tall = Math.min(e.boundingClientRect.height, w.innerHeight);
+        inView(e.isIntersecting && vis >= tall * 0.9);
+      }, { threshold: [0, 0.25, 0.5, 0.75, 0.9, 1] }).observe(rail);
+      else inView(true);
     });
     wind = makeWind();
   }

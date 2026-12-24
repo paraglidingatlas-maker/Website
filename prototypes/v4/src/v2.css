@@ -619,6 +619,17 @@ a.kit-row:hover{padding-left:.5rem;} a.kit-row:hover h3{color:var(--orange);}
 .v2-rail.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none;}
 .v2-rail.is-dragging *{pointer-events:none;}
 .v2-rail.is-auto{scroll-snap-type:none;}
+/* a drifting rail's pause (src/v2-immersive.js, audit 22 Dec 2026, 3.7: WCAG 2.2.2): an arrow's twin, first of the
+   rail's buttons, or in a row of its own under a rail that has no arrows; on a touch screen it stays when the arrows go */
+html .v2-rail-nav.is-pp{max-width:var(--measure);margin-top:.4rem;padding:0;}   /* in a band's own padding: its right edge on the page's */
+@media (pointer:coarse){ .v2-rail-nav:has(.v2-rail-pp){display:flex;} .v2-rail-nav .v2-rail-btn:not(.v2-rail-pp){display:none;} }
+/* a rail straight inside a band (the podcast's listeners) runs to the screen's edges, its first card on the
+   heading's edge, as the home's rail does (it started a band's gutter further in: 128px under a 70px heading) */
+@media (max-width:1440px){
+  html .kit-band > .v2-rail{margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));
+    padding-left:calc(var(--gutter) + max(0px, (100% - var(--measure)) / 2));padding-right:calc(var(--gutter) + max(0px, (100% - var(--measure)) / 2));
+    scroll-padding-inline:calc(var(--gutter) + max(0px, (100% - var(--measure)) / 2));}
+}
 .v2-testi-ep::before{content:"\25B6\00a0";color:var(--orange);}
 /* Collaborate and Sponsor: the buttons sit on one line whatever the text length */
 .v2-wwu{display:flex;flex-direction:column;}

@@ -914,8 +914,9 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
 #listen .lb-cards .ep-card{display:flex;flex-direction:column}
 .lc-k{display:flex;justify-content:space-between;gap:.4rem;padding:0 .1rem .6rem;font-size:var(--fs-micro);line-height:1.3;
   letter-spacing:.08em;text-transform:uppercase;color:var(--gray);font-variant-numeric:tabular-nums}
-.lc-k b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lc-k b{font-weight:500;min-width:0;text-wrap:balance}   /* a long series name ("Kenne deine Ausrüstung") takes two lines, never an ellipsis (audit 3.7) */
 .lc-k i{font-style:normal;white-space:nowrap}
+.lc-k{align-items:flex-end;min-height:calc(2.6em + .6rem)}   /* room for two lines on every card, so the posters stay level */
 .lb .lb-cards .ep-art{aspect-ratio:1414/2000;position:relative;overflow:hidden;container-type:inline-size;border-radius:2px;
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease-out)}
 .lb .lb-cards .ep-card:is(:hover,:focus-visible) .ep-art{transition:transform .18s var(--ease-out)}
@@ -1001,6 +1002,9 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
 }
 @media (max-width:760px){
   .lb-stage{margin-top:var(--sp-4)}   /* the place's name not on the search field's heels */
+  /* the strip's pause stays on a phone, where its arrows go (src/v2-immersive.js, audit 3.7) */
+  .lc-head .v2-rail-nav:not([hidden]):has(.v2-rail-pp){display:flex}
+  .lc-head .v2-rail-nav .v2-rail-btn:not(.v2-rail-pp){display:none}
   .lb-play{right:6px;bottom:6px;width:46px;height:32px;margin:0;border-radius:9px}
   .lb-play svg{width:12px;height:12px}
 }
