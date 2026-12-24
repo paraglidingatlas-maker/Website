@@ -3,7 +3,11 @@
 Clean titles everywhere (audit 22 Dec 2026, 2.6): one display title for an episode, read from episode-meta.json by
 its slug, wherever the site lists episodes. display(title, guest, shown):
 
-  - " :" becomes ":" ("Navigating Australia : Godfrey Wenness");
+  - " :" becomes ":" ("Navigating Australia : Godfrey Wenness"), and a comma has its space ("Trimming,Performance");
+  - a format label at the start goes, as the episode page's own heading drops it ("Snippet: A Reserve Parachute
+    Trick ...", tools/v2_episode.py): one episode, one title;
+  - emoji and a closing run of hashtags go ("Just another day in Paradise ✨😍 #oslo #paragliding #norway"); a
+    hashtag that names something inside the title stays ("What is #CIVLRESIGN", "AMA #1");
   - a " | ..." YouTube suffix goes ("How to Fly With Your Dog | Explained by Shams"); a film with no guest keeps
     what follows it, which names the event, after a colon (or a middle dot when either part has a colon already);
   - when the guest's name is shown beside the title, on a line of its own (shown=True), a part of the title that only
@@ -24,7 +28,9 @@ Where it applies (fill(), by each page's own markup; idempotent; tools/v4_build.
   - the library (library-live.html, published as library.html; and library-e1.html, its source): every entry's
     "t" and the rows (tools/v4_library_refresh.py writes the same);
   - the topic pages: the featured three and the rows, each with its guest under the title;
-  - the episode pages' More From cards; the Atlas's lists (its guests are the headings).
+  - the episode pages' More From cards; the Atlas's lists (its guests are the headings);
+  - the sitemap: its sky's episodes and its index without script, the guest kept in the title (audit 2.6, repair);
+  - the podcast page's listener notes, the episode each was left on.
 
   - the home page's episode search: each episode's clean title, guest, length and series, as JSON beside the
     results' box (home_rows; episode-search.js draws its results from it, audit 3.8).
@@ -81,28 +87,41 @@ def caps(t):
     idx = [i for i, w in enumerate(toks) if re.search(r"[A-Za-z\u00c0-\u024f0-9]", w)]
     out, start = [], True
     for i, w in enumerate(toks):
-        out.append(_word(w, start, bool(idx) and i == idx[-1]) if w else w)
+        # the last word of the title, or of a phrase that a colon closes ("to Do So: Sebastian Ospina ..."), is capitalised
+        out.append(_word(w, start, bool(idx) and i == idx[-1] or w.endswith(":")) if w else w)
         if w:
             start = w.endswith((":", "?", "!")) or w in ("|", "\u00b7")
     return " ".join(out)
 
 
 def guest_names(guest):
-    """Every way a guest line names its guests: the line itself, each guest, each guest's other spelling."""
+    """Every way a guest line names its guests: the line itself, under the site's one name for each guest and under
+    their other spellings ("Beni Kalin & Heli Schrempf" in a title whose guest line now reads "Beni Kälin & Helmut
+    Schrempf", audit 2.7), each guest, each guest's other spelling."""
     out = []
     g = (guest or "").strip()
     if g:
-        out.append(g)
-        for n in names(g):
-            out.append(n)
+        parts = names(g)
+        rev = {}
         for a, b in ALIAS.items():
-            if b in out:
-                out.append(a)
+            rev.setdefault(b, []).append(a)
+        out += [g, " & ".join(parts), " & ".join(rev.get(p, [p])[0] for p in parts)]
+        for n in parts:
+            out.append(n)
+            out += rev.get(n, [])
     return sorted(set(out), key=len, reverse=True)
 
 
+LABEL = re.compile(r"^(?:snippet|trailer|teaser|bonus|short)\s*[:|]\s*", re.I)    # as tools/v2_episode.py
+EMOJI = re.compile("[\u2600-\u27bf\ufe0f\u200d\U0001f000-\U0001faff]")
+
+
 def display(title, guest="", shown=True):
-    t = re.sub(r"\s+", " ", html.unescape(title or "")).strip()
+    t = EMOJI.sub(" ", html.unescape(title or ""))
+    t = re.sub(r"(?:\s+#[a-z][\w-]*)+\s*$", "", t)            # a closing run of lower-case hashtags
+    t = re.sub(r"\s+", " ", t).strip()
+    t = LABEL.sub("", t)
+    t = re.sub(r",(?=[A-Za-z])", ", ", t)
     t = re.sub(r"\s+:\s*", ": ", t)
     if " | " in t:
         head, tail = t.split(" | ", 1)
@@ -287,6 +306,45 @@ def atlas(src, M):
     return re.sub(r'(<li><a href="\.\./\.\./episodes/([a-z0-9-]+)\.html">)[^<]*(</a></li>)', li, src)
 
 
+def sitemap(src, M):
+    """The sitemap: every episode in its sky (the SITEMAP_SKY tree the stars are named from) and in its index without
+    script, under its display title; the sky names an episode by its title alone, so the guest stays in it ("How to
+    Fly With Your Dog: Explained by Shams"). They were the raw titles: 32 " : ", 15 " | ", emoji and hashtags."""
+    m = re.search(r"(window\.SITEMAP_SKY = )(\{.*?\})(;?\s*</script>)", src, re.S)
+    if m:
+        sky = json.loads(m.group(2))
+
+        def walk(o):
+            if isinstance(o, dict):
+                if o.get("kind") == "episode":
+                    mm = re.match(r"episodes/([a-z0-9-]+)\.html$", o.get("url") or "")
+                    e = M.get(mm.group(1)) if mm else None
+                    o["label"] = display(e["title"] if e else o["label"], "", shown=False)
+                for c in o.get("children", []):
+                    walk(c)
+        walk(sky["tree"])
+        src = src[:m.start(2)] + json.dumps(sky, ensure_ascii=False) + src[m.end(2):]
+
+    def li(x):
+        e = M.get(x.group(2))
+        return x.group(1) + esc(display(e["title"] if e else html.unescape(x.group(3)), "", shown=False)) + x.group(4)
+    return re.sub(r'(<li><a href="episodes/([a-z0-9-]+)\.html">)([^<]*)(</a></li>)', li, src)
+
+
+def podcast(src, M):
+    """The podcast page's listener notes name the episode each was left on: its display title, the one its tile, row
+    and topic card carry ("Watch this Before you Buy a Paragliding Harness | A Talk with Zsolt Ero" three times, and
+    "Beni Kalin & Heli Schrempf" beside a wall that names Beni Kälin and Helmut Schrempf; audit 2.6, repair). The
+    page's saved feed rows are tools/v4_ux.py's (feed_rows)."""
+    def ep(x):
+        e = M.get(x.group(2))
+        if not e:
+            return x.group(0)
+        g = (e.get("guest") or "").strip()
+        return x.group(1) + esc(display(e["title"], g, shown=bool(g))) + x.group(3)
+    return re.sub(r'(<a class="v2-testi-ep" href="episodes/([a-z0-9-]+)\.html">)[^<]*(</a>)', ep, src)
+
+
 HOME_MARK = ("<!--v4-ep-rows-->", "<!--/v4-ep-rows-->")
 
 
@@ -320,6 +378,8 @@ def pages():
     tg = os.path.join(V4, "tags")
     out += [("tags/" + f, topic_page) for f in sorted(os.listdir(tg)) if f.endswith(".html")]
     out.append(("knowledge-base/encyclopedia/atlas.html", atlas))
+    out.append(("sitemap.html", sitemap))
+    out.append(("podcast.html", podcast))
     return out
 
 

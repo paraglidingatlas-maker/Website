@@ -142,6 +142,9 @@ def main():
         if e["slug"] not in have and e["slug"] not in films:
             d["eps"].append(entry(e, sx, rec))
     eps = d["eps"]
+    for e in eps:                                    # one name per guest on every line the library prints (audit 2.7,
+        if e["g"]:                                   # repair): "Beni Kalin & Heli Schrempf" under tiles that say
+            e["g"] = " & ".join(guest_names(e["g"]))  # Beni Kälin and Helmut Schrempf (tools/v4_guests.py ALIAS)
     for e in eps:                                    # a still made since: the entry takes it, and its face
         if not e["i"] and still(e["s"]):
             e["i"] = e["s"]

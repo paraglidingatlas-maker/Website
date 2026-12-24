@@ -12,6 +12,24 @@
   if (!grid) return;
   var saved = [].slice.call(grid.querySelectorAll(".ep-row.is-saved"));
   if (!saved.length) return;
+  /* one title per episode (audit 2.6, repair): the saved rows carry the site's clean title of each episode; the
+     feed's own rows take it as they come (matched by their audio), and a row the page has no title for loses the
+     feed's " | " and spaced " : " (rss-feed.js is never edited) */
+  var clean = {};
+  saved.forEach(function (r) { var t = r.querySelector(".ep-row-title"); if (t) clean[r.getAttribute("data-audio")] = t.textContent; });
+  function tidy(t) {
+    t = t.replace(/\s+/g, " ").trim().replace(/\s+:\s*/g, ": ");
+    var i = t.indexOf(" | ");
+    if (i > 0) { var h = t.slice(0, i), tl = t.slice(i + 3); t = h + (/:/.test(h + tl) ? " \u00b7 " : ": ") + tl; }
+    return t;
+  }
+  function titles() {
+    [].forEach.call(grid.querySelectorAll(".ep-row:not(.is-saved):not([data-tidy])"), function (r) {
+      var t = r.querySelector(".ep-row-title");
+      if (t) t.textContent = clean[r.getAttribute("data-audio")] || tidy(t.textContent);
+      r.setAttribute("data-tidy", "");
+    });
+  }
   var audio = null, active = null;
   var PLAY = '<path d="M8 5v14l11-7Z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
   function clock(s) {
@@ -68,6 +86,7 @@
   });
   function check() {
     if (grid.querySelector(".ep-row:not(.is-saved)")) {
+      titles();
       // the live rows are here: they replace the saved ones (and a saved one playing stops)
       if (saved[0].parentNode) {
         if (audio && !audio.paused) audio.pause();

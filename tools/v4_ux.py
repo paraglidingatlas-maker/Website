@@ -837,11 +837,15 @@ FEED_FIRST = 7      # rss-feed.js shows seven rows on open (its FIRST_BATCH), so
 def feed_rows():
     """The newest FEED_FIRST episodes of the saved archive that are in the podcast's feed (episode-meta.json, newest
     first; their feed title, audio and Spotify page from mp3-map.json), drawn as rss-feed.js draws its rows: the
-    same classes and parts, the feed's own title, the date and length as it writes them. The cover is the
+    same classes and parts, the date and length as it writes them, and the feed's title made clean (tools/v4_titles.py
+    display: one colon for its " : " and " | ", one capitalisation, the guest kept in it, as the row has no line for
+    the guest; audit 2.6, repair: "Why We Race & ... | Sebastian Ospina ..."); src/v4-ux-feed.js gives the feed's own
+    rows the same titles as they arrive. The cover is the
     episode's own square still (prototypes/v4/img/library/stills/s/), the feed's being on its server. Like the live
     rows (English titles and dates on every page, from the feed), they are not translated (translate="no")."""
     import json
     import datetime
+    from v4_titles import display
     with open(os.path.join(ROOT, "mp3-map.json"), encoding="utf-8") as fh:
         mp3 = json.load(fh)
     out = []
@@ -869,7 +873,7 @@ def feed_rows():
             '<div class="ep-skip-controls"><button class="ep-skip-btn" data-skip="-15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>15</button>'
             '<button class="ep-play-btn-lg" aria-label="Play episode"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></button>'
             '<button class="ep-skip-btn" data-skip="15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>15</button></div></div></div>'
-            % {"au": html.escape(a["url"]), "sec": mins * 60, "cv": cover, "t": html.escape(a.get("feed_title") or m["title"]),
+            % {"au": html.escape(a["url"]), "sec": mins * 60, "cv": cover, "t": html.escape(display(a.get("feed_title") or m["title"], "", shown=False)),
                "d": when, "len": length, "sp": html.escape(a.get("spotify") or a["url"]), "end": "%d:00" % mins})
         if len(out) == FEED_FIRST:
             break
