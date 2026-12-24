@@ -262,6 +262,10 @@ class Seg:
         # config "split_by_value": the kept names change the grammar ("The {1}": der Dhauladhar, l'Atlas)
         if prot in CFG.get("split_by_value", []) and toks:
             self.key = seg_key(prot + "|" + ",".join(v for k, v in toks if k == "keep"))
+        # config "split_by_count" (chat 37, owner 24 Dec): one English form for one and many ("{1} series")
+        # gets its own translation when the number is 1 ("1 Serie", "3 Serien"); other counts keep the old key
+        if prot in CFG.get("split_by_count", []) and toks and toks[0][0] == "num" and toks[0][1] == "1":
+            self.key = seg_key(prot + "|one")
 
 
 def text_seg(raw_text, where):

@@ -1,81 +1,14 @@
-# Translation report: knowledge base and topic pages (chat 37, 23 Dec 2026), lean method
-
-**Not live.** On branch `claude/i18n-kb` (made from `claude/i18n-wave2`, which is merged in again at the end, no
-rebase). The mechanical check below (`python3 tools/v4_i18n.py check`) PASSES: every segment "ok" in all four
-languages, all facts present and no broken links on the 97 translated pages (388 files).
-
-## What was translated (de, fr, es, zh; the same segments in each)
-- The 18 knowledge-base articles (`knowledge-base/*.html`) and the 54 topic pages (`tags/*.html`).
-  The encyclopedia (`knowledge-base/encyclopedia/**`) is prototype-only and was dropped from scope part-way
-  (coordinator, 22:10 UTC); its drafts were translated and reviewed before that and sit unused in memory.
-- New English per language: **about 63,900 words** (3,450 segments): article text 45,600; the episode popups'
-  data on the article pages (titles, quotes, summaries, chapter titles, topics: `#kbEpisodes`) 8,800; the
-  diagrams' own words (svg `<text>`, 549 labels) 2,400; topic pages 7,060; 26 new script labels (episode popup,
-  topic sort) about 100. Roughly 256,000 words in all four languages.
-- Owner decisions kept: "Touch The Sky With Glory" in English (also inside an episode title); French "Notre
-  mission"; Rift/Bir Immersive and the Speed Record hero words untouched (not on these pages).
-
-## Method
-As wave 2 (Sonnet translator, default-model reviewer, blind Sonnet back-translation, Sonnet comparer, default-model
-re-check of flagged segments only, corrected segments back through back + compare; locked facts and validate
-unchanged), plus a per-language **term sheet** for the articles (aspect ratio, speed bar, collapses, stalls,
-risers, polar, meteorology... `tools/data/i18n/kb-terms.json`, guidance only; the glossary stays binding), and
-"live labels" sent only when the chunk contains the whole label (was: any shared word, ~20k tokens a chunk).
-Agent tokens: **about 14.5M** (10.7M in, 3.8M out), about **US$107** at list prices (translate $25, review $49,
-back $12, compare $17, re-check $3). About $15 of that went on the encyclopedia before it was dropped.
-
-## Flagged sentences and how they were settled
-- Reviewer changed 375 de / 307 fr / 269 es / 232 zh of the translator's segments; soft checks waived with a
-  reason on 356 / 212 / 343 / 287 (mostly "collapse" used for any collapse while the glossary term is the
-  asymmetric one, "landing" as the act, brand names such as Ozone Paragliders, #paragliding hashtags).
-- Comparer flagged 54 de / 71 fr / 81 es / 47 zh. Re-check overruled 10 / 14 / 15 / 3 and retranslated the rest;
-  22 left after the re-check (flagged again, or failing only a glossary word match) were settled by hand, e.g. de "Prepare outside distractions" kept as "Kümmere dich
-  schon vor dem Start um Ablenkungen"; fr "the whole bar" = "toute la course de l'accélérateur", "spring is
-  stronger and quieter" = "moins fréquenté", "folding line" = "suspente de pliage"; es the reserve named in full;
-  zh restored "in Australia" (the re-check had dropped it) and "collapsible wings" = 会塌陷的软翼 (not folding
-  wings); two diagram lines the comparer read alone were whole sentences across two lines.
-- Two French review answers were unusable ("What EN {1} tests", "What the EN norm actually rates"): set by hand,
-  then back + compare.
-
-## Browser check (Playwright, 1440x900 and 390x844, 72 pages x 4 languages, viewport and -full shots)
-No horizontal overflow; one clipped line (a guest name on a phone episode tile, clipped the same in English).
-Found and fixed:
-- The diagrams' words were English (910 labels); now translated in the tool, and 31 labels that overlapped or
-  left the drawing in de/fr/es were shortened by hand (each back-translated and compared, or settled by hand).
-- The episode popup showed English (data and labels); the popup's "In series" link went to /de/library.html,
-  which no longer exists (library out of scope): config `script_links` sends it to the English library.
-- Links from an article to the (English-only) encyclopedia pointed at /de/encyclopedia/: relink now resolves a
-  same-folder link to an untranslated page.
-- "landing by 5 or 5.30" printed 5,30: 5.30 is kept as written (keep.txt). Episode dates in the popup are in
-  the language's format. Em-dashes: none in any language (rule added to BRIEF.md).
-- English left after scripts run: only the motto.
-
-## Tool changes (on the branch)
-`tools/v4_i18n.py`: #kbEpisodes data translated and its links fixed; svg `<text>` labels are segments; `{1#}`
-number-only slots in config "js"; same-folder relinks; the check reads facts in svg labels and normalises spaces
-in JSON facts; the wave-2 inline-script relink skips #kbEpisodes (fixed already). `v4-i18n.js`: links a script
-writes to an untranslated page (config `script_links`). Not run here: `tools/v4_gates.py`, `./check.sh`,
-`tools/v4_build.py`.
-
-## Open choices for the owner
-1. The popup's "Series" label reads plural in de/fr ("Serien", "Séries"): it shares its English with the
-   library's filter heading, so one translation serves both.
-2. The same episode title is worded slightly differently in its title and its image description in fr/es
-   (e.g. "cartographier"/"tracer notre quête"): harmless, can be unified on request.
-
----
-
 # Translation check report
 
-Generated by `python3 tools/v4_i18n.py check` on 2026-12-23.
+Generated by `python3 tools/v4_i18n.py check` on 2026-12-24.
 
-Segments on the pilot pages: **6112** (88056 English words).
+Segments on the pilot pages: **6113** (88057 English words).
 
 ## Deutsch (de)
 
 | | segments |
 |---|---|
-| ok | 6112 |
+| ok | 6113 |
 
 Glossary: 41 of 42 terms sourced for de.
 - `de/index.html`: all facts checked
@@ -628,7 +561,7 @@ Waived checks (each with its reason):
 
 | | segments |
 |---|---|
-| ok | 6112 |
+| ok | 6113 |
 
 Glossary: 39 of 42 terms sourced for fr.
 - `fr/index.html`: all facts checked
@@ -1001,7 +934,7 @@ Waived checks (each with its reason):
 
 | | segments |
 |---|---|
-| ok | 6112 |
+| ok | 6113 |
 
 Glossary: 39 of 42 terms sourced for es.
 - `es/index.html`: all facts checked
@@ -1506,7 +1439,7 @@ Waived checks (each with its reason):
 
 | | segments |
 |---|---|
-| ok | 6112 |
+| ok | 6113 |
 
 Glossary: 29 of 42 terms sourced for zh.
 - `zh/index.html`: all facts checked

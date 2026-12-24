@@ -57399,5 +57399,14 @@
   "tr": "Coupe Icare {1}上的Advance：新双人伞、Iota {2}与全系列座袋讲解",
   "back": "Advance at Coupe Icare {1}: new tandem, Iota {2} and the full harness range explained",
   "check": "ok"
+ },
+ "dddf174dec78": {
+  "en": "<x1>{1}</x1>series",
+  "a": "<x1>{1}</x1>系列",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1>系列",
+  "back": "<x1>{1}</x1>series",
+  "check": "ok",
+  "note": "singular for a count of 1, set by hand (owner, 24 Dec)"
  }
 }

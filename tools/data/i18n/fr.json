@@ -14604,11 +14604,12 @@
  },
  "40c20d94e78f": {
   "en": "Series",
-  "a": "Séries",
-  "date": "2026-12-23",
-  "tr": "Séries",
+  "a": "Série",
+  "date": "2026-12-24",
+  "tr": "Série",
   "back": "Series",
-  "check": "ok"
+  "check": "ok",
+  "note": "singular: the episode pop-up names one series (owner, 24 Dec)"
  },
  "40d094dd6129": {
   "en": "Never ground-handle a reserve",
@@ -57241,5 +57242,14 @@
   "tr": "Advance à la Coupe Icare {1}, nouveau biplace, Iota {2} et tour complet de la gamme de sellettes",
   "back": "Advance at the Coupe Icare {1}, new tandem, Iota {2} and a full tour of the harness range",
   "check": "ok"
+ },
+ "dddf174dec78": {
+  "en": "<x1>{1}</x1>series",
+  "a": "<x1>{1}</x1>série",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1>série",
+  "back": "<x1>{1}</x1>series",
+  "check": "ok",
+  "note": "singular for a count of 1, set by hand (owner, 24 Dec)"
  }
 }

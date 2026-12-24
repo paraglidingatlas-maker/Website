@@ -291,5 +291,8 @@
   ],
   "script_links": [
     "library.html"
+  ],
+  "split_by_count": [
+    "<x1>{1}</x1>series"
   ]
 }

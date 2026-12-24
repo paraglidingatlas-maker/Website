@@ -57696,5 +57696,14 @@
   },
   "back": "Advance at Coupe Icare {1}, new tandem, Iota {2} and a run through the whole harness range",
   "check": "ok"
+ },
+ "dddf174dec78": {
+  "en": "<x1>{1}</x1>series",
+  "a": "<x1>{1}</x1>serie",
+  "date": "2026-12-24",
+  "tr": "<x1>{1}</x1>serie",
+  "back": "<x1>{1}</x1>series",
+  "check": "ok",
+  "note": "singular for a count of 1, set by hand (owner, 24 Dec)"
  }
 }
