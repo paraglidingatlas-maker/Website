@@ -422,13 +422,15 @@ def check_assets():
                  reverse=True)
     (ok if not big else warn)("assets", "files over 400 KB (4 MB for video): %s"
                               % ([("%dKB" % (s // 1024), f) for s, f in big[:4]] or 0))
-    # every jpg referenced by a <picture> needs its webp sibling
+    # every jpg referenced by a <picture> needs its webp sibling: each candidate of a srcset
+    # ("a-480.webp 480w, a-800.webp 800w", About's trip cards), read as check_links reads them
     missing = []
     for p in PAGES:
         for m in re.finditer(r'<source srcset="([^"]+)"', read(p)):
-            t = resolve(p, m.group(1))
-            if t and not os.path.exists(t):
-                missing.append(m.group(1))
+            for u in [c.strip().split(" ")[0] for c in m.group(1).split(",") if c.strip()]:
+                t = resolve(p, u)
+                if t and not os.path.exists(t):
+                    missing.append(u)
     (ok if not missing else fail)("assets", "picture sources missing: %s" % (missing[:3] or 0))
     # fonts: both subsets, and every preload must resolve
     css = read("fonts.css") if os.path.exists("fonts.css") else ""
