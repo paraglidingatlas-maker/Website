@@ -298,7 +298,7 @@ PRIVACY = """
 <tr><td>YouTube, in privacy enhanced mode</td><td>Episode video players</td><td>IP address for the thumbnail. Nothing further unless you press play</td></tr>
 <tr><td>Cloudflare Workers</td><td>Fetches the podcast feed so the episode library can show durations</td><td>IP address of the request</td></tr>
 <tr><td>Google Calendar and WhatsApp</td><td>Only if you click “Book a Call” or the WhatsApp link</td><td>Whatever those services collect once you arrive there</td></tr>
-<tr><td>Typeform</td><td>Runs the correction report form, and only if you click “Report it here” on the Corrections page</td><td>Whatever you type into that form, plus your IP address and request details</td></tr>
+<tr><td>Typeform</td><td>Runs the correction report form, and only if you click “Report a correction” on the Corrections page</td><td>Whatever you type into that form, plus your IP address and request details</td></tr>
 </table>
 </div>
 <p>The correction form is not part of this site. It is hosted by Typeform, which contracts through TYPEFORM, S.L. in Barcelona, Spain. Its data processing terms also name affiliated companies in the United States, the United Kingdom and Germany, so we will not tell you that a correction you submit stays inside the EEA, because we have not verified that it does. If you would rather not use it, email the correction to us instead and it reaches the same person.</p>
@@ -406,7 +406,7 @@ MISSION = """
 CORRECTIONS = """
 <div class="pol-note">
 <p><strong>Spotted something out of date? Tell us and we will look at it within 48 hours.</strong></p>
-<p><a href="https://t7nlvycupqd.typeform.com/to/UKRWFIo8" target="_blank" rel="noopener">Report it here</a></p>
+<p class="pol-act"><a class="btn-solid" href="https://t7nlvycupqd.typeform.com/to/UKRWFIo8" target="_blank" rel="noopener" data-hover><span>Report a correction</span></a></p>
 </div>
 
 <h2 id="why">Why this page exists</h2>
@@ -441,19 +441,20 @@ SAFETY = """
 <p><strong>Nothing on this site or in the podcast is a substitute for training.</strong> Everything here is educational. If you are deciding whether to do something in the air, the people to ask are your instructor and your national association, not a podcast.</p>
 </div>
 
-<h2 id="danger">1. Is paragliding dangerous?</h2>
+<h2 id="danger">Is paragliding dangerous?</h2>
 <p>Paragliding carries inherent risks, as any aerial sport does. Following proper safety protocols, getting certified training and using appropriate equipment reduces those risks significantly. Our discussions are for informational purposes only and do not replace proper training.</p>
+<p>On a trip with us, the risks and what you take on are set out in <a href="terms.html#risk">section 7 of the booking terms</a>.</p>
 
-<h2 id="techniques">2. Should I try the techniques discussed in the podcast?</h2>
+<h2 id="techniques">Should I try the techniques discussed in the podcast?</h2>
 <p>Never attempt any technique discussed in the podcast without proper training and supervision from certified instructors. Everything shared is for educational purposes.</p>
 
-<h2 id="guidelines">3. Are your recommendations official safety guidelines?</h2>
+<h2 id="guidelines">Are your recommendations official safety guidelines?</h2>
 <p>No. We work hard to be accurate, but nothing here should be treated as official guidance. Always refer to your local paragliding association, certified instructors and equipment manufacturers.</p>
 
-<h2 id="liability">4. Do you accept liability for podcast information?</h2>
+<h2 id="liability">Do you accept liability for podcast information?</h2>
 <p>No. The information in our podcast is for entertainment and educational purposes. We do not accept liability for actions taken on the basis of podcast content. Seek professional instruction and follow your local regulations.</p>
 
-<h2 id="verify">5. How do I verify safety information?</h2>
+<h2 id="verify">How do I verify safety information?</h2>
 <p>Check anything that matters against:</p>
 <ul>
   <li>Your certified paragliding instructor</li>
@@ -462,13 +463,13 @@ SAFETY = """
   <li>The official aviation authority in your region</li>
 </ul>
 
-<h2 id="affiliate">6. What are your affiliate relationships?</h2>
+<h2 id="affiliate">What are your affiliate relationships?</h2>
 <p>We may use affiliate links when recommending products or services, which means we could earn a commission if you buy through them, at no additional cost to you. All affiliate relationships are disclosed in the episode description.</p>
 
-<h2 id="sponsored">7. Do you accept sponsored content?</h2>
+<h2 id="sponsored">Do you accept sponsored content?</h2>
 <p>Yes, occasionally. Sponsored episodes or segments are clearly marked and disclosed at the start of the episode. We only partner with brands and products we believe in and that align with our values.</p>
 
-<h2 id="reviews">8. How do you handle product reviews?</h2>
+<h2 id="reviews">How do you handle product reviews?</h2>
 <p>When we review a product:</p>
 <ul>
   <li>We state clearly if it was provided free</li>
@@ -477,10 +478,10 @@ SAFETY = """
   <li>We disclose any relationship with the manufacturer</li>
 </ul>
 
-<h2 id="content">9. What is your content policy?</h2>
+<h2 id="content">What is your content policy?</h2>
 <p>Our content is original, based on personal experience, expert interviews and research. We aim for accuracy, but the opinions expressed are our own and are not professional advice.</p>
 
-<h2 id="privacy">10. How do you handle listener privacy?</h2>
+<h2 id="privacy">How do you handle listener privacy?</h2>
 <p>We respect listener privacy and follow the GDPR. Data collected through this site or our social platforms is handled according to our <a href="privacy-policy.html">Privacy Policy</a>. We do not share personal information with third parties without consent.</p>
 
 <div class="pol-contact">
@@ -511,7 +512,18 @@ AGREEMENT = """
 <h2 id="qualified">3. My licence and experience</h2>
 <p>I confirm that I hold a current IPPI 2, APPI or equivalent national rating, or the rating stated on the trip page, and that I can launch myself and land out unassisted.</p>
 <p>I confirm that what I have told Paragliding Atlas about my hours, recency, wing class and recent flying is accurate. I understand that overstating my experience puts the whole group at risk, and that participation may be refused or ended if what I described does not match what I can do.</p>
-<p><em>To complete: licence type and number, issuing body, total airtime, hours in the last 12 months, wing make, model and EN class, year of manufacture, date of last inspection.</em></p>
+<div class="pol-form">
+<p class="pol-form-k">To complete</p>
+<ul class="pol-fields">
+  <li>Licence type and number</li>
+  <li>Issuing body</li>
+  <li>Total airtime</li>
+  <li>Hours in the last 12 months</li>
+  <li>Wing make, model and EN class</li>
+  <li>Year of manufacture</li>
+  <li>Date of last inspection</li>
+</ul>
+</div>
 
 <h2 id="equipment">4. My equipment</h2>
 <p>I confirm that my wing, harness and reserve are airworthy, within their service life, and inspected and repacked in line with the manufacturer’s guidance. I understand that my equipment is my responsibility throughout the trip, and that I am responsible for anything Paragliding Atlas lends me beyond fair wear and tear.</p>
@@ -520,24 +532,55 @@ AGREEMENT = """
 <h2 id="insurance">5. My insurance</h2>
 <p>I confirm that I hold travel and accident insurance valid for paragliding, at the altitudes flown on this trip, covering search and rescue including helicopter, mountain rescue, medical treatment and repatriation.</p>
 <p>I understand that a policy covering “adventure sports” often excludes air sports, that I have checked the wording rather than assumed, and that I remain responsible for any rescue or medical cost my policy does not meet.</p>
-<p><em>To complete: insurer, policy number, 24 hour emergency number, confirmation that paragliding is covered.</em></p>
+<div class="pol-form">
+<p class="pol-form-k">To complete</p>
+<ul class="pol-fields">
+  <li>Insurer</li>
+  <li>Policy number</li>
+  <li>24 hour emergency number</li>
+</ul>
+<ul class="pol-ticks">
+  <li>Confirmation that paragliding is covered</li>
+</ul>
+</div>
 
 <h2 id="health">6. Health and emergency contact</h2>
 <p>I have told Paragliding Atlas about any medical condition, medication, allergy or injury that could affect me in the air, at altitude, or in a rescue. I understand this information is held only for the duration of the trip, shared only with the people running it, and deleted afterwards unless I ask otherwise, as set out in the <a href="privacy-policy.html">Privacy Policy</a>.</p>
 <p>I consent to Paragliding Atlas arranging emergency medical treatment or evacuation on my behalf if I am unable to consent at the time, and I understand I am responsible for the cost.</p>
-<p><em>To complete: emergency contact name, relationship, phone number reachable during the trip, and any relevant medical information.</em></p>
+<div class="pol-form">
+<p class="pol-form-k">To complete</p>
+<ul class="pol-fields">
+  <li>Emergency contact name</li>
+  <li>Relationship</li>
+  <li>Phone number reachable during the trip</li>
+  <li class="is-wide is-tall">Any relevant medical information</li>
+</ul>
+</div>
 
 <h2 id="conduct">7. Conduct</h2>
 <p>I will not fly under the influence of alcohol or drugs, and I understand this ends my participation immediately and without refund. I will respect local rules, landowners, airspace and other site users, and I understand that behaviour endangering or seriously disrupting others has the same consequence.</p>
 
 <h2 id="images">8. Photographs and film</h2>
 <p>Paragliding Atlas often films and photographs its trips and may use those images in marketing, on the website, in the podcast or on social media.</p>
-<p><em>Tick one: I agree to images of me being used / I would prefer images in which I am identifiable not to be used.</em></p>
+<div class="pol-form">
+<p class="pol-form-k">Tick one</p>
+<ul class="pol-ticks">
+  <li>I agree to images of me being used</li>
+  <li>I would prefer images in which I am identifiable not to be used</li>
+</ul>
+</div>
 <p>Either choice is fine, no reason is needed, and it can be changed at any time before or after the trip by emailing us.</p>
 
 <h2 id="sign">9. Signature</h2>
 <p>I confirm that I have read this agreement and the booking terms, that I have had the chance to ask questions, and that everything I have stated is true.</p>
-<p><em>Name, date, signature. For a participant under 18, a parent or guardian signs, gives the emergency contact and medical information, and consents to emergency treatment.</em></p>
+<div class="pol-form">
+<ul class="pol-fields pol-sign">
+  <li>Name</li>
+  <li>Date</li>
+  <li>Signature</li>
+</ul>
+<p class="pol-form-n">For a participant under 18, a parent or guardian signs, gives the emergency contact and medical information, and consents to emergency treatment.</p>
+</div>
 
 <div class="pol-contact">
   <h3>Before you sign</h3>
@@ -563,6 +606,25 @@ PAGES = [
 ]
 
 
+def label_tables(body):
+    """Each table cell carries its column's name in data-l, read from the table's header row, so on a phone a
+    row reads as a small card of named fields (policies.css; audit 22 Dec 2026, 9.1, the plan's data-label).
+    data-l is the site's attribute for a phone's column label, which the translation build reads as well.
+    tools/v4_polish.py runs this same function over the v4 pages; a cell that has its label keeps it."""
+    def table(m):
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", m.group(0), re.S)]
+
+        def row(r):
+            k = iter(heads)
+            return re.sub(r"<td(?![^>]*\sdata-l=)", lambda c: '<td data-l="%s"' % html_attr(next(k, "")), r.group(0))
+        return re.sub(r"<tr>.*?</tr>", row, m.group(0), flags=re.S)
+    return re.sub(r"<table>.*?</table>", table, body, flags=re.S)
+
+
+def html_attr(text):
+    return text.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
+
 def toc_from(body):
     out = []
     for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body, re.S):
@@ -575,6 +637,7 @@ def toc_from(body):
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
     for slug, title, kicker, desc, body in PAGES:
+        body = label_tables(body)
         plain = title.replace("&amp;", "and")
         html = HEAD.format(title=plain, desc=desc, base=BASE, slug=slug,
                            kicker=kicker, updated=UPDATED,

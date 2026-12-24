@@ -86,61 +86,91 @@ setTimeout(show,500)})();</script><!--/v4ld-->
 <link rel="stylesheet" href="../../styles.css?v=0f20df0d">
 <link rel="stylesheet" href="v2.css?v=bc2f01e8">
 <link rel="stylesheet" href="../../policies.css?v=255207ee">
-<!--v4p:polish--><style>@keyframes v4p-near{to{transform:scale(1.12) translateY(2%)}}@supports (animation-timeline: scroll()){@media (prefers-reduced-motion:no-preference){html body .v2-page-hero .v4-bg{animation:v4p-near linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}html.v4-toc .pol-toc::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--f,0px);background:var(--orange);box-shadow:0 0 10px rgba(255,117,23,.5)}html.v4-toc .pol-toc a{transition:color .3s var(--ease)}html.v4-toc .pol-toc a.done{color:var(--gray-light)}html.v4-toc .pol-toc a.on{color:var(--white)}html.v4-vw .pol-verse-en .v4w{color:var(--edge-hi);transition:color .45s var(--ease)}html.v4-vw .pol-verse-en .v4w.on{color:var(--white)}</style><script>(function () {
+<!--v4p:polish--><style>@keyframes v4p-near{to{transform:scale(1.12) translateY(2%)}}@supports (animation-timeline: scroll()){@media (prefers-reduced-motion:no-preference){html body .v2-page-hero .v4-bg{animation:v4p-near linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}html.v4-vw .pol-verse-en .v4w{color:var(--edge-hi);transition:color .45s var(--ease)}html.v4-vw .pol-verse-en .v4w.on{color:var(--white)}html.v4-toc .pol-toc::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--f,0px);background:var(--orange);box-shadow:0 0 10px rgba(255,117,23,.5)}html.v4-toc .pol-toc a{transition:color .3s var(--ease)}html.v4-toc .pol-toc a.done{color:var(--gray-light)}html.v4-toc .pol-toc a.on{color:var(--white)}@media (max-width:59.99rem){html.v4-toc .pol-toc::after{display:none}}</style><script>(function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var html = document.documentElement;
+  if (reduce) return;
   function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
   ready(function () {
-    var toc = document.querySelector('.pol-toc'), body = document.querySelector('.pol-body');
-    var links = toc ? [].slice.call(toc.querySelectorAll('a[href^="#"]')) : [];
-    var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    if (heads.some(function (h) { return !h; })) links = [];
-    if (links.length && body) {
-      html.classList.add('v4-toc');
-      if (getComputedStyle(toc).position === 'static') toc.style.position = 'relative';
-    }
     /* the verse's translation, a word at a time */
-    var q = reduce ? null : document.querySelector('.pol-verse-en'), words = [];
-    if (q && !q.querySelector('.v4w') && !q.children.length) {
-      var parts = q.textContent.split(/\s+/).filter(Boolean);
-      q.textContent = '';
-      parts.forEach(function (w, i) {
-        var sp = document.createElement('span'); sp.className = 'v4w'; sp.textContent = w;
-        q.appendChild(sp); if (i < parts.length - 1) q.appendChild(document.createTextNode(' '));
-        words.push(sp);
-      });
-      html.classList.add('v4-vw');
-    }
-    var raf = 0, lit = -1, cur = -2;
+    var q = document.querySelector('.pol-verse-en'), words = [];
+    if (!q || q.querySelector('.v4w') || q.children.length) return;
+    var parts = q.textContent.split(/\s+/).filter(Boolean);
+    q.textContent = '';
+    parts.forEach(function (w, i) {
+      var sp = document.createElement('span'); sp.className = 'v4w'; sp.textContent = w;
+      q.appendChild(sp); if (i < parts.length - 1) q.appendChild(document.createTextNode(' '));
+      words.push(sp);
+    });
+    html.classList.add('v4-vw');
+    var raf = 0, lit = -1;
     function tick() {
       raf = 0;
-      var vh = window.innerHeight;
-      if (words.length) {
-        var qb = q.getBoundingClientRect();
-        var t = Math.min(1, Math.max(0, (vh * 0.86 - qb.top) / (qb.height + vh * 0.36)));
-        var n = Math.round(t * words.length);
-        if (n !== lit) { for (var j = 0; j < words.length; j++) words[j].classList.toggle('on', j < n); lit = n; }
+      var vh = window.innerHeight, qb = q.getBoundingClientRect();
+      var t = Math.min(1, Math.max(0, (vh * 0.86 - qb.top) / (qb.height + vh * 0.36)));
+      var n = Math.round(t * words.length);
+      if (n !== lit) { for (var j = 0; j < words.length; j++) words[j].classList.toggle('on', j < n); lit = n; }
+    }
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(tick); });
+    tick();
+  });
+})();
+(function () {
+  var d = document, html = d.documentElement;
+  /* below 60rem the list folds into "On this page · N sections" (policies.css): the class is set here, in the head,
+     before the page paints, so the long list never shows and then shuts; without this script the list stays open */
+  html.classList.add('v4-tocc');
+  function fold(toc, open) {
+    toc.classList.toggle('is-open', open);
+    var b = toc.querySelector('.pol-toc-b');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  d.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('.pol-toc-b');
+    if (b) { fold(b.closest('.pol-toc'), !b.closest('.pol-toc').classList.contains('is-open')); return; }
+    /* a section picked from the open list: the list folds first, so the page lands on the section and not a list's
+       height above it */
+    var a = t.closest('.pol-toc a[href^="#"]');
+    if (a && a.closest('.pol-toc').classList.contains('is-open')) fold(a.closest('.pol-toc'), false);
+    /* Print / Save as PDF (the side column, the agreement): the browser's print, which offers Save as PDF */
+    if (t.closest('[data-print]')) { e.preventDefault(); window.print(); }
+  });
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var toc = d.querySelector('.pol-toc.is-open');
+    if (toc && toc.contains(d.activeElement)) { fold(toc, false); toc.querySelector('.pol-toc-b').focus(); }
+  });
+  function ready(f) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', f); else f(); }
+  ready(function () {
+    var toc = d.querySelector('.pol-toc'), body = d.querySelector('.pol-body');
+    var links = toc ? [].slice.call(toc.querySelectorAll('a[href^="#"]')) : [];
+    var heads = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+    if (!body || !links.length || heads.some(function (h) { return !h; })) return;
+    html.classList.add('v4-toc');
+    var raf = 0, cur = -2;
+    function tick() {
+      raf = 0;
+      var line = window.innerHeight * 0.35, i = -1, tops = heads.map(function (h) { return h.getBoundingClientRect().top; });
+      tops.forEach(function (tp, k) { if (tp <= line) i = k; });
+      var bb = body.getBoundingClientRect(), f;
+      if (i < 0) {
+        f = links[0].offsetTop * Math.min(1, Math.max(0, (line - bb.top) / Math.max(1, tops[0] - bb.top)));
+      } else {
+        var end = i + 1 < tops.length ? tops[i + 1] : bb.bottom;
+        var fr = Math.min(1, Math.max(0, (line - tops[i]) / Math.max(1, end - tops[i])));
+        var a = links[i], nx = links[i + 1];
+        f = a.offsetTop + fr * ((nx ? nx.offsetTop : toc.offsetHeight) - a.offsetTop);
       }
-      if (links.length && body) {
-        var line = vh * 0.35, i = -1, tops = heads.map(function (h) { return h.getBoundingClientRect().top; });
-        tops.forEach(function (tp, k) { if (tp <= line) i = k; });
-        var bb = body.getBoundingClientRect(), f;
-        if (i < 0) {
-          f = links[0].offsetTop * Math.min(1, Math.max(0, (line - bb.top) / Math.max(1, tops[0] - bb.top)));
-        } else {
-          var end = i + 1 < tops.length ? tops[i + 1] : bb.bottom;
-          var fr = Math.min(1, Math.max(0, (line - tops[i]) / Math.max(1, end - tops[i])));
-          var a = links[i], nx = links[i + 1];
-          f = a.offsetTop + fr * ((nx ? nx.offsetTop : toc.offsetHeight) - a.offsetTop);
-        }
-        toc.style.setProperty('--f', f.toFixed(1) + 'px');
-        if (i !== cur) {
-          links.forEach(function (a, k) {
-            a.classList.toggle('on', k === i); a.classList.toggle('done', k < i);
-            if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-          });
-          cur = i;
-        }
+      toc.style.setProperty('--f', f.toFixed(1) + 'px');
+      if (i !== cur) {
+        links.forEach(function (a, k) {
+          a.classList.toggle('on', k === i); a.classList.toggle('done', k < i);
+          if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+        cur = i;
       }
     }
     window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
@@ -249,10 +279,13 @@ setTimeout(show,500)})();</script><!--/v4ld-->
 <div class="pol-wrap pol-essay">
   <nav class="pol-toc" aria-label="On this page">
     <h2>On This Page</h2>
+    <button type="button" class="pol-toc-b" aria-expanded="false" aria-controls="pol-toc-l"><span>On this page</span><span class="pol-toc-n"><span aria-hidden="true">&middot; </span>4 sections</span></button>
+    <div class="pol-toc-l" id="pol-toc-l">
     <a href="#origin">Where it comes from</a>
     <a href="#why">Why we fly under it</a>
     <a href="#stand">What we are trying to build</a>
     <a href="#honest">The part most brands leave out</a>
+    </div>
   </nav>
   <div class="pol-body">
 

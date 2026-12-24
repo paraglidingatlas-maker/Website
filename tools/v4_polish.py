@@ -736,77 +736,81 @@ def about_markup(html):
     return html
 
 
-MISSION_CSS = (
-    # the photo at the top comes closer as the page scrolls (its own slow drift kept, on the picture inside)
-    "@keyframes v4p-near{to{transform:scale(1.12) translateY(2%)}}"
-    "@supports (animation-timeline: scroll()){@media (prefers-reduced-motion:no-preference){"
-    "html body .v2-page-hero .v4-bg{animation:v4p-near linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}"
-    # On this page follows the reading: the section being read lit, the ones read marked, the line beside the
-    # list filling orange down to where the reader is (MISSION_JS)
+# The legal documents (audit 22 Dec 2026, 9.2, 9.3): their On this page and a column of facts each already has
+LEGAL = ("terms.html", "privacy-policy.html", "cookie-policy.html", "participant-agreement.html",
+         "corrections.html", "safety-and-disclosure.html")
+# the documents' own short names, as the footer gives them
+LEGAL_NAMES = (("terms.html", "Terms"), ("privacy-policy.html", "Privacy"), ("cookie-policy.html", "Cookies"),
+               ("participant-agreement.html", "Participant Agreement"), ("safety-and-disclosure.html", "Safety &amp; Disclosure"),
+               ("corrections.html", "Corrections"))
+
+# On this page follows the reading, on Mission and the six legal documents (audit 22 Dec 2026, 9.2; it was Mission's
+# alone): the section being read lit, the ones read marked, the line beside the list filling orange down to where the
+# reader is (TOC_JS). On a narrow screen the list folds into one line (policies.css); there the line stands down and
+# the open list still shows the section being read.
+TOC_CSS = (
     "html.v4-toc .pol-toc::after{content:\"\";position:absolute;left:-2px;top:0;width:2px;height:var(--f,0px);"
     "background:var(--orange);box-shadow:0 0 10px rgba(255,117,23,.5)}"
     "html.v4-toc .pol-toc a{transition:color .3s var(--ease)}"
     "html.v4-toc .pol-toc a.done{color:var(--gray-light)}"
     "html.v4-toc .pol-toc a.on{color:var(--white)}"
-    # the verse's translation, a word at a time as it crosses the screen (as the podcast's pull quote)
-    "html.v4-vw .pol-verse-en .v4w{color:var(--edge-hi);transition:color .45s var(--ease)}"
-    "html.v4-vw .pol-verse-en .v4w.on{color:var(--white)}"
+    "@media (max-width:59.99rem){html.v4-toc .pol-toc::after{display:none}}"
 )
-MISSION_JS = r"""(function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var html = document.documentElement;
-  function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
+TOC_JS = r"""(function () {
+  var d = document, html = d.documentElement;
+  /* below 60rem the list folds into "On this page · N sections" (policies.css): the class is set here, in the head,
+     before the page paints, so the long list never shows and then shuts; without this script the list stays open */
+  html.classList.add('v4-tocc');
+  function fold(toc, open) {
+    toc.classList.toggle('is-open', open);
+    var b = toc.querySelector('.pol-toc-b');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  d.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('.pol-toc-b');
+    if (b) { fold(b.closest('.pol-toc'), !b.closest('.pol-toc').classList.contains('is-open')); return; }
+    /* a section picked from the open list: the list folds first, so the page lands on the section and not a list's
+       height above it */
+    var a = t.closest('.pol-toc a[href^="#"]');
+    if (a && a.closest('.pol-toc').classList.contains('is-open')) fold(a.closest('.pol-toc'), false);
+    /* Print / Save as PDF (the side column, the agreement): the browser's print, which offers Save as PDF */
+    if (t.closest('[data-print]')) { e.preventDefault(); window.print(); }
+  });
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var toc = d.querySelector('.pol-toc.is-open');
+    if (toc && toc.contains(d.activeElement)) { fold(toc, false); toc.querySelector('.pol-toc-b').focus(); }
+  });
+  function ready(f) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', f); else f(); }
   ready(function () {
-    var toc = document.querySelector('.pol-toc'), body = document.querySelector('.pol-body');
+    var toc = d.querySelector('.pol-toc'), body = d.querySelector('.pol-body');
     var links = toc ? [].slice.call(toc.querySelectorAll('a[href^="#"]')) : [];
-    var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    if (heads.some(function (h) { return !h; })) links = [];
-    if (links.length && body) {
-      html.classList.add('v4-toc');
-      if (getComputedStyle(toc).position === 'static') toc.style.position = 'relative';
-    }
-    /* the verse's translation, a word at a time */
-    var q = reduce ? null : document.querySelector('.pol-verse-en'), words = [];
-    if (q && !q.querySelector('.v4w') && !q.children.length) {
-      var parts = q.textContent.split(/\s+/).filter(Boolean);
-      q.textContent = '';
-      parts.forEach(function (w, i) {
-        var sp = document.createElement('span'); sp.className = 'v4w'; sp.textContent = w;
-        q.appendChild(sp); if (i < parts.length - 1) q.appendChild(document.createTextNode(' '));
-        words.push(sp);
-      });
-      html.classList.add('v4-vw');
-    }
-    var raf = 0, lit = -1, cur = -2;
+    var heads = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+    if (!body || !links.length || heads.some(function (h) { return !h; })) return;
+    html.classList.add('v4-toc');
+    var raf = 0, cur = -2;
     function tick() {
       raf = 0;
-      var vh = window.innerHeight;
-      if (words.length) {
-        var qb = q.getBoundingClientRect();
-        var t = Math.min(1, Math.max(0, (vh * 0.86 - qb.top) / (qb.height + vh * 0.36)));
-        var n = Math.round(t * words.length);
-        if (n !== lit) { for (var j = 0; j < words.length; j++) words[j].classList.toggle('on', j < n); lit = n; }
+      var line = window.innerHeight * 0.35, i = -1, tops = heads.map(function (h) { return h.getBoundingClientRect().top; });
+      tops.forEach(function (tp, k) { if (tp <= line) i = k; });
+      var bb = body.getBoundingClientRect(), f;
+      if (i < 0) {
+        f = links[0].offsetTop * Math.min(1, Math.max(0, (line - bb.top) / Math.max(1, tops[0] - bb.top)));
+      } else {
+        var end = i + 1 < tops.length ? tops[i + 1] : bb.bottom;
+        var fr = Math.min(1, Math.max(0, (line - tops[i]) / Math.max(1, end - tops[i])));
+        var a = links[i], nx = links[i + 1];
+        f = a.offsetTop + fr * ((nx ? nx.offsetTop : toc.offsetHeight) - a.offsetTop);
       }
-      if (links.length && body) {
-        var line = vh * 0.35, i = -1, tops = heads.map(function (h) { return h.getBoundingClientRect().top; });
-        tops.forEach(function (tp, k) { if (tp <= line) i = k; });
-        var bb = body.getBoundingClientRect(), f;
-        if (i < 0) {
-          f = links[0].offsetTop * Math.min(1, Math.max(0, (line - bb.top) / Math.max(1, tops[0] - bb.top)));
-        } else {
-          var end = i + 1 < tops.length ? tops[i + 1] : bb.bottom;
-          var fr = Math.min(1, Math.max(0, (line - tops[i]) / Math.max(1, end - tops[i])));
-          var a = links[i], nx = links[i + 1];
-          f = a.offsetTop + fr * ((nx ? nx.offsetTop : toc.offsetHeight) - a.offsetTop);
-        }
-        toc.style.setProperty('--f', f.toFixed(1) + 'px');
-        if (i !== cur) {
-          links.forEach(function (a, k) {
-            a.classList.toggle('on', k === i); a.classList.toggle('done', k < i);
-            if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-          });
-          cur = i;
-        }
+      toc.style.setProperty('--f', f.toFixed(1) + 'px');
+      if (i !== cur) {
+        links.forEach(function (a, k) {
+          a.classList.toggle('on', k === i); a.classList.toggle('done', k < i);
+          if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+        cur = i;
       }
     }
     window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
@@ -814,6 +818,112 @@ MISSION_JS = r"""(function () {
     tick();
   });
 })();"""
+
+MISSION_CSS = (
+    # the photo at the top comes closer as the page scrolls (its own slow drift kept, on the picture inside)
+    "@keyframes v4p-near{to{transform:scale(1.12) translateY(2%)}}"
+    "@supports (animation-timeline: scroll()){@media (prefers-reduced-motion:no-preference){"
+    "html body .v2-page-hero .v4-bg{animation:v4p-near linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}"
+    # the verse's translation, a word at a time as it crosses the screen (as the podcast's pull quote)
+    "html.v4-vw .pol-verse-en .v4w{color:var(--edge-hi);transition:color .45s var(--ease)}"
+    "html.v4-vw .pol-verse-en .v4w.on{color:var(--white)}"
+) + TOC_CSS
+MISSION_JS = r"""(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var html = document.documentElement;
+  if (reduce) return;
+  function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
+  ready(function () {
+    /* the verse's translation, a word at a time */
+    var q = document.querySelector('.pol-verse-en'), words = [];
+    if (!q || q.querySelector('.v4w') || q.children.length) return;
+    var parts = q.textContent.split(/\s+/).filter(Boolean);
+    q.textContent = '';
+    parts.forEach(function (w, i) {
+      var sp = document.createElement('span'); sp.className = 'v4w'; sp.textContent = w;
+      q.appendChild(sp); if (i < parts.length - 1) q.appendChild(document.createTextNode(' '));
+      words.push(sp);
+    });
+    html.classList.add('v4-vw');
+    var raf = 0, lit = -1;
+    function tick() {
+      raf = 0;
+      var vh = window.innerHeight, qb = q.getBoundingClientRect();
+      var t = Math.min(1, Math.max(0, (vh * 0.86 - qb.top) / (qb.height + vh * 0.36)));
+      var n = Math.round(t * words.length);
+      if (n !== lit) { for (var j = 0; j < words.length; j++) words[j].classList.toggle('on', j < n); lit = n; }
+    }
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(tick); });
+    tick();
+  });
+})();
+""" + TOC_JS
+
+TOC = re.compile(r'<nav class="pol-toc" aria-label="On this page">\s*(<h2>.*?</h2>).*?</nav>', re.S)
+SIDE = ("<!--v4p:side-->", "<!--/v4p:side-->")
+PRINT = ("<!--v4p:print-->", "<!--/v4p:print-->")
+
+
+def _close(html, i):
+    """The index just past the </div> that closes the <div> opening at i."""
+    depth = 0
+    for m in re.finditer(r"<div\b|</div>", html[i:]):
+        depth += 1 if m.group(0) == "<div" else -1
+        if depth == 0:
+            return i + m.end()
+    raise SystemExit("v4_polish: an unclosed <div>")
+
+
+def text_markup(rel, html):
+    """The text pages' own furniture, written whole from what each page already says (audit 22 Dec 2026, 9.1 to 9.4):
+    every table cell named for its column (data-l, for a phone's cards); On this page with the one line it folds into
+    below 60rem ("On this page · N sections", N counted from its links); on the six legal documents a column of facts
+    the page already has (its last update, its contact address, Print / Save as PDF, the other documents), shown from
+    80rem; on the Participant Agreement, Print / Save as PDF under its opening note. Idempotent."""
+    import html as H
+    import sys
+    sys.path.insert(0, ROOT)
+    from generate_policies import label_tables     # the live generator's own (the same labels on both)
+    html = label_tables(html)
+    m = TOC.search(html)
+    if not m:
+        raise SystemExit("v4_polish: %s: On this page is not there" % rel)
+    links = re.findall(r'<a href="#[^"]+">.*?</a>', m.group(0))
+    n = len(links)
+    toc = ('<nav class="pol-toc" aria-label="On this page">\n    %s\n'
+           '    <button type="button" class="pol-toc-b" aria-expanded="false" aria-controls="pol-toc-l">'
+           '<span>On this page</span><span class="pol-toc-n"><span aria-hidden="true">&middot; </span>%d %s</span></button>\n'
+           '    <div class="pol-toc-l" id="pol-toc-l">\n%s    </div>\n  </nav>'
+           % (m.group(1), n, "section" if n == 1 else "sections", "".join("    %s\n" % a for a in links)))
+    html = html[:m.start()] + toc + html[m.end():]
+    html = re.sub(r"[ \t]*" + re.escape(SIDE[0]) + r".*?" + re.escape(SIDE[1]) + r"\n?", "", html, flags=re.S)
+    if rel in LEGAL:
+        upd = re.search(r'<p class="kit-intro v2-meta">Last updated ([^&<]+?)\s*&middot;', html)
+        body = html[html.index('<div class="pol-body">'):]
+        mail = re.search(r'<a href="mailto:([^"]+)">', body)
+        if not (upd and mail):
+            raise SystemExit("v4_polish: %s: its last update or its contact address is not there" % rel)
+        docs = "".join(('      <a href="%s" aria-current="page">%s</a>\n' if u == rel else '      <a href="%s">%s</a>\n') % (u, t)
+                       for u, t in LEGAL_NAMES)
+        side = (SIDE[0] + '<aside class="pol-side" aria-label="This document">\n'
+                '    <dl class="pol-facts">\n'
+                '      <div><dt>Last updated</dt><dd>%s</dd></div>\n'
+                '      <div><dt>Contact</dt><dd><a href="mailto:%s">%s</a></dd></div>\n'
+                '    </dl>\n'
+                '    <button type="button" class="btn-lines pol-print" data-print>Print / Save as PDF</button>\n'
+                '    <nav class="pol-docs" aria-label="Policies">\n      <h2>Policies</h2>\n%s    </nav>\n'
+                '  </aside>' + SIDE[1] + '\n') % (upd.group(1), mail.group(1), H.escape(mail.group(1)), docs)
+        w = html.index('<div class="pol-wrap')
+        end = _close(html, w) - len("</div>")
+        html = html[:end] + "  " + side + html[end:]
+    html = re.sub(r"\n?" + re.escape(PRINT[0]) + r".*?" + re.escape(PRINT[1]), "", html, flags=re.S)
+    if rel == "participant-agreement.html":
+        note = html.index('<div class="pol-note">', html.index('<div class="pol-body">'))
+        end = _close(html, note)
+        html = (html[:end] + "\n" + PRINT[0] + '<p class="pol-act pol-act-print"><button type="button" class="btn-lines pol-print" '
+                'data-print>Print / Save as PDF</button></p>' + PRINT[1] + html[end:])
+    return html
 
 
 HOME_CSS = (
@@ -1036,6 +1146,8 @@ PAGES["tags.html"], SCRIPTS["tags.html"] = TG_HUB_CSS, TG_HUB_JS
 PAGES["index.html"], SCRIPTS["index.html"] = HOME_CSS, HOME_JS
 PAGES["about.html"], SCRIPTS["about.html"] = ABOUT_CSS, ABOUT_JS
 PAGES["mission.html"], SCRIPTS["mission.html"] = MISSION_CSS, MISSION_JS
+for _f in LEGAL:
+    PAGES[_f], SCRIPTS[_f] = TOC_CSS, TOC_JS
 for _f in sorted(os.listdir(os.path.join(V4, "tags"))):
     if _f.endswith(".html"):
         PAGES["tags/" + _f], SCRIPTS["tags/" + _f] = TG_CSS, TG_JS
@@ -1170,6 +1282,8 @@ def main():
                                if rel in SCRIPTS else ""), 1)
         if rel == "about.html":
             html = about_markup(html)
+        if rel == "mission.html" or rel in LEGAL:
+            html = text_markup(rel, html)
         if rel == "index.html":
             html = home_markup(html)
         html = html.replace(APPLE_OLD, APPLE_NEW)
