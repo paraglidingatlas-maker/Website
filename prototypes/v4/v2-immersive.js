@@ -575,6 +575,29 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
 })();
 (function () {
 "use strict";
+var w = window, d = document;
+function init() {
+var rail = d.querySelector(".cd-v2 .cd-rail");
+if (!rail || !w.matchMedia || rail.querySelector(".cd-rail-fold")) return;
+var chaps = [].slice.call(rail.querySelectorAll(":scope > .cd-chap"));
+if (chaps.length < 2) return;
+var det = d.createElement("details"), sum = d.createElement("summary"), list = d.createElement("div");
+det.className = "v4-fold v4t-more cd-rail-fold";
+sum.textContent = "Chapters (" + chaps.length + ")";
+list.className = "cd-rail-list";
+chaps.forEach(function (a) { list.appendChild(a); });
+det.appendChild(sum); det.appendChild(list);
+rail.appendChild(det);
+rail.classList.add("v4-folded");
+var mq = w.matchMedia("(max-width: 820px)");
+function fit() { det.open = !mq.matches; }
+fit();
+if (mq.addEventListener) mq.addEventListener("change", fit); else if (mq.addListener) mq.addListener(fit);
+}
+if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+})();
+(function () {
+"use strict";
 var m = /^(.*\/)prototypes\/v\d+\//.exec(location.pathname);
 function init() {
 var sheet = document.querySelector(".kmap-sheet");

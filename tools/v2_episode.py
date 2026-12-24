@@ -229,9 +229,12 @@ def build(slug, meta):
     # ---- fly with us, first in the side column ----
     fly = ['\n      <div class="cd-box ep2-fly">', "        <h2>Fly with us</h2>"]
     for place, dates, days, price, href in FLY:
-        # a price still to come is left out, not shown as "from Coming soon" (audit 22 Dec 2026, 2.9)
-        cost = "" if "[to supply]" in price else " &middot; from %s" % price
-        fly.append('        <a class="ep2-fly-row" href="%s"><b>%s</b><span>%s &middot; %s%s</span><i aria-hidden="true">&rarr;</i></a>' % (href, place, dates, days, cost))
+        # a price still to come is left out, not shown as "from Coming soon" (audit 22 Dec 2026, 2.9); the dates, the
+        # length and the price are pieces kept whole, with a dot between them that never ends or starts a line
+        # (.v4-dots in src/v2.css: "from €1,300" never splits, audit 7.2)
+        bits = [dates, days] + ([] if "[to supply]" in price else ["from %s" % price])
+        fly.append('        <a class="ep2-fly-row" href="%s"><b>%s</b><span class="v4-dots">%s</span><i aria-hidden="true">&rarr;</i></a>'
+                   % (href, place, " ".join("<span>%s</span>" % b for b in bits)))
     fly.append('        <p class="ep2-fly-note">Small-group guided expeditions, from the people behind the podcast.</p>')
     fly.append("      </div>\n")
     src = src.replace('<aside class="cd-side">\n', '<aside class="cd-side">\n' + "\n".join(fly), 1)

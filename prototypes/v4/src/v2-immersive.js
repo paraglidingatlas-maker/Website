@@ -715,6 +715,35 @@
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 })();
 
+/* 9b. AN EPISODE'S CHAPTERS ON A PHONE OR TABLET (audit 7.2): the summary comes first (CSS), then the chapters
+      folded under one bar, "Chapters (13)", then the transcript. The bar is the site's long fold (.v4-fold.v4t-more,
+      which glides open by 17 below); the chapter links move into it unchanged, so the scrollspy, the player's sync
+      and every #c anchor keep working. On a laptop the fold stays open and its bar is hidden (CSS): the rail reads
+      as before. With no script nothing is folded. */
+(function () {
+  "use strict";
+  var w = window, d = document;
+  function init() {
+    var rail = d.querySelector(".cd-v2 .cd-rail");
+    if (!rail || !w.matchMedia || rail.querySelector(".cd-rail-fold")) return;
+    var chaps = [].slice.call(rail.querySelectorAll(":scope > .cd-chap"));
+    if (chaps.length < 2) return;
+    var det = d.createElement("details"), sum = d.createElement("summary"), list = d.createElement("div");
+    det.className = "v4-fold v4t-more cd-rail-fold";
+    sum.textContent = "Chapters (" + chaps.length + ")";
+    list.className = "cd-rail-list";
+    chaps.forEach(function (a) { list.appendChild(a); });
+    det.appendChild(sum); det.appendChild(list);
+    rail.appendChild(det);
+    rail.classList.add("v4-folded");
+    var mq = w.matchMedia("(max-width: 820px)");
+    function fit() { det.open = !mq.matches; }
+    fit();
+    if (mq.addEventListener) mq.addEventListener("change", fit); else if (mq.addListener) mq.addListener(fit);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+})();
+
 /* 10. THE KENYA CHART'S RELIEF, IN THE PREVIEW. The chart (kenya-map.js) is
       fetched and placed in the page; its relief picture is named from the
       live page's folder (../assets/), which misses from the preview's

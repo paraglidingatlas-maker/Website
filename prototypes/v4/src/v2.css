@@ -1097,6 +1097,51 @@ img.v2-img-in{transition:opacity .7s var(--ease),filter .9s var(--ease);}
   .ep2-stage.is-side .ep2-stage-side{grid-template-columns:minmax(0,1fr);}
 }
 
+/* ---- audit 7.2: the episode page's opening and order ----
+   Pieces with a dot between them that never ends or starts a line (the media page's .md-meta, 5.9): the dot that
+   leads each piece sits in the gap before it, and the row clips its own start, so where a piece begins a line its
+   dot falls outside and is never seen. Used by the Fly With Us rows (the price kept whole: "from €1,300") and,
+   below, by the line under an episode's title. */
+.v4-dots{display:flex;flex-wrap:wrap;align-items:baseline;overflow:hidden;}
+.v4-dots > *{position:relative;margin:0 1.3em 0 -1.3em;padding-left:1.3em;white-space:nowrap;}
+.v4-dots > :last-child{margin-right:0;}
+.v4-dots > *::before{content:"";position:absolute;left:calc(.65em - 1.5px);top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--gray);}
+/* the line under the title (guest, date, length, transcript) keeps its dots on a phone too: the same rule, drawn
+   from the line's own pieces (its .cd-dot marks are left out, as they could end a line) */
+html .cd-v2 .cd-submeta{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;overflow:hidden;}
+html .cd-v2 .cd-submeta > .cd-dot{display:none;}
+html .cd-v2 .cd-submeta > span:not(.cd-dot){position:relative;margin:0 1.5rem 0 -1.5rem;padding-left:1.5rem;white-space:nowrap;}
+html .cd-v2 .cd-submeta > span:not(.cd-dot):last-child{margin-right:0;}
+html .cd-v2 .cd-submeta > span:not(.cd-dot)::before{content:"";position:absolute;left:calc(.75rem - 1.5px);top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--gray);}
+/* On a laptop the words sit level with the picture's middle. The column beside them is the player, then its chapter
+   timeline and Listening mode, and those two pulled the words' centre down past the picture's. The column now takes
+   three rows of the hero's grid (subgrid): the player in the first, level with the words, the rest under it. Where
+   the words are the taller (a narrow laptop), the picture sits at their foot with its timeline still under it. The
+   globe stays behind the words. */
+@media (min-width:821px){
+  html .ep2-hero.is-media{grid-template-rows:auto auto auto;row-gap:0;align-items:start;}
+  html .ep2-hero.is-media > .ep2-hero-copy{grid-column:1;grid-row:1;align-self:center;}
+  html .ep2-hero.is-media > .ep2-hero-media{grid-column:2;grid-row:1 / span 3;display:grid;grid-template-rows:subgrid;align-content:start;}
+  html .ep2-hero.is-media > .ep2-hero-media > *{min-width:0;}
+  html .ep2-hero.is-media > .ep2-hero-media > .cd-player{align-self:end;}
+  html .ep2-hero.is-media > .ep2-hero-media > .v4-ls-open{justify-self:start;align-self:start;}
+}
+/* The guest card, on the episodes with no quote beside it, takes the whole row: it was held to 760px (.is-one), or to
+   the quote's 60% column, with nothing beside it. */
+html .ep2-stage.is-side .ep2-stage-side:not(:has(.ep2-quote)) > .ep2-guest{grid-column:1 / -1;}
+html .ep2-stage.is-one .ep2-stage-side:has(> .ep2-guest){max-width:none;}
+/* On a phone or tablet: the summary first, then the chapters folded under one bar, "Chapters (13)", then the
+   transcript. The bar is the site's long fold (.v4-fold.v4t-more, gliding open), made by v2-immersive.js; on a
+   laptop the same list stays open in its rail beside the words, and with no script it is simply open. */
+html .cd-v2 .cd-rail .cd-rail-fold{margin:0;}
+html .cd-v2 .cd-rail .cd-rail-fold > .cd-rail-list{max-width:none;}
+@media (min-width:821px){ html .cd-v2 .cd-rail .cd-rail-fold > summary{display:none;} }
+@media (max-width:820px){
+  html .cd-v2 .cd-rail{order:5;}
+  html .cd-v2 .cd-rail.v4-folded > .cd-rail-title{display:none;}
+  html .cd-v2 .cd-rail .cd-rail-fold[open] > .cd-rail-list{padding-top:var(--sp-2);}
+}
+
 /* ======================= ABOUT, restructured =======================
    story (short) -> the people -> promises -> facts -> the tours -> call */
 .v2-origin-lede{font-family:var(--font-display);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.35;color:var(--white);margin:0 0 1.2rem;letter-spacing:-.01em;}
@@ -1172,6 +1217,11 @@ img.v2-img-in{transition:opacity .7s var(--ease),filter .9s var(--ease);}
   .sm-ctrl button{min-height:44px;min-width:44px;}
   .pw-reel-h a{display:inline-flex;align-items:center;min-height:44px;}
 }
+/* The breadcrumb's links (episodes, topics, the knowledge base): a finger's 44px round each, drawn past the words so
+   the line and everything under it stay where they are (audit 7.2). The reach stops short of the slash between two
+   links, so two targets never overlap. */
+.breadcrumb a{position:relative;}
+.breadcrumb a::after{content:"";position:absolute;left:-.2em;right:-.2em;top:50%;height:44px;margin-top:-22px;}
 
 /* the hero's words stay readable over the brightest frames (snow): a soft
    dark pool behind them, no box */
