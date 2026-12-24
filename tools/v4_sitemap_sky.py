@@ -348,7 +348,16 @@ MAP_CSS = (
     ".sky-row ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:.15rem 1.15rem}"
     ".sky-row a{display:inline-flex;align-items:center;min-height:34px;color:var(--gray-light);font-size:.9rem;transition:color .15s ease}"
     ".sky-row a:hover{color:var(--orange)}"
-    ".sky-g a small.sky-alt{display:inline;margin-left:.45rem;letter-spacing:.06em}"
+    # the trips one list, like every other group (they were two columns that broke their dates into four
+    # lines); every date and level under its link in small sentence-case words, flush with the link (they
+    # were tracked capitals, "600 M", indented); Home on its own line at the top (audit 22 Dec 2026, 9.9)
+    ".sky-ground .sky-trips ul{display:flex;flex-direction:column;gap:.1rem}"
+    ".sky-ground .sky-g a small{margin:.1rem 0 0;color:var(--gray);font-size:.78rem;font-weight:400;letter-spacing:0;text-transform:none}"
+    ".sky-ground .sky-g a small.sky-alt{display:block;margin-left:0}"
+    ".sky-root{grid-column:1/-1;margin:0}"
+    ".sky-root a{display:inline-flex;align-items:baseline;gap:.7rem;min-height:34px;color:var(--white);font-size:.95rem;text-decoration:none;transition:color .15s ease}"
+    ".sky-root small{color:var(--gray);font-size:.78rem}"
+    ".sky-root a:hover{color:var(--orange)}"
 )
 
 
@@ -377,14 +386,16 @@ def ground(page):
         a = '<small class="sky-alt">%s</small>' % E(alt) if alt else ""
         return '<li><a href="%s">%s<span>%s%s%s</span></a></li>' % (E(url), pic, E(label), a, small)
 
-    def group(title, items):
-        return '<div class="sky-g"><h2>%s</h2><ul>%s</ul></div>' % (E(title), "".join(items))
+    def group(title, items, cls=""):
+        return '<div class="sky-g%s"><h2>%s</h2><ul>%s</ul></div>' % (" " + cls if cls else "", E(title), "".join(items))
 
     trips = [li("expeditions.html", "Expeditions", sub=by["Trips"].get("sub"))]
     trips += [li(c["url"], c["label"], c.get("img"), c.get("sub") if c.get("kind") == "trip" else None)
               for c in by["Trips"]["children"]]
-    listen = [li("index.html", "Home"), li("podcast.html", "Podcast"), li("library.html", "Episode Library"),
-              li("tags.html", "Topics")]
+    # Home is the root of the map, on its own line above the groups, in the moon's own words (it was filed under
+    # Listen; audit 22 Dec 2026, 9.9)
+    root = '<p class="sky-root"><a href="index.html">Home<small>Back to the start</small></a></p>'
+    listen = [li("podcast.html", "Podcast"), li("library.html", "Episode Library"), li("tags.html", "Topics")]
     kb = open(os.path.join(V4, "knowledge-base.html"), encoding="utf-8").read()
     learn = [li("knowledge-base.html", "Knowledge Base")]
     stations = re.findall(r'<section class="clb-station" id="lvl-\d" data-alt="([^"]+)"', kb)
@@ -415,7 +426,7 @@ def ground(page):
         deep = re.findall(r'<a class="nx-card" href="(encyclopedia/[a-z0-9-]+\.html)"><span class="kicker">[^<]*</span><strong>([^<]*)</strong>', fm)
     row_deep = _need("knowledge-base/encyclopedia/index.html", '<div class="sky-row sky-g"><h2>Answered in depth</h2><ul>%s</ul></div>'
                      % "".join(li("knowledge-base/" + u, H_.unescape(q)) for u, q in deep)) if deep else ""
-    inner = (RIDGE + '<div class="sky-ground-in">' + group("Trips", trips) + group("Listen", listen) + group("Learn", learn)
+    inner = (RIDGE + '<div class="sky-ground-in">' + root + group("Trips", trips, "sky-trips") + group("Listen", listen) + group("Learn", learn)
              + group("About", about) + group("Legal", legal) + row_series + row_topics + row_deep + "</div>")
     out = re.sub(re.escape(MAP[0]) + r".*?" + re.escape(MAP[1]), "", page, flags=re.S)
     nav = '<nav class="sky-ground" aria-label="Every other page on the site">'
@@ -451,7 +462,8 @@ MARKS_CSS = (
     # the knowledge base's levels, an altitude scale up the left edge
     # (its top and foot keep clear of the title and the buttons on a laptop's short screen, 1366 by 768: "Knowledge Base"
     # sat on "0 of 13 constellations found" and "Core series" on the buttons' top line; audit 22 Dec 2026, 1.9 repair)
-    ".sky-alt-sc{position:absolute;z-index:4;left:var(--edge-x);top:max(30%,15rem);bottom:max(16%,7.25rem)}"
+    # (a line lower again since the how-to line joined the opening's words; audit 22 Dec 2026, 9.9)
+    ".sky-alt-sc{position:absolute;z-index:4;left:var(--edge-x);top:max(30%,16.6rem);bottom:max(16%,7.25rem)}"
     ".sky-alt-sc ol{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:0 0 0 .8rem;"
     "border-left:1px solid var(--edge-hi);margin:0;list-style:none}"
     ".sky-alt-sc li{position:relative}.sky-alt-sc li::before{content:\"\";position:absolute;left:-.8rem;top:.55rem;width:.5rem;height:1px;background:var(--edge-hi)}"
@@ -469,7 +481,8 @@ MARKS_CSS = (
     # the sky's glow (.sky-view: --card at the middle of its foot, --bg to the sides) goes on, mirrored, and warms towards the mountains
     "linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--orange) 7%,transparent) 82%,color-mix(in srgb,var(--orange) 11%,transparent)),"
     "radial-gradient(120% 90% at 50% 0%,var(--card) 0%,var(--bg) 62%)}"
-    ".sky-hz .sky-hz-k{position:absolute;z-index:2;left:50%;bottom:46px;transform:translateX(-50%);font-size:.7rem;letter-spacing:.16em;"
+    # the trips' label at the band's top left, on the page's edge (it sat on India's photograph; audit 22 Dec 2026, 9.9)
+    ".sky-hz .sky-hz-k{position:absolute;z-index:2;left:var(--edge-x);top:clamp(.8rem,1.4vw,1.1rem);font-size:.7rem;letter-spacing:.16em;"
     "text-transform:uppercase;color:var(--orange);white-space:nowrap}"
     ".sky-hz ul{list-style:none;margin:0;padding:0}"
     ".sky-pl li{position:absolute;left:var(--x);bottom:0;transform:translateX(-50%)}"
@@ -494,7 +507,7 @@ MARKS_CSS = (
     ".sky-hz .sky-pl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:1.25rem;overflow-x:auto;overflow-y:hidden;padding-inline:var(--edge-x);scroll-padding-inline:var(--edge-x);scroll-snap-type:x proximity;scrollbar-width:none}"
     ".sky-pl::-webkit-scrollbar{display:none}.sky-pl li{position:static;transform:none;flex:none;scroll-snap-align:start}"
     ".sky-st li{left:var(--xs)!important;top:var(--ys)!important}"
-    ".sky-hz .sky-hz-k{left:var(--edge-x);bottom:104px;transform:none}}"
+    ".sky-hz .sky-hz-k{left:var(--edge-x);top:auto;bottom:104px}}"
     "@media (prefers-reduced-motion:reduce){.sky-moon-o,.sky-atlas-o,.sky-pl .o,.sky-st i{transition:none}}"
     # a phone's sky is wider than the screen and moves with the finger: its two edges fade over the page's margin, so a
     # constellation or a name further on never meets a hard edge (audit 22 Dec 2026, 1.9 repair; .is-narrow is the
@@ -537,7 +550,7 @@ def landmarks(page):
         xs, rs = ["10%", "30%", "50%", "70%", "90%"], ["104px", "88px", "124px", "112px", "96px"]
     pl = "".join('<li style="--x:%s;--r:%s"><a href="%s"><span><b>%s</b><small>%s</small></span><span class="o"><img src="%s" alt="" loading="lazy" decoding="async"></span></a></li>'
                  % (xs[i % len(xs)], rs[i % len(rs)], E(c["url"]), E(c["label"]), E(c.get("sub", "")), E(c.get("img", ""))) for i, c in enumerate(trips))
-    named = [("about.html", "About Me", "4%", "12%", "6%", "8%"), ("mission.html", "Mission Statement", "26%", "26%", "52%", "8%"),
+    named = [("about.html", "About Me", "5%", "30%", "6%", "8%"), ("mission.html", "Mission Statement", "26%", "26%", "52%", "8%"),
              ("partners.html", "Partner With Me", "49%", "10%", "6%", "22%"), ("record-attempt.html", "Speed Record", "72%", "24%", "52%", "22%")]
     st = ""
     for u, label, x, y, xs_, ys_ in named:
@@ -555,6 +568,31 @@ def landmarks(page):
     out = out[:i] + MARKS_SKY[0] + "<style>%s</style>" % MARKS_CSS + top + scale + MARKS_SKY[1] + out[i:]
     j = out.index(nav)
     return out[:j] + MARKS_BAND[0] + band + MARKS_BAND[1] + out[j:]
+
+
+HINT_CSS = ("<!--v4sky:hint--><style>"
+            # (in the opening's words over the sky; on a phone the opening stands above the sky, so the line is
+            # right above it; without script the sky and this line are hidden, as before)
+            ".sky-hud .sky-hint{margin:.45rem 0 0;padding:0;max-width:27rem;background:none;text-align:left;color:var(--gray);"
+            "font-size:var(--fs-small);line-height:1.5}"
+            "</style><!--/v4sky:hint-->")
+
+
+def hint(page):
+    """The how-to line ("Click a star ... Drag to look around", "Tap a star ..." on a touch screen) beside the sky,
+    under the opening's lede: it was at the foot of the page, after the whole index (audit 22 Dec 2026, 9.9).
+    Moved whole, with the touch words tools/v4_ux.py gives it; idempotent."""
+    page = re.sub(re.escape("<!--v4sky:hint-->") + r".*?" + re.escape("<!--/v4sky:hint-->") + r"\n?", "", page, flags=re.S)
+    m = re.search(r'\n?[ \t]*<p class="sky-hint">.*?</p>', page, re.S)
+    lede = re.search(r'<p class="sky-lede">.*?</p>', page, re.S)
+    if not (m and lede):
+        fail("the sky's how-to line or its lede is not there")
+    p = m.group(0).strip()
+    page = page[:m.start()] + page[m.end():]
+    lede = re.search(r'<p class="sky-lede">.*?</p>', page, re.S)
+    page = page[:lede.end()] + "\n    " + p + page[lede.end():]
+    head = page.index("<!--v4sky-->")
+    return page[:head] + HINT_CSS + "\n" + page[head:]
 
 
 def main():
@@ -582,7 +620,7 @@ def main():
         html, n = re.subn(r'<script src="\.\./\.\./sitemap-sky\.js\?v=[0-9a-f]{8}"></script>', lambda m: a + tag + b, html)
         if n != 1:
             fail("the live sky script's tag is not in sitemap.html once")
-    html = landmarks(ground(html))
+    html = landmarks(ground(hint(html)))
     with open(PAGE, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print("v4_sitemap_sky: %d real stars, in depth, behind the sitemap, and every page under it" % len(field()))
