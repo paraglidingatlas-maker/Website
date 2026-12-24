@@ -961,8 +961,10 @@ PAGES = {
         "font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.2vw,3.25rem);line-height:1;"
         "letter-spacing:-.02em;font-variant-numeric:tabular-nums}"
         ".v2-pod-hero .kit-stat span{color:var(--gray-light);margin-top:.55rem}"
-        "@media (max-width:560px){.v2-pod-hero .kit-stats{gap:1.2rem;justify-content:space-between}"
-        ".v2-pod-hero .kit-stat b{font-size:clamp(1.45rem,7vw,1.9rem)}}"
+        # a phone: the three on one row with even gaps (space-between left 20px on one side, 79px on the other) and
+        # the figures never under 1.6rem (owner, 20 Oct 2026; audit 22 Dec 2026, 7.6)
+        "@media (max-width:560px){.v2-pod-hero .kit-stats{gap:.4rem clamp(1.1rem,5.5vw,2rem);justify-content:flex-start}"
+        ".v2-pod-hero .kit-stat b{font-size:clamp(1.6rem,7vw,1.9rem)}}"
         "html.v4-rows .v4-voices p span{display:inline-block;will-change:transform}"
         "html.v4-rows .v4-voices span + span::before{white-space:pre}"
         "html.v4-scrub .v2-pull .v4w{color:var(--edge-hi);transition:color .45s var(--ease)}"

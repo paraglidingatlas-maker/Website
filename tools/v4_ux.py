@@ -803,9 +803,11 @@ def podcast_latest(src):
     e = latest_episode()
     if not e or 'class="kit-hero v2-pod-hero' not in src:
         return src
-    kick = " · ".join(x for x in (e["no"], e["len"], e["date"]) if x)
+    # number, length and date as pieces with a dot between them that never ends or starts a line (.v4-dots in
+    # src/v2.css; audit 22 Dec 2026, 7.6: on a phone the line broke after "89 min ·")
+    kick = " ".join("<span>%s</span>" % x for x in (e["no"], e["len"], e["date"]) if x)
     block = ('<div class="v4u-latest" data-audio="%s"><button type="button" class="v4u-play" aria-label="Play episode" aria-pressed="false">%s</button>'
-             '<p><span class="v4u-latest-k">%s</span> <a href="%s">%s</a>%s</p></div>'
+             '<p><span class="v4u-latest-k v4-dots">%s</span> <a href="%s">%s</a>%s</p></div>'
              % (html.escape(e["audio"]), PLAY_SVG, kick, e["href"], e["title"],
                 (' <span class="v4u-latest-w">%s</span>' % e["with"]) if e["with"] else ""))
     if LATEST_MARK[0] in src:
@@ -827,7 +829,8 @@ def feed_rows():
     """The newest FEED_FIRST episodes of the saved archive that are in the podcast's feed (episode-meta.json, newest
     first; their feed title, audio and Spotify page from mp3-map.json), drawn as rss-feed.js draws its rows: the
     same classes and parts, the feed's own title, the date and length as it writes them. The cover is the
-    episode's own square still (prototypes/v4/img/library/stills/s/), the feed's being on its server."""
+    episode's own square still (prototypes/v4/img/library/stills/s/), the feed's being on its server. Like the live
+    rows (English titles and dates on every page, from the feed), they are not translated (translate="no")."""
     import json
     import datetime
     with open(os.path.join(ROOT, "mp3-map.json"), encoding="utf-8") as fh:
@@ -846,7 +849,7 @@ def feed_rows():
         if not os.path.exists(os.path.join(V4, cover)):
             cover = "../../assets/logo/favicon.png"
         out.append(
-            '<div class="ep-row is-saved" data-audio="%(au)s" data-duration="%(sec)d"><div class="ep-row-main">'
+            '<div class="ep-row is-saved" translate="no" data-audio="%(au)s" data-duration="%(sec)d"><div class="ep-row-main">'
             '<img class="ep-cover" src="%(cv)s" alt="" loading="lazy" decoding="async">'
             '<button class="ep-play-btn" aria-label="Play episode"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></button>'
             '<div class="ep-row-mid"><div class="ep-row-title">%(t)s</div><div class="ep-row-show">Paragliding Atlas Podcast</div></div>'
