@@ -3577,6 +3577,18 @@ svg.kbd text.nh{stroke:none;}
 html .band-draw:has(> svg[data-kb="kb-flight-mechanics-brakes"]) > .bd-caps.c3{column-gap:0;}
 /* its phone version, three stacked panels, at reading size and no larger on a tablet */
 html .band-draw > svg.kbd-p[data-kbp="kb-flight-mechanics-brakes"]{max-width:400px;}
+/* 8.5 a drawing beside a quote (.bf-media) that has a phone version shows it on a phone, whole and upright, its words
+   at their own size, in place of the wide one cropped into a short box (Sky Gods' "Knowing when to stop", Weather
+   Patterns' Keepit blue hole) */
+@media (max-width:760px){
+  html body[data-v2="kb"] .bf-media:has(> .kbd-p){height:auto;aspect-ratio:auto;max-height:none;padding:var(--sp-3) var(--edge-x) 0;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    mask-composite:intersect;}
+  html body[data-v2="kb"] .bf-media > .kbd.has-p{display:none;}
+  html body[data-v2="kb"] .bf-media > svg.kbd.kbd-p{display:block;position:static;inset:auto;width:100%;height:auto;max-width:480px;margin:0 auto;overflow:visible;}
+}
 /* a band drawing with no phone version of its own (the encyclopedia's four) stays inside the page on a phone, whole,
    its sides fading, instead of a 720px drawing scrolled sideways that showed its empty left part; and the captions
    under a band drawing are one column there (the encyclopedia's own rule put them back in two narrow ones) */

@@ -526,14 +526,15 @@ def kb_figure(name, alt, w, h, hero, up="../"):
     import v4_lens
     if name in v4_lens.names():
         # drawn with the kit (tools/v4_lens.py, which lists the Dark Side's too): the drawing's title and
-        # description are its alt text. A drawing in a band may bring a phone version, shown instead of the
-        # wide one at phone widths (.kbd-p), so it reads without scrolling sideways
+        # description are its alt text. A drawing in a band, or beside a quote (side), may bring a phone version,
+        # shown instead of the wide one at phone widths (.kbd-p), so it reads without scrolling sideways or being
+        # cropped (side figures since audit 22 Dec 2026, 8.5)
         wide, phone = v4_lens.build(name)
         par = {True: "xMaxYMid meet", "side": "xMaxYMid slice"}.get(hero, "xMidYMid meet")
         out = wide.replace('<svg class="dk ', '<svg data-kb="%s" class="kbd%s%s dk ' % (
-            name, " kbd-hero" if hero is True else "", " has-p" if phone and hero is False else ""), 1
+            name, " kbd-hero" if hero is True else "", " has-p" if phone and hero is not True else ""), 1
             ).replace(' role="img"', ' preserveAspectRatio="%s" role="img"' % par, 1)
-        if phone and hero is False:
+        if phone and hero is not True:
             out += phone.replace('<svg class="dk ', '<svg data-kbp="%s" class="kbd kbd-p dk ' % name, 1)
         return out + "<!--/kb-->"
     fp = os.path.join(KBSVG, name + ".svg")

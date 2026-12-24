@@ -271,6 +271,42 @@ def sky_section():
     return d     # "schematic" is in the caption now (8.4)
 
 
+def sky_section_p():
+    """Turning back in the lee, for a phone (audit 22 Dec 2026, 8.5): the same ridge, wind, rough air, track, three
+    rings and turn away, composed upright and drawn 340 wide, so its words are at their own size (11px and up),
+    each clear of the lines."""
+    W, H = 340, 430
+    d = K.Drawing(W, H, "pt-sgs-p", "Turning back in the lee", SGS_DESC, inline_css=False)
+    glow(d, "pt-sgs-pl", 130, 230, 170, "#8d8d8d", .12)
+    xs = list(range(0, W + 1, 4))
+    g = [400 - 220 * math.exp(-((x - 105) / 62) ** 2) - 62 * math.exp(-((x - 300) / 70) ** 2) for x in xs]
+    vgrad(d, "pt-sgs-pg", [(0, "#2a2b33", 1), (1, BG, 1)])
+    fill_path(d, list(zip(xs, g)) + [(W, H), (0, H)], "url(#pt-sgs-pg)")
+    stroke_path(d, [(x, y) for x, y in zip(xs, g) if x <= 105], "#e9e7e7", 1.4, .7)
+    stroke_path(d, [(x, y) for x, y in zip(xs, g) if x > 105], "#8d8d8d", 1, .45)
+    d.text((8, 112), "wind", "sub")
+    for yy in (128, 152, 176):
+        d.arrow((8, yy), (118, yy + 12), "detail", 8)
+    glow(d, "pt-sgs-prot", 168, 318, 64, "#8d8d8d", .22)
+    for r, op in ((22, .5), (36, .35), (50, .22)):
+        pts = [(168 + r * math.cos(t), 318 + .6 * r * math.sin(t)) for t in [1.7 * math.pi * k / 60 for k in range(61)]]
+        stroke_path(d, pts, "#c9ccd3", 1, op)
+    d.text((150, 398), "rough air downwind of the ridge", "sub")     # in the lee, under the ground line
+    trk = [(334, 62), (296, 96), (262, 148), (228, 212)]
+    stroke_path(d, trk, "#e9e7e7", 1.4, .85)
+    for k, (px, py) in enumerate(((306, 87), (276, 125), (246, 177))):
+        d.circle((px, py), 8, "accent")
+        d.text((px - 12, py - 10), str(k + 1), "vn", "end")
+    d.text((244, 56), "three frontals", "val", "end")
+    back = [(228, 212), (246, 238), (272, 262), (300, 280), (326, 292)]
+    glow(d, "pt-sgs-pb", 326, 292, 46, "#ff7517", .3)
+    stroke_path(d, back, "#ff7517", 2, 1)
+    d.head((326, 292), (26, 12), 9, True)
+    d.text((332, 316), "turn away, land,", "val", "end")
+    d.text((332, 333), "try another day", "val", "end")
+    return d
+
+
 # ---------------------------------------------------------------- storytellers side: caught by the dusk
 STS_DESC = ("Caught by the dusk, after Eddie Colfox's 2001 flight in Hunza. A section through deep Karakoram valleys late in "
             "the day: the pilot still high in sunlight, the valleys below already in shadow, the known landing beach by the "
@@ -381,6 +417,58 @@ def wp_section():
     d.text((1720 * s, 544 * s), "cool air, broken thermals from about 1 pm", "sub", "middle")
     d.arrow((2300 * s, 950 * s), (2300 * s, 880 * s), "detail", 8)
     d.text((2300 * s, 862 * s), "N", "sub", "middle")
+    return d
+
+
+def wp_section_p():
+    """The Keepit blue hole, for a phone (audit 8.5): the same plan, the same places and words, drawn 340 wide; the
+    valley a little taller than it is wide so the names fit beside their places at their own size (11px and up).
+    Schematic, as the wide one."""
+    W, H = 340, 330
+    kx, ky = .236, .43
+    P_ = lambda X, Y: ((X - 940) * kx, 18 + (Y - 330) * ky)
+    d = K.Drawing(W, H, "pt-wps-p", "The Keepit blue hole", WPS_DESC, inline_css=False)
+    glow(d, "pt-wps-psun", *P_(2000, 420), 150, "#ff7517", .12)
+    for k, op in enumerate((.35, .25, .18)):
+        pts = [P_(xx, 260 + k * 45 - 60 * math.sin((xx - 1500) / 170) - (xx - 1500) * .12) for xx in range(1500, 2351, 10)]
+        stroke_path(d, pts, "#c9ccd3", 1, op)
+    lc = P_(1180, 780)
+    lake = [(lc[0] + 36 * math.cos(t) + 6 * math.sin(3 * t), lc[1] + 34 * math.sin(t) + 7 * math.cos(4 * t))
+            for t in [2 * math.pi * k / 120 for k in range(120)]]
+    defs(d, '<radialGradient id="pt-wps-plk" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3d4a5a"/><stop offset="1" stop-color="#1e252e"/></radialGradient>')
+    fill_path(d, lake, "url(#pt-wps-plk)")
+    stroke_path(d, lake + [lake[0]], "#c9ccd3", 1, .5)
+    d.text((lc[0], lc[1] + 56), "Lake Keepit", "lab", "middle")
+    for k in range(3):
+        a, b = P_(1240 + k * 40, 900 - k * 50), P_(1330 + k * 40, 830 - k * 50)
+        d.arrow(a, b, "detail", 7)
+    d.text((lc[0] - 30, lc[1] + 74), "wind off the lake", "sub")
+    tongue = [(1300, 740), (1480, 640), (1700, 560), (1880, 560), (1960, 620), (1850, 700), (1640, 760), (1420, 820)]
+    tc = P_(1650, 660)
+    defs(d, '<radialGradient id="pt-wps-pt" gradientUnits="userSpaceOnUse" cx="%s" cy="%s" r="%s"><stop offset="0" stop-color="#9fb4c8" stop-opacity=".22"/>'
+            '<stop offset="1" stop-color="#9fb4c8" stop-opacity=".04"/></radialGradient>' % (f(tc[0]), f(tc[1]), f(110)))
+    d.path(K.catmull([P_(x, y) for x, y in tongue], closed=True), "ghost")
+    d.raw('<path d="%s" fill="url(#pt-wps-pt)"/>' % K.catmull([P_(x, y) for x, y in tongue], closed=True))
+    for x, y in ((1640, 660), (1780, 620), (1540, 720)):
+        c = P_(x, y)
+        d.path(K.catmull([(c[0] + 6 * math.cos(t), c[1] + 6 * math.sin(t)) for t in [2 * math.pi * k / 8 for k in range(8)]], True), "ghost")
+    for x, y in ((2100, 520), (2200, 700), (1420, 480)):
+        c = P_(x, y)
+        glow(d, "pt-wps-pth%d" % x, c[0], c[1] - 6, 20, "#ff7517", .3)
+        d.circle(c, 7, "accent")
+        d.arrow((c[0], c[1] - 10), (c[0], c[1] - 30), "accent", 7)
+    m = P_(1760, 820)
+    d.dot(m, 4.5, False)
+    d.text((m[0] + 10, m[1] + 4), "Manilla", "lab")
+    t = P_(1900, 365)
+    d.raw('<path class="fa" d="M%s,%s L%s,%s L%s,%s Z"/>' % (f(t[0] - 7), f(t[1] + 6), f(t[0]), f(t[1] - 7), f(t[0] + 7), f(t[1] + 6)))
+    d.text((t[0] - 12, t[1] + 4), "Mount Borah launch", "lab", "end")
+    d.text((tc[0] - 4, tc[1] - 54), "the Keepit blue hole", "lab", "middle")
+    d.text((tc[0] - 4, tc[1] - 39), "cool air, broken thermals", "sub", "middle")
+    d.text((tc[0] - 4, tc[1] - 25), "from about 1 pm", "sub", "middle")
+    n = P_(2330, 940)
+    d.arrow((n[0], n[1]), (n[0], n[1] - 24), "detail", 7)
+    d.text((n[0], n[1] - 30), "N", "sub", "middle")
     return d
 
 
@@ -592,9 +680,9 @@ def registry():
     return {
         "kb-sky-gods": (sky_hero, None),
         "kb-risk-vs-reward": (rvr_hero, None),
-        "kb-sky-gods-section": (sky_section, None),
+        "kb-sky-gods-section": (sky_section, sky_section_p),
         "kb-storytellers-section": (story_section, None),
-        "kb-weather-patterns-section": (wp_section, None),
+        "kb-weather-patterns-section": (wp_section, wp_section_p),
         "kb-navigators-section": (nav_section, None),
         "kb-navigators-cauca": (cauca, cauca_p),
         "kb-weather-patterns": (wp_hero, None),
