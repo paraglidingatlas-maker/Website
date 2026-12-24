@@ -1142,6 +1142,27 @@ html .cd-v2 .cd-rail .cd-rail-fold > .cd-rail-list{max-width:none;}
   html .cd-v2 .cd-rail .cd-rail-fold[open] > .cd-rail-list{padding-top:var(--sp-2);}
 }
 
+/* ---- audit 7.3: the episode's film as its picture until it is asked for (tools/v4_pass.py episode_video) ----
+   The sharp still (maxresdefault, --cd-hi) over the small one the cards have usually cached (--cd-poster), so the
+   picture is there at once and sharpens as it arrives; a 404 for the sharp one leaves the small one showing. The
+   play button is the owner's rounded rectangle, the media pages' .md-play and the galleries' .gff-btn: about 16:11,
+   radius 14px, dark see-through at rest, YouTube red on hover; never round. The whole picture is the button. */
+.cd-player:has(> .cd-yt){background:var(--cd-hi,none) center/cover no-repeat,var(--cd-poster,none) center/cover no-repeat,var(--card);}
+.cd-yt{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#fff;text-decoration:none;cursor:pointer;}
+.cd-yt::before{content:"";position:absolute;inset:0;background:rgba(20,21,25,.16);transition:opacity .45s var(--ease);}   /* the still a shade down at rest, as .md-frame's */
+.cd-yt-in{position:relative;display:grid;place-items:center;width:82px;height:56px;border-radius:14px;background:rgba(20,21,25,.62);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);
+  transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow .3s var(--ease);}
+.cd-yt-in svg{display:block;width:20px;height:20px;margin-left:2px;fill:currentColor;}
+.cd-yt:hover .cd-yt-in,.cd-yt:focus-visible .cd-yt-in{background:#f00;box-shadow:0 6px 26px rgba(255,0,0,.4);transform:scale(1.08);}
+.cd-yt:hover::before,.cd-yt:focus-visible::before{opacity:0;}
+.cd-yt:active .cd-yt-in{transform:scale(.95);}
+.cd-yt:focus-visible{outline:none;}
+.cd-yt:focus-visible .cd-yt-in{outline:2px solid var(--orange);outline-offset:3px;}
+.cd-player .cd-player-corner{z-index:2;pointer-events:none;}
+@media (max-width:760px){ .cd-yt-in{width:68px;height:48px;border-radius:12px;} }
+@media (prefers-reduced-motion:reduce){ .cd-yt-in,.cd-yt::before{transition:none;} .cd-yt:hover .cd-yt-in,.cd-yt:focus-visible .cd-yt-in{transform:none;} }
+
 /* ======================= ABOUT, restructured =======================
    story (short) -> the people -> promises -> facts -> the tours -> call */
 .v2-origin-lede{font-family:var(--font-display);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.35;color:var(--white);margin:0 0 1.2rem;letter-spacing:-.01em;}
@@ -1777,6 +1798,9 @@ html .v4-tg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr
   letter-spacing:.14em;text-transform:uppercase;color:var(--gray-light);
   background:radial-gradient(120% 100% at 0% 100%,rgba(255,117,23,.14),transparent 60%),var(--card);}
 .v4-feat:first-child .v4-feat-art{aspect-ratio:16/10;}
+/* the lead cards' 480px still (hqdefault, audit 7.3) holds the film's 16:9 frame between two black bands: a 16:9 card
+   crops them exactly, the wider first card's 16:10 frame needs the picture 11.2% larger to lose them too */
+.v4-feat:first-child .v4-feat-art img[src*="/hqdefault."]{transform:scale(1.112);}
 .v4-feat:hover .v4-feat-art img{scale:1.04;}
 .v4-feat-s{font-size:var(--fs-micro);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);}
 .v4-feat-t{font-family:var(--font-display);font-weight:600;font-size:var(--fs-h4);line-height:1.3;color:var(--white);transition:color .2s var(--ease);}

@@ -701,6 +701,8 @@
     var pl = d.querySelector(".ep2-hero-media .cd-player");
     if (pl) pl.scrollIntoView({ behavior: "smooth", block: "center" });
     if (au) au.click();
+    // a film still showing its picture loads and plays (episode-sync.js, audit 7.3)
+    else if (window.cdPlay) window.cdPlay();
     else if (pl) { var f = pl.querySelector("iframe"); if (f) f.focus(); }
   });
   if (!("IntersectionObserver" in window) || !hero) { bar.classList.add("show"); return; }

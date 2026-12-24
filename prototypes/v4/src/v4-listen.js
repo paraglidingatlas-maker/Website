@@ -31,11 +31,11 @@
      the YouTube embed when the screen locks, the audio keeps going. The video stays on the page, paused while
      this plays; the screen starts where the video was. */
   var vid = null, vt = 0, vseen = 0, vplaying = false, src0 = d.querySelector(".v4-ls-open[data-audio]");
-  if (frame && !audio && src0) {
-    vid = frame; frame = null;
-    audio = new Audio();
-    audio.preload = "none";
-    audio.src = src0.getAttribute("data-audio");
+  /* A film still showing its picture (audit 7.3: the embed loads when asked for, episode-sync.js) is a filmed
+     episode too: the audio plays, and the video, once it is loaded, is followed as above. */
+  var filmed = !!(frame || player.querySelector("a.cd-yt[data-embed]"));
+  function follow(v) {
+    vid = v;
     w.addEventListener("message", function (e) {
       if (e.source !== vid.contentWindow) return;
       var m; try { m = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
@@ -44,12 +44,20 @@
       if (typeof i.playerState === "number") vplaying = i.playerState === 1;
     });
   }
+  if (filmed && !audio && src0) {
+    var v0 = frame; frame = null;
+    audio = new Audio();
+    audio.preload = "none";
+    audio.src = src0.getAttribute("data-audio");
+    if (v0) follow(v0);
+    else d.addEventListener("cdvideo", function (e) { if (!vid && e.detail) follow(e.detail); });
+  } else filmed = false;
   /* The player that stays (v2-immersive.js 18; owner, 15 Dec 2026): the sound plays through the window's one player,
      so it carries on while the visitor goes to other pages, other apps or the lock screen, and the phone's own
      controls skip 15 seconds. The page's own audio element (an audio-only episode) pauses while it does. */
   var dock = w.V4_DOCK || null, own = null, mySrc = null;
-  if (audio) mySrc = vid ? audio.src : (audio.currentSrc || audio.getAttribute("src") || ((audio.querySelector("source") || {}).src) || "");
-  if (dock && mySrc) { own = vid ? null : audio; audio = dock.audio; }
+  if (audio) mySrc = filmed ? audio.src : (audio.currentSrc || audio.getAttribute("src") || ((audio.querySelector("source") || {}).src) || "");
+  if (dock && mySrc) { own = filmed ? null : audio; audio = dock.audio; }
   function mine() { return !dock || !mySrc || dock.is(mySrc); }
   function info() {
     var og = d.querySelector('meta[property="og:image"]');

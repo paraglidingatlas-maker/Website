@@ -31,6 +31,9 @@ What it does
   globe    an episode whose place is on the site's globe opens on a globe
            turned to it (tools/v4_globe.py), with its coordinates, range and
            bearing from Oslo in the instrument font.
+  video    an episode's film is its sharp still and the site's play button
+           until it is pressed; then the YouTube embed takes its place
+           (episode_video, audit 7.3).
 """
 import html
 import os
@@ -274,6 +277,19 @@ def topic_page(rel, src):
     return src
 
 
+def topic_feat_art(src):
+    """Audit 22 Dec 2026, 7.3 (tags-safety-2): the topic's three lead cards are 340 to 520px wide, and their
+    picture was the 320px still (mqdefault). They take YouTube's 480px one (hqdefault: 4:3, the film's 16:9
+    frame between two black bands, which the cards' 16:9 crop cuts away; the wider first card's 16:10 frame is
+    scaled to cut them too, src/v2.css). The list's small thumbnails keep the 320px still. Idempotent."""
+    row = re.search(r'<section class="v4-feat-row".*?</section>', src, re.S)
+    if not row:
+        return src
+    new = re.sub(r'(<span class="v4-feat-art"><img src="https://i\.ytimg\.com/vi/[\w-]+/)mqdefault\.jpg" width="320" height="180"',
+                 r'\1hqdefault.jpg" width="480" height="360"', row.group(0))
+    return src[:row.start()] + new + src[row.end():]
+
+
 def topic_feat_marks(src):
     """The three newest lead as the featured row; the list under them leaves them out (audit 22 Dec 2026, 2.11: each
     showed twice, one above the other). They stay in the list's HTML, marked is-feat and hidden by src/v2.css, so
@@ -303,6 +319,34 @@ def km(a, b):
     la1, lo1, la2, lo2 = map(math.radians, [a[0], a[1], b[0], b[1]])
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
     return 6371.0 * 2 * math.asin(math.sqrt(h))
+
+
+# YouTube has no maxresdefault (nor sddefault) still for these videos: i.ytimg.com answered 404 for them on 24 Dec
+# 2026, when the other 90 episode films had one. Their sharp layer is hqdefault, 480 wide.
+NO_MAXRES = {"TuRx8zd3NrE"}      # Jean-Baptiste Chandelier
+YT_PLAYER = re.compile(r'(<div class="cd-player" style="[^"]*--cd-poster:url\(https://i\.ytimg\.com/vi/([\w-]+)/mqdefault\.jpg\))(">\s*'
+                       r'<span class="cd-player-corner cd-pc-tl"></span>\s*<span class="cd-player-corner cd-pc-br"></span>\s*)'
+                       r'<iframe src="(https://www\.youtube-nocookie\.com/embed/[\w-]+\?[^"]*)" title="([^"]*)"[^>]*></iframe>')
+YT_PLAY = ('<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 '
+           '2 .7 2 1.2z"/></svg>')     # the media pages' play mark (tools/v4_media.py PLAY)
+
+
+def episode_video(src):
+    """Audit 22 Dec 2026, 7.3: the episode's film as its picture until it is asked for. The page drew a 320px still
+    (mqdefault) blown up to the player's width while the YouTube embed and the megabyte it brings loaded with the
+    page. Now the player shows the film's sharp still (maxresdefault, over the small one, which a card has usually
+    put in the cache already, so it shows at once) and the site's play button, the owner's rounded rectangle
+    (.md-play's, never round); pressing it, or any timestamp, puts the embed in its place and plays
+    (episodes/episode-sync.js). The button is the film's YouTube link, so with no script it still plays there.
+    The embed's address stays in the page (data-embed): tools/v4_ux.py knows a filmed episode by it."""
+    def one(m):
+        head, vid, mid, embed, title = m.groups()
+        hi = "hqdefault" if vid in NO_MAXRES else "maxresdefault"
+        return ('%s;--cd-hi:url(https://i.ytimg.com/vi/%s/%s.jpg)%s'
+                '<a class="cd-yt" href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener" data-embed="%s" '
+                'data-title="%s" aria-label="Play %s"><span class="cd-yt-in">%s</span></a>'
+                % (head, vid, hi, mid, vid, embed, title, title, YT_PLAY))
+    return YT_PLAYER.sub(one, src, count=1)
 
 
 def episode_extras(rel, src):
@@ -603,7 +647,7 @@ def main(args):
             n["titles"] += out != src
             g = episode_globe(rel, out)
             n["globes"] += g != out
-            out = episode_extras(rel, g)
+            out = episode_video(episode_extras(rel, g))
         if rel == "404.html":
             out = not_found(out)
         if rel == "knowledge-base.html":
@@ -611,7 +655,7 @@ def main(args):
         if rel.startswith("destinations/"):
             out = trip_dials(trip_paths(out))
         if rel.startswith("tags/"):
-            t = topic_feat_marks(topic_page(rel, out))
+            t = topic_feat_art(topic_feat_marks(topic_page(rel, out)))
             n["topics"] += t != out
             out = t
         if rel.startswith("knowledge-base/"):

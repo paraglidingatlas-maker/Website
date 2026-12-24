@@ -512,8 +512,12 @@ def episode_listen_button(src):
     drawn, and the hero grew under the reader: 35 px at 1440). The script uses it (src/v2-immersive.js part 10);
     without script it is not shown. 12: its aria-controls is set only once the screen it opens exists. A filmed
     episode's button names its audio file (episode_audio)."""
-    if 'data-v2="ep"' not in src or 'class="cd-line"' not in src:
+    if 'data-v2="ep"' not in src:
         return src
+    if 'class="cd-line"' not in src:
+        # no transcript (yet): no listening mode, whose screen is the transcript, so a button left from when the page
+        # had one does nothing and goes (audit 22 Dec 2026, 7.3; the six of 2.4)
+        return re.sub(r'\n[ \t]*<button type="button" class="v4-ls-open"[^>]*>.*?</button>', "", src, count=1, flags=re.S)
     url = episode_audio(src)
     btn = LISTEN_BTN
     if url:
