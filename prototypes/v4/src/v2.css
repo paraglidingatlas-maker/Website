@@ -1932,13 +1932,16 @@ html.v4-menu-open{overflow:hidden;}
 /* ---- episodes on a phone: Play and Next ---- */
 .v4-epbar{display:none;}
 @media (max-width:820px){
-  .v4-epbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:.8rem;align-items:center;padding:.7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom,0px));
-    background:rgba(20,21,25,.94);border-top:1px solid var(--edge);transform:translateY(110%);transition:transform .35s var(--ease);}
-  @supports (backdrop-filter:blur(2px)){ .v4-epbar{background:rgba(20,21,25,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);} }
+  /* audit 7.1: about 60px tall, not 130: a flat Play, and Next as one line of words. The page-end step's
+     .v4-next padding (48px above) and the lines' two rules no longer reach the bar's link. */
+  .v4-epbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:.8rem;align-items:center;padding:.5rem var(--gutter) calc(.5rem + env(safe-area-inset-bottom,0px));
+    background:rgba(20,21,25,.92);border-top:1px solid var(--edge);transform:translateY(110%);transition:transform .35s var(--ease);}
+  @supports (backdrop-filter:blur(2px)){ .v4-epbar{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);} }
   .v4-epbar.show{transform:none;}
-  .v4-epbar .btn-solid{flex:none;}
-  .v4-epbar .v4-next{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px;display:flex;align-items:center;gap:.5rem;}
-  .v4-next-k{font-family:var(--font-body);font-weight:600;letter-spacing:.14em;font-size:var(--fs-micro);color:var(--orange-lite);text-transform:uppercase;}
+  .v4-epbar .btn-solid,.v4-epbar .btn-solid:hover{flex:none;transform:none;padding:.6rem 1.2rem;border:0;}
+  .v4-epbar .btn-solid span{transform:none;}
+  .v4-epbar .v4-next{flex:1;min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px;line-height:44px;border:0;padding:0 .4rem;}
+  .v4-next-k{font-family:var(--font-body);font-weight:600;letter-spacing:.14em;font-size:var(--fs-micro);color:var(--orange-lite);text-transform:uppercase;margin-right:.3rem;}
 }
 @media (prefers-reduced-motion:reduce){ .v4-epbar{transition:none;} }
 
