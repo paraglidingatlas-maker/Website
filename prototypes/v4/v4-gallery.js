@@ -156,21 +156,63 @@
     if (a.closest(".gf-df, .gf-wait")) { var h = days[i].querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   });
 
-  /* ---------------------------------------------------------------- the last row (audit 22 Dec 2026, 5.6, media-12)
-     A last row of two photos or more fills the width as the rows above it do (.is-fill takes away the filler that held it
-     at its own height); a single photo keeps its size, and so does a row that would come out more than 2.4 times the
-     others' height (two portraits on a laptop: a row taller than the screen). Measured when a grid's width changes (a day
-     opening, a turned phone), never while it is hidden. */
+  /* ---------------------------------------------------------------- the last rows (audit 22 Dec 2026, 5.6, media-12)
+     The grid ends flush like the rows above it, without one row suddenly taller than the rest (5.6, repair: Tapalpa's
+     Task 6 ended on a 597px row under 355px rows at 1440, the 2.4x cap). The photos of the last rows are broken into
+     rows again, each filling the width, so that together they stand as near as they can to the height the rows above
+     stand at (their median): a row can give photos to the next or take them from it, and a lone landscape may fill a
+     row of its own where the rows above are that tall (a phone). Each photo of those rows, and of the row before them,
+     gets its width as its flex basis (a breath under it, which the flex grow takes up), so the browser breaks the rows
+     where they were chosen; the rows above are left as the browser broke them. When no choice keeps every row within
+     1.3 times that height (or the farthest row above), the last row is filled only if it stays under 1.5 times it, else
+     it keeps the rows' base height and ends short. Measured when a grid's width changes (a day opening, a turned phone),
+     never while it is hidden. */
   function fillLast(g) {
     var W = g.clientWidth; if (!W) { g._fw = 0; return; }
     if (W === g._fw) return; g._fw = W;
     var cells = g.querySelectorAll(".gf-ph"), n = cells.length; if (!n) return;
+    /* from the browser's own rows */
     g.classList.remove("is-fill");
-    var top = cells[n - 1].offsetTop, k = 0, sum = 0;
-    for (var i = n - 1; i >= 0 && cells[i].offsetTop === top; i--) { k++; sum += parseFloat(cells[i].style.getPropertyValue("--r")) || 1.5; }
-    if (k < 2) return;
+    (g._fx || []).forEach(function (c) { c.style.removeProperty("flex-basis"); }); g._fx = [];
     var cs = getComputedStyle(g), gap = parseFloat(cs.columnGap) || 0, base = parseFloat(cs.getPropertyValue("--h")) || 0;
-    if (!base || (W - gap * (k - 1)) / sum <= base * 2.4) g.classList.add("is-fill");
+    if (!base) return;
+    var r = [], rows = [], top = null, i;
+    for (i = 0; i < n; i++) {
+      r.push(parseFloat(cells[i].style.getPropertyValue("--r")) || 1.5);
+      var t = cells[i].offsetTop; if (t !== top) { rows.push(i); top = t; }
+    }
+    rows.push(n);                                  /* rows[k] is row k's first photo; the last entry closes the last row */
+    var nr = rows.length - 1;
+    function hOf(a, b) { var sum = 0; for (var q = a; q < b; q++) sum += r[q]; return (W - gap * (b - a - 1)) / sum; }   /* photos a..b-1 filling one row */
+    function fix(a, b, h) { for (var q = a; q < b; q++) { cells[q].style.flexBasis = Math.max(1, r[q] * h - 0.3).toFixed(2) + "px"; g._fx.push(cells[q]); } }
+    /* the last R rows' photos broken again: best[e] sums each row's squared distance from T (as a log ratio, so taller
+       and shorter weigh alike) over the first e photos, so every row comes as near T as the photos allow; worst[e] is
+       the farthest row of that choice, kept if no row is farther than 1.3 times T, or than the farthest row above.
+       Three rows first; where they cannot balance (a run of portraits), five, then eight. */
+    function tail(R) {
+      var above = [], k;
+      for (k = 0; k < nr - R; k++) above.push(hOf(rows[k], rows[k + 1]));
+      above.sort(function (a, b) { return a - b; });
+      var T = above.length >= 3 ? above[above.length >> 1] : base * 1.15, tol = Math.log(1.35);
+      for (k = 0; k < above.length; k++) tol = Math.max(tol, Math.abs(Math.log(above[k] / T)));
+      var s0 = rows[nr - R], m = n - s0, best = [0], worst = [0], cut = [0];
+      for (var e = 1; e <= m; e++) {
+        best[e] = Infinity; worst[e] = Infinity; cut[e] = e - 1;
+        for (var q = e - 1; q >= 0; q--) {
+          var hh = hOf(s0 + q, s0 + e); if (hh < T / 2) break;
+          var dv = Math.log(hh / T), c = best[q] + dv * dv;
+          if (c < best[e]) { best[e] = c; worst[e] = Math.max(worst[q], Math.abs(dv)); cut[e] = q; }
+        }
+      }
+      return { s0: s0, m: m, cut: cut, ok: worst[m] <= tol, T: T };
+    }
+    var plan = null, R0 = [3, 5, 8];
+    for (i = 0; i < R0.length && !plan; i++) { var R = Math.min(R0[i], nr), pl = tail(R); if (pl.ok) plan = pl; if (R === nr) break; }
+    if (plan) {
+      if (plan.s0 > 0) { var p0 = rows[rows.indexOf(plan.s0) - 1]; fix(p0, plan.s0, hOf(p0, plan.s0)); }     /* the row before keeps its photos */
+      for (var e2 = plan.m; e2 > 0; e2 = plan.cut[e2]) fix(plan.s0 + plan.cut[e2], plan.s0 + e2, hOf(plan.s0 + plan.cut[e2], plan.s0 + e2));
+      g.classList.add("is-fill");
+    } else if (n - rows[nr - 1] >= 2 && hOf(rows[nr - 1], n) <= tail(Math.min(3, nr)).T * 1.5) g.classList.add("is-fill");
   }
   var grids = [].slice.call(d.querySelectorAll(".gf-grid"));
   if (w.ResizeObserver) { var gro = new ResizeObserver(function (es) { es.forEach(function (e) { fillLast(e.target); }); }); grids.forEach(function (g) { gro.observe(g); }); }

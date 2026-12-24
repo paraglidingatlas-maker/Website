@@ -173,8 +173,9 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
 /* the photos: justified rows at their own ratio, in the order shot; no crop, no shop */
 .gf-grid{display:flex;flex-wrap:wrap;gap:4px;--h:114px}
 .gf-grid::after{content:"";flex-grow:999}
-/* a last row of two photos or more fills the width like the rows above it (audit 22 Dec 2026, 5.6, media-12); a single
-   photo keeps its own size. v4-gallery.js counts the last row and sets .is-fill */
+/* the grid ends flush like the rows above it, its last rows balanced (audit 22 Dec 2026, 5.6, media-12, and its repair):
+   v4-gallery.js breaks the last three rows again near the rows' height, gives their photos their widths, and sets
+   .is-fill; when no balance holds, a last row that would come out too tall keeps the base height and ends short */
 .gf-grid.is-fill::after{display:none}
 .gf-ph{position:relative;flex-grow:var(--r);flex-basis:calc(var(--r) * var(--h));min-width:0;background:color-mix(in srgb,var(--c) 34%,var(--bg));transition:opacity .25s var(--gf-ease)}
 .gf-ph a{display:block;-webkit-tap-highlight-color:transparent}
