@@ -288,6 +288,13 @@ def label(task):
     return "Task " + task[1:] if task.startswith("T") else {"P": "Practice"}.get(task, task)
 
 
+def stop_name(lab):
+    """a stop's name on the task line: "Practice", the one long single word among them, may break with a hyphen
+    where a phone's eight columns cannot hold it (audit 22 Dec 2026, 5.3, repair: at 320px it ran into "Task 1",
+    0.3px apart); elsewhere the soft hyphen stays unseen"""
+    return lab.replace("Practice", "Prac&shy;tice")
+
+
 def days(comp):
     """[(task, label, [photo rows])] for every task of the comp, in order, empty tasks included (they say when)"""
     rows = photos(comp)
@@ -625,17 +632,17 @@ def render(comp):
         if filmday:
             tps.append('<li class="gf-tp" data-i="%d" data-film-only><a href="#%s"><i class="gf-dot" aria-hidden="true"></i><b>%s</b>'
                        '<span class="gf-tp-d">%s</span><span class="gf-tp-s ev-tp-s">%s</span></a></li>'
-                       % (i, sid(task), lab, dm or "Film", "Film" if dm else ""))
+                       % (i, sid(task), stop_name(lab), dm or "Film", "Film" if dm else ""))
         elif why:
             tps.append('<li class="gf-tp" data-i="%d" data-cancel data-state="cancelled"><a href="#%s"><i class="gf-dot" aria-hidden="true"></i><b>%s</b>'
                        '<span class="gf-tp-d">%s</span><span class="gf-tp-s"><span data-s="cancelled">Cancelled</span></span></a></li>'
-                       % (i, sid(task), lab, dm or "Cancelled"))
+                       % (i, sid(task), stop_name(lab), dm or "Cancelled"))
         else:
             tps.append('<li class="gf-tp" data-i="%d"><a href="#%s"><i class="gf-dot" aria-hidden="true"></i><b>%s</b>'
                      '<span class="gf-tp-d">%s</span><span class="gf-tp-s"><span data-s="photos">%s%s</span>'
                      '<span data-s="today">Photos tonight</span><span data-s="coming">Photos coming</span>'
                      '<span data-s="soon">To come</span></span></a></li>'
-                     % (i, sid(task), lab, dm or nphotos(n), nphotos(n) if dm else "",
+                     % (i, sid(task), stop_name(lab), dm or nphotos(n), nphotos(n) if dm else "",
                         '<span class="gf-tp-f"> + film</span>' if fm else ""))
         story = c.get("stories", {}).get(task)
         vids = [v for v in c.get("videos", {}).get(task, [])]
@@ -929,14 +936,14 @@ def render_films(comp):
             d1, d2 = (lens, "Out " + dd) if c.get("tp") == "len" else (dd, lens)
             tps.append('<li class="gf-tp%s" data-i="%d" data-state="film"><a href="#%s"%s><i class="gf-dot" aria-hidden="true"></i><b>%s</b>'
                        '<span class="gf-tp-d">%s</span><span class="gf-tp-s">%s</span></a></li>'
-                       % (" is-open" if i == start else "", i, s, ' aria-current="true"' if i == start else "", lab, d1, d2))
+                       % (" is-open" if i == start else "", i, s, ' aria-current="true"' if i == start else "", stop_name(lab), d1, d2))
             n = len(vs)
             head = ('<p class="gf-dh-r"><span>%s</span></p>' % ("%d %s" % (n, c["word"][1]) if n > 1 else "1 " + c["word"][0]))
             body = "".join(chapter(comp, v, i == start) for v in vs)
             st = "film"
         else:
             tps.append('<li class="gf-tp" data-i="%d" data-state="none"><a href="#%s"><i class="gf-dot" aria-hidden="true"></i><b>%s</b>'
-                       '<span class="gf-tp-d">%s</span><span class="gf-tp-s">&nbsp;</span></a></li>' % (i, s, lab, c["none"]))
+                       '<span class="gf-tp-d">%s</span><span class="gf-tp-s">&nbsp;</span></a></li>' % (i, s, stop_name(lab), c["none"]))
             head = '<p class="gf-dh-r"><span>%s</span></p>' % c["none"]
             body = ('<div class="ev-none"><p class="ev-none-t">%s, %s</p><p>%s</p></div>'
                     % (lab, c["none"].lower(), c["none_line"] % lab))
