@@ -12,10 +12,19 @@ Written: prototypes/v4/img/library/stills/s/<slug>.webp (square, 640 at most), w
 and r/<slug>.webp (the whole thumbnail, 480x270). Never larger than the thumbnail's own pixels: a crop smaller than the target is written at its own size
 (Lanczos when it is reduced), so nothing is upscaled here. The grade is the same for all: colour eased, a touch darker and warmer, so 85 thumbnails
 read as one set; then a light unsharp mask (radius 1.2, 60 %, threshold 2). The record keeps, for the p crop, where the face sits down it
-("pface": [top, eyes, chin] as fractions of the crop's height; the phone frames the landing still with it)."""
-import argparse, json, os
+("pface": [top, eyes, chin] as fractions of the crop's height; the phone frames the landing still with it).
+
+    python3 tools/library_stills.py --raw DIR --films
+
+--films (audit 22 Dec 2026, 7.7) writes only l/<slug>.webp for the films of the library's "Films and short pieces" band: the
+whole thumbnail at 960x540, graded and sharpened as the rest, for the band's lead film, which shows it about 700 px wide (the
+416 px row still was stretched there). It needs no OpenCV; neither do grade() and finish(), which tools/library_heads.py uses."""
+import argparse, json, os, re
 import numpy as np
-import cv2
+try:
+    import cv2                    # the face finder and the cuts; --films and the grade below do without it
+except ImportError:               # pragma: no cover
+    cv2 = None
 from PIL import Image, ImageEnhance, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,12 +57,38 @@ def face_down(pil, cas):
     return [round(y / H, 3), round((y + .42 * h) / H, 3), round(min(1, (y + 1.02 * h) / H), 3)]
 
 
+def films(raw):
+    """l/<slug>.webp: the whole thumbnail, 960x540 (never upscaled), for each film of the library's films band (the links in
+    its .v4l-film-g grid on prototypes/v4/library-e1.html); the thumbnail is DIR/<video_id>.jpg as for the other stills"""
+    page = open(os.path.join(ROOT, "prototypes", "v4", "library-e1.html"), encoding="utf-8").read()
+    band = page[page.index('<div class="v4l-film-g">'):page.index('<div class="v4l-films-ft">')]
+    slugs = list(dict.fromkeys(re.findall(r'<a class="v4l-film[^"]*" href="episodes/([^".]+)\.html"', band)))
+    vid = {e["slug"]: e.get("video_id") for e in json.load(open(META))}
+    os.makedirs(os.path.join(OUT, "l"), exist_ok=True)
+    done = 0
+    for slug in slugs:
+        p = os.path.join(raw, (vid.get(slug) or slug) + ".jpg")
+        if not vid.get(slug) or not os.path.exists(p):
+            print("missing", slug); continue
+        im = Image.open(p).convert("RGB")
+        if im.size[0] > 960:
+            im = im.resize((960, round(960 * im.size[1] / im.size[0])), Image.LANCZOS)
+        finish(im).save(os.path.join(OUT, "l", slug + ".webp"), quality=80, method=6)
+        done += 1
+    print("film stills (l):", done, "of", len(slugs))
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--raw", required=True); ap.add_argument("--sheet", default="")
     # --missing (chat 34): only the episodes with no still yet; an episode with no video takes its own artwork
     # (assets/podcast/artwork/<slug>.jpg, 1280x720) in place of the thumbnail
     ap.add_argument("--missing", action="store_true")
+    ap.add_argument("--films", action="store_true")
     a = ap.parse_args()
+    if a.films:
+        return films(a.raw)
+    if cv2 is None:
+        raise SystemExit("library_stills: the face finder needs OpenCV (pip install opencv-python-headless)")
     rec = json.load(open(REC)) if os.path.exists(REC) else {}
     cas = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     ART = os.path.join(ROOT, "assets", "podcast", "artwork")

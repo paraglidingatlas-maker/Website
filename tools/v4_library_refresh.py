@@ -196,6 +196,8 @@ def main():
     ng = len(guest_list(eps))
     sub(r'data-all="All \d+ guests" data-few="Fewer guests">All \d+ guests', 'data-all="All %d guests" data-few="Fewer guests">All %d guests' % (ng, ng))
     sub(r'<div class="v4l-topics">.*?</div>', lambda _m: '<div class="v4l-topics">%s</div>' % topics(eps), 1)
+    sub(r'(<a class="v4-next-a" href="tags.html">Topics <i aria-hidden="true">&rarr;</i></a>)(?:<div class="v4l-next-t">.*?</div>)?',
+        lambda _m: _m.group(1) + next_topics(eps), 1)
     sub(r'(<span class="v4l-hn">All )\d+( Conversations</span>)', r"\g<1>%d\2" % N)
     sub(r'<div class="v4l-list">.*?</div><button class="v4l-more" type="button">Show \d+ more</button>',
         lambda _m: '<div class="v4l-list">%s</div><button class="v4l-more" type="button">Show %d more</button>'
@@ -225,7 +227,11 @@ SHELF_SUB = None
 
 def shelf(k, on, d, page):
     old = re.search(r'<button class="v4l-si" type="button" data-sh="%d".*?</button>' % k, page, re.S).group(0)
-    sub = re.search(r'<i>([^<]*)</i><em class="v4l-si-new"', old).group(1)
+    sub = re.search(r'<i(?: class="v4-dots")?>((?:(?!</i>).)*)</i><em class="v4l-si-new"', old).group(1)
+    # the shelf's series as pieces with a dot between them that never ends or starts a line, a series never parted
+    # (.v4-dots; audit 22 Dec 2026, 7.7: "· Resources, Tools and Tips" began a line, "Brand / Stories" parted)
+    parts = re.findall(r"<span>([^<]*)</span>", sub) or [p.strip() for p in sub.split(" · ")]
+    sub = '<i class="v4-dots">%s</i>' % " ".join("<span>%s</span>" % p for p in parts)
     name = d["shelves"][k]
     num = [e for e in on if e["n"].isdigit() and e["i"]]
     new = max(num, key=lambda e: int(e["n"])) if num else None
@@ -235,7 +241,7 @@ def shelf(k, on, d, page):
     out = '<button class="v4l-si" type="button" data-sh="%d"%s><em class="v4l-si-no">%02d</em>' % (
         k, ' data-bd="img/library/stills/w/%s.webp"' % new["i"] if new else "", k + 1)
     out += ('<span class="v4l-si-st"><img src="img/library/stills/t/%s.webp" alt="" width="416" height="234" loading="lazy" decoding="async"></span>' % new["i"]) if new else ""
-    out += '<span class="v4l-si-tx"><b>%s</b><span class="v4l-si-sub"><i>%s</i>' % (E(name), sub)
+    out += '<span class="v4l-si-tx"><b>%s</b><span class="v4l-si-sub">%s' % (E(name), sub)
     if new:
         out += '<em class="v4l-si-new" aria-hidden="true">Newest · Ep %s · %s<small>%s · %s</small></em>' % (new["n"], E(new["t"].strip()), E(new["g"]), new["d"])
     out += '</span></span><svg class="v4l-si-rg" viewBox="0 0 150 26" aria-hidden="true"><line x1="0" y1="25.5" x2="150" y2="25.5"/>%s</svg>' % rects
@@ -267,36 +273,31 @@ INI_CSS = ('.v4l-g-ini{display:flex;align-items:center;justify-content:center;ba
            '.v4l-g-ini b{font-family:var(--font-display,inherit);font-weight:600;font-size:clamp(1.1rem,2.4vw,1.6rem);letter-spacing:.04em;color:#ff7517}')
 
 
-def artwork_only(slug, rec):
-    """a still cut from the episode's own artwork (no video, so no face): a title card, not a portrait"""
-    r = rec.get(slug, {})
-    return not r.get("video_id") and "no face" in r.get("how", "")
-
-
 def guests(eps, page="", rec=None):
+    """the tiles of Who Is Talking: a head crop of the guest (tools/library_heads.py: from a one-guest episode's portrait
+    still, or set by hand on the thumbnail), or, for every guest without a photo of their own, their initials on the
+    site's dark card (audit 22 Dec 2026, 7.7)"""
+    import library_heads
     rec = rec or {}
-    # a guest already on the page keeps the picture chosen for them there
-    kept = dict(re.findall(r'data-g="([^"]+)"[^>]*><span class="v4l-g-im"><img src="img/library/stills/s/([^."]+)\.webp', page))
+    hand = library_heads.load_hand()
+    # a guest already on the page keeps the episode whose picture was chosen for them there
+    kept = {html.unescape(n): s for n, s in re.findall(
+        r'data-g="([^"]+)"[^>]*><span class="v4l-g-im"><img src="img/library/stills/[sh]/([^."]+?)(?:--[a-z0-9-]+)?\.webp', page)}
     out = []
     for i, (n, es) in enumerate(guest_list(eps)):
-        solo = [e for e in es if "&" not in e["g"]] or es
-        withface = [e for e in solo if e.get("fy")] or solo
-        e = max(withface, key=lambda e: (e["d"] and date(e["d"]) or D.date(1, 1, 1)))
-        pic = kept.get(html.unescape(n) and E(n), e["i"])
-        if not os.path.exists(os.path.join(STILLS, "s", pic + ".webp")):
-            pic = e["i"]
+        pic = library_heads.pick(n, es, rec, hand, kept.get(n))
         more = i >= 10
+        cls, idx = (" v4l-g-more", ' style="--i:%d"' % (i - 10)) if more else ("", "")
         n_ = ('<small class="v4l-g-n" aria-hidden="true">&times;%d</small>' % len(es)) if len(es) > 1 else ""
-        if artwork_only(pic, rec):           # no portrait of this guest: their initials on the site's dark card
+        if not pic:
             ini = "".join(w[0] for w in re.findall(r"[A-Za-zÀ-ÿ]+", n)[:2]).upper()
             out.append('<button class="v4l-g%s" type="button" data-g="%s"%s><span class="v4l-g-im v4l-g-ini"><b aria-hidden="true">%s</b>%s</span>'
-                       '<span class="v4l-g-nm">%s</span></button>' % (" v4l-g-more" if more else "", E(n), ' style="--i:%d"' % (i - 10) if more else "", E(ini), n_, E(n)))
+                       '<span class="v4l-g-nm">%s</span></button>' % (cls, E(n), idx, E(ini), n_, E(n)))
             continue
-        w, h = Image.open(os.path.join(STILLS, "s", pic + ".webp")).size
-        out.append('<button class="v4l-g%s" type="button" data-g="%s"%s%s><span class="v4l-g-im"><img src="img/library/stills/s/%s.webp" alt="" '
+        w, h = Image.open(os.path.join(V4, pic)).size
+        out.append('<button class="v4l-g%s" type="button" data-g="%s"%s%s><span class="v4l-g-im"><img src="%s" alt="" '
                    'loading="lazy" decoding="async" width="%d" height="%d">%s</span><span class="v4l-g-nm">%s</span></button>'
-                   % (" v4l-g-more" if more else "", E(n), ' data-host="1"' if n == HOST else "", ' style="--i:%d"' % (i - 10) if more else "",
-                      pic, w, h, ('<small class="v4l-g-n" aria-hidden="true">&times;%d</small>' % len(es)) if len(es) > 1 else "", E(n)))
+                   % (cls, E(n), ' data-host="1"' if n == HOST else "", idx, pic, w, h, n_, E(n)))
     return "".join(out)
 
 
@@ -306,7 +307,20 @@ def topics(eps):
                    for t, k in sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:14])
 
 
+def reels():
+    """{slug: running time} for the highlight reels in the list: the times the Media page shows for the same films
+    (tools/v4_media.py V, read from YouTube), as "6:53" (audit 22 Dec 2026, 7.7: the reels had no number and no length)"""
+    from v4_media import V
+    return {v[5]: v[3] for v in V.values() if v[5]}
+
+
+REELS = None
+
+
 def row(e, d):
+    global REELS
+    if REELS is None:
+        REELS = reels()
     sh = d["shelves"][e["sh"]]
     if e["i"]:
         st = ('<img src="img/library/stills/t/{i}.webp" srcset="img/library/stills/u/{i}.webp 288w, img/library/stills/t/{i}.webp 416w" '
@@ -314,12 +328,31 @@ def row(e, d):
     else:
         ser = next((k for k, v in d["sx"].items() if v == e["sh"]), "")
         st = '<span class="v4l-nost"><b>%s</b><i>%s</i></span>' % (e["n"], E(ser))
-    tm = " · ".join(x for x in (e["n"], "%d min" % e["m"] if e["m"] and e["n"] else "", sh) if x)
+    reel = REELS.get(e["s"]) if not e["n"] else None
+    no = e["n"] or ("Reel" if reel else "")
+    ln = "%d min" % e["m"] if e["m"] and e["n"] else (reel or "")
+    # the phone's line under the title: number and length, their dot never ending a line (.v4-dots), and the shelf on
+    # a line of its own (audit 7.7; it was cut to "Lives i..." after them)
+    tm = ('<span class="v4-dots">%s</span>' % " ".join("<span>%s</span>" % x for x in (no, ln) if x) if no or ln else "") + \
+        '<span class="v4l-tm-sh">%s</span>' % sh
     return ('<a class="v4l-row" href="episodes/{s}.html" data-s="{s}"><span class="v4l-no">{n}</span><span class="v4l-dt">{dt}</span>'
             '<span class="v4l-st">{st}</span><span class="v4l-tt"><b>{t}</b><span>{g}</span><small class="v4l-tm">{tm}</small></span>'
             '<span class="v4l-sh">{sh}</span><span class="v4l-ln">{ln}</span><span class="v4l-go" aria-hidden="true">&rarr;</span></a>').format(
-        s=e["s"], n=e["n"], dt=e["d"] or "<i>date to supply</i>", st=st, t=E(e["t"]), g=E(e["g"] or ser_of(e, d)), tm=tm, sh=sh,
-        ln="%d min" % e["m"] if e["m"] and e["n"] else "")
+        s=e["s"], n=no, dt=e["d"] or "<i>date to supply</i>", st=st, t=E(e["t"]), g=E(e["g"] or ser_of(e, d)), tm=tm, sh=sh, ln=ln)
+
+
+def next_topics(eps, k=4):
+    """the closing "Topics" band's chips: the k most used topics that have a page of their own (tags/<slug>.html),
+    with their count, as the finder's topic chips (audit 22 Dec 2026, 7.7)"""
+    c = Counter(t for e in eps for t in e["k"] if t != "Paragliding")
+    out = []
+    for t, n in sorted(c.items(), key=lambda kv: (-kv[1], kv[0])):
+        slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", t.lower())).strip("-")
+        if os.path.exists(os.path.join(V4, "tags", slug + ".html")):
+            out.append('<a class="v4l-t" href="tags/%s.html">%s <small>%d</small></a>' % (slug, E(t), n))
+        if len(out) == k:
+            break
+    return '<div class="v4l-next-t">%s</div>' % "".join(out)
 
 
 def ser_of(e, d):
