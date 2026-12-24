@@ -6,11 +6,11 @@
    menu) stops both the card and the switch. */
 (function () {
   var D = document, KEY = "pa-lang", LANGS = ["de", "fr", "es", "zh"];
-  var T = {
-    de: ["Auf Deutsch", "Diese Seite gibt es auch auf Deutsch.", "Auf Deutsch lesen", "Weiter auf Englisch"],
-    fr: ["En français", "Cette page existe aussi en français.", "Lire en français", "Rester en anglais"],
-    es: ["En español", "Esta página también está en español.", "Leer en español", "Seguir en inglés"],
-    zh: ["简体中文", "本页面也有简体中文版。", "阅读中文版", "继续浏览英文版"]
+  var T = {   // [the link, "stay in English" for the close button]
+    de: ["Diese Seite auf Deutsch lesen", "Weiter auf Englisch"],
+    fr: ["Lire cette page en français", "Rester en anglais"],
+    es: ["Leer esta página en español", "Seguir en inglés"],
+    zh: ["阅读本页中文版", "继续浏览英文版"]
   };
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -44,23 +44,21 @@
   var card = D.createElement("aside");
   card.className = "v4-lhint";
   card.setAttribute("lang", hl);
-  card.setAttribute("aria-label", t[0]);
   card.innerHTML =
-    '<span class="v4-lhint-k"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" ' +
-    'stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>' +
-    t[0] + '</span><p></p><div class="v4-lhint-b"><a class="v4-lhint-go"></a><button type="button" class="v4-lhint-no"></button></div>' +
-    '<button type="button" class="v4-lhint-x" aria-label="' + t[3] + '"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" ' +
-    'fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-  card.querySelector("p").textContent = t[1];
+    '<a class="v4-lhint-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>' +
+    '<span></span><i aria-hidden="true">&rarr;</i></a><button type="button" class="v4-lhint-x"><svg viewBox="0 0 24 24" width="12" height="12" ' +
+    'aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   var go = card.querySelector(".v4-lhint-go");
-  go.textContent = t[2];
+  go.querySelector("span").textContent = t[0];
   go.href = alt[want] + location.search + location.hash;
   go.hreflang = hl;
   go.addEventListener("click", function () { set(want); });
-  function stay() { set("en"); card.classList.remove("is-in"); setTimeout(function () { card.remove(); }, 400); }
-  card.querySelector(".v4-lhint-no").textContent = t[3];
-  card.querySelector(".v4-lhint-no").addEventListener("click", stay);
-  card.querySelector(".v4-lhint-x").addEventListener("click", stay);
+  var x = card.querySelector(".v4-lhint-x");
+  x.setAttribute("aria-label", t[1]);
+  x.title = t[1];
+  function stay() { set("en"); card.classList.remove("is-in"); setTimeout(function () { card.remove(); }, 500); }
+  x.addEventListener("click", stay);
   D.addEventListener("keydown", function (e) { if (e.key === "Escape" && card.isConnected) stay(); });
 
   // the card hangs under the language menu's globe, its pointer on the globe, and scrolls away with the nav
@@ -68,10 +66,10 @@
     var g = D.querySelector(".v4-lang summary");
     if (!g || !card.isConnected) return;
     var r = g.getBoundingClientRect(), vw = D.documentElement.clientWidth, w = card.offsetWidth;
-    var cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w + 48));
+    var cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w / 2));
     card.style.left = left + "px";
-    card.style.top = (r.bottom + window.scrollY + 12) + "px";
-    card.style.setProperty("--lh-px", (cx - left - 5) + "px");
+    var nav = g.closest("nav"), below = nav ? Math.max(r.bottom, nav.getBoundingClientRect().bottom) : r.bottom;
+    card.style.top = (below + window.scrollY + 10) + "px";
   }
   window.addEventListener("resize", place);
   function show() {
