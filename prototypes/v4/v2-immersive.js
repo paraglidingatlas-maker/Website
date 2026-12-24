@@ -1527,3 +1527,43 @@ frame();
 }
 if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 })();
+(function () {
+"use strict";
+var d = document, w = window;
+function init() {
+var cols = [].slice.call(d.querySelectorAll("footer .v4f-on .footer-col:not(.footer-brand)")).filter(function (c) { return c.querySelector("h2"); });
+if (!cols.length || !w.matchMedia) return;
+var mq = w.matchMedia("(max-width:35em)");
+cols.forEach(function (c, i) {
+var h = c.querySelector("h2"), box = d.createElement("div");
+box.className = "v4f-c"; box.id = "v4f-c" + i;
+while (h.nextSibling) box.appendChild(h.nextSibling);
+c.appendChild(box);
+c._h = h; c._words = h.innerHTML;
+});
+function fold(on) {
+cols.forEach(function (c) {
+var h = c._h;
+if (on && !c.classList.contains("v4f-fold")) {
+var b = d.createElement("button");
+b.type = "button"; b.className = "v4f-t";
+b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", c.lastChild.id);
+b.innerHTML = c._words + '<i aria-hidden="true"></i>';
+b.addEventListener("click", function () {
+var open = c.classList.toggle("is-open");
+b.setAttribute("aria-expanded", open ? "true" : "false");
+});
+h.innerHTML = ""; h.appendChild(b);
+c.classList.add("v4f-fold");
+} else if (!on && c.classList.contains("v4f-fold")) {
+h.innerHTML = c._words;
+c.classList.remove("v4f-fold", "is-open");
+}
+});
+}
+fold(mq.matches);
+if (mq.addEventListener) mq.addEventListener("change", function (e) { fold(e.matches); });
+else if (mq.addListener) mq.addListener(function (e) { fold(e.matches); });
+}
+if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+})();

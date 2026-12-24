@@ -3976,6 +3976,43 @@ html .v4-hit-chips a:is(:hover,:focus-visible){background:rgba(255,255,255,.09);
 @media (pointer:coarse){ html .v4-hits .v4-hit-chips a{min-height:44px;} }
 html .v4-menu-in:has(.v4-hits:not(:empty)) .v4-menu-now{display:none;}
 
+/* 10.4 The footer: its contents stay as the owner chose them (28 and 29 Oct); only how they sit changes. "Listen on" is
+   set as the menus' headings are, and from a large phone up it leads the row of platforms, level with its first
+   line, the hairline over the whole row. On a phone the four menus fold under their headings (src/v2-immersive.js,
+   part 23), one under the other, each heading a 52px row with its chevron, so the footer is about half as tall. */
+html .v4f-k .footer-listen-label{font-family:var(--font-display);color:var(--white);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+@media (min-width:35.01em){
+  html .footer-content.v4f-on{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.6rem;}
+  html .footer-content.v4f-on > .footer-top{grid-column:1 / -1;margin-bottom:0;border-bottom:1px solid;
+    border-image:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent) 1;}
+  html .footer-content.v4f-on > .v4f-k{grid-column:1;align-self:baseline;padding:1.5rem 0 0;}
+  html .footer-content.v4f-on > .footer-bottom{grid-column:2;align-self:baseline;border-top:0;}
+}
+@media (max-width:35em){
+  html .footer-top:has(> .v4f-fold){grid-template-columns:minmax(0,1fr);row-gap:0;}
+  html .footer-top:has(> .v4f-fold) > .footer-brand{margin-bottom:var(--sp-3);}
+  html .footer-col.v4f-fold{border-top:1px solid var(--line);}
+  html .footer-col.v4f-fold:last-child{border-bottom:1px solid var(--line);}
+  html .footer-col.v4f-fold h2{margin:0;padding:0;border:0;border-image:none;}
+  html .v4f-t{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:52px;margin:0;padding:0;
+    background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;}
+  html .v4f-t i{flex:none;width:8px;height:8px;margin-right:4px;border-right:1.5px solid var(--gray-light);border-bottom:1.5px solid var(--gray-light);
+    transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease);}
+  html .footer-col.v4f-fold.is-open .v4f-t i{transform:translateY(2px) rotate(225deg);}
+  html .footer-col.v4f-fold:not(.is-open) > .v4f-c{display:none;}
+  html .footer-col.v4f-fold > .v4f-c{padding:0 0 .8rem;}
+  html .v4f-t:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+  /* "Listen on" then heads its platforms as a menu's heading heads its links, a step under the last menu */
+  html .footer-top:has(> .v4f-fold){padding-bottom:0;margin-bottom:0;}
+  html .v4f-on:has(.v4f-fold) .v4f-k{padding:var(--sp-4) 0 .35rem;}
+  html .v4f-on:has(.v4f-fold) .v4f-k .footer-listen-label{margin-top:0;}
+  html .v4f-on:has(.v4f-fold) .footer-bottom.v4f{border-top:0;padding-top:0;}
+}
+@media (prefers-reduced-motion:reduce){ html .v4f-t i{transition:none;} }
+/* the platforms and the small links under the line never break inside a word (a translated page's "Coo-kies", beside
+   its EN mark, broke over two lines on a phone) */
+html footer :is(.v4f-ls,.v4f-lg) a{white-space:nowrap;}
+
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
