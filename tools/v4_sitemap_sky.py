@@ -472,7 +472,9 @@ MARKS_CSS = (
     ".sky-alt-sc b{font-size:.78rem;font-weight:500;color:var(--gray-light)}"
     ".sky-alt-sc .top{position:absolute;top:-1.6rem;left:0;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);white-space:nowrap}"
     # the horizon: the trips rising over the mountain line, and the named stars
-    ".sky-hz{position:relative;z-index:1;height:clamp(200px,20vw,250px);overflow:hidden;background:"
+    # (as tall below 1250px as above it: six planets and their words, two lines for the longer ones, keep under the
+    # named stars at every width; at 200px the words rose into them)
+    ".sky-hz{position:relative;z-index:1;height:250px;overflow:hidden;background:"
     "radial-gradient(1px 1px at 12% 22%,color-mix(in srgb,var(--white) 55%,transparent),transparent),"
     "radial-gradient(1px 1px at 31% 48%,color-mix(in srgb,var(--white) 40%,transparent),transparent),"
     "radial-gradient(1px 1px at 57% 26%,color-mix(in srgb,var(--white) 50%,transparent),transparent),"
@@ -485,7 +487,11 @@ MARKS_CSS = (
     ".sky-hz .sky-hz-k{position:absolute;z-index:2;left:var(--edge-x);top:clamp(.8rem,1.4vw,1.1rem);font-size:.7rem;letter-spacing:.16em;"
     "text-transform:uppercase;color:var(--orange);white-space:nowrap}"
     ".sky-hz ul{list-style:none;margin:0;padding:0}"
-    ".sky-pl li{position:absolute;left:var(--x);bottom:0;transform:translateX(-50%)}"
+    # (a planet's box as wide as its words, up to its share of the band, so neighbours never meet: at the band's right
+    # end the room left before the edge narrowed it and "Planned for June 2027" broke, while India's months ran into
+    # its neighbours' between 760 and 1100px; a long line breaks in balance)
+    ".sky-pl li{position:absolute;left:var(--x);bottom:0;transform:translateX(-50%);width:max-content;max-width:16%}"
+    ".sky-pl small{text-wrap:balance}"
     ".sky-pl a{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center}"
     ".sky-pl .o{display:block;width:var(--r);height:var(--r);border-radius:50%;overflow:hidden;margin-bottom:calc(var(--r) * -.32);"
     "box-shadow:0 0 0 1px color-mix(in srgb,var(--orange) 45%,transparent),0 0 34px 6px color-mix(in srgb,var(--orange) 22%,transparent);"
@@ -518,6 +524,50 @@ MARKS_CSS = (
 )
 
 
+# a trip of the trip data that the tree lacks joins it with this photograph (a 96px square, tools/v4_card_copies.py)
+TRIP_THUMB = {"norway": "img/norway/lofoten-thumb.webp"}
+
+
+def sync_trips(page):
+    """Every place of the trip data (tools/v4_expeditions.py PLACES, which Enquire, Every Departure and the counts read
+    too) is one of the sitemap's trips: a place its tree lacks joins the Trips branch, after the trips with dates set
+    when its own dates are set (else at the end), with its page, its month and its photograph, so the ground's list and
+    the horizon's planets name it (audit 22 Dec 2026, 2.2, repair: Norway was missing). The branch's count of
+    destinations is tools/v4_counts.py's. Idempotent."""
+    import calendar
+    import v4_expeditions as X
+    m = re.search(r"(window\.SITEMAP_SKY = )(\{.*?\})(;?\s*</script>)", page, re.S)
+    if not m:
+        fail("no SITEMAP_SKY tree in sitemap.html")
+    sky = json.loads(m.group(2))
+    kids = next(c for c in sky["tree"]["children"] if c["label"] == "Trips")["children"]
+
+    def has(p):
+        return any(c.get("kind") == "trip" and re.search(r"(?:/%s\.html|trip=%s)$" % (p["id"], p["id"]), c["url"]) for c in kids)
+    added = []
+    for p in X.PLACES:
+        if has(p):
+            continue
+        if p["id"] not in TRIP_THUMB:
+            fail("a trip with no photograph for the sitemap: %s (TRIP_THUMB)" % p["id"])
+        months = sorted({(y, mo) for (y, mo, _, _) in p["deps"]})
+        if p["status"] == "planned":
+            sub = "Planned for %s" % p["when"]
+        elif len(months) == 1:
+            sub = "%s %d" % (calendar.month_name[months[0][1]], months[0][0])
+        else:
+            sub = "%s to %s" % (calendar.month_name[months[0][1]], calendar.month_name[months[-1][1]])
+        node = {"label": p["name"], "kind": "trip", "url": (p["more"] or p["book"])[1], "img": TRIP_THUMB[p["id"]], "sub": sub}
+        trips = [i for i, c in enumerate(kids) if c.get("kind") == "trip"]
+        dated = [i for i in trips if kids[i]["url"].startswith("destinations/")]
+        at = (dated[-1] + 1 if dated else 0) if p["status"] == "set" else (trips[-1] + 1 if trips else 0)
+        kids.insert(at, node)
+        added.append(p["name"])
+    if not added:
+        return page
+    return page[:m.start(2)] + json.dumps(sky, ensure_ascii=False) + page[m.end(2):]
+
+
 def landmarks(page):
     """The landmarks (see the docstring): the frame inside .sky-view and the horizon under it."""
     m = re.search(r"window\.SITEMAP_SKY = (\{.*?\});?\s*</script>", page, re.S)
@@ -548,6 +598,8 @@ def landmarks(page):
     xs, rs = ["16%", "38%", "62%", "84%"], ["104px", "124px", "112px", "96px"]
     if len(trips) == 5:          # Panchgani, a fifth trip (chat 11)
         xs, rs = ["10%", "30%", "50%", "70%", "90%"], ["104px", "88px", "124px", "112px", "96px"]
+    elif len(trips) == 6:        # Norway, a sixth (audit 22 Dec 2026, 2.2, repair)
+        xs, rs = ["9%", "25.4%", "41.8%", "58.2%", "74.6%", "91%"], ["100px", "86px", "120px", "96px", "108px", "92px"]
     pl = "".join('<li style="--x:%s;--r:%s"><a href="%s"><span><b>%s</b><small>%s</small></span><span class="o"><img src="%s" alt="" loading="lazy" decoding="async"></span></a></li>'
                  % (xs[i % len(xs)], rs[i % len(rs)], E(c["url"]), E(c["label"]), E(c.get("sub", "")), E(c.get("img", ""))) for i, c in enumerate(trips))
     named = [("about.html", "About Me", "5%", "30%", "6%", "8%"), ("mission.html", "Mission Statement", "26%", "26%", "52%", "8%"),
@@ -620,7 +672,7 @@ def main():
         html, n = re.subn(r'<script src="\.\./\.\./sitemap-sky\.js\?v=[0-9a-f]{8}"></script>', lambda m: a + tag + b, html)
         if n != 1:
             fail("the live sky script's tag is not in sitemap.html once")
-    html = landmarks(ground(hint(html)))
+    html = landmarks(ground(hint(sync_trips(html))))
     with open(PAGE, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print("v4_sitemap_sky: %d real stars, in depth, behind the sitemap, and every page under it" % len(field()))

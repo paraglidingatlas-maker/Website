@@ -18,6 +18,8 @@ writes it into every page that states it (tools/v4_build.py runs it after the pa
   kb_topics   the knowledge base's topics, the hub's tiles (13), and kb_eps, the distinct episodes their pages
               are built from (81)
   pinned      the episodes with a pin on the Atlas globe (globe-episodes.js) (78)
+  trips       the destinations, the places of the trip data (tools/v4_expeditions.py PLACES, which Enquire and
+              Every Departure read too) (6)
 
 What "conversations" counts is the owner's to decide (plan 2.1, [Owner yes]): with the competition films and the
 clip, as the library counts (listed), or the numbered episodes only. CONVERSATIONS says which; until the owner
@@ -113,6 +115,12 @@ def pinned():
     return json.loads(src[src.index("{"):src.rindex("}") + 1])
 
 
+def trips():
+    """The destinations: the places of the trip data (tools/v4_expeditions.py PLACES)."""
+    import v4_expeditions
+    return len(v4_expeditions.PLACES)
+
+
 def conversation_slugs():
     """The entries "conversations" counts (CONVERSATIONS): the numbered episodes, or what the library lists."""
     if CONVERSATIONS == "listed":
@@ -156,6 +164,7 @@ def counts():
         "kb_topics": len(kb),
         "kb_eps": len({e["slug"] for eps in kb.values() for e in eps}),
         "pinned": len(pinned()),
+        "trips": trips(),
     }
     C["conversations"] = C[CONVERSATIONS]
     _C = C
@@ -176,6 +185,11 @@ def rules():
         ("404.html", r"(there are )\d+( episodes and a knowledge base)", r"\g<1>%s\2" % ep),
         ("sitemap.html", r"(<p class=\"sky-stat\">)\d+( series &middot; )\d+( episodes)",
          r"\g<1>%d\g<2>%s\3" % (C["series"], ep)),
+        # the destinations, from the trip data (it said 5 once Norway made six; audit 2.1 and 2.2, repair)
+        ("sitemap.html", r"(<p class=\"sky-stat\">\d+ series &middot; \d+ episodes &middot; )\d+( destinations)",
+         r"\g<1>%d\2" % C["trips"]),
+        ("sitemap.html", r'("label": "Trips", "kind": "section", "url": "[^"]*", "sub": ")\d+( destinations")',
+         r"\g<1>%d\2" % C["trips"]),
         ("sitemap.html", r'("sub": ")\d+( series, )\d+( episodes")', r"\g<1>%d\g<2>%s\3" % (C["series"], ep)),
         ("sitemap.html", r"(<div class=\"sky-row sky-g\"><h2>)\d+( topics</h2>)", r"\g<1>%d\2" % C["topics"]),
         ("sitemap.html", r"(<h2>The )\d+( series</h2>)", r"\g<1>%d\2" % C["series"]),
@@ -226,6 +240,26 @@ def kb_popups(src):
     return src[:m.start(2)] + body + src[m.end(2):]
 
 
+LEAD = re.compile(r'(<p class="sub">)(' + WORD_RX + r') conversations([.:,])( ?)(\w?)')
+
+
+def kb_lead(src, n):
+    """A knowledge base page's lead sentence opens with its count in words (tools/kb_editorial.py's "sub": "Six
+    conversations. A reserve designer ..."): the number of its episodes, the kbEpisodes list its "N conversations"
+    and "The N Conversations" count (Know Your Equipment said "Six" over 8, Living The Dream "Five" over 6; audit 2.1,
+    repair). Where the count changes and a colon opened a list of who speaks, it becomes a full stop, so the list reads
+    as some of them, not all."""
+    def lead(m):
+        new = words(n).capitalize()
+        if new == m.group(2):
+            return m.group(0)
+        sep, nxt = m.group(3), m.group(5)
+        if sep == ":":
+            sep, nxt = ".", nxt.upper()
+        return m.group(1) + new + " conversations" + sep + m.group(4) + nxt
+    return LEAD.sub(lead, src, count=1)
+
+
 def fill(write=True):
     """Every rule on its page; returns the disagreements found (page, what it said, what it says now)."""
     out, missing = [], []
@@ -250,12 +284,15 @@ def fill(write=True):
     if new != hub:
         out.append(("knowledge-base.html", "a topic tile's number", "the episodes its page is built from"))
     pages["knowledge-base.html"] = new
-    for rel in kb_pages():
+    for rel, eps in kb_pages().items():
         s = pages.get(rel) or read(rel)
         new = kb_popups(s)
         if new != s:
-            out.append((rel, "the pop-ups' In series", "N of the page's %d episodes" % len(kb_pages()[rel])))
-        pages[rel] = new
+            out.append((rel, "the pop-ups' In series", "N of the page's %d episodes" % len(eps)))
+        lead = kb_lead(new, len(eps))
+        if lead != new:
+            out.append((rel, "the lead's count", "%s conversations" % words(len(eps)).capitalize()))
+        pages[rel] = lead
     if write:
         for rel, s in pages.items():
             if s != read(rel):

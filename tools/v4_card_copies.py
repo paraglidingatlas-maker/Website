@@ -29,6 +29,9 @@ CARDS = {
     "norway-lofoten": "prototypes/v4/img/norway/lofoten.jpg",
 }
 SIZES = {480: 78, 800: 80}    # width -> WebP quality
+# the sitemap's trips (its horizon's planets and its list, tools/v4_sitemap_sky.py TRIP_THUMB): a 96px square from the
+# middle of the photograph, as the other trips' thumbnails (audit 22 Dec 2026, 2.2, repair: Norway)
+THUMBS = {"prototypes/v4/img/norway/lofoten-thumb.webp": "prototypes/v4/img/norway/lofoten.jpg"}
 
 
 def main():
@@ -45,6 +48,16 @@ def main():
                 print("v4_card_copies: %s (%dx%d, %d KB)" % (os.path.relpath(p, ROOT), w, h, os.path.getsize(p) // 1024))
             r, g, b = im.resize((1, 1), Image.BOX).getpixel((0, 0))
             print("v4_card_copies: %-20s average colour #%02x%02x%02x" % (name, r, g, b))
+    for out, src in THUMBS.items():
+        p = os.path.join(ROOT, out)
+        if os.path.exists(p):
+            continue
+        with Image.open(os.path.join(ROOT, src)) as im:
+            im = im.convert("RGB")
+            k = min(im.size)
+            x, y = (im.width - k) // 2, (im.height - k) // 2
+            im.crop((x, y, x + k, y + k)).resize((96, 96), Image.LANCZOS).save(p, "WEBP", quality=80, method=6)
+        print("v4_card_copies: %s (96x96, %d KB)" % (out, os.path.getsize(p) // 1024))
 
 
 if __name__ == "__main__":
