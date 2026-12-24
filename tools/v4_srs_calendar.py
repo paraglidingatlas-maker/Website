@@ -86,10 +86,26 @@ def no(k):
     return "%02d / 12" % k if k else "Cover"
 
 
-def sheet(k, stem, slug, name, task, shows):
+def round_line(k):
+    """the round a month's page names in its foot, by the page's own rule (tools/srs_calendar_2027/build.js): the
+    round held that month, else the next one ("Season opens" before the first), else the season is over. One line
+    under every month's page (audit 22 Dec 2026, 6.9), so a phone, where the page's own foot is too small to
+    read, still says it"""
     r = round_of(k)
-    note = ('<span class="cal-rd"><b>Round %s</b> %s, %s &middot; %s%s</span>'
-            % (r[0], E(r[1]), r[2], r[3][:-5], " &middot; provisional" if r[5] == "Provisional" else "")) if r else ""
+    if r:
+        lab = "This month"
+    else:
+        r = next((x for x in ROUNDS if x[4] > k), None)
+        if not r:
+            return '<span class="cal-rd is-done">Season complete</span>'
+        lab = "Season opens" if r[0] == "01" else "Next round"
+    return ('<span class="cal-rd"><span class="cal-rd-l">%s</span> <b>Round %s</b> %s<span class="cal-rd-c">, %s</span> &middot; '
+            '<span class="cal-nw">%s</span>%s</span>'
+            % (lab, r[0], E(r[1]), r[2], r[3][:-5], " &middot; provisional" if r[5] == "Provisional" else ""))
+
+
+def sheet(k, stem, slug, name, task, shows):
+    note = round_line(k) if k else ""
     alt = ("The cover of the SRS 2027 race calendar: %s, and the five rounds with their dates" % shows if not k else
            "The %s 2027 page of the SRS race calendar: %s, beside the month's dates" % (name, shows))
     big, small = pic(stem, 2400), pic(stem, 1200)
@@ -121,11 +137,20 @@ def page():
     # the pages were being made, not for a visitor; the months still on their way have their own list. Audit 2.10.)
     soon = [p[2] for _, p in wait]
     soon_run = ("%s to %s" if len(soon) > 2 else "%s and %s") % (soon[0], soon[-1]) if len(soon) > 1 else (soon[0] if soon else "")
-    rail = "".join('<li><a href="#%s">%s</a></li>' % (p[1], "Cover" if not k else p[2][:3]) if ready(p[0]) else
-                   '<li><span title="%s: on its way">%s</span></li>' % (p[2], p[2][:3]) for k, p in enumerate(PAGES))
-    sheets = "\n".join(sheet(k, *p) for k, p in have)
+    # the pages start at January: the cover is the opening's own picture, and only there (audit 22 Dec 2026, 6.8: it
+    # stood a second time as the first page, labelled "Cover"); the line of months is the twelve months
+    rail = "".join('<li><a href="#%s">%s</a></li>' % (p[1], p[2][:3]) if ready(p[0]) else
+                   '<li><span title="%s: on its way">%s</span></li>' % (p[2], p[2][:3]) for k, p in enumerate(PAGES) if k)
+    sheets = "\n".join(sheet(k, *p) for k, p in have if k)
+    first = next((p[1] for k, p in have if k), "rounds")
     cover = PAGES[0]
     c_small, c_big = pic(cover[0], 1200), pic(cover[0], 2400)
+    # the five rounds at a glance, under the opening's buttons (6.8); the full table stays at the end
+    glance = "".join(
+        '<li%s><span class="cal-g-n">%s</span><span class="cal-g-p"><b>%s</b><span class="cal-g-c">, %s</span>%s</span>'
+        '<span class="cal-g-d">%s</span></li>'
+        % (' class="is-prov"' if r[5] == "Provisional" else "", r[0], E(r[1]), r[2],
+           ' <i>Provisional</i>' if r[5] == "Provisional" else "", r[3][:-5]) for r in ROUNDS)
     rounds = "".join(
         '<li%s><span class="cal-r-n">Round %s</span><b>%s</b><span class="cal-r-c">%s</span><span class="cal-r-d">%s</span>'
         '<span class="cal-r-s">%s</span></li>' % (' class="is-prov"' if r[5] == "Provisional" else "", r[0], E(r[1]), r[2], r[3], r[5])
@@ -169,11 +194,12 @@ def page():
       <p class="kit-intro">The five rounds of the 2027 season, month by month, on photographs from SRS Tapalpa 2026. Download %(what)s, or put the rounds in your own calendar.</p>
       <div class="cal-cta">
         <a class="btn-solid" href="%(ics)s" download="srs-2027.ics" data-hover><span>Add to Calendar</span></a>
-%(pdf)s        <a class="btn-lines" href="#cover" data-hover>See the Pages</a>
+%(pdf)s        <a class="btn-lines" href="#%(first)s" data-hover>See the Pages</a>
       </div>
+      <ol class="cal-glance" aria-label="The five rounds">%(glance)s</ol>
       <p class="cal-fine">Add to Calendar downloads one small file (.ics) with the five rounds as all-day events. Apple Calendar, Google Calendar and Outlook open it.%(pdf_note)s</p>
     </div>
-    <a class="cal-open-sheet" href="%(c_big)s" data-cal="0" aria-label="The cover: see the page large">
+    <a class="cal-open-sheet" id="cover" href="%(c_big)s" data-cal="0" data-name="Cover" data-dl="SRS-2027-Race-Calendar-Cover.webp" aria-label="The cover: see the page large">
       <img src="%(c_small)s" srcset="%(c_small)s 1200w, %(c_big)s 2400w" sizes="(max-width:900px) 92vw, 52vw" width="%(w)d" height="%(h)d" alt="The cover of the SRS 2027 race calendar" fetchpriority="high">
     </a>
   </div>
@@ -217,7 +243,7 @@ def page():
 </dialog>
 </div>
 ''' % dict(pdf=pdf, pdf_note=pdf_note, what=what, n=len(have), c_small=c_small, c_big=c_big, ics=IMG + "srs-2027.ics", w=W, h=H, rail=rail,
-           sheets=sheets, coming=coming, rounds=rounds, srs=SRS, read=READ)
+           sheets=sheets, coming=coming, rounds=rounds, srs=SRS, read=READ, first=first, glance=glance)
     desc = ("The SRS 2027 race calendar by Paragliding Atlas: the five rounds of the Sports-Class Racing Series, month by "
             "month, on photographs from SRS Tapalpa 2026. Download each page, or add the rounds to your calendar.")
     out = M.shell("SRS 2027 Race Calendar", desc, NAME, "https://paraglidingatlas.com/assets/v4/" + IMG + "share.jpg",
