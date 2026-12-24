@@ -1496,10 +1496,13 @@ footer::after{background:radial-gradient(58% 40% at 68% 36%,color-mix(in srgb,va
     if (f !== now.f) { now.f = f; render(f); }
     now.D = D;
     /* the harness: its progress across the gap eases toward where the scroll has put it; its speed (the eased
-       progress's own) stretches the lines, and falls to nothing as it arrives */
+       progress's own) stretches the lines, and falls to nothing as it arrives. It sets off as the gap comes up from
+       the screen's foot and arrives half a screen later, with the 36 about the screen's middle (45 to 52% down at
+       every width), so the 36 lights in view; over 0.85 of a screen it arrived with the 36 under the chapter bar
+       (audit 22 Dec 2026, 6.6, repair) */
     var h = now.h, ht = h;
     if (FLY) {
-      ht = still ? 0.5 : clamp((y + vh * 0.98 - FLY.at()) / (vh * 0.85));
+      ht = still ? 0.5 : clamp((y + vh * 0.98 - FLY.at()) / (vh * 0.5));
       h = toward(now.h, ht, dt, 160, 0.0004);
       var sp = h === ht || now.h < 0 ? 0 : Math.min(1, Math.abs(h - now.h) / dt * 900);
       if ((h !== now.h || sp !== now.s) && FLY.seen(y, vh)) FLY.render(h, sp, y);
