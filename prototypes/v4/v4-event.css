@@ -169,6 +169,16 @@ a.ev-row-go::after{content:"";position:absolute;inset:0;z-index:1}   /* the whol
   .ev-row-go{justify-self:end}
 }
 
+/* a translated copy built before 24 Dec 2026 keeps the season's date bars and their footnote until it is rebuilt from the
+   English page (audit 22 Dec 2026, 5.8 took them off): drawn as they were, on the row's own rule; remove these once no
+   page carries .ev-row-bar */
+.ev-row-bar{position:absolute;left:0;right:0;bottom:-2px;height:3px;pointer-events:none}
+.ev-row-bar i{position:absolute;left:calc(var(--x) * 100%);width:max(4px,calc(var(--w) * 100%));top:-1px;height:3px;border-radius:2px;background:var(--gray)}
+.ev-row.is-here .ev-row-bar i{background:var(--orange)}
+.ev-row.is-now .ev-row-bar i{background:var(--white)}
+.ev-foot .ev-rows-f{margin-top:var(--sp-3);font-size:var(--fs-micro);line-height:1.6;color:var(--gray);max-width:46rem}
+.ev-foot .ev-rows-f+.ev-rows-m{margin-top:.4rem}
+
 /* ---------------------------------------------------------------- reduced motion: the finished page, still */
 @media (prefers-reduced-motion:reduce){.ev-fan,.gf-track,.ev-row-pic img,.ev-row-go i{transition:none!important;animation:none!important}}
 /* laptop widths: the season strip and the foot keep the page's side margin (site audit 14 Nov) */

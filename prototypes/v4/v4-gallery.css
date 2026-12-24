@@ -457,6 +457,9 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
 .gfv-id{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;font-size:.72rem;color:var(--gray)}
 .gfv-name{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 @media (max-width:899px){.gfv-meta{padding-bottom:.45rem}}   /* a title and its file name on two lines keep clear of "1 of 10" */
+/* a translated gallery built before 24 Dec 2026 writes the file name first, as a <b> (<b class="gfv-name"><span
+   class="gfv-where">): the same order and weights as the new markup until it is rebuilt from the English page */
+.gfv-meta>.gfv-name{order:1;font-weight:400;font-size:.72rem;color:var(--gray)}
 .gfv-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;margin:0;border:0;background:none;
   color:var(--white);font:inherit;text-decoration:none;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent}
 .gfv-btn::before{content:"";position:absolute;left:var(--lx,50%);top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;z-index:-1;pointer-events:none;
