@@ -4,6 +4,72 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 38 starts here (24 Dec 2026, from chat 37)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 39) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Standing rule (copy it into every handover): before and after for every visual change, WITH RED FRAMES.** Laptop
+and phone shots, before and after, in "Site changes: before and after" (https://claude.ai/artifact/SZyM1DHu3df413MzzEFEYe),
+taken with tools/v4_change_log.py, which now frames every changed place in red on both images (owner, 24 Dec: "make a
+red line at the places where there is a change"). Steps: docs/before-after.md. Give the owner the link (#c=<id>) with
+each change. Known noise: the Library's guest grid is random, so it always gets a frame; say so in the note.
+
+**Other rules unchanged:** nothing invented ([to supply]); one build at a time; no pushes 02:30-08:00 UTC; a live
+link and the time taken after each push; no model names in commits; never a newsletter without the owner's yes;
+quick lane for small changes (tools/quick_lane.sh; TMPDIR=<scratch> works); never a stray server on 8765; no
+messages to other chats just to announce a push; never rebase or force-push; nothing to main without the owner's yes.
+Owner wants things elegant and subtle (rejected a "loud, square" card on 24 Dec); show a preview before going live.
+After a bare `python3 tools/v4_i18n.py build` in your checkout the ?v= hashes go wrong: always use the quick lane or
+the full build in a worktree, and drop files whose only change is dateModified/lastmod before committing.
+
+**YOUR JOB: the rounds 2-10 preview (owner said yes, 24 Dec: "Yes previews after library").**
+Chat 36 finished rounds 2-10 on branch `claude/chat36` (fc3099a7, 163 commits ahead of main at the time; includes
+round 1 and three repair passes). Its report: `docs/v4-rounds-2-10-report-2026-12-24.md` on that branch (builder
+reports per round, skeptic verdicts, repairs; "partly done" items wait on the owner). Rough tally given to the owner:
+R2 4 done/8 partly/2 skipped; R3 9/2/0; R4 ~3/~7/2; R5 ~8/~2; R6 ~9/~1; R7 ~6/~2; R8 ~7/~1; R9 ~8/~2; R10 ~4/~3/1.
+Steps:
+1. New branch from claude/chat36; merge origin/main into it (no rebase). main now has chat 37's work: KB and Library
+   translations (tools/v4_i18n.py has config "source" for library.html -> library-live.html, "split_by_count"),
+   the language pill (v4-lang-hint.js, in the i18n head block), cookie policy text, red-frame tool. Expect conflicts
+   in tools/data/i18n/*.json, config.json, v4_i18n.py, pages under prototypes/v4: keep both sides' content.
+2. Chat 36's warnings: new English text pieces need translating (event eyebrows, KB hub "Thirteen topics", podcast
+   sections...): run `python3 tools/v4_i18n.py jobs`, then the pipeline (docs/v4-i18n.md; chat 37 ran translate ->
+   review -> blind back -> compare with one agent per language per step, ~US$3-5 for ~650 words). A page with an
+   untranslated segment is simply not written in that language (and removed), so check nothing live disappears.
+   `tools/v4_comp_gallery.py` must be re-run with `--repo <media-2026 checkout>` for the round 5 eyebrow change; the
+   folder chat 36 used is gone. The repo is paraglidingatlas-maker/media-2026 (attach with add_repo, read access).
+   New gates `counts` and `titles` exist on the branch. 10.8 (merged stylesheet) is an open item, not built.
+3. Full build in a worktree (./build.sh && python3 tools/v4_build.py), python3 tools/v4_gates.py (expected noise:
+   live-untouched dateModified, audit sitemap lastmod), commit.
+4. Before/after entries per round (before = origin/main, after = the built branch; the pages each round touched).
+5. Refresh the side-by-side preview at https://paraglidingatlas-maker.github.io/Misc/site-preview/ (repo
+   paraglidingatlas-maker/misc, folder site-preview, every page noindex; see its README).
+6. Ask the owner, with the open owner questions from the report (what "conversations" counts 92 vs 86; Norway photos
+   and prices; who speaks on About; greyscale KB hub; gallery selects; one Media CTA pattern; footer contents; one
+   heading style; giant hero word in de/fr; guest photos). Nothing goes live without the owner's yes.
+
+**Also waiting:**
+- Air on Meteorology: owner said yes with changes (fade after the hero, never under text); chat 37 rebuilt
+  prototypes/v4/src/v4-air.js (on main, not wired into any page) and a preview: https://claude.ai/artifact/WxxhStjFji3ZJJWZaesW3m
+  (tools/v4_air_preview.py). Owner has not seen the new preview yet: ask; going live needs a build step that adds
+  data-air="isobars" to Meteorology's header and the script (it is laptop-only by design).
+- Bigger moves (audit plan section 3): owner asked for options; chat 37 gave the top four (design system, one source
+  of truth, proof and trust, speed). Owner has not chosen.
+
+## Chat 37 progress (23-24 Dec 2026), all live unless said
+- KB translation (18 articles, 54 topic pages, de/fr/es/zh) live 24 Dec 00:10; singular "series" (split_by_count) 12:06.
+- Language pill (v4-lang-hint.js + v4-i18n.css): browser language de/fr/es/zh on an English page with a
+  translation -> a quiet 7px-radius pill top right, right edge on the nav's last item, hides on scroll down, back on
+  scroll up; choice kept in localStorage pa-lang; picking English (menu, pill x, or the translated page's English
+  link) stops it. Live 24 Dec 15:35.
+- Library translated (live design), script phrases (config js), "Open menu" label site-wide; cookie policy lists
+  local storage keys; image texts ("Episode still: <title>") match their titles, one label per language. Live 20:36.
+- Red frames in tools/v4_change_log.py (mark_changes: ink-based row alignment, ignores slivers < 7 px).
+
 ## Chat 37 starts here (23 Dec 2026, from chat 36)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
