@@ -82,21 +82,42 @@ asserted, so a changed upstream page fails loudly instead of half patching.
 Running it twice leaves the page byte-identical. Nothing is invented: every
 word, number, place and photograph is one the page or the site already has.
 
+ONE TRIP DESIGN (audit 22 Dec 2026, 4.1: trips-1, trips-m6). Kenya, Panchgani
+and Norway take the same pass, so the four trip pages read as one design: the
+page opts in (html.v4-calm, v4-calm.css and v4-calm.js), its facts row becomes
+the big facts over a quieter row (each page's own labels and values; a fact
+still to come is left out, the page's "More details to follow" stays under
+them), the hero is one plate with no "Scroll" cue, the booking bar, the
+fly-through's step swap and Flying Etiquette's button are v4-calm.js's, the
+FAQ takes the one curve, and the page is written compactly. What each page
+has of its own: Kenya's hero loses its four other slides, their tabs and the
+slideshow script (all four photographs are in its gallery already), its
+vario is drawn finished at the page's own midday figure (5.0 m/s), and the
+Overview's and the sign-off's script goes, as India's did. The route and the
+gallery are each page's own: India's and Kenya's routes are the immersion
+chat's flights (the v4ie and v4ke marks), and Kenya's and Panchgani's pinned
+galleries (.gxa, tools/v4_flythrough.py) stay as they are, with the
+usability pass's phone rules for them; Norway, with no pinned section, loses
+those rules too. Nothing is invented: every word, number and photograph is
+one the page already has.
+
 Run it last in the trip chain, after tools/v4_trip.py, v4_flythrough.py,
 v4_tripmap.py, v4_award.py, v4_footage.py, v4_phone_media.py, v4_pass.py and
 v4_ux.py (tools/v4_build.py runs v4_ux on the trips, so it needs this right
 after), then write the served CSS and script:
 
     python3 tools/v4_trip_calm.py india
+    python3 tools/v4_trip_calm.py kenya
+    python3 tools/v4_trip_calm.py panchgani
+    python3 tools/v4_trip_calm.py norway
     python3 tools/v4_min.py
 
-It takes the trip's name and accepts only india this round (Kenya can join
-by adding its name and its own data). The version hash on each link is that
-of the copy tools/v4_min.py writes from the source (the hash
-tools/version_assets.py would give it), so the order above leaves it right.
-It never touches prototypes/v2/, the live pages or root files
-(destinations.css, styles.css, script.js, rss-feed.js), Kenya, the other v4
-tools, src/v2.css, src/v2-immersive.js or src/v4-ux.css.
+It takes the trip's name (india, kenya, panchgani or norway). The version
+hash on each link is that of the copy tools/v4_min.py writes from the source
+(the hash tools/version_assets.py would give it), so the order above leaves
+it right. It never touches prototypes/v2/, the live pages or root files
+(destinations.css, styles.css, script.js, rss-feed.js), the other v4 tools,
+src/v2.css, src/v2-immersive.js or src/v4-ux.css.
 """
 import hashlib
 import json
@@ -109,7 +130,8 @@ import v4_min  # noqa: E402  (the minifier, for the served copies' version hashe
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V4 = os.path.join(ROOT, "prototypes", "v4")
-TRIPS = {"india": "destinations/india.html"}
+TRIPS = {"india": "destinations/india.html", "kenya": "destinations/kenya.html",
+         "panchgani": "destinations/panchgani.html", "norway": "destinations/norway.html"}
 A = "../../../assets/destinations/india/"
 
 
@@ -185,12 +207,83 @@ QUIET = [("Base", "Bir, Himachal Pradesh"), ("Launch", "Billing, about 2,400m"),
          ("Season", "March to April, October to November")]
 
 
-def facts():
-    big = "".join('\n    <div><dt>%s</dt><dd><b>%s</b>%s</dd></div>' % (esc(l), esc(v), " <small>%s</small>" % esc(s) if s else "")
-                  for l, v, s in BIG)
-    quiet = "".join('\n    <div><dt>%s</dt><dd>%s</dd></div>' % (esc(l), esc(v)) for l, v in QUIET)
-    return ('<section class="dst-spec v4t-spec">\n  <dl class="v4c-facts">%s\n  </dl>\n  <dl class="v4c-facts is-quiet">%s\n  </dl>\n'
-            '</section>' % (big, quiet))
+# The other three trips (audit 4.1), each from its own page: the big facts from its facts row and its booking bar
+# (the next departure, and the price as the bar states it; "From" before Kenya's, as there), the quiet row from the
+# facts row's other values. A fact still to come is not shown (audit 2.9): Panchgani and Norway have no pilot rating
+# or price yet, so they show what they have and keep their "More details to follow" under the rows. The country is
+# left out where it is the page's own title (Kenya); where it is not (Panchgani is in India) it stays, quietly.
+# A 4th field is a small word before the value. check_facts() holds each one to the page's row and bar.
+FACTS = {
+    "india": (BIG, QUIET, ""),
+    "kenya": ([("Next departure", "18 Jan 2028", ""), ("Duration", "12 days", ""), ("Pilot rating", "IPPI 2", "or equivalent"),
+               ("Price", "US$2,100", "", "From")],
+              [("Base", "Kerio Valley"), ("Avg. altitude", "1,500m AGL"), ("Airtime", "2 to 7 hrs / flight"), ("Season", "December to March")],
+              ""),
+    "panchgani": ([("Next departure", "14 Feb 2028", ""), ("Duration", "8 days", "")],
+                  [("Country", "India"), ("Dates", "14 to 21 Feb 2028"), ("Season", "November to March")],
+                  "More details to follow"),
+    "norway": ([("Next departure", "7 Jun 2027", ""), ("Duration", "11 days", "")],
+               [("Country", "Norway"), ("Month", "June 2027"), ("Dates", "7 to 17 Jun 2027"), ("Places", "7")],
+               "More details to follow"),
+}
+# where each trip's next departure and price are read on its page, to hold FACTS to it: the booking bar's words
+BAR = {"india": ("15 Mar 2027", "€1,300 <small>per pilot</small>"), "kenya": ("18 Jan 2028", "<small>From</small> US$2,100"),
+       "panchgani": ("14 Feb 2028", "Price to follow"), "norway": (None, "Price to follow")}
+
+
+def facts(trip="india"):
+    big, quiet, note = FACTS[trip]
+
+    def dd(v, after="", before=""):
+        return ("<small>%s</small> " % esc(before) if before else "") + "<b>%s</b>" % esc(v) + (" <small>%s</small>" % esc(after) if after else "")
+    big = "".join('\n    <div><dt>%s</dt><dd>%s</dd></div>' % (esc(f[0]), dd(*f[1:])) for f in big)
+    quiet = "".join('\n    <div><dt>%s</dt><dd>%s</dd></div>' % (esc(l), esc(v)) for l, v in quiet)
+    more = '\n  <p class="dst-spec-more">%s</p>' % esc(note) if note else ""
+    return ('<section class="dst-spec v4t-spec">\n  <dl class="v4c-facts">%s\n  </dl>\n  <dl class="v4c-facts is-quiet">%s\n  </dl>%s\n'
+            '</section>' % (big, quiet, more))
+
+
+def check_facts(src, trip):
+    """FACTS against the page, so a changed fact fails here instead of being written over with an old one: on a page
+    its generator has just written (the old facts row still there), every value of the row FACTS shows must be the
+    row's; on every run, the next departure and the price must be the booking bar's."""
+    big, quiet, _ = FACTS[trip]
+    row = re.search(r'<section class="dst-spec v4t-spec">\n  <div class="dst-spec-grid">(.*?)</section>', src, re.S)
+    if row:
+        have = dict(re.findall(r'<span class="l">([^<]*)</span><span class="v">([^<]*)</span>', row.group(1)))
+        for f in list(big) + list(quiet):
+            label, value = f[0], f[1]
+            if label in ("Next departure", "Price"):
+                continue
+            want = have.get(label)
+            whole = value + (" " + f[2] if len(f) > 2 and f[2] else "")
+            if want is None or html_un(want) != whole:
+                fail("facts: the row's %s reads %r, FACTS has %r (update FACTS in tools/v4_trip_calm.py)" % (label, want, whole))
+    bar = re.search(r'<div class="dst-mobar-l v4u-bar"><span class="n">(.*?)</span><span class="w">(.*?)</span></div>', src, re.S)
+    if not bar:
+        fail("facts: no booking bar to read the next departure and the price from")
+    nxt, price = BAR[trip]
+    if bar.group(1).strip() != price:
+        fail("facts: the booking bar's price reads %r, BAR has %r" % (bar.group(1).strip(), price))
+    if nxt and "Next departure %s" % nxt not in bar.group(2):
+        fail("facts: the booking bar's next departure is not %s (update FACTS and BAR)" % nxt)
+    if nxt and dict((f[0], f[1]) for f in big).get("Next departure") != nxt:
+        fail("facts: FACTS' next departure is not the booking bar's %s" % nxt)
+    cost = dict((f[0], f[1]) for f in big).get("Price")
+    if cost and cost not in price:
+        fail("facts: FACTS' price %s is not the booking bar's %r" % (cost, price))
+    if not nxt:
+        # the next departure is the first day of the dates the page states (in the row, or in the quiet row once calmed)
+        dates = dict(quiet).get("Dates", "")
+        m = re.match(r"(\d+) to \d+ (\w+ \d{4})$", dates)
+        if not m or dict((f[0], f[1]) for f in big).get("Next departure") != "%s %s" % m.groups():
+            fail("facts: the next departure is not the first day of %r" % dates)
+        if not re.search(r'class="kdates-when">%s to ' % m.group(1), src):
+            fail("facts: the departure card does not start on the %s" % m.group(1))
+
+
+def html_un(t):
+    return t.replace("&amp;", "&").replace("&nbsp;", "\u00a0")
 
 
 # ---------- the fly-through's slides 2 to 5, each with the <noscript> twin slide 1 has ----------
@@ -503,13 +596,28 @@ UX_PINS = ("@media (max-width:760px){html .gxa-track{height:calc(var(--n) * 15vh
            "html .gxa-f figcaption{position:static;margin:var(--sp-3) var(--edge-x) 0;max-width:none}}")
 UX_NEXT = "html .v4u-etq{"
 
-# the usability pass's media script (tools/v4_ux.py) also woke the hero's later slides and the home page's
-# fly-by stage; with one plate and no fly-by here, only its footage sizing stays
-MEDIA_OLD = 'function wake(el) {\nif (!el) return;\n[].forEach.call(el.querySelectorAll ? el.querySelectorAll("[data-v4-src],[data-v4-srcset]") : [], function (x) {\nif (x.dataset.v4Srcset) { x.srcset = x.dataset.v4Srcset; x.removeAttribute("data-v4-srcset"); }\nif (x.dataset.v4Src) { x.src = x.dataset.v4Src; x.removeAttribute("data-v4-src"); }\n});\n}\nfunction init() {\nif (mo) { mo.disconnect(); [].forEach.call(d.querySelectorAll("video[data-loop]"), fit); }\nvar slides = [].slice.call(d.querySelectorAll(".khero-slide"));\nif (slides.length > 1) {\nvar next = function () {\nvar i = slides.findIndex(function (s) { return s.classList.contains("is-on"); });\nwake(slides[i]); wake(slides[(i + 1) % slides.length]);\n};\nslides.forEach(function (s) { new MutationObserver(next).observe(s, { attributes: true, attributeFilter: ["class"] }); });\nvar soon = function () { setTimeout(function () { wake(slides[1]); }, 4500); };\nif (d.readyState === "complete") soon(); else w.addEventListener("load", soon, { once: true });\n}\nvar fb = d.querySelector(".v2-fb-stage");\nif (fb && fb.querySelector("[data-v4-src]")) {\nvar go = function () { w.removeEventListener("scroll", go); if (io) io.disconnect(); wake(fb); }, io = null;\nw.addEventListener("scroll", go, { passive: true });\nif ("IntersectionObserver" in w) { io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.intersectionRatio > 0; })) go(); }); io.observe(fb.closest(".v2-flyby") || fb); }\nelse go();\n}\n}\n'
-MEDIA_NEW = """function init() {
-if (mo) { mo.disconnect(); [].forEach.call(d.querySelectorAll("video[data-loop]"), fit); }
-}
-"""
+# the usability pass's media script (tools/v4_ux.py, from src/v4-ux-media.js) also wakes the hero's later slides
+# as the slideshow turns; with one plate there is no slideshow, so that part goes. The rest stays: the hero clip's
+# size and, since 24 Dec (audit 3.10), the breakers' photographs, which wait until they are near.
+MEDIA_SLIDES = ('var slides = [].slice.call(d.querySelectorAll(".khero-slide"));\nif (slides.length > 1) {\nvar next = function () {\n'
+                'var i = slides.findIndex(function (s) { return s.classList.contains("is-on"); });\n'
+                'wake(slides[i]); wake(slides[(i + 1) % slides.length]);\n};\n'
+                'slides.forEach(function (s) { new MutationObserver(next).observe(s, { attributes: true, attributeFilter: ["class"] }); });\n'
+                'var soon = function () { setTimeout(function () { wake(slides[1]); }, 4500); };\n'
+                'if (d.readyState === "complete") soon(); else w.addEventListener("load", soon, { once: true });\n}\n')
+
+
+def media(src):
+    m = re.search(r"<!--v4u-media-->(.*?)<!--/v4u-media-->", src, re.S)
+    if not m:
+        fail("ux-media: no media script")
+    block = m.group(1)
+    if block.count(MEDIA_SLIDES) == 1:
+        return src[:m.start(1)] + block.replace(MEDIA_SLIDES, "") + src[m.end(1):]
+    if ".khero-slide" in block:
+        fail("ux-media: the slideshow's waker has changed")
+    return src
+
 
 # ---------- the inline scripts ----------
 # The page's three small scripts of this pass (the booking bar that rises after the hero and steps aside for
@@ -519,48 +627,72 @@ if (mo) { mo.disconnect(); [].forEach.call(d.querySelectorAll("video[data-loop]"
 # old scripts are found and taken out on a fresh page and a second run changes nothing.
 
 
-def patch(src):
+# Kenya's hero: the four slides after the first (Kerio Valley, the Equator, Northern Kenya, the Chyulu Hills), all four
+# of them in its gallery already, as "Eleven Frames From The Rift" (01 to 05); and its vario, drawn finished at the
+# page's own figure (its Overview script swept the needle to 5.0 m/s, the middle of the midday 4 to 6, at 22.5 degrees
+# a m/s)
+KENYA_SLIDES = r'<div class="khero-slide">\n        <picture>\n[^\n]*kenya-kerio-valley-p\.webp.*?chyulu-hills\.jpg.*?</picture>\n      </div>'
+HERO_RAIL = (r'<div class="khero-rail" role="group" aria-label="Choose a photograph">.*?</div>\n  '
+             r'<a class="khero-cue" href="#overview"><span>Scroll</span><i></i></a>')
+HERO_CUE = r'<a class="khero-cue" href="#overview"><span>Scroll</span><i></i></a>'
+GAUGE = {"india": ("108deg", "3.6"), "kenya": ("112.5deg", "5.0")}
+
+
+def patch(src, trip="india"):
+    india = trip == "india"
+    check_facts(src, trip)
     # the page opts in, and loads its own sheet (after destinations.css) and script (after v2-immersive.js)
     src = swap(src, "html", '<html lang="en">', '<html lang="en" class="v4-calm">')
     src = marked(src, "calm-css", '<link rel="stylesheet" href="../v4-calm.css?v=%s">' % stamp("v4-calm.css"),
                  r'(?<=<link rel="stylesheet" href="\.\./\.\./\.\./destinations\.css\?v=[0-9a-f]{8}">)')
     src = marked(src, "calm-js", '<script src="../v4-calm.js?v=%s"></script>' % stamp("v4-calm.js"),
                  r'(?<=<script src="\.\./v2-immersive\.js\?v=[0-9a-f]{8}"></script>)')
-    # the departures' flag keeps the green of .v2-status.is-go (the page's own orange chip rule would win)
-    src = swap(src, "flag-css", ".kdates-flags span.is-go{color:var(--orange);border-color:var(--orange);}",
-               "/* v4c: the departures' flag is .v2-status.is-go, in its own green (tools/v4_trip_calm.py) */")
-
-    src = swap(src, "sheet-css", SHEET_CSS_OLD, SHEET_CSS_NEW)
-    src = swap(src, "ux-pins", UX_PINS + UX_NEXT, UX_NEXT)
-    src = swap(src, "ux-media", MEDIA_OLD, MEDIA_NEW)
-    src = swap(src, "list-css", LIST_CSS_OLD, LIST_CSS_NEW)
-    src = swap(src, "ir-css", IR_OLD, IR_NEW)
-    src = swap(src, "ir-type", IRT_OLD, IRT_NEW)
-    src = swap(src, "guides-css", GUIDES_OLD, GUIDES_NEW)
+    if india:
+        # the departures' flag keeps the green of .v2-status.is-go (the page's own orange chip rule would win)
+        src = swap(src, "flag-css", ".kdates-flags span.is-go{color:var(--orange);border-color:var(--orange);}",
+                   "/* v4c: the departures' flag is .v2-status.is-go, in its own green (tools/v4_trip_calm.py) */")
+        src = swap(src, "sheet-css", SHEET_CSS_OLD, SHEET_CSS_NEW)
+    # the pinned sections' phone rules stay where a pinned gallery does (Kenya's and Panchgani's, .gxa)
+    if trip in ("india", "norway"):
+        src = swap(src, "ux-pins", UX_PINS + UX_NEXT, UX_NEXT)
+    src = media(src)
+    if india:
+        src = swap(src, "list-css", LIST_CSS_OLD, LIST_CSS_NEW)
+        src = swap(src, "ir-css", IR_OLD, IR_NEW)
+        src = swap(src, "ir-type", IRT_OLD, IRT_NEW)
+        src = swap(src, "guides-css", GUIDES_OLD, GUIDES_NEW)
 
     # the hero: one plate (slide 1, its poster and footage, keeps is-on); no tabs, no cue
-    src = marked(src, "hero-slides", "",
-                 r'<div class="khero-slide">\n        <picture>\n[^\n]*india-billing-launch-p\.webp.*?back-ranges\.jpg.*?</picture>\n      </div>')
-    src = marked(src, "hero-rail", "", r'<div class="khero-rail" role="group" aria-label="Choose a photograph">.*?</div>\n  <a class="khero-cue" href="#overview"><span>Scroll</span><i></i></a>')
-    if src.count('class="khero-slide') != 1 or "khero-tab" in src.split("</header>", 1)[0]:
+    if india:
+        src = marked(src, "hero-slides", "",
+                     r'<div class="khero-slide">\n        <picture>\n[^\n]*india-billing-launch-p\.webp.*?back-ranges\.jpg.*?</picture>\n      </div>')
+    elif trip == "kenya":
+        src = marked(src, "hero-slides", "", KENYA_SLIDES)
+    src = marked(src, "hero-rail", "", HERO_RAIL if trip in ("india", "kenya") else HERO_CUE)
+    hero = src[src.index('<header class="khero'):]
+    hero = hero[:hero.index("</header>")]
+    if src.count('class="khero-slide') != 1 or "khero-tab" in hero or "khero-cue" in hero:
         fail("hero: more than one plate left")
 
-    # four big facts
-    src = marked(src, "facts", facts(), r'<section class="dst-spec v4t-spec">\n  <div class="dst-spec-grid">.*?</section>')
+    # the big facts, then the quiet row
+    src = marked(src, "facts", facts(trip), r'<section class="dst-spec v4t-spec">\n  <div class="dst-spec-grid">.*?</section>')
 
-    # the fly-through: slides 2 to 5 with their no-script twins (every readout row stays)
-    src = marked(src, "fly-slides", fly_slides(),
-                 r'<div class="kfly-slide"><picture><source data-v4-srcset="[^"]*gallery/front-range\.webp".*?gallery/sky-of-wings\.jpg"[^>]*></picture></div>')
+    # the fly-through: slides 2 to 5 with their no-script twins (every readout row stays); Kenya's have theirs
+    if india:
+        src = marked(src, "fly-slides", fly_slides(),
+                     r'<div class="kfly-slide"><picture><source data-v4-srcset="[^"]*gallery/front-range\.webp".*?gallery/sky-of-wings\.jpg"[^>]*></picture></div>')
 
-    # the gauge, finished: 3.6 of 6 km is 108 degrees about the needle's own pivot
-    src = swap(src, "needle", '<line class="needle" x1="120" y1="120" x2="32.0" y2="120.0"/>',
-               '<line class="needle" x1="120" y1="120" x2="32.0" y2="120.0" style="transform:rotate(108deg)"/>')
-    src = swap(src, "read", '<text class="read" x="120" y="160">0.0</text>', '<text class="read" x="120" y="160">3.6</text>')
+    # the gauge, finished: India's 3.6 of 6 km is 108 degrees about the needle's own pivot, Kenya's 5.0 m/s 112.5
+    if trip in GAUGE:
+        turn, read = GAUGE[trip]
+        src = swap(src, "needle", '<line class="needle" x1="120" y1="120" x2="32.0" y2="120.0"/>',
+                   '<line class="needle" x1="120" y1="120" x2="32.0" y2="120.0" style="transform:rotate(%s)"/>' % turn)
+        src = swap(src, "read", '<text class="read" x="120" y="160">0.0</text>', '<text class="read" x="120" y="160">%s</text>' % read)
 
     # the route and the gallery gave way to the immersion chat's map (tools/v4_india_immersive.py, 28 Oct):
     # once its marks are on the page, this pass leaves those two parts alone
     ie = "<!--v4ie:" in src
-    if not ie:
+    if india and not ie:
         src = swap(src, "route", '<section class="dst-sec tm" id="route"', '<section class="dst-sec tm-calm" id="route"')
         src = swap(src, "keys", KEYS_OLD, KEYS_NEW)
         src = land(src)
@@ -571,19 +703,20 @@ def patch(src):
         src = swap(src, "map", MAP_OLD, MAP_NEW)
         src = marked(src, "schem", SCHEM, r'<svg class="iroute-svg" viewBox="0 0 1000 400" role="img" aria-labelledby="irT irD">.*?</svg>')
 
-    # the departures: each tour's dates under its bar; the flag in green, the count plain
-    # (India's 2027 bands carry their dates already, tools/v4_india_2027.py; these label the 2026 tours if they come back)
-    if '<i class="kdates-tour" style="--a:32.79;--w:16.39;--i:0"><b>01</b></i>' in src:
-        src = swap(src, "tour1", '<i class="kdates-tour" style="--a:32.79;--w:16.39;--i:0"><b>01</b></i>',
-                   '<i class="kdates-tour" style="--a:32.79;--w:16.39;--i:0"><b>01</b><span>21 to 30 Oct</span></i>')
-        src = swap(src, "tour2", '<i class="kdates-tour" style="--a:54.10;--w:16.39;--i:1"><b>02</b></i>',
-                   '<i class="kdates-tour" style="--a:54.10;--w:16.39;--i:1"><b>02</b><span>3 to 12 Nov</span></i>')
-    src = swap(src, "flags", '<p class="kdates-flags"><span class="is-go">Guaranteed to run</span><span>6 places</span></p>',
-               '<p class="kdates-flags"><span class="v2-status is-go">Guaranteed to run</span><span>6 places</span></p>',
-               n=4)   # India's four 2027 departures (tools/v4_india_2027.py)
+    if india:
+        # the departures: each tour's dates under its bar; the flag in green, the count plain
+        # (India's 2027 bands carry their dates already, tools/v4_india_2027.py; these label the 2026 tours if they come back)
+        if '<i class="kdates-tour" style="--a:32.79;--w:16.39;--i:0"><b>01</b></i>' in src:
+            src = swap(src, "tour1", '<i class="kdates-tour" style="--a:32.79;--w:16.39;--i:0"><b>01</b></i>',
+                       '<i class="kdates-tour" style="--a:32.79;--w:16.39;--i:0"><b>01</b><span>21 to 30 Oct</span></i>')
+            src = swap(src, "tour2", '<i class="kdates-tour" style="--a:54.10;--w:16.39;--i:1"><b>02</b></i>',
+                       '<i class="kdates-tour" style="--a:54.10;--w:16.39;--i:1"><b>02</b><span>3 to 12 Nov</span></i>')
+        src = swap(src, "flags", '<p class="kdates-flags"><span class="is-go">Guaranteed to run</span><span>6 places</span></p>',
+                   '<p class="kdates-flags"><span class="v2-status is-go">Guaranteed to run</span><span>6 places</span></p>',
+                   n=4)   # India's four 2027 departures (tools/v4_india_2027.py)
 
     # the gallery: a pinned run on a wide screen, a column of plates on a phone (v4-calm.css, v4-calm.js)
-    if not ie:
+    if india and not ie:
         src = marked(src, "gallery", gallery(), r'<section class="dst-sec gxa" id="gallery".*?</section>')
         gal = src.split('id="gallery"', 1)[1].split("</section>", 1)[0]
         for g in GONE:
@@ -594,16 +727,21 @@ def patch(src):
             if "/%s/%s." % (folder, name) in rest:
                 fail("gallery: %s is shown elsewhere on the page too" % name)
 
-    # the scripts
+    # the scripts (the booking bar's on every trip; the hero's, the Overview's and Flying Etiquette's where the page
+    # has them: Panchgani's and Norway's generators left them out)
     src = marked(src, "mobar", "", r'<script>\n\(function\(\)\{\n  /\* The booking bar rises.*?</script>')
-    src = marked(src, "hero-script", "", r'<script>\n/\* Hero\. Five photographs, crossfaded, drifting\..*?</script>')
-    src = marked(src, "routes-sheet", "", r'<script>\n/\* Routes sheet\..*?</script>')
-    src = marked(src, "overview", "", r'<script>\n/\* Overview prototype\..*?</script>')
-    # the fly-through's photographs wake as it comes near: it now begins behind the Overview heading, so
-    # "near" is measured from the screen's foot, or the five would load on arrival (the page's weight rule)
-    src = swap(src, "fly-wake", "{ rootMargin: '60% 0px' }", "{ rootMargin: '0px 0px 25% 0px' }")
+    if trip in ("india", "kenya"):
+        src = marked(src, "hero-script", "", r'<script>\n/\* Hero\. Five photographs, crossfaded, drifting\..*?</script>')
+    if india:
+        src = marked(src, "routes-sheet", "", r'<script>\n/\* Routes sheet\..*?</script>')
+    if trip in ("india", "kenya"):
+        src = marked(src, "overview", "", r'<script>\n/\* Overview prototype\..*?</script>')
+        # the fly-through's photographs wake as it comes near: it now begins behind the Overview heading, so
+        # "near" is measured from the screen's foot, or the five would load on arrival (the page's weight rule)
+        src = swap(src, "fly-wake", "{ rootMargin: '60% 0px' }", "{ rootMargin: '0px 0px 25% 0px' }")
     src = swap(src, "faq-curve", "body.style.transition='height .32s ease';", "body.style.transition='height .32s var(--ease)';", n=2)
-    src = marked(src, "etiquette", "", r'<script>\n/\* Flying Etiquette: vertical scroll drives the sideways run of rules\. \*/.*?</script>')
+    if trip in ("india", "kenya"):
+        src = marked(src, "etiquette", "", r'<script>\n/\* Flying Etiquette: vertical scroll drives the sideways run of rules\. \*/.*?</script>')
 
     # last, the page written compactly (its weight on arrival)
     src = compact(src)
@@ -617,10 +755,10 @@ def patch(src):
 def main():
     trip = sys.argv[1] if len(sys.argv) > 1 else "india"
     if trip not in TRIPS:
-        raise SystemExit("v4_trip_calm: only %s this round (got %r)" % (", ".join(sorted(TRIPS)), trip))
+        raise SystemExit("v4_trip_calm: one of %s (got %r)" % (", ".join(sorted(TRIPS)), trip))
     p = os.path.join(V4, TRIPS[trip])
     src = open(p, encoding="utf-8").read()
-    out = patch(src)
+    out = patch(src, trip)
     if out != src:
         open(p, "w", encoding="utf-8").write(out)
     print("v4_trip_calm: %s %s, sha256 %s" % (TRIPS[trip], "patched" if out != src else "unchanged",

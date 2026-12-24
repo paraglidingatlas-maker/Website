@@ -120,6 +120,10 @@ THE ORDER, AND WHY
                            puts back two blocks it trims (the pinned
                            gallery's phone rules and the hero slideshow's
                            waker), so it runs after v4_ux; idempotent.
+     v4_trip_calm kenya, panchgani, norway
+                           the same pass on the other three trips (audit
+                           4.1, one trip design); after v4_ux for the same
+                           reason; idempotent.
      v4_partners           Partners' less-but-better pass (step 34): after
                            v4_ux, like India's; it rewrites only its own
                            marks and the page's own <style>; idempotent.
@@ -395,6 +399,8 @@ def main():
         run([PY, "tools/v2_localize.py", "--site", "v4"])
         run([PY, "tools/v4_ux.py"] + ux_pages())
         run([PY, "tools/v4_trip_calm.py", "india"])
+        for trip in ("kenya", "panchgani", "norway"):     # one trip design (audit 4.1)
+            run([PY, "tools/v4_trip_calm.py", trip])
         run([PY, "tools/v4_india_immersive.py"])     # the immersion chat's map, in place of the route (28 Oct)
         run([PY, "tools/v4_kenya_immersive.py"])     # the immersion chat's Rift map, in place of the route (28 Oct)
         run([PY, "tools/v4_partners.py"])

@@ -369,11 +369,13 @@ def build():
                   '<span>Next departure 14 Feb 2028</span></span></div>', tail, count=1, flags=re.S)
     # the scripts this page uses: the booking bar, the FAQ heights, the folds; not the slideshow,
     # the fly-through, the packing list or the etiquette run, which have no section here
-    for marker in ("/* Hero. Five photographs", "/* Overview prototype.", "/* Packing kit:", "/* Flying Etiquette:"):
-        i = tail.index(marker)
-        a = tail.rindex("<script>", 0, i)
-        z = tail.index("</script>", i) + len("</script>")
-        tail = tail[:a].rstrip(" \n") + "\n" + tail[z:].lstrip("\n")
+    # Kenya's scripts for parts this page does not have: each found by its note or, on a Kenya page written compactly
+    # (tools/v4_trip_calm.py, which also takes out its hero's, Overview's and Flying Etiquette's), by its code
+    for marks in (("/* Hero. Five photographs", ".khero-tab"), ("/* Overview prototype.", "kovGlory"),
+                  ("/* Packing kit:", ".kkit-item"), ("/* Flying Etiquette:", "etqPin")):
+        m = next((m for m in re.finditer(r"<script>.*?</script>", tail, re.S) if any(k in m.group(0) for k in marks)), None)
+        if m:
+            tail = tail[:m.start()].rstrip(" \n") + "\n" + tail[m.end():].lstrip("\n")
 
     body = (BODY.replace("GALLERY", gallery_html()).replace("TRUST", trust).replace("FAQS", faq_html()).replace("EP", EP)
             .replace(">TBD<", ">%s<" % TBD).replace("</small> TBD<", "</small> %s<" % TBD))

@@ -1,9 +1,10 @@
 /* TRIPS: LESS BUT BETTER (owner, 19 Oct 2026). The styles of a calmed trip
    page: the record page's pass (tools/v4_record.py; docs/v4-design-rules.md,
-   Motion) carried to the trip pages one page at a time, India first.
-   tools/v4_trip_calm.py links this sheet (and v4-calm.js) from that page
-   alone and puts html.v4-calm on it, so Kenya and every other v4 page, which
-   share v2.css, load none of it. Written to v4-calm.css by tools/v4_min.py.
+   Motion) carried to the trip pages, India first, then Kenya, Panchgani and
+   Norway (audit 22 Dec 2026, 4.1: one trip design). tools/v4_trip_calm.py
+   links this sheet (and v4-calm.js) from those four pages alone and puts
+   html.v4-calm on them, so every other v4 page, which shares v2.css, loads
+   none of it. Written to v4-calm.css by tools/v4_min.py.
    One curve; motion with weight that settles, in answer to the visitor; no
    drawn stand-ins for nature; real photographs that dissolve into the page
    instead of meeting it at an edge; big confident facts. Every rule is under
@@ -117,6 +118,16 @@ html.v4-calm .kfly-marks i{transition:background var(--dur-m) var(--ease);}
    their photograph has mostly come, so no words arrive over the last one),
    so the words' box is free for the fade on the way to the bar */
 html.v4-calm .kfly-copy{opacity:1;transition:transform var(--dur-m) var(--ease),opacity var(--dur-m) var(--ease);}
+/* the small words over a bright photograph (a step's eyebrow, the readouts' labels and values) keep a soft shade of
+   the page's dark around their own letters, and a soft pool of it under each line, eased to clear on every side, no
+   box; the pool is the line's own, so it comes and goes with its words (audit 4.8). The readouts' values are the
+   body sans with figures of one width, not the typewriter mono */
+html.v4-calm .kfly-copy :is(.kfly-n,.v4t-read dt,.v4t-read dd){text-shadow:0 1px 12px color-mix(in srgb,var(--bg) 80%,transparent);}
+html.v4-calm .kfly-copy :is(.kfly-n,.v4t-read){position:relative;isolation:isolate;width:fit-content;max-width:100%;}
+html.v4-calm .kfly-copy :is(.kfly-n,.v4t-read)::after{content:"";position:absolute;z-index:-1;inset:-1rem -2.25rem -1rem -2rem;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 62%,transparent);
+  -webkit-mask-image:var(--v4c-pool);-webkit-mask-composite:source-in;mask-image:var(--v4c-pool);mask-composite:intersect;}
+html.v4-calm .v4t-read dd{font-family:var(--font-body);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0;}
 html.v4-calm .kfly-step.is-on .kfly-copy{transition-delay:var(--dur-m);}
 html.v4-calm .kfly-copy > *{opacity:0;transition:opacity var(--dur-s) var(--ease);}
 html.v4-calm .kfly-step.is-on .kfly-copy > *{opacity:1;transition:opacity var(--dur-m) var(--ease) var(--dur-m);}
@@ -412,9 +423,12 @@ html.v4-calm footer{padding-top:0;background:none;}
 html.v4-calm footer .footer-content{padding-top:var(--sp-4);}
 html.v4-calm footer::after{display:none;}
 
-/* ---- the FAQ, low and calm: one numeral style on every row; the call to
-   book grey until pointed at; no lift under the pointer ---- */
-html.v4-calm .kfaq .kfaq-item .kfaq-n{font-family:var(--font-mono);font-size:var(--fs-small);font-weight:400;letter-spacing:0;color:var(--gray);opacity:1;transition:none;}
+/* ---- the FAQ, low and calm: one numeral style on every row, in a slot of
+   its own width, so every question starts on one line whatever its number's
+   figures (audit 4.1: "01" was narrower than "02" in the body sans); the call
+   to book grey until pointed at; no lift under the pointer ---- */
+html.v4-calm .kfaq .kfaq-item .kfaq-n{font-family:var(--font-mono);font-size:var(--fs-small);font-weight:400;letter-spacing:0;color:var(--gray);opacity:1;transition:none;
+  font-variant-numeric:tabular-nums;min-width:2.2ch;}
 html.v4-calm .kfaq .kfaq-item,html.v4-calm .kfaq .kfaq-item:hover{transform:none;}
 html.v4-calm .kfaq .kfaq-item{transition:border-color var(--dur-s) var(--ease),background var(--dur-s) var(--ease);}
 html.v4-calm .kfaq .kfaq-cta{color:var(--gray-light);border-bottom-color:var(--edge-hi);transition:color var(--dur-s) var(--ease),border-color var(--dur-s) var(--ease);}

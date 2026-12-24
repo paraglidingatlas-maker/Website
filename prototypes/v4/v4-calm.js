@@ -258,11 +258,12 @@ steps.forEach(function (s) { so.observe(s); });
 }
 }
 var tg = d.getElementById("etqToggle"), body = d.getElementById("etqBody"), txt = tg && tg.querySelector(".etq-toggle-txt");
+var shut = txt ? txt.textContent : "";
 if (tg && body) tg.addEventListener("click", function () {
 var open = body.hidden;
 body.hidden = !open;
 tg.setAttribute("aria-expanded", open ? "true" : "false");
-if (txt) txt.textContent = open ? "Hide the rules" : "Read the nine rules";
+if (txt) txt.textContent = open ? "Hide the rules" : shut;
 });
 }
 function init() {

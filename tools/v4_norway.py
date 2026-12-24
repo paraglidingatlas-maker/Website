@@ -292,11 +292,13 @@ def build():
                   # no "From" before a price still to come (it read "From Coming soon" live; audit 2.3)
                   '<span class="n">Price to follow</span><span class="w"><span>7 to 17 June 2027</span> &middot; '
                   '<span>Oslo to Lofoten</span></span></div>', tail, count=1, flags=re.S)
-    for marker in ("/* Hero. Five photographs", "/* Overview prototype.", "/* Packing kit:", "/* Flying Etiquette:"):
-        i = tail.index(marker)
-        a = tail.rindex("<script>", 0, i)
-        z = tail.index("</script>", i) + len("</script>")
-        tail = tail[:a].rstrip(" \n") + "\n" + tail[z:].lstrip("\n")
+    # Kenya's scripts for parts this page does not have: each found by its note or, on a Kenya page written compactly
+    # (tools/v4_trip_calm.py, which also takes out its hero's, Overview's and Flying Etiquette's), by its code
+    for marks in (("/* Hero. Five photographs", ".khero-tab"), ("/* Overview prototype.", "kovGlory"),
+                  ("/* Packing kit:", ".kkit-item"), ("/* Flying Etiquette:", "etqPin")):
+        m = next((m for m in re.finditer(r"<script>.*?</script>", tail, re.S) if any(k in m.group(0) for k in marks)), None)
+        if m:
+            tail = tail[:m.start()].rstrip(" \n") + "\n" + tail[m.end():].lstrip("\n")
 
     body = (BODY.replace("SITES", sites_html()).replace("FILMS", films_html()).replace("TRUST", trust)
             .replace("FAQS", faq_html()).replace("HERO", HERO).replace("FILM\"", FILM + "\"")

@@ -1,8 +1,9 @@
 /* TRIPS, LESS BUT BETTER (owner, 19 Oct 2026). The script of a calmed trip
-   page: tools/v4_trip_calm.py links it (and v4-calm.css) from India alone and
-   puts html.v4-calm on that page, so Kenya and every other v4 page load none
-   of it, and v2-immersive.js is as it was. Written to v4-calm.js by
-   tools/v4_min.py.
+   page: tools/v4_trip_calm.py links it (and v4-calm.css) from the four trip
+   pages alone (India, then Kenya, Panchgani and Norway: audit 4.1) and puts
+   html.v4-calm on them, so every other v4 page loads none of it, and
+   v2-immersive.js is as it was (Kenya's and Panchgani's pinned galleries,
+   .gxa, are still its part 14). Written to v4-calm.js by tools/v4_min.py.
 
    One requestAnimationFrame loop, the record page's (tools/v4_record.py, its
    part 6): each frame reads the scroll position, every value closes a share
@@ -340,12 +341,14 @@
         steps.forEach(function (s) { so.observe(s); });
       }
     }
+    // the button's own words come back when the list closes (India has nine rules, Kenya eight)
     var tg = d.getElementById("etqToggle"), body = d.getElementById("etqBody"), txt = tg && tg.querySelector(".etq-toggle-txt");
+    var shut = txt ? txt.textContent : "";
     if (tg && body) tg.addEventListener("click", function () {
       var open = body.hidden;
       body.hidden = !open;
       tg.setAttribute("aria-expanded", open ? "true" : "false");
-      if (txt) txt.textContent = open ? "Hide the rules" : "Read the nine rules";
+      if (txt) txt.textContent = open ? "Hide the rules" : shut;
     });
   }
 
