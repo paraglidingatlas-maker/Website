@@ -8,7 +8,9 @@
 .ev .ev-open{height:auto;min-height:clamp(380px,60svh,560px);padding-bottom:.4rem}
 @media (min-width:821px){.ev .ev-open{min-height:clamp(480px,63vh,700px);padding-bottom:.6rem}}
 .ev .ev-open::after{background:linear-gradient(180deg,rgba(20,21,25,.72) 0%,rgba(20,21,25,.12) 26%,rgba(20,21,25,.1) 46%,rgba(20,21,25,.74) 80%,var(--bg) 100%)}
-.ev-name{font-size:clamp(3rem,14.2vw,11.5rem)}
+/* the name and its year are one unit (a non-breaking space ties them, audit 22 Dec 2026, 5.10, media-23), so the name
+   keeps shrinking with the screen below 338px instead of stopping at 3rem: "Piedrahita 2026" fits a 280px phone */
+.ev-name{font-size:clamp(2rem,14.2vw,11.5rem)}
 @media (min-width:821px){.ev-name{font-size:clamp(5rem,12.5vw,11.5rem)}}
 .ev-read,.ev-have{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin-top:.2rem;font-size:var(--fs-small);color:rgba(246,244,244,.84);font-variant-numeric:tabular-nums}
 .ev-read b{font-weight:600;color:var(--white)}
@@ -33,6 +35,10 @@
   .ev-open--film .gf-lead-media img{filter:saturate(.8) brightness(.8)}
   .ev .ev-open--film::after{inset:0 0 auto;height:calc(100vw * 9 / 16);background:linear-gradient(180deg,rgba(20,21,25,.7) 0%,rgba(20,21,25,0) 40%,rgba(20,21,25,0) 78%,var(--bg) 100%)}
   .ev-open--film .ev-copy{margin-top:.2rem;padding:0 var(--edge-x,var(--gutter))}
+  /* a frame with a mark burned into its corner (Coupe Icare's ATLAS, top right) is drawn larger from its foot, so the
+     mark falls outside the 16:9 frame (tools/v4_comp_gallery.py lead_zoom; audit 22 Dec 2026, 5.10) */
+  .ev-open--film .gf-lead-media{overflow:hidden}
+  .ev-open--film .gf-lead-media img[style*="--lz"]{transform:scale(var(--lz));transform-origin:50% 100%}
 }
 @media (min-width:821px){.ev-open--film .gf-lead-media img{object-position:45% 40%}}
 

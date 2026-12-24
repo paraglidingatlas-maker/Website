@@ -169,6 +169,10 @@ COMPS = {
                   # posters: YouTube's own thumbnails; the Vapor film has none at full size, so a frame of it
                   posters={"ZsJ5kMAr8U4": "maxres2"},
                   lead=("4yAUDspQjRo", "maxres2"), lead_alt="In the festival tent at the Ozone stand, a frame from the Russell Ogden film",
+                  # the frame carries the film's ATLAS mark in its top right corner: on a phone and a tablet, where the
+                  # frame is shown whole, it is drawn this much larger from its foot, so the mark is cut off (audit 22 Dec
+                  # 2026, 5.10); a laptop's opening crops it already
+                  lead_zoom=1.12,
                   tp="len", word=("stand film", "stand films", "stand films"), multi="%d films", kind="Stand film",
                   stop_word=("Stand", "Next stand", "Other stands"), counted="16 Dec 2026",
                   cta=("Coverage Like This For <span class=\"v4-nw\">Your Brand</span>", "Coverage For Your Brand",
@@ -699,7 +703,7 @@ def render(comp):
   <div class="gf-lead-copy">
     <a class="gf-back" href="media.html"><i aria-hidden="true">&larr;</i> Media</a>
     <p class="gf-kicker">%(kicker)s</p>
-    <h1 class="gf-name">%(name)s <span>%(year)s</span></h1>
+    <h1 class="gf-name">%(name)s&nbsp;<span>%(year)s</span></h1>
     <p class="gf-facts">%(facts)s</p>
     <p class="gf-event">Official event: <a href="%(evu)s" target="_blank" rel="noopener">%(evn)s</a>%(reslink)s</p>
     %(cue)s%(note)s
@@ -871,7 +875,7 @@ def opening(comp, have, media, film=False):
            else "")
     return ('<header class="gf-lead ev-open%s">\n  <div class="gf-lead-media">%s</div>\n  <div class="gf-lead-copy ev-copy">\n'
             '    <a class="gf-back" href="media.html"><i aria-hidden="true">&larr;</i> Media</a>\n'
-            '    <p class="gf-kicker">%s</p>\n    <h1 class="gf-name ev-name">%s <span>%s</span></h1>\n'
+            '    <p class="gf-kicker">%s</p>\n    <h1 class="gf-name ev-name">%s&nbsp;<span>%s</span></h1>\n'
             '    <p class="ev-read">%s</p>\n    <p class="ev-have">%s%s</p>\n  </div>\n</header>\n'
             % (" ev-open--film" if film else "", media, c["kicker"], E(c["title"].rsplit(" ", 1)[0]), c["title"].rsplit(" ", 1)[1],
                "".join("<span>%s</span>" % r for r in c["read"]), have, off))
@@ -971,7 +975,8 @@ def render_films(comp):
     have = ('<a href="#%s"><b>%d</b> %s</a><span><b>%s</b> views on YouTube, %s</span>'
             % (sid(stops[start][0]), len(ids), c["word"][2], M.n(views), c.get("counted", M.COUNTED)))
     lv, lq = c["lead"]
-    media = '<img src="%s" width="1280" height="720" alt="%s" fetchpriority="high">' % (M.thumb(lv, lq), E(c["lead_alt"]))
+    zoom = ' style="--lz:%s"' % c["lead_zoom"] if c.get("lead_zoom") else ""      # a burned-in mark cut off (v4-event.css)
+    media = '<img src="%s" width="1280" height="720" alt="%s"%s fetchpriority="high">' % (M.thumb(lv, lq), E(c["lead_alt"]), zoom)
     line = ('<nav class="gf-line ev-fline" aria-label="%s" style="--flown:%d;--open:%d">\n  <div class="gf-line-in">\n'
             '    <span class="gf-track" aria-hidden="true"><i class="gf-flown"></i></span>\n'
             '    <span class="gf-glc" aria-hidden="true"><span class="gf-glw"><i class="gf-glider">%s</i></span></span>\n'
