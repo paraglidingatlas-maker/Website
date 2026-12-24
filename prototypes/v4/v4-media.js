@@ -1,7 +1,7 @@
 /* Media pages (tools/v4_media.py), shared by media.html and the event pages.
    On every media page: the videos play where they are (youtube-nocookie, loaded only on a tap, as on the home page;
-   in the claude.ai preview, html[data-md-out], a play button opens YouTube instead), the showreel's list and chips, the
-   stills in justified rows, and the photo viewer of the India page (fly.js).
+   in the claude.ai preview, html[data-md-out], a play button opens YouTube instead), the showreel's list and chips, and
+   the stills in justified rows. A still opens in the event galleries' viewer (v4-gallery.js; audit 22 Dec 2026, 5.5).
    On media.html (designer E, "Pull Back To The Coverage", docs/designers/media-build-spec.md):
      the slate counts down to the next comp, lights "On air now" during its task days, and drops the countdown after (H3);
      the pull-back: the first screen is one shot of a race; scrolling pulls the camera back until that shot is the second
@@ -63,7 +63,9 @@
         if (m) m.textContent = b.getAttribute("data-views");
         if (ml) ml.textContent = b.getAttribute("data-len");
         if (dt) dt.textContent = b.getAttribute("data-date") || "";
-        if (ep) { ep.hidden = !eu; if (eu) ep.querySelector("a").href = eu; }
+        // the actions row (5.9): the episode where there is one, the film on YouTube; Share follows the frame's film
+        if (ep) { ep.hidden = !eu; if (eu) ep.href = eu; }
+        var yt = main.querySelector(".md-yt"); if (yt) yt.href = "https://www.youtube.com/watch?v=" + v;
       }
       list.forEach(function (li) { var bb = li.querySelector("button"); if (bb === b) bb.setAttribute("aria-current", "true"); else bb.removeAttribute("aria-current"); });
       return fr;
@@ -121,90 +123,6 @@
       lay(); w.addEventListener("resize", lay);
       if (w.ResizeObserver) new ResizeObserver(lay).observe(g);
     });
-  }
-
-  /* ---------------------------------------------------------------- the viewer (fly.js): tap to come closer, pinch, drag, arrows ---- */
-  function viewer() {
-    var lb = d.getElementById("v4i-fl-lb"); if (!lb) return;
-    var lbImg = lb.querySelector("img"), lbStage = lb.querySelector(".v4i-fl-lbs"), lbCap = lb.querySelector(".v4i-fl-lbc");
-    var lbPrev = lb.querySelector(".v4i-fl-lbp"), lbNext = lb.querySelector(".v4i-fl-lbnx");
-    var Z = { s: 1, x: 0, y: 0, ptrs: {}, pinch: null, moved: 0, closing: 0, set: [], i: 0 };
-    function lbApply() { lbImg.style.transform = (lb.classList.contains("is-in") ? "" : "scale(.96) ") + "translate(" + Z.x.toFixed(1) + "px," + Z.y.toFixed(1) + "px) scale(" + Z.s.toFixed(3) + ")"; lb.classList.toggle("is-zoomed", Z.s > 1.01); }
-    function lbClampPan() {
-      var iw = lbImg.clientWidth, ih = lbImg.clientHeight, sw = lbStage.clientWidth, sh = lbStage.clientHeight;
-      var mx = Math.max(0, (iw * Z.s - sw) / 2 + 24), my = Math.max(0, (ih * Z.s - sh) / 2 + 24);
-      if (iw * Z.s <= sw) mx = 0; if (ih * Z.s <= sh) my = 0; Z.x = clamp(Z.x, -mx, mx); Z.y = clamp(Z.y, -my, my);
-    }
-    function lbZoomAt(k, cx, cy) {
-      var r = lbStage.getBoundingClientRect(), px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2), s1 = clamp(Z.s * k, 1, 6), ratio = s1 / Z.s;
-      Z.x = px - ratio * (px - Z.x); Z.y = py - ratio * (py - Z.y); Z.s = s1; if (Z.s <= 1.001) { Z.x = Z.y = 0; } lbClampPan(); lbApply();
-    }
-    function lbShow(a) {
-      var im = a.querySelector("img"), fig = a.closest("figure"), cap = fig && fig.querySelector("figcaption b");
-      Z.s = 1; Z.x = Z.y = 0; lb.classList.remove("is-zoomed", "is-drag");
-      lbImg.src = im.currentSrc || im.src; var big = a.getAttribute("data-full");           // the shown copy first, the large one as soon as it is in
-      if (big) { var pre = new Image(); pre.onload = function () { if (Z.set[Z.i] === a) lbImg.src = big; }; pre.src = big; }
-      lbImg.alt = im.alt || "";
-      if (lbCap) { lbCap.textContent = cap ? cap.textContent : ""; if (Z.set.length > 1) { var k = d.createElement("span"); k.className = "v4i-fl-lbi"; k.textContent = (Z.i + 1) + " / " + Z.set.length; lbCap.appendChild(k); } }
-      // the Share shares the still on show: the page's own link to it (media#photo-<name>), with its caption (audit 1.15)
-      var sh = lb.querySelector("[data-share]");
-      if (sh) { if (fig && fig.id) sh.setAttribute("data-share-url", "#" + fig.id); else sh.removeAttribute("data-share-url");
-                if (cap) sh.setAttribute("data-share-title", cap.textContent + (im.alt ? ": " + im.alt : "")); }
-      lbPrev.hidden = Z.i <= 0; lbNext.hidden = Z.i >= Z.set.length - 1;
-      lbApply();
-    }
-    function lbOpen(a, set) {
-      Z.set = set; Z.i = Math.max(0, set.indexOf(a)); Z.ptrs = {}; Z.pinch = null; lb.classList.remove("is-in"); lbImg.style.transform = "";
-      lbShow(a);
-      if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
-      requestAnimationFrame(function () { requestAnimationFrame(function () { lb.classList.add("is-in"); lbApply(); }); });
-    }
-    function lbGo(k) {
-      var j = Z.i + k; if (!lb.open || j < 0 || j >= Z.set.length) return; Z.i = j;
-      lbImg.style.opacity = "0";
-      setTimeout(function () { lbShow(Z.set[Z.i]); var done = function () { lbImg.style.opacity = ""; }; if (lbImg.complete) done(); else { lbImg.onload = done; setTimeout(done, 900); } }, 160);
-    }
-    function lbClose() {
-      if (!lb.open || Z.closing) return; Z.closing = 1; lb.classList.remove("is-in");
-      setTimeout(function () { if (lb.open) lb.close(); lbImg.removeAttribute("src"); lb.classList.remove("is-zoomed", "is-drag"); Z.closing = 0; }, 220);
-    }
-    [].slice.call(d.querySelectorAll("[data-zoom]")).forEach(function (g) {
-      var set = [].slice.call(g.querySelectorAll("a[data-full]"));
-      set.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); lbOpen(a, set); }); });
-    });
-    lbPrev.addEventListener("click", function (e) { e.stopPropagation(); lbGo(-1); if (lbPrev.hidden) lb.focus(); });
-    lbNext.addEventListener("click", function (e) { e.stopPropagation(); lbGo(1); if (lbNext.hidden) lb.focus(); });
-    lb.addEventListener("cancel", function (e) { e.preventDefault(); lbClose(); });
-    lb.querySelector(".v4i-fl-lbx").addEventListener("click", function (e) { e.stopPropagation(); lbClose(); });
-    lb.addEventListener("click", function (e) {
-      if (e.target.closest(".v4i-fl-lbx, .v4i-fl-lbn")) return;
-      if (Z.moved > 6) { Z.moved = 0; return; }
-      var r = lbImg.getBoundingClientRect(), onImg = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (onImg) { var next = Z.s < 1.5 ? 2 : Z.s < 3 ? 3.5 : 1; lbZoomAt(next / Z.s, e.clientX, e.clientY); return; }
-      lbClose();
-    });
-    lb.addEventListener("wheel", function (e) { e.preventDefault(); lbZoomAt(Math.exp(-clamp(e.deltaY, -80, 80) * 0.004), e.clientX, e.clientY); }, { passive: false });
-    lbStage.addEventListener("pointerdown", function (e) {
-      Z.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }; var ids = Object.keys(Z.ptrs); Z.moved = 0;
-      if (ids.length === 2) { var A = Z.ptrs[ids[0]], B = Z.ptrs[ids[1]]; Z.pinch = { span: Math.hypot(A.x - B.x, A.y - B.y), cx: (A.x + B.x) / 2, cy: (A.y + B.y) / 2 }; }
-      if (lbStage.setPointerCapture) lbStage.setPointerCapture(e.pointerId); if (e.target === lbImg && Z.s > 1.01) lb.classList.add("is-drag"); e.preventDefault();
-    });
-    lbStage.addEventListener("pointermove", function (e) {
-      var p = Z.ptrs[e.pointerId]; if (!p) return; var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; Z.moved += Math.abs(dx) + Math.abs(dy);
-      var ids = Object.keys(Z.ptrs);
-      if (ids.length >= 2 && Z.pinch) {
-        var A = Z.ptrs[ids[0]], B = Z.ptrs[ids[1]], span = Math.hypot(A.x - B.x, A.y - B.y), cx = (A.x + B.x) / 2, cy = (A.y + B.y) / 2;
-        if (Z.pinch.span > 0) lbZoomAt(span / Math.max(1, Z.pinch.span), cx, cy);
-        Z.x += cx - Z.pinch.cx; Z.y += cy - Z.pinch.cy; Z.pinch.span = span; Z.pinch.cx = cx; Z.pinch.cy = cy; lbClampPan(); lbApply(); return;
-      }
-      if (Z.s > 1.01) { Z.x += dx; Z.y += dy; lbClampPan(); lbApply(); }
-    });
-    function lbUp(e) {
-      var p = Z.ptrs[e.pointerId]; delete Z.ptrs[e.pointerId]; var ids = Object.keys(Z.ptrs); if (ids.length < 2) Z.pinch = null; lb.classList.remove("is-drag");
-      if (p && !ids.length && Z.s <= 1.01 && !Z.pinch) { var dx = e.clientX - p.sx, dy = e.clientY - p.sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { Z.moved = 99; lbGo(dx < 0 ? 1 : -1); } }
-    }
-    lbStage.addEventListener("pointerup", lbUp); lbStage.addEventListener("pointercancel", lbUp);
-    d.addEventListener("keydown", function (e) { if (!lb.open) return; if (e.key === "+" || e.key === "=") lbZoomAt(1.3, innerWidth / 2, innerHeight / 2); else if (e.key === "-") lbZoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2); else if (e.key === "0") lbZoomAt(1 / Z.s, 0, 0); else if (e.key === "ArrowRight") { e.preventDefault(); lbGo(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); lbGo(-1); } });
   }
 
   /* ---------------------------------------------------------------- the slate and the season's next comp (H3) ---- */
@@ -648,7 +566,6 @@
   ready(function () {
     reel();
     rows();
-    viewer();
     slate();
     pull();
     picks();

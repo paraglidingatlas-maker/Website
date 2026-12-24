@@ -17,9 +17,9 @@ docs/designers/media-build-spec.md lists (each item has an id, quoted in the com
                                    was, now on the shared CSS and JS; its photo pick is still with the owner)
 
 Shared files: prototypes/v4/v4-media.css (both pages, A1) and prototypes/v4/v4-media.js (play in place, the reel,
-the chips, the justified rows, the photo viewer, and on this page the pull-back, the slate, the package picks, the
-hand-off and the phone bar). Both are linked with ?v= their content hash. Reduced motion and no JavaScript show the
-finished page.
+the chips, the justified rows, and on this page the pull-back, the slate, the package picks, the hand-off and the phone
+bar). The stills open in the event galleries' viewer (v4-gallery.css and v4-gallery.js, gfv() below; audit 22 Dec
+2026, 5.5). All are linked with ?v= their content hash. Reduced motion and no JavaScript show the finished page.
 
 Facts, each from the owner (3 Nov), their Canva pitches, or their YouTube videos (vidIQ, 3 Nov); nothing else. A
 missing fact is [to supply] (class v2-tbd); example data is marked EXAMPLE. Photos are web copies only: WebP 800,
@@ -107,16 +107,19 @@ def srcset(stem, ws=(800, 1600, 2400)):
 def figure(stem, where="Piedrahita 2026"):
     w, h, t, alt = PH[stem]
     r = w / h
-    # the id photo-<file name>: the viewer's Share gives media#photo-<file name>, which opens on the still (audit 1.15)
-    return ('<figure class="md-ph" id="photo-%s" style="--r:%.4f"><a href="%s" data-full="%s"><img src="%s" srcset="%s" '
-            'sizes="(max-width:700px) 70vw, 40vw" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></a>'
+    cw, ch = (2400, round(2400 * h / w)) if w >= h else (round(2400 * w / h), 2400)     # the free 2400 px web copy
+    # the id photo-<file name>: media#photo-<file name> opens the page on the still in its viewer (audit 1.15). The link
+    # names the photo for the event galleries' viewer (v4-gallery.js, audit 22 Dec 2026, 5.5): its file name, the web
+    # copy's size and where it is from; without JavaScript it opens the web copy
+    return ('<figure class="md-ph" id="photo-%s" style="--r:%.4f"><a href="%s" data-stem="%s" data-W="%d" data-H="%d" data-where="Task %d &middot; SRS %s">'
+            '<img src="%s" srcset="%s" sizes="(max-width:700px) 70vw, 40vw" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></a>'
             '<figcaption><b>%s, Task %d</b></figcaption></figure>'
-            % (E(stem), r, src(stem, 2400), src(stem, 2400), src(stem, 800), srcset(stem, (800, 1600)),
+            % (E(stem), r, src(stem, 2400), E(stem), cw, ch, t, where, src(stem, 800), srcset(stem, (800, 1600)),
                1600 if r >= 1 else round(1600 * r), round(1600 / r) if r >= 1 else 1600, E(alt), where, t))
 
 
 def grid(stems, label):
-    return '<div class="md-grid" data-zoom aria-label="%s">%s</div>' % (E(label), "".join(figure(s) for s in stems))
+    return '<div class="md-grid" data-gfv aria-label="%s">%s</div>' % (E(label), "".join(figure(s) for s in stems))
 
 
 # ---------------------------------------------------------------- the videos ----
@@ -183,13 +186,15 @@ def vmeta(v):
 
 
 def now_line(v, with_ep=True):
-    """the line under the big frame: short pieces that wrap between them, never inside one, all with the same
-    separator (Q2); the episode link on its own row on a phone"""
+    """under the big frame: the film's details, short pieces that wrap between them, never inside one, the dots
+    between them drawn by v4-media.css so no line starts with one (Q2; audit 22 Dec 2026, 5.9); then its actions on a
+    row of their own, as the event pages' films have them: Read the episode, Watch on YouTube, Share"""
     c, t, k, ln, d, ep = V[v]
-    return ('<p class="md-meta"><span data-m>%s views</span><span data-l>%s</span><span data-d>%s</span>'
-            '<span class="md-ep"%s><a href="%s">Read the episode <i aria-hidden="true">&rarr;</i></a></span>'
-            '<span class="md-sh"><button type="button" data-share></button></span></p>'
-            % (n(k), ln, d, "" if ep else " hidden", "episodes/%s.html" % ep if ep else "#"))
+    return ('<p class="md-meta"><span data-m>%s views</span><span data-l>%s</span><span data-d>%s</span></p>'
+            '<p class="md-acts"><a class="md-ep" href="%s"%s>Read the episode <i aria-hidden="true">&rarr;</i></a>'
+            '<a class="md-yt" href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">Watch on YouTube <i aria-hidden="true">&nearr;</i></a>'
+            '<button type="button" data-share></button></p>'
+            % (n(k), ln, d, "episodes/%s.html" % ep if ep else "#", "" if ep else " hidden", v))
 
 
 def now_title(v):
@@ -265,14 +270,55 @@ def next_up():
 # ---------------------------------------------------------------- the shell ----
 ICON_WA = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg>')
 
-VIEWER = ('<dialog class="v4i-fl-lb" id="v4i-fl-lb" aria-label="The photograph, enlarged"><div class="v4i-fl-lbs"><img alt="" draggable="false"></div>'
-          '<button class="v4i-fl-lbx" type="button" aria-label="Close the photograph"></button><span class="v4i-fl-lbc"></span>'
-          # Share and the credit (audit 1.15; the move to the event galleries' viewer is Round 5, 5.5)
-          '<p class="v4i-fl-lbf"><button type="button" class="v4i-fl-lbsh" data-share></button>'
-          '<span class="v4i-fl-lbcr">Photo: Aninder Singh, Paragliding Atlas</span></p>'
-          '<button class="v4i-fl-lbn v4i-fl-lbp" type="button" hidden aria-label="Previous photograph"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>'
-          '<button class="v4i-fl-lbn v4i-fl-lbnx" type="button" hidden aria-label="Next photograph"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>'
-          '<span class="v4i-fl-lbh" aria-hidden="true">Click to come closer &middot; Scroll or pinch for more &middot; Drag to move &middot; Arrows for the next &middot; Click outside to close</span></dialog>')
+# ---------------------------------------------------------------- the photo viewer ----
+# One viewer for every photo on the media pages (audit 22 Dec 2026, 5.5, media-8): designer F's "The Task Line" (the
+# owner's pick, 13 Nov 2026), drawn by v4-gallery.css and run by v4-gallery.js: the photo's task and day as its title,
+# its file name small beside Copy name (5.9), Download, Share, the licence and its credit, every control outside the
+# photo. The event galleries (tools/v4_comp_gallery.py) add the Patreon invitation and the original's sheet.
+GLIDER = ('<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1.5 5.2C6 1.4 16 1.4 20.5 5.2" stroke-width="1.6"/>'
+          '<path d="M2.6 5 11 12.2 19.4 5" stroke-width=".6"/><circle cx="11" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>')
+CREDIT = "Photo: Aninder Singh, Paragliding Atlas"
+TERMS = ('Free web copy, <span class="gfv-px"></span>, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" '
+         'target="_blank" rel="license noopener">CC BY-NC 4.0</a>: share it with the credit &ldquo;<span class="gfv-cr">%s</span>&rdquo;, not for '
+         'commercial use.' % E(CREDIT))
+GFV = """<dialog class="gfv" id="gfv" aria-label="The photo, enlarged">
+  <div class="gfv-stage"><img alt="" draggable="false">
+    <button class="gfv-zone gfv-zprev" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 34 34"><path d="M21 7 11 17l10 10"/></svg></button>
+    <button class="gfv-zone gfv-znext" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 34 34"><path d="m13 7 10 10-10 10"/></svg></button>
+  </div>
+  <div class="gfv-foot">
+    <div class="gfv-meta"><b class="gfv-where"></b><span class="gfv-id"><span class="gfv-name"></span><button class="gfv-copy gfv-copy-n" type="button">Copy name</button></span></div>
+    <button class="gfv-btn gfv-x" type="button" aria-label="Close the photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3.5 3.5 11 11M14.5 3.5l-11 11"/></svg></button>
+    <div class="gfv-line">
+      <button class="gfv-btn gfv-nav gfv-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 26 16" aria-hidden="true"><path class="tail" d="M3 8h21"/><path d="M8 3 3 8l5 5"/></svg></button>
+      <div class="gfv-rail" role="slider" tabindex="0" aria-label="%(rail)s" aria-valuemin="1">
+        <canvas aria-hidden="true"></canvas>
+        <div class="gfv-mark" aria-hidden="true"><span class="gfv-pos"></span><span class="gfv-glider">%(glider)s</span></div>
+      </div>
+      <button class="gfv-btn gfv-nav gfv-next" type="button" aria-label="Next photo"><svg viewBox="0 0 26 16" aria-hidden="true"><path class="tail" d="M2 8h21"/><path d="m18 3 5 5-5 5"/></svg></button>
+    </div>
+    <div class="gfv-acts">
+      <a class="gfv-btn gfv-save" href="#" download data-state="ready"><span class="gfv-dl-ico" aria-hidden="true"><svg viewBox="0 0 22 24"><path class="arw" d="M11 3v12M6.5 10.5 11 15l4.5-4.5"/><path d="M4 20.5h14"/></svg><svg viewBox="0 0 22 24"><path class="chk" d="M5.5 12.5 9.5 16.5 16.5 8"/></svg></span><span class="gfv-dl-tt"><b class="gfv-dl-t">Download</b><small class="gfv-dl-m"></small></span><i class="gfv-dl-bar"></i></a>
+      <i class="gfv-sep" aria-hidden="true"></i>
+      <button class="gfv-btn gfv-share" type="button" data-share></button>%(more)s
+    </div>
+    <p class="gfv-terms">%(terms)s</p>
+  </div>%(sheet)s
+</dialog>"""
+
+
+def gfv(rail="Photo in the task", more="", sheet=""):
+    """the viewer's markup; more: actions after Share, sheet: a panel inside the dialog"""
+    return GFV % dict(rail=E(rail), glider=GLIDER, more=more, sheet=sheet, terms=TERMS)
+
+
+def viewer_files(out, base):
+    """the viewer on a page that is not an event gallery: v4-gallery.css (loaded without holding up the page: the viewer
+    opens only on a tap), v4-gallery.js (deferred) and its data, where the photos' web copies are"""
+    out = out.replace("<!-- site-schema -->", '<link rel="stylesheet" href="v4-gallery.css?v=%s" media="print" onload="this.media=\'all\'">\n<!-- site-schema -->'
+                      % ver("v4-gallery.css"), 1)
+    return out.replace("</body>", '<script type="application/json" id="gf-data">%s</script>\n<script defer src="v4-gallery.js?v=%s"></script>\n</body>'
+                       % (json.dumps({"base": base}, separators=(",", ":")), ver("v4-gallery.js")), 1)
 
 
 def shell(title, desc, canon, og_img, name, main, enquire=None):
@@ -737,9 +783,9 @@ def media_page():
 
 %(viewer)s
 ''' % dict(up=json.dumps(UPCOMING, separators=(",", ":")), hero=hero(), four=four(), packages=packages(), reach=reach(),
-           proof=proof(), delivery=delivery(), faq=faq(), dates=dates(), viewer=VIEWER)
-    return shell("Media", "Comp coverage by Paragliding Atlas for organisers and sponsors: daily highlight videos, live commentary and stills, published as joint posts on your channels and ours.",
-                 "media.html", src(SHOT, 1600), "Media", main, enquire="#dates")
+           proof=proof(), delivery=delivery(), faq=faq(), dates=dates(), viewer=gfv("Photo among the stills"))
+    return viewer_files(shell("Media", "Comp coverage by Paragliding Atlas for organisers and sponsors: daily highlight videos, live commentary and stills, published as joint posts on your channels and ours.",
+                              "media.html", src(SHOT, 1600), "Media", main, enquire="#dates"), MEDIA)
 
 
 # ---------------------------------------------------------------- the Piedrahita page (A5: as it was) ----
@@ -792,9 +838,9 @@ def piedrahita_page():
            hh=round(1600 * h / w), alt=E(PH["SRS_5_T3_63"][3]), days="\n".join(out),
            cta=cta("Coverage Like This For <span class=\"v4-nw\">Your Event</span>", "Coverage For Your Comp",
                    "A free 30-minute call: tell me the event, the dates and the place, and what you would like to come out of it."),
-           viewer=VIEWER)
-    return shell("Piedrahita 2026", "SRS BGD Edition, Piedrahita, Spain, 22 to 29 Aug 2026: the stills and highlight videos by Paragliding Atlas.",
-                 "media-srs-piedrahita-2026.html", src("SRS_5_T3_63", 1600), "Piedrahita 2026", main)
+           viewer=gfv("Photo among the stills"))
+    return viewer_files(shell("Piedrahita 2026", "SRS BGD Edition, Piedrahita, Spain, 22 to 29 Aug 2026: the stills and highlight videos by Paragliding Atlas.",
+                              "media-srs-piedrahita-2026.html", src("SRS_5_T3_63", 1600), "Piedrahita 2026", main), MEDIA)
 
 
 def check(name, page):

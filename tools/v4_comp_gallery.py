@@ -37,7 +37,7 @@ REPO = "/home/user/media-2026"
 if "--repo" in sys.argv:
     REPO = sys.argv[sys.argv.index("--repo") + 1]
 
-CREDIT = "Photo: Aninder Singh, Paragliding Atlas"
+CREDIT = M.CREDIT          # the viewer's credit and licence line live with its markup (tools/v4_media.py gfv())
 PRICE = "EUR 1"
 # owner, 9 Nov 2026: instead of the EUR 1 original, the viewer's second button invites to Patreon (the paid
 # originals wait for the owner's PayPal; the sheet stays in the code, unused)
@@ -344,8 +344,7 @@ def task_dates(comp):
     return dict(c["dates"])
 
 
-GLIDER = ('<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1.5 5.2C6 1.4 16 1.4 20.5 5.2" stroke-width="1.6"/>'
-          '<path d="M2.6 5 11 12.2 19.4 5" stroke-width=".6"/><circle cx="11" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>')
+GLIDER = M.GLIDER         # the task line's glider, the viewer's too
 
 
 def nphotos(n):
@@ -695,9 +694,24 @@ def render(comp):
         data["films"] = fdata
     if ORIGINALS:
         data["orig"] = ORIGINALS.rstrip("/") + "/"
-    terms = ('Free web copy, <span class="gfv-px"></span>, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" '
-             'target="_blank" rel="license noopener">CC BY-NC 4.0</a>: share it with the credit &ldquo;<span class="gfv-cr">%s</span>&rdquo;, not for '
-             'commercial use.' % E(CREDIT.replace("Photo: ", "Photo: ")))
+    # the viewer: one markup for every media page (tools/v4_media.py gfv(), audit 22 Dec 2026, 5.5); a gallery adds the
+    # Patreon invitation (owner, 9 Nov) and the original's sheet (unused while the Patreon button stands in for it)
+    more = ('\n      <i class="gfv-sep" aria-hidden="true"></i>'
+            '\n      <a class="gfv-btn gfv-patreon" href="%s" target="_blank" rel="noopener"><small>Like what you see?</small><b>Join me on Patreon <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></b></a>'
+            '\n      <a class="gfv-orig" href="#" rel="nofollow" hidden>Full-size original</a>' % PATREON)
+    paynote = (("The payment carries the photo&#x27;s name. The download after paying: %s" % TBD) if PAYPAL_EMAIL
+               else "Payment link: %s. It will carry the photo&#x27;s name." % TBD)
+    sheet = ('\n  <div class="gfv-sheet" role="region" aria-labelledby="gfv-sheet-t">\n    <div class="gfv-sheet-in">'
+             '\n      <p class="gfv-sheet-k">The original</p>'
+             '\n      <h3 id="gfv-sheet-t" class="gfv-sheet-t" tabindex="-1">Full size, %(price)s</h3>'
+             '\n      <div class="gfv-ref"><span>Your photo</span><b class="gfv-ref-n"></b><button class="gfv-copy" type="button">Copy name</button></div>'
+             '\n      <p class="gfv-sheet-p">The camera&#x27;s full-size file, paid with PayPal. Licence of the original: %(tbd)s.</p>'
+             '\n      <div class="gfv-sheet-a">'
+             '\n        <a class="btn-solid gfv-pay" href="#" data-hover><span>Pay %(price)s</span></a>'
+             '\n        <button class="btn-lines gfv-back" type="button" data-hover>Back to the photo</button>'
+             '\n      </div>'
+             '\n      <p class="gfv-paynote">%(paynote)s</p>'
+             '\n    </div>\n  </div>' % dict(price=PRICE, tbd=TBD, paynote=paynote))
     w, h = lr["w"], lr["h"]
     out = """
 <header class="gf-lead">
@@ -730,46 +744,7 @@ def render(comp):
 %(talks)s
 %(cta)s
 
-<dialog class="gfv" id="gfv" aria-label="The photo, enlarged">
-  <div class="gfv-stage"><img alt="" draggable="false">
-    <button class="gfv-zone gfv-zprev" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 34 34"><path d="M21 7 11 17l10 10"/></svg></button>
-    <button class="gfv-zone gfv-znext" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 34 34"><path d="m13 7 10 10-10 10"/></svg></button>
-  </div>
-  <div class="gfv-foot">
-    <div class="gfv-meta"><b class="gfv-name"></b><span class="gfv-where"></span></div>
-    <button class="gfv-btn gfv-x" type="button" aria-label="Close the photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3.5 3.5 11 11M14.5 3.5l-11 11"/></svg></button>
-    <div class="gfv-line">
-      <button class="gfv-btn gfv-nav gfv-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 26 16" aria-hidden="true"><path class="tail" d="M3 8h21"/><path d="M8 3 3 8l5 5"/></svg></button>
-      <div class="gfv-rail" role="slider" tabindex="0" aria-label="Photo in the task" aria-valuemin="1">
-        <canvas aria-hidden="true"></canvas>
-        <div class="gfv-mark" aria-hidden="true"><span class="gfv-pos"></span><span class="gfv-glider">%(glider)s</span></div>
-      </div>
-      <button class="gfv-btn gfv-nav gfv-next" type="button" aria-label="Next photo"><svg viewBox="0 0 26 16" aria-hidden="true"><path class="tail" d="M2 8h21"/><path d="m18 3 5 5-5 5"/></svg></button>
-    </div>
-    <div class="gfv-acts">
-      <a class="gfv-btn gfv-save" href="#" download data-state="ready"><span class="gfv-dl-ico" aria-hidden="true"><svg viewBox="0 0 22 24"><path class="arw" d="M11 3v12M6.5 10.5 11 15l4.5-4.5"/><path d="M4 20.5h14"/></svg><svg viewBox="0 0 22 24"><path class="chk" d="M5.5 12.5 9.5 16.5 16.5 8"/></svg></span><span class="gfv-dl-tt"><b class="gfv-dl-t">Download</b><small class="gfv-dl-m"></small></span><i class="gfv-dl-bar"></i></a>
-      <i class="gfv-sep" aria-hidden="true"></i>
-      <button class="gfv-btn gfv-share" type="button" data-share></button>
-      <i class="gfv-sep" aria-hidden="true"></i>
-      <a class="gfv-btn gfv-patreon" href="%(patreon)s" target="_blank" rel="noopener"><small>Like what you see?</small><b>Join me on Patreon <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></b></a>
-      <a class="gfv-orig" href="#" rel="nofollow" hidden>Full-size original</a>
-    </div>
-    <p class="gfv-terms">%(terms)s</p>
-  </div>
-  <div class="gfv-sheet" role="region" aria-labelledby="gfv-sheet-t">
-    <div class="gfv-sheet-in">
-      <p class="gfv-sheet-k">The original</p>
-      <h3 id="gfv-sheet-t" class="gfv-sheet-t" tabindex="-1">Full size, %(price)s</h3>
-      <div class="gfv-ref"><span>Your photo</span><b class="gfv-ref-n"></b><button class="gfv-copy" type="button">Copy name</button></div>
-      <p class="gfv-sheet-p">The camera&#x27;s full-size file, paid with PayPal. Licence of the original: %(tbd)s.</p>
-      <div class="gfv-sheet-a">
-        <a class="btn-solid gfv-pay" href="#" data-hover><span>Pay %(price)s</span></a>
-        <button class="btn-lines gfv-back" type="button" data-hover>Back to the photo</button>
-      </div>
-      <p class="gfv-paynote">%(paynote)s</p>
-    </div>
-  </div>
-</dialog>
+%(viewer)s
 %(filmdialog)s
 <script type="application/json" id="gf-data">%(data)s</script>
 """ % dict(lead=src(lead_comp, lead, 1600), leads=srcset(lead_comp, lead), lh=round(1600 * h / w),
@@ -779,9 +754,7 @@ def render(comp):
            note=note, linelabel=E("%s, %s" % (c["title"], "tasks " + c["span"])), glider=GLIDER, tps="".join(tps),
            secs="\n".join(secs), cta=M.cta("Coverage Like This For <span class=\"v4-nw\">Your Event</span>", "Coverage For Your Comp",
                                          "Every task day: stills like these, and Daily Highlights, a video each task day with social clips and a results newsletter."),
-           price=PRICE, terms=terms, tbd=TBD, patreon=PATREON,
-           paynote=("The payment carries the photo&#x27;s name. The download after paying: %s" % TBD) if PAYPAL_EMAIL
-           else "Payment link: %s. It will carry the photo&#x27;s name." % TBD,
+           viewer=M.gfv("Photo in the task", more, sheet),
            data=json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     return landing(comp, out, ds) if c.get("landing") else out
 
