@@ -198,7 +198,7 @@ var d = document, w = window;
 var m = location.pathname.match(/^(.*\/prototypes\/v\d+\/)/), BASE = m ? m[1] : "/assets/v4/";
 var PHONE_CLIPS = { bir: 1, hero: 1 };
 function upright() { return w.innerWidth / Math.max(1, w.innerHeight) <= 2 / 3; }
-function big() { return w.innerWidth > 820 && w.innerWidth * Math.min(w.devicePixelRatio || 1, 2) > 1400; }
+function big() { return w.innerWidth > 1600; }
 function want(v) {
 var base = v.getAttribute("data-v4u-base"), name = base.split("/").pop();
 return upright() && PHONE_CLIPS[name] ? BASE + "img/clips/" + name + "-p-720" : base + (big() ? "-1080" : "-720");
@@ -2058,7 +2058,7 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
   }
 })();
 </script>
-<!--v4ke:js--><script type="module" src="../fly.js?v=a432e08c"></script>
+<!--v4ke:js--><template id="v4FlyJs"><script type="module" src="../fly.js?v=a432e08c"></script></template><script>(function () { var s = document.getElementById("flight"), t = document.getElementById("v4FlyJs"); if (!s || !t) return; function go() { document.body.appendChild(t.content.cloneNode(true)); } if (!("IntersectionObserver" in window)) { go(); return; } var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: "100% 0px" }); io.observe(s); })();</script>
 <script>(function () {
   var s = document.getElementById("flight"), nav = s && s.querySelector(".v4i-fl-jump"), el = document.getElementById("v4i-fl-data"); if (!nav || !el) return;
   var D; try { D = JSON.parse(el.textContent); } catch (e) { return; }

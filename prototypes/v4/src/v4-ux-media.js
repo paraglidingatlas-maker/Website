@@ -9,15 +9,19 @@
       fly-through comes near, a breaker's photograph (tools/v4_breakers.py)
       when its band is about 600px away. The hero clips: on a phone held upright, the clip
       cut to what an upright screen shows (img/clips, tools/v4_phone_media.py,
-      a third of the bytes); elsewhere the 1080p or the 720p file by the width
-      the clip fills, not by the screen (23), changed over if the window grows. */
+      a third of the bytes); elsewhere the 1080p file only on a wide screen
+      (more than 1600px) and the 720p file on a laptop, a tablet or a phone,
+      by the width the clip fills, not by the screen (23, 3.11), changed over
+      if the window grows. */
 (function () {
   "use strict";
   var d = document, w = window;
   var m = location.pathname.match(/^(.*\/prototypes\/v\d+\/)/), BASE = m ? m[1] : "/assets/v4/";
   var PHONE_CLIPS = { bir: 1, hero: 1 };
   function upright() { return w.innerWidth / Math.max(1, w.innerHeight) <= 2 / 3; }
-  function big() { return w.innerWidth > 820 && w.innerWidth * Math.min(w.devicePixelRatio || 1, 2) > 1400; }
+  // the 1080p file only where the clip fills a wide screen (more than 1600px); a laptop, a tablet or a phone takes the
+  // 720p file, half the bytes (audit 22 Dec 2026, 3.11: India's laptop hero was 2.7 MB of 1080p, now 1.4 MB)
+  function big() { return w.innerWidth > 1600; }
   function want(v) {
     var base = v.getAttribute("data-v4u-base"), name = base.split("/").pop();
     return upright() && PHONE_CLIPS[name] ? BASE + "img/clips/" + name + "-p-720" : base + (big() ? "-1080" : "-720");
