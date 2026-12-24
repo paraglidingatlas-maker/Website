@@ -353,7 +353,7 @@ var still = keep() === "on", b = d.createElement("button");
 b.type = "button"; b.className = "v2-wind v4u-still"; b.style.marginLeft = "-.4rem";
 function own(v) { return v.tagName === "VIDEO" && !v.closest(".cd-player, .v4-ls"); }
 function label() {
-var t = still ? "Play" : "Pause";
+var t = still ? "Play footage" : "Pause footage";
 b.setAttribute("aria-label", t); b.title = t;
 b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 (still ? '<path d="M7 5l12 7-12 7z"/>' : '<path d="M8 5v14"/><path d="M16 5v14"/>') + '</svg><span class="v4-wind-l" aria-hidden="true">' + t + "</span>";

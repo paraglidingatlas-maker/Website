@@ -3184,6 +3184,11 @@ html .v4f-on .footer-addr{font-size:var(--fs-small);line-height:1.65;color:var(-
 html .v4f-k{display:flex;justify-content:flex-start;align-items:center;gap:.6rem 1.5rem;padding-bottom:.85rem;font-size:var(--fs-small);color:var(--gray);}
 html .v4f-k .footer-listen-label{flex-basis:auto;margin:0;}
 html .v4f-k .v2-wind{order:-1;margin:0 .6rem 0 0;}
+/* the footage's Pause (src/v4-ux-footage.js) says what it does, "Pause footage" or "Play footage", in words beside
+   its mark at every width: a bare "||" read as a stray mark (audit 22 Dec 2026, 4.11) */
+html .v4f-k .v4u-still{width:auto;height:auto;min-height:44px;padding:0 .95rem 0 .8rem;gap:.55rem;display:inline-flex;align-items:center;}
+html .v4f-k .v4u-still svg{width:16px;height:16px;flex:none;}
+html .v4f-k .v4u-still .v4-wind-l{display:inline;font-size:var(--fs-small);line-height:1;white-space:nowrap;}
 html footer .footer-bottom.v4f{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 2rem;}
 html .v4f-ls,html .v4f-lg{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.15rem;}
 html .v4f-lg a,html .v4f-lg > span{font-size:var(--fs-micro);color:var(--gray);}
