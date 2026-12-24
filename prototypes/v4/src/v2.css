@@ -761,8 +761,8 @@ html body .clb-strip{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(1
 .v2-glimpse .ep-skip-btn{flex-direction:row;gap:.25rem;min-width:44px;min-height:44px;justify-content:center;font-size:var(--fs-micro);color:var(--gray-light);}
 .v2-glimpse .ep-skip-btn svg{width:17px;height:17px;}
 .v2-glimpse .ep-time{font-size:var(--fs-micro);font-variant-numeric:tabular-nums;color:var(--gray-light);}
-.v2-glimpse .ep-progress-track{height:3px;border-radius:2px;background:color-mix(in srgb,var(--gray-light) 16%,transparent);}
-.v2-glimpse .ep-progress-fill{border-radius:2px;box-shadow:0 0 10px var(--live);}
+.v2-glimpse .ep-progress-track{height:3px;border-radius:var(--r-1);background:color-mix(in srgb,var(--gray-light) 16%,transparent);}
+.v2-glimpse .ep-progress-fill{border-radius:var(--r-1);box-shadow:0 0 10px var(--live);}
 
 .v2-glimpse .live-feed-footer{margin-top:var(--sp-4);align-items:center;}
 .v2-glimpse .see-more-btn{min-height:48px;padding:.75rem 1.6rem;color:var(--white);border:1px solid var(--edge-hi);
@@ -2002,7 +2002,7 @@ html.v4-menu-open{overflow:hidden;}
 .v4-hits a{position:relative;padding-right:3rem;}
 .v4-hits a.is-active .v4-hit-t{color:var(--orange);}
 .v4-hits a.is-active::after{content:"\21B5";position:absolute;right:0;top:50%;translate:0 -50%;width:1.9rem;height:1.6rem;display:grid;place-items:center;
-  border:1px solid var(--edge-hi);border-radius:4px;font-family:var(--font-mono);font-size:.85rem;line-height:1;color:var(--gray-light);}
+  border:1px solid var(--edge-hi);border-radius:var(--r-1);font-family:var(--font-mono);font-size:.85rem;line-height:1;color:var(--gray-light);}
 @media (hover:none),(max-width:560px){ .v4-hits a{padding-right:0;} .v4-hits a.is-active::after{content:none;} }
 .v4-hits-n{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
 .v4-menu-go{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);flex:1;min-height:0;}
@@ -2246,7 +2246,7 @@ html .sm-ctrl button{min-width:44px;}
 @keyframes dk-flow{to{stroke-dashoffset:-14;}}
 @media (prefers-reduced-motion:reduce){.dk .fl{animation:none;stroke-dasharray:none;}}
 /* library series tiles: Gold line drawings (tools/v4_series_options.py) in place of the stone slabs */
-.v2-tiles .tile .shot{border-radius:10px;overflow:hidden;background:#121318;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s var(--ease),box-shadow .4s var(--ease);}
+.v2-tiles .tile .shot{border-radius:var(--r-2);overflow:hidden;background:#121318;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s var(--ease),box-shadow .4s var(--ease);}
 .v2-tiles .tile:hover .shot,.v2-tiles .tile:focus-visible .shot{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.5);}
 .v2-tiles .tile .shot svg{display:block;width:100%;height:100%;}
 .v2-tiles .tile .shot::before,.v2-tiles .tile .shot::after{display:none;}
@@ -3412,10 +3412,10 @@ html .v4br .v4br-share:hover{color:var(--orange);}
 .v4-dock[hidden]{display:none}
 .v4-dock *{box-sizing:border-box}
 .v4-dk-p{position:absolute;left:0;top:-1px;height:2px;width:calc(var(--p,0) * 100%);background:var(--orange,#ff7517);pointer-events:none}
-.v4-dk-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:8px 6px;border-radius:6px}
+.v4-dk-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:8px 6px;border-radius:var(--r-1)}
 .v4-dk-open:hover .v4-dk-t{text-decoration:underline;text-underline-offset:3px}
 .v4-dk-open::before,.v4-dk-open::after{content:none!important}
-.v4-dk-art{flex:none;width:44px;height:44px;border-radius:4px;background:#24262c center/cover no-repeat}
+.v4-dk-art{flex:none;width:44px;height:44px;border-radius:var(--r-1);background:#24262c center/cover no-repeat}
 .v4-dk-tx{min-width:0;display:flex;flex-direction:column;gap:4px}
 .v4-dk-t{font:600 .9rem/1.2 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v4-dk-time{font:500 .72rem/1 var(--font-body);letter-spacing:.04em;color:rgba(246,244,244,.6);font-variant-numeric:tabular-nums}
@@ -3446,24 +3446,24 @@ html.v4-shelled body>*:not(.v4-dock):not(.v4-shell){display:none!important}
    is drawn here as a 1px background layer along the top instead, the same gradient, so it follows the corners.
    The body's downward fade, the inner top highlight, the hover glow and the orange corner brackets stay; the
    brackets take the same radius. */
-html .cd-box{border-radius:8px;border-image:none!important;
+html .cd-box{border-radius:var(--r-2);border-image:none!important;
   background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.018) 60%,rgba(255,255,255,.01) 100%);
   background-size:100% 1px,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
 html .cd-box:is(:hover,:focus-visible,:focus-within){
   background-image:linear-gradient(90deg,var(--edge-hi),var(--line) 60%,transparent),linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.015) 100%)}
 html .cd-box::before{border-top-left-radius:8px}
 html .cd-box::after{border-bottom-right-radius:8px}
-html .ep2-card{border-radius:6px}
+html .ep2-card{border-radius:var(--r-1)}
 /* ROUNDED CORNERS ACROSS THE SITE (owner, 16 Dec 2026, from the four before/after sheets): 8px for picture frames and
    cards, 6px for buttons, tags, chips and fields. Kept square on the owner's word: the podcast's video cards and
    listener quotes, the trip pages' date cards, the record page's partner tiers and course switch, the enquire talk
    panel and the policy notes. Each item keeps its own top line, fade, highlight and hover brackets; the brackets take
    the same radius, and a top line drawn as a border-image (which a browser keeps square) is drawn as a 1px layer. */
-html body :is(.cd-player,figure.md-ph,.v4i-fl-card,a.pw-tile,.v2-host-photo,.wr-portrait){border-radius:8px!important;overflow:hidden}
-html body :is(.cd-player iframe,.v2-host-photo picture,.v2-host-photo img,.wr-portrait picture,.wr-portrait img){border-radius:8px}
-html body :is(.kit-card,.lb-frame){border-radius:6px!important}
+html body :is(.cd-player,figure.md-ph,.v4i-fl-card,a.pw-tile,.v2-host-photo,.wr-portrait){border-radius:var(--r-2)!important;overflow:hidden}
+html body :is(.cd-player iframe,.v2-host-photo picture,.v2-host-photo img,.wr-portrait picture,.wr-portrait img){border-radius:var(--r-2)}
+html body :is(.kit-card,.lb-frame){border-radius:var(--r-1)!important}
 html body .lb-frame{overflow:hidden}
-html body :is(a.tg-tile,a.ep-tile,a.series-card,.cardx){border-radius:8px!important}
+html body :is(a.tg-tile,a.ep-tile,a.series-card,.cardx){border-radius:var(--r-2)!important}
 html body .cardx{border-image:none!important;
   background-image:linear-gradient(90deg,rgba(180,180,180,.4),rgba(180,180,180,.12) 55%,transparent),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.018) 60%,rgba(255,255,255,.01) 100%);
   background-size:100% 1px,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
@@ -3471,8 +3471,8 @@ html body :is(.kit-card,a.tg-tile,a.ep-tile,a.series-card,.cardx)::before{border
 html body :is(.kit-card,a.tg-tile,a.ep-tile,a.series-card,.cardx)::after{border-bottom-right-radius:8px}
 html body .kit-card::before{border-top-left-radius:6px}
 html body .kit-card::after{border-bottom-right-radius:6px}
-html body :is(button.v4-ls-open,button.cd-more,a.cd-tag,.pill,a.tg-chip,button.v2-chip,.chips a,.clb-how summary,button.v2-rail-btn){border-radius:6px!important}
-html body :is(.enq-field :is(input,select,textarea),.pw-field :is(input,textarea),.e-field :is(input,select),.v2-nl-row input,.ep-search-bar,input.v2-find-input,.v4u-find input){border-radius:6px!important}
+html body :is(button.v4-ls-open,button.cd-more,a.cd-tag,.pill,a.tg-chip,button.v2-chip,.chips a,.clb-how summary,button.v2-rail-btn){border-radius:var(--r-1)!important}
+html body :is(.enq-field :is(input,select,textarea),.pw-field :is(input,textarea),.e-field :is(input,select),.v2-nl-row input,.ep-search-bar,input.v2-find-input,.v4u-find input){border-radius:var(--r-1)!important}
 html body .ep-search-bar::before{border-top-left-radius:6px}
 html body .ep-search-bar::after{border-bottom-right-radius:6px}
 /* ORANGE BAR PICKS (owner, 16 Dec 2026, from chat 31's sheet bars-my-picks.png): the bar keeps its width as a transparent
@@ -3501,7 +3501,7 @@ html .cd-v2 .ep2-quote.cd-quote cite{margin-top:1.1rem;}
 html .cd-tags a.cd-tag{border-color:transparent;}
 html .cd-tags-also{margin:0;font-size:var(--fs-small);line-height:1.55;color:var(--gray);}
 html .cd-tags + .cd-tags-also{margin-top:.85rem;}
-html .nx-rows .sl-row>a:hover,html .nx-rows .sl-row.is-on>a{box-shadow:none;border-radius:6px;
+html .nx-rows .sl-row>a:hover,html .nx-rows .sl-row.is-on>a{box-shadow:none;border-radius:var(--r-1);
   background:color-mix(in srgb,var(--orange) 9%,transparent);}
 /* ORANGE BAR, THE OTHER PLACES (owner, 16 Dec 2026, chat 33 picking sheet: 1A 2C 3C 4B 5D 6A). About facts and the
    Mission verse: the fading bar. Kenya Swahili line, Panchgani quote and the Kenya pilot quotes: the quote mark.
@@ -3516,7 +3516,7 @@ html body .a-lede{border-left-color:transparent;}
 /* Trip and kit cards (owner, 16 Dec 2026): no top-left bracket on hover, only the bottom-right one; the photo takes
    the card's 6px top corners so no square corner sticks out. */
 html body .kit-card::before{content:none;}
-html body .kit-card .kit-card-media{border-radius:6px 6px 0 0;}
+html body .kit-card .kit-card-media{border-radius:var(--r-1) var(--r-1) 0 0;}
 /* A HEADER THAT NEVER JUMPS (audit 22 Dec 2026, 1.17). From 941px, where the links are in the bar, three columns:
    the name, the links, the buttons. The links start one fixed step after the name on every page, whatever buttons
    the page has (the language menu, Search, Enquire or Book a Call), and a button that comes or goes (Search used to
@@ -3649,7 +3649,7 @@ html body[data-v2="kb"] .ep-tile .md-play,html body[data-v2="kb"] .ep-tile .ep-d
   html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type{grid-column:1 / -1;grid-row:1 / -1;display:grid;
     grid-template-columns:subgrid;grid-template-rows:subgrid;}
   html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-th{grid-column:1;grid-row:1 / -1;align-self:stretch;min-width:0;height:auto;
-    aspect-ratio:16 / 9;border-radius:8px 0 0 8px;overflow:hidden;}
+    aspect-ratio:16 / 9;border-radius:var(--r-2) 0 0 var(--r-2);overflow:hidden;}
   html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-stamp{grid-column:2;grid-row:1;justify-content:flex-start;gap:1.2rem;
     min-height:0;padding:clamp(1.4rem,2.4vw,2.2rem) clamp(1.4rem,2.6vw,2.4rem) .9rem;font-size:.75rem;}
   html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-tile-body{grid-column:2;grid-row:2;padding:0 clamp(1.4rem,2.6vw,2.4rem);}
@@ -3665,7 +3665,7 @@ html body[data-v2="kb"] .ep-tile .md-play,html body[data-v2="kb"] .ep-tile .ep-d
   html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type{flex:none;display:grid;grid-column:1 / -1;grid-row:1 / -1;
     grid-template-columns:subgrid;grid-template-rows:subgrid;padding:0;row-gap:0;}
   html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-th{grid-column:1 / -1;grid-row:1;min-height:0;aspect-ratio:16 / 9;
-    border-radius:8px 8px 0 0;overflow:hidden;}
+    border-radius:var(--r-2) var(--r-2) 0 0;overflow:hidden;}
   html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-stamp{grid-column:1 / -1;grid-row:2;justify-content:flex-start;gap:1rem;
     min-height:0;padding:clamp(1rem,2.4vw,1.5rem) clamp(1.1rem,3vw,1.8rem) .45rem;}
   html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-tile-body{grid-column:1 / -1;grid-row:3;padding:0 clamp(1.1rem,3vw,1.8rem);}
@@ -3735,7 +3735,7 @@ html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share:hover{color:var(
    each opening the section of Weather Patterns that covers it, that section's own title under it */
 html body[data-v2="kb"] .series-grid:has(> .series-feat){grid-template-columns:minmax(0,1fr);}
 html body[data-v2="kb"] .series-grid > .series-card.series-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto;
-  align-items:center;gap:var(--sp-3) clamp(2rem,5vw,4.5rem);padding:clamp(1.8rem,3vw,2.75rem);border-radius:8px;}
+  align-items:center;gap:var(--sp-3) clamp(2rem,5vw,4.5rem);padding:clamp(1.8rem,3vw,2.75rem);border-radius:var(--r-2);}
 html body[data-v2="kb"] .series-feat::before{border-top-left-radius:8px;}
 html body[data-v2="kb"] .series-feat::after{border-bottom-right-radius:8px;}
 html body[data-v2="kb"] .series-grid > .series-feat > .series-main{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;
@@ -3958,7 +3958,7 @@ html .page-wrap > nav.v4-tight > .v4-open{display:none;}
    the highlighted one, its title orange); under the list the count and the way to the rest of the episodes in the
    library; when nothing is found, a line and the topics with the most conversations as the site's soft chips. While
    there are results, the menu's sections and its Now strip step aside, as they did for the results alone. */
-html mark.v4-hit-m{background:color-mix(in srgb,var(--orange) 24%,transparent);color:inherit;padding:0 .06em;border-radius:2px;}
+html mark.v4-hit-m{background:color-mix(in srgb,var(--orange) 24%,transparent);color:inherit;padding:0 .06em;border-radius:var(--r-1);}
 html .v4-hits-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1.5rem;
   padding:.85rem 0 0;border-top:1px solid var(--line);font-size:var(--fs-small);color:var(--gray);}
 html .v4-hits-foot[hidden]{display:none;}
@@ -4012,6 +4012,51 @@ html .v4f-k .footer-listen-label{font-family:var(--font-display);color:var(--whi
 /* the platforms and the small links under the line never break inside a word (a translated page's "Coo-kies", beside
    its EN mark, broke over two lines on a phone) */
 html footer :is(.v4f-ls,.v4f-lg) a{white-space:nowrap;}
+
+/* 10.7 DESIGN TOKENS (audit 22 Dec 2026, sw-10 to sw-14, media-20).
+   Buttons: two heights and one face. --btn-h, the site's 53px (the solid button's own height since the start), for
+   every action in a page, a card or a band; --btn-h-s, 44px, where a button shares a bar with the screen's edge (the
+   trips' section bar and phone bar, Media's phone bar, the film viewer's end on a phone). One face: DM Sans, 600,
+   .95rem (.86rem in the compact height). A label too long for one line takes two and its button grows with it.
+   The solid's slant, the lines' hairlines and each button's own side padding stay as they are. */
+:root{--btn-h:3.32rem;--btn-h-s:2.75rem;--btn-fs:.95rem;--btn-fs-s:.86rem;--btn-fw:600;
+  --wa-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M4 20l1.4-4.1A7.9 7.9 0 1 1 8.7 19L4 20Z'/%3E%3Cpath d='M8.5 9.5c.3-.8 1-.7 1.5-.5.3.1.5.6.7 1 .2.4.1.6-.1.9-.2.3-.4.4-.2.8.2.4 1 1.5 2.3 2 .3.1.5.1.7-.1.2-.3.6-.8.9-1 .3-.2.5-.1.8 0 .3.1 1.6.7 1.9.9.2.1.4.2.4.5 0 .8-.3 1.6-1.4 1.9-1 .3-1.8.2-3.2-.3-2.6-1-4.3-3.5-4.5-3.8-.1-.2-1-1.3-1-2.5 0-1.1.6-1.6.8-1.8Z' fill='%23000' stroke='none'/%3E%3C/svg%3E");}   /* WhatsApp's mark, the home band's own */
+:where(a,button):is(.btn-solid,.btn-lines,.listen-btn){display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;}
+html body :is(a,button):is(.btn-solid,.btn-lines,.listen-btn):not(#v4-btn){min-height:var(--btn-h);padding-top:.5rem;padding-bottom:.5rem;
+  font-family:var(--font-body);font-size:var(--btn-fs);font-weight:var(--btn-fw);line-height:1.25;letter-spacing:normal;text-transform:none;}
+html body :is(a,button):is(.btn-solid,.btn-lines,.listen-btn):not(#v4-btn) span{font-size:inherit;font-weight:inherit;line-height:inherit;}
+html body :is(.v4u-jbook,.dst-mobar,.e-bar,.gffv-end-a) :is(a,button):is(.btn-solid,.btn-lines,.listen-btn):not(#v4-btn){min-height:var(--btn-h-s);
+  padding-top:.35rem;padding-bottom:.35rem;font-size:var(--btn-fs-s);}
+@media (min-width:821px){ html body .gffv-end-a :is(a,button):is(.btn-solid,.btn-lines):not(#v4-btn){min-height:var(--btn-h);font-size:var(--btn-fs);} }
+/* the header's Enquire in the same face, its compact size */
+html .page-wrap > nav .nav-cta{font-weight:var(--btn-fw);}
+/* WhatsApp is one component everywhere: the lines button with its mark, whether a page wrote it as the booking card's
+   listen button or as a lines button, with its mark or without */
+html a[href*="wa.me"]:is(.btn-lines,.listen-btn){gap:.5rem;color:var(--white);background:transparent;border:0;border-top:1px solid var(--edge-hi);
+  border-bottom:1px solid var(--edge-hi);border-radius:0;padding-left:1.1rem;padding-right:1.1rem;transform:none;}
+html a[href*="wa.me"]:is(.btn-lines,.listen-btn) > span{display:inline-flex;align-items:center;gap:.5rem;transform:none;color:inherit;}
+html a[href*="wa.me"]:is(.btn-lines,.listen-btn) svg{width:18px;height:18px;flex:none;}
+html a[href*="wa.me"]:is(.btn-lines,.listen-btn):not(:has(svg))::before{content:"";flex:none;width:18px;height:18px;background:currentColor;
+  -webkit-mask:var(--wa-mark) center / contain no-repeat;mask:var(--wa-mark) center / contain no-repeat;}
+html a[href*="wa.me"]:is(.btn-lines,.listen-btn):is(:hover,:focus-visible){color:var(--orange);border-color:var(--orange);background:transparent;}
+html a[href*="wa.me"]:is(.btn-lines,.listen-btn):is(:hover,:focus-visible) :is(span,svg){color:var(--orange);}
+
+/* Two corner radii, the owner's pair (16 Dec 2026, ROUNDED CORNERS ACROSS THE SITE above): --r-1, 6px, for buttons,
+   tags, chips, fields and the other small things (keys, bars, small frames), and --r-2, 8px, for picture frames, cards,
+   panels and players; the stray 2, 3, 4, 5 and 10px corners come onto them. Kept as they are on purpose: the approved video button's rounded rectangle
+   (about 14px, 9 to 20px as it is scaled), the live pills, circles, and the share sheet's own corners. The v4 sheets
+   (this one, Media's, the galleries', the calendar's, Share's, the event pages', the languages') use the two; a few
+   pages' own inline styles still carry their own until their generators are next touched. */
+:root{--r-1:6px;--r-2:8px;}
+/* the same two on the parts whose corners a page's own style still sets: the home's departures, the trips' kit, the
+   knowledge base's series tiles */
+html body :is(.nx-cards,.kkit-item,.kkit-box,.clb-topics .clb-topic):not(#v4-r){border-radius:var(--r-2);}
+html body :is(.nx-bar,.kkit-ess):not(#v4-r){border-radius:var(--r-1);}
+
+/* One section spacing: --section-y, a band's space above and below on every page (the site's --sp-section, which now
+   reads it); the booking band's own, larger clamp (up to 88px) goes */
+:root{--section-y:clamp(3rem,7vw,5rem);--sp-section:var(--section-y);}
+html .cta-band{padding-top:var(--section-y);padding-bottom:var(--section-y);}
 
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */

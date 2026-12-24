@@ -315,7 +315,10 @@ def main():
     held = re.sub(r'(<div class="layer shadow" aria-hidden="true"><img (?![^>]*loading=)(?![^>]*fetchpriority)[^>]*?)(>)',
                   lambda m: m.group(1) + ' loading="lazy"' + m.group(2) if 'india-' not in m.group(1) else m.group(0), held)
 
-    # the styles, fenced to the opening; its tokens on #held so the site's own stay as they are
+    # the styles, fenced to the opening; its tokens on #held so the site's own stay as they are. Its own spacing scale
+    # goes (audit 22 Dec 2026, 10.7: one set of spacing tokens): it spaces with the site's --sp-1 to --sp-3, which are
+    # its own values, and its one step the site lacks, 2.5rem, is the site's --sp-4 and --sp-1 together, the same space
+    root = re.sub(r"--sp-\d\s*:\s*[^;]+;\s*", "", root)
     tokens = "#held{%s}" % re.sub(r"\s*\n\s*", "", root.strip())
     base = ("#held,#held *{box-sizing:border-box}#held{color:var(--white);font-family:var(--font-body);-webkit-font-smoothing:antialiased}"
             "#held a{color:inherit;text-decoration:none}#held img{display:block;max-width:none}#held button{font:inherit;color:inherit}"
@@ -325,6 +328,9 @@ def main():
             # the site's header lies over the photograph, as in the sample (it pins as the page scrolls, as everywhere)
             ".page-wrap:has(>#v4-main>#held)>nav:not(.v2-nav-pinned){position:absolute;top:0;left:0;right:0;z-index:40}")
     scoped = first_frame(site_finish(site_buttons(site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker")))))
+    if "var(--sp-5)" in scoped:
+        raise SystemExit("v4_home_opening: the opening uses a 4rem step the site's scale does not have")
+    scoped = scoped.replace("var(--sp-4)", "calc(var(--sp-4) + var(--sp-1))")
 
     # the script: photo paths under img/opening/, its classes on <html> renamed
     js = next_only(hold_on_card(rename_html_classes(main_js)))

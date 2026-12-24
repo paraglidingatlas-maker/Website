@@ -3,7 +3,7 @@
 .page-wrap>nav .v4-lang{order:3;position:relative;z-index:3;margin-left:1rem;flex-shrink:0}
 .v4-lang summary{list-style:none;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .55rem;
   color:var(--gray-light,#c9c7cc);font:600 .74rem/1 var(--font-body,inherit);letter-spacing:.12em;cursor:pointer;
-  border-radius:3px;-webkit-tap-highlight-color:transparent}
+  border-radius:var(--r-1);-webkit-tap-highlight-color:transparent}
 .v4-lang summary::-webkit-details-marker{display:none}
 .v4-lang summary:hover,.v4-lang[open] summary{color:var(--white,#f6f4f4)}
 .v4-lang summary:focus-visible{outline:2px solid var(--orange,#ff7517);outline-offset:2px}
@@ -100,5 +100,5 @@ html[lang="zh-Hans"] :is(.kit-kicker,.op-kicker){letter-spacing:.08em}
 /* links to the pages whose English is binding (terms, privacy, cookies, participant agreement, safety):
    a small EN after the link, and the sentence in the note at the end of the page (chat 28) */
 .v4-en{display:inline-block;margin-left:.3em;padding:.08em .32em;font-size:.68em;line-height:1.2;font-weight:600;
-  letter-spacing:.06em;vertical-align:.12em;border:1px solid currentColor;border-radius:2px;opacity:.7;text-decoration:none}
+  letter-spacing:.06em;vertical-align:.12em;border:1px solid currentColor;border-radius:var(--r-1);opacity:.7;text-decoration:none}
 .v4-i18n-note p.v4-i18n-bind{margin-top:.35rem}
