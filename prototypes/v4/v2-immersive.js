@@ -1382,3 +1382,47 @@ if (b) b.click();
 }, 0);
 }, true);
 })();
+(function () {
+var d = document, w = window;
+function arm() { [].forEach.call(d.querySelectorAll(".clb-strip"), one); }
+if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", arm); else arm();
+function one(rail) {
+var more = rail.nextElementSibling, nav = more && more.querySelector(".clb-nav");
+var btns = nav ? nav.querySelectorAll("button[data-dir]") : [];
+function sync() {
+var max = rail.scrollWidth - rail.clientWidth - 2;
+rail.classList.toggle("is-end", rail.scrollLeft >= max);
+if (btns.length < 2) return;
+nav.hidden = max <= 0;
+btns[0].disabled = rail.scrollLeft <= 2;
+btns[1].disabled = rail.scrollLeft >= max;
+}
+[].forEach.call(btns, function (b) {
+b.addEventListener("click", function () {
+var reduce = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+rail.scrollBy({ left: +b.getAttribute("data-dir") * rail.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
+});
+});
+rail.addEventListener("scroll", sync, { passive: true });
+w.addEventListener("resize", sync);
+w.addEventListener("load", sync);
+sync();
+}
+})();
+(function () {
+var d = document;
+function check(img) {
+var m = /i\.ytimg\.com\/vi\/([\w-]+)\/(maxresdefault|sddefault)\.jpg/.exec(img.currentSrc || img.src);
+if (!m || !img.naturalWidth) return;
+var w = img.naturalWidth, h = img.naturalHeight || 1;
+if (m[2] === "maxresdefault" ? w / h >= 1.5 : (w > 120 || img.hasAttribute("srcset"))) return;
+img.removeAttribute("srcset"); img.removeAttribute("sizes");
+img.src = "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg";
+}
+function arm(img) {
+if (img.complete) check(img);
+else img.addEventListener("load", function () { check(img); }, { once: true });
+}
+function all() { [].forEach.call(d.querySelectorAll('img[src*="i.ytimg.com/vi/"],img[srcset*="i.ytimg.com/vi/"]'), arm); }
+if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", all); else all();
+})();

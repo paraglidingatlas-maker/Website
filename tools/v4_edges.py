@@ -45,8 +45,8 @@ ALLOW = {
     ".cd-center": ("an episode's transcript: the middle column, beside the chapters, on a wide screen", 1100),
     ".cal-sheet": ("the calendar's pages: each month's name with its page, under it or beside it", 0),
     ".clb-how-bub": ("the knowledge base's how-to bubble: a card", 0),
-    ".clb-station": ("the knowledge base's levels: each title beside its altitude and number, clear of the altimeter rail "
-                     "(Round 8, 8.8, decides on one altimeter)", 761),
+    ".clb-station": ("the knowledge base's levels: each title beside its altitude and number, the altitude on the edge "
+                     "(one altimeter since Round 8, 8.8: the level's own; the fixed rail is gone)", 761),
     ".pol-body": ("a policy or essay page's reading column, beside its contents list on a wide screen", 1100),
     ".v2-host-copy": ("the podcast's host: his words beside his portrait on a wide screen", 1000),
     ".v4l-find-in > :nth-child(2)": ("the library's finder: faces and topics in its right-hand column on a wide screen", 901),
