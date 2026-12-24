@@ -750,7 +750,7 @@ def render(comp):
 """ % dict(lead=src(lead_comp, lead, 1600), leads=srcset(lead_comp, lead), lh=round(1600 * h / w),
            cue=cue, results=results(comp), talks=talks(comp), reslink=' &middot; <a href="#results">Final results</a>' if c.get("results") else "", filmdialog=FILM_DIALOG if fdata else "",
            lalt=E("A photo from %s" % ("SRS Piedrahita 2026" if lead_comp != comp else c["title"])),
-           kicker=c["kicker"], evn=E(c["event"][0]), evu=E(c["event"][1]), name=E(c["title"].rsplit(" ", 1)[0]), year=c["title"].rsplit(" ", 1)[1], facts=facts,
+           kicker=kick(c["kicker"]), evn=E(c["event"][0]), evu=E(c["event"][1]), name=E(c["title"].rsplit(" ", 1)[0]), year=c["title"].rsplit(" ", 1)[1], facts=facts,
            note=note, linelabel=E("%s, %s" % (c["title"], "tasks " + c["span"])), glider=GLIDER, tps="".join(tps),
            secs="\n".join(secs), cta=M.cta("Coverage Like This For <span class=\"v4-nw\">Your Event</span>", "Coverage For Your Comp",
                                          "Every task day: stills like these, and Daily Highlights, a video each task day with social clips and a results newsletter."),
@@ -836,6 +836,14 @@ def season_foot(cur):
             % ("".join(rows), ARROW))
 
 
+def kick(k):
+    """the opening's eyebrow as its pieces, the event and the place, each a span: v4-gallery.css draws the dot that
+    leads each piece in the gap before it and clips a line's start, so no line ends on a dot or starts with one
+    (audit 22 Dec 2026, 5.1, repair: Coupe Icare at 820 and Tapalpa at 375 ended a line on "·"; the .md-meta and
+    .v4-dots pattern)"""
+    return "".join("<span>%s</span>" % p for p in k.split(" &middot; "))
+
+
 def opening(comp, have, media, film=False):
     """the event's opening: the picture, the place in giant type, its readout and what the page holds"""
     c = COMPS[comp]
@@ -847,7 +855,7 @@ def opening(comp, have, media, film=False):
             '    <a class="gf-back" href="media.html"><i aria-hidden="true">&larr;</i> Media</a>\n'
             '    <p class="gf-kicker">%s</p>\n    <h1 class="gf-name ev-name">%s&nbsp;<span>%s</span></h1>\n'
             '    <p class="ev-read">%s</p>\n    <p class="ev-have">%s%s</p>\n  </div>\n</header>\n'
-            % (" ev-open--film" if film else "", media, c["kicker"], E(c["title"].rsplit(" ", 1)[0]), c["title"].rsplit(" ", 1)[1],
+            % (" ev-open--film" if film else "", media, kick(c["kicker"]), E(c["title"].rsplit(" ", 1)[0]), c["title"].rsplit(" ", 1)[1],
                "".join("<span>%s</span>" % r for r in c["read"]), have, off))
 
 

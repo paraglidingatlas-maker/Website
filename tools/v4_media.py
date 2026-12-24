@@ -340,7 +340,9 @@ def shell(title, desc, canon, og_img, name, main, enquire=None):
     rep("https://paraglidingatlas.com/about.html", "https://paraglidingatlas.com/" + canon, 2)
     rep('<meta property="og:image" content="https://paraglidingatlas.com/assets/images/hero.jpg">', '<meta property="og:image" content="%s">' % og_img)
     s = re.sub(r'<style>\s*\.about-hero.*?</style>\n?', "", s, count=1, flags=re.S)
-    s = re.sub(r'<style>/\* five trips.*?</style>\n?', "", s, count=1, flags=re.S)
+    # the About page's trip cards' own style ("five trips", "six trips" since Norway joined, audit 2.2) is not for
+    # these pages: matched by its count's word, so a seventh trip does not bring it back in
+    s = re.sub(r'<style>/\* \w+ trips\b.*?</style>\n?', "", s, count=1, flags=re.S)
     # A4: the About page's polish (a count-up on its hero figures, the trips' tilt) is not for these pages
     s, k = re.subn(r'<!--v4p:polish-->.*?<!--/v4p:polish-->\n?', "", s, count=1, flags=re.S)
     assert k == 1, "the About page's polish block has moved"
