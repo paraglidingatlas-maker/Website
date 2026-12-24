@@ -25,6 +25,18 @@ MARK = ("<!-- v4-home-listen: tools/v4_home_listen.py -->", "<!-- /v4-home-liste
 PART2 = re.compile(r"<!-- =+ PART 2: [^\n]*-->\n.*?(?=<!-- =+ PART 3: JOIN =+ -->)", re.S)
 
 
+def whole_dates(sec):
+    """A trip's dates never break inside a range (audit 3.5, repair: "Hear another trip" read "21 to 30 / Oct" on a
+    phone): in the lit trip's line, the other trips' list and the globe's list, each range of a comma-separated list
+    is one unbreakable piece (.v4-nw), and the line breaks only after a comma."""
+    def wrap(m):
+        parts = m.group(2).split(", ")
+        if len(parts) < 2 and " to " not in m.group(2):
+            return m.group(0)
+        return m.group(1) + ", ".join('<span class="v4-nw">%s</span>' % p for p in parts) + m.group(3)
+    return re.sub(r'(<(?:p class="lb-dates"|span class="lb-o-d"|span class="d")>)([^<]*\d[^<]*)(</(?:p|span)>)', wrap, sec)
+
+
 def main():
     src = open(SRC, encoding="utf-8").read()
     m = PART2.search(src)
@@ -32,6 +44,7 @@ def main():
         raise SystemExit("v4_home_listen: the sample's section is not where it was")
     sec = m.group(0).rstrip()
     sec = sec.replace("../../../../", "\0").replace("'../../'", "''").replace("../../", "").replace("\0", "../../")
+    sec = whole_dates(sec)
 
     page = open(PAGE, encoding="utf-8").read()
     block = MARK[0] + "\n" + sec + "\n" + MARK[1] + "\n\n"

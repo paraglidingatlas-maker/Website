@@ -200,7 +200,16 @@ def site_finish(css):
         # (text-wrap is the shorthand of the wrap mode as well: written before white-space, so nowrap holds)
         "#held .f-dates dd{text-wrap:balance;white-space:nowrap}#held .f-dates dd small{white-space:normal}"
         "#held .f-fly dd{text-wrap:balance}"   # "a cloudbase of 3 to / 3.6 km" no more
-        "@media (max-width:860px){#held .br::before{content:\"\\00a0· \";white-space:normal}}"
+        # (a separator a line may break before, never after: the dot holds to the range it opens, so no line ends
+        # on a lone dot; India's four ranges two to a line on a phone, spring's and autumn's; audit 3.5, repair)
+        "@media (max-width:860px){#held .br::before{content:\" \\00b7\\00a0\";white-space:normal}"
+        "#held .f-dates dd.four .br:nth-of-type(2){display:block}#held .f-dates dd.four .br:nth-of-type(2)::before{content:none}}"
+        # 3.4, repair: on a phone the headline keeps 12px over the trip's line and its pause (the y of "Glory" touched
+        # the pause's top edge), and the dock starts 12px higher, so the trip's button keeps its place on screen one
+        "@media (max-width:600px){#held h1{margin-bottom:12px}"
+        "#held .dock{margin-top:max(calc(64px + 52vw - 12px),calc(max(100svh,560px) - 464px))}}"
+        "@media (max-width:600px) and (max-height:720px){"
+        "#held .dock{margin-top:max(calc(64px + 48vw - 12px),calc(max(100svh,560px) - 444px))}}"
         # 2.3 and 2.9 (known_facts): a price still to come, "Price" over "To follow", in the quiet grey of a note and
         # upright (the italic "Coming soon" looked like a placeholder); a trip with no launch given yet lends the
         # launch's column to "You fly", and its price stays in the price's column, so the price never moves as the
@@ -313,6 +322,19 @@ def first_frame(css):
                   'background:url(%s) var(--gx) var(--gy)/cover no-repeat;filter:saturate(.95) brightness(var(--dim))}' % uri)
 
 
+def page_edge(js):
+    """The place's giant name fits between the page's two edges (audit of 22 Dec 2026, rounds 2 to 4 repair:
+    KAZAKHSTAN ran 18px past a 390px phone and 28px past an 820px tablet, its N cut; Panchgani, sized as Kazakhstan,
+    with it). The sample sizes the name to its own gutter, 16px on a phone and 5vw up to 72px wider; on the home page
+    the name stands on the page's edge (site_edge: 24px on a phone, 41px on a tablet, 70 to 72px wider), so the script
+    reads that edge where the page lays it out, at the dock's left, and sizes the name to the room between the two."""
+    a = "  function gutter() { return mobile ? 16 : Math.max(16, Math.min(72, W * 0.05)); }"
+    if js.count(a) != 1:
+        raise SystemExit("v4_home_opening: the script's gutter moved")
+    return js.replace(a, "  function gutter() { var dk = held.querySelector('.dock'), l = dk ? dk.getBoundingClientRect().left : 0;"
+                         " return l > 0 ? l : mobile ? 16 : Math.max(16, Math.min(72, W * 0.05)); }")
+
+
 def rename_html_classes(js):
     return re.sub(r"(classList\.(?:add|remove|toggle|contains)\(')(%s)(')" % "|".join(re.escape(c) for c in HTML_CLASSES),
                   r"\1op-\2\3", js)
@@ -368,7 +390,7 @@ def main():
     scoped = scoped.replace("var(--sp-4)", "calc(var(--sp-4) + var(--sp-1))")
 
     # the script: photo paths under img/opening/, its classes on <html> renamed
-    js = next_only(hold_on_card(rename_html_classes(main_js)))
+    js = page_edge(next_only(hold_on_card(rename_html_classes(main_js))))
     if "(function () {\n  'use strict';" not in js:
         raise SystemExit("v4_home_opening: the script's start changed")
     # the folder from the page's own photo, whose src the switch-over rewrites (live: assets/v4/img/opening/);
