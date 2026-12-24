@@ -834,7 +834,7 @@ if (/[?&]trip=media(?:&|$)/i.test(location.search)) { document.documentElement.c
   });
 })();
 </script>
-<!--v4u-hold--><script type="application/json" id="v4uHoldData">{"india":{"len":"10 days","deps":[{"title":"India Tour 1","when":"15 to 24 March 2027","label":"Per pilot","price":"€1,300"},{"title":"India Tour 2","when":"25 March to 3 April 2027","label":"Per pilot","price":"€1,300"},{"title":"India Tour 3","when":"21 to 30 October 2027","label":"Per pilot","price":"€1,300"},{"title":"India Tour 4","when":"3 to 12 November 2027","label":"Per pilot","price":"€1,300"}]},"kenya":{"len":"12 days","deps":[{"title":"Kenya Tour 1","when":"18 to 29 January 2028","label":"Starting from","price":"US$2,100"},{"title":"Kenya Tour 2","when":"1 to 12 February 2028","label":"Starting from","price":"US$2,100"}]},"panchgani":{"len":"8 days","deps":[{"title":"Panchgani Tour","when":"14 to 21 February 2028","label":"Price","price":"[to supply]"}]},"norway":{"len":"11 days","deps":[{"title":"Norway Tour","when":"7 to 17 June 2027","label":"Price","price":"[to supply]"}]}}</script>
+<!--v4u-hold--><script type="application/json" id="v4uHoldData">{"india":{"len":"10 days","deps":[{"title":"India Tour 1","when":"15 to 24 March 2027","label":"Per pilot","price":"€1,300"},{"title":"India Tour 2","when":"25 March to 3 April 2027","label":"Per pilot","price":"€1,300"},{"title":"India Tour 3","when":"21 to 30 October 2027","label":"Per pilot","price":"€1,300"},{"title":"India Tour 4","when":"3 to 12 November 2027","label":"Per pilot","price":"€1,300"}]},"kenya":{"len":"12 days","deps":[{"title":"Kenya Tour 1","when":"18 to 29 January 2028","label":"Starting from","price":"US$2,100"},{"title":"Kenya Tour 2","when":"1 to 12 February 2028","label":"Starting from","price":"US$2,100"}]},"panchgani":{"len":"8 days","deps":[{"title":"Panchgani Tour","when":"14 to 21 February 2028","label":"Price","price":"To follow"}]},"norway":{"len":"11 days","deps":[{"title":"Norway Tour","when":"7 to 17 June 2027","label":"Price","price":"To follow"}]}}</script>
 <script>
 /* v4, the usability pass (4): arriving from "Hold a place" (?trip=..&when=..), the
    page opens on that departure: the trip, its dates, its length and its price as
@@ -856,9 +856,9 @@ if (/[?&]trip=media(?:&|$)/i.test(location.search)) { document.documentElement.c
   put('trip', dep.title + (place ? ' (' + place + ')' : ''));
   put('when', dep.when);
   put('len', t.len);
-  put('price', /from$/i.test(dep.label) ? 'From ' + dep.price : dep.price + ' ' + dep.label.toLowerCase());
-  /* a price the owner has still to give (Panchgani) shows as the site's to-supply mark, not as a price */
-  if (dep.price === '[to supply]') box.querySelector('[data-k="price"]').innerHTML = '<i class="v2-tbd">[to supply]</i>';
+  /* a price the owner has still to give (Norway, Panchgani: no figure in it) reads "To follow" under the box's "Price",
+     as on the trip's own departure card (audit 2.3) */
+  put('price', !/\d/.test(dep.price) ? 'To follow' : /from$/i.test(dep.label) ? 'From ' + dep.price : dep.price + ' ' + dep.label.toLowerCase());
   box.hidden = false;
   var m = document.getElementById('message'), lab = document.querySelector('label[for="message"]');
   if (m) m.required = false;

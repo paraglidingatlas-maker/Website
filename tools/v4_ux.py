@@ -53,6 +53,13 @@ def plain(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 
+def no_price(amount):
+    """A price still to come: no figure in it ("To follow", as the departure cards now say, or an older "[to supply]").
+    Wherever it stands alone it reads "Price to follow", under a "Price" label "To follow": the site's one way of saying a
+    price is not set yet (audit 22 Dec 2026, 2.3; it read "From Coming soon", "PRICE [to supply]" and "[to supply]")."""
+    return not re.search(r"\d", amount or "")
+
+
 def trip_price(src):
     """The departures' own price line: (label, amount), e.g. ("Per pilot", "€1,300"), ("Starting from", "US$2,100")."""
     m = re.search(r'<p class="kdates-price"><span>([^<]*)</span><b[^>]*>([^<]*)</b></p>', src)
@@ -69,7 +76,7 @@ def trip_bar(src):
         return src            # done already
     length, nxt = m.group(1).strip(), m.group(2).strip()
     label, amount = trip_price(src)
-    if "[to supply]" in amount:       # no "From" before a price still to come ("From Coming soon" live; audit 2.3)
+    if no_price(amount):              # no "From" before a price still to come ("From Coming soon" live; audit 2.3)
         n = "Price to follow"
     elif label.lower().endswith("from"):
         n = '<small>From</small> %s' % amount
@@ -167,7 +174,7 @@ def trip_subnav(src):
     if "v4u-jbook" in src:
         return src
     label, amount = trip_price(src)
-    price = ("Price to follow" if "[to supply]" in amount else     # audit 2.3, as trip_bar
+    price = ("Price to follow" if no_price(amount) else     # audit 2.3, as trip_bar
              ('<small>From</small> %s' % amount) if label.lower().endswith("from") else ('%s <small>%s</small>' % (amount, label.lower())))
     return re.sub(r'(<a href="#enquire" class="last">Enquire</a>)',
                   r'\1\n    <span class="v4u-jbook"><span class="v4u-jprice">%s</span>'
@@ -232,9 +239,9 @@ HOLD_JS = r"""<script>
   put('trip', dep.title + (place ? ' (' + place + ')' : ''));
   put('when', dep.when);
   put('len', t.len);
-  put('price', /from$/i.test(dep.label) ? 'From ' + dep.price : dep.price + ' ' + dep.label.toLowerCase());
-  /* a price the owner has still to give (Panchgani) shows as the site's to-supply mark, not as a price */
-  if (dep.price === '[to supply]') box.querySelector('[data-k="price"]').innerHTML = '<i class="v2-tbd">[to supply]</i>';
+  /* a price the owner has still to give (Norway, Panchgani: no figure in it) reads "To follow" under the box's "Price",
+     as on the trip's own departure card (audit 2.3) */
+  put('price', !/\d/.test(dep.price) ? 'To follow' : /from$/i.test(dep.label) ? 'From ' + dep.price : dep.price + ' ' + dep.label.toLowerCase());
   box.hidden = false;
   var m = document.getElementById('message'), lab = document.querySelector('label[for="message"]');
   if (m) m.required = false;

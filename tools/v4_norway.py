@@ -9,7 +9,8 @@ booking bar, the dst-* and kdates/kfaq classes) around this page's own body. Run
 
 Every fact is the owner's (June, the seven places; the dates, 7 to 17 June 2027, owner 16 Dec 2026) or plain geography (which region each place is in). The dates,
 length, price, pilot rating, group size, the route between the places and what the price covers are the owner's to
-supply and show as [to supply]. The hero is the owner's Lofoten photo (img/norway/lofoten, 9 Dec 2026). Idempotent: a second run writes the same bytes.
+supply and show as [to supply], but for the price, which the departure card gives as "Price" over "To follow" and the bars as
+"Price to follow", the site's one way of saying a price is not set yet (audit 22 Dec 2026, 2.3). The hero is the owner's Lofoten photo (img/norway/lofoten, 9 Dec 2026). Idempotent: a second run writes the same bytes.
 """
 import html
 import json
@@ -180,7 +181,7 @@ SITES
         <p class="kdates-meta">Oslo to Lofoten &middot; 7 places</p>
       </div>
       <div class="kdates-card-r">
-        <p class="kdates-price"><span>Price</span><b class="v2-tbd">[to supply]</b></p>
+        <p class="kdates-price"><span>Price</span><b class="kdates-tbf">To follow</b></p>
         <a href="../enquire.html?trip=norway&amp;when=7+to+17+June+2027" class="btn-solid" data-hover><span>Hold a place</span></a>
       </div>
     </article>

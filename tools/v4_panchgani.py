@@ -18,7 +18,9 @@ address it will have; v2_check warns "no live twin", which is expected.
 Every fact is the owner's (dates, length, place) or Vistasp Kharas's, from the
 episode episodes/navigating-panchgani-vistasp-kharas.html, and says so; the
 launch height, price, group size and pilot rating are the owner's to supply and
-show as [to supply]. Idempotent: a second run writes the same bytes.
+show as [to supply], but for the price, which the departure card gives as "Price"
+over "To follow" and the bars as "Price to follow", the site's one way of saying a
+price is not set yet (audit 22 Dec 2026, 2.3). Idempotent: a second run writes the same bytes.
 """
 import html
 import json
@@ -241,7 +243,7 @@ TRUST
         <p class="kdates-meta">8 days &middot; Sahyadri hills</p>
       </div>
       <div class="kdates-card-r">
-        <p class="kdates-price"><span>Price</span><b class="v2-tbd">[to supply]</b></p>
+        <p class="kdates-price"><span>Price</span><b class="kdates-tbf">To follow</b></p>
         <a href="../enquire.html?trip=panchgani&amp;when=14+to+21+February+2028" class="btn-solid" data-hover><span>Hold a place</span></a>
       </div>
     </article>

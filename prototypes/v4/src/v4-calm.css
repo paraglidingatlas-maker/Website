@@ -353,6 +353,9 @@ html.v4-calm .kdates-flags span:not(.v2-status){color:var(--gray-light);}
 html.v4-calm .kdates-flags .v2-status.is-go{-webkit-text-fill-color:var(--gray-light);}
 html.v4-calm .kdates-flags .v2-status.is-go::before{box-shadow:none;}
 html.v4-calm .kdates-price b{font-size:var(--fs-h3);font-weight:700;}
+/* a price still to come (Norway, Panchgani): "Price" over "To follow", the words of the bar above it ("Price to follow"),
+   in the bar's own size and weight and the quiet grey of a note, not as a large italic mark (audit 22 Dec 2026, 2.3) */
+html.v4-calm .kdates-price b.kdates-tbf{font-size:var(--fs-body);font-weight:600;font-style:normal;color:var(--gray-light);}
 /* every card's words start at its top, so two cards side by side begin on one line whatever their length (they sat
    on their foot, and a card whose line wrapped began higher), and each part of the line under the dates stays whole
    ("leave 3 Apr" never parts; audit 4.10) */

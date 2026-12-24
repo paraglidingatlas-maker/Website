@@ -200,7 +200,41 @@ def site_finish(css):
         # (text-wrap is the shorthand of the wrap mode as well: written before white-space, so nowrap holds)
         "#held .f-dates dd{text-wrap:balance;white-space:nowrap}#held .f-dates dd small{white-space:normal}"
         "#held .f-fly dd{text-wrap:balance}"   # "a cloudbase of 3 to / 3.6 km" no more
-        "@media (max-width:860px){#held .br::before{content:\"\\00a0· \";white-space:normal}}")
+        "@media (max-width:860px){#held .br::before{content:\"\\00a0· \";white-space:normal}}"
+        # 2.3 and 2.9 (known_facts): a price still to come, "Price" over "To follow", in the quiet grey of a note and
+        # upright (the italic "Coming soon" looked like a placeholder); a trip with no launch given yet lends the
+        # launch's column to "You fly", and its price stays in the price's column, so the price never moves as the
+        # places change
+        "#held .tbf{display:inline-block;margin-top:.1rem;font:500 .95rem/1.2 var(--font-body);color:var(--gray-light)}"
+        "@media (min-width:1201px){#held .trip.no-launch .f-fly{grid-column:span 2}}"
+        "@media (min-width:861px) and (max-width:1200px){#held .trip.no-launch .f-from{grid-column:5}}"
+        "@media (max-width:860px){#held .tbf{font-size:.85rem}}")
+
+
+def known_facts(held):
+    """A fact still to come is not shown as a fact (audit 22 Dec 2026, 2.3 and 2.9, the round's repair). The sample
+    writes the owner's missing facts as "Coming soon" in the fact's own place:
+
+      - a launch nobody has given yet (Kazakhstan, Peru, Panchgani) read "LAUNCH Coming soon", as if the trip were
+        about to launch: the column goes, and "You fly" takes its room (the trip carries "no-launch"; site_finish
+        keeps the price in its column on a laptop and a tablet);
+      - a price still to come (Panchgani) read "FROM Coming soon": it reads "Price" over "To follow", the site's one
+        way of saying a price is not set yet ("Price to follow" where it stands alone, as in the trips' bars)."""
+    tbd = '<dd><span class="tbd">Coming soon</span></dd>'
+    launch = re.compile(r'\s*<div class="f-launch"[^>]*><dt>Launch</dt>' + re.escape(tbd) + r'</div>')
+    price = re.compile(r'<div class="f-from"( style="[^"]*")><dt>From<span class="pp">, per pilot</span></dt>' + re.escape(tbd) + r'</div>')
+    out = []
+    for part in re.split(r'(<article class="trip[^"]*"[^>]*>.*?</article>)', held, flags=re.S):
+        if part.startswith('<article class="trip'):
+            part, k = launch.subn("", part)
+            if k:
+                part = part.replace('<article class="trip', '<article class="trip no-launch', 1)
+            part = price.sub(r'<div class="f-from"\1><dt>Price</dt><dd><span class="tbf">To follow</span></dd></div>', part)
+        out.append(part)
+    out = "".join(out)
+    if "Coming soon</span></dd>" in out:
+        raise SystemExit("v4_home_opening: a trip fact still reads Coming soon in a way known_facts does not know")
+    return out
 
 
 def quarter_months(held):
@@ -310,6 +344,7 @@ def main():
     # the site styles every .kicker outside its heroes in grey; the opening's stays its own
     held = held.replace('class="kicker"', 'class="op-kicker"')
     held = quarter_months(held)
+    held = known_facts(held)
     # a place not showing fetches nothing of its own until it is warmed (audit 3.10): Kenya's shadow copy of its wing
     # was the one picture of a hidden place without loading="lazy", so it came with every visit
     held = re.sub(r'(<div class="layer shadow" aria-hidden="true"><img (?![^>]*loading=)(?![^>]*fetchpriority)[^>]*?)(>)',
