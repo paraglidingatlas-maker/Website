@@ -91,10 +91,14 @@ def spark(qs, q0, q1, top):
             % (W, H, area, H - 3, W - 2, line, f(pts[last][0]), f(pts[last][1])))
 
 
+BASE = ('<svg class="tg-spark tg-spark-0" viewBox="0 0 %d %d" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        '<path class="tg-sp-b" d="M2,%s H%s"/></svg>' % (W, H, H - 3, W - 2))
+
+
 def main():
     p = os.path.join(V4, "tags.html")
     s = open(p, encoding="utf-8").read()
-    s = re.sub(r'<svg class="tg-spark".*?</svg>', "", s, flags=re.S)
+    s = re.sub(r'<svg class="tg-spark(?: tg-spark-0)?".*?</svg>', "", s, flags=re.S)
     s, n_tiles = tiles(s)
     have = re.findall(r'<a class="tg-tile" href="tags/([^"]+)\.html">', s)
     per = {t: [quarter(d) for d in dates(t)] for t in have}
@@ -107,7 +111,9 @@ def main():
         nonlocal n
         qs = per.get(m.group(1), [])
         if not qs:
-            return m.group(0)
+            # a topic whose conversations carry no date has nothing to trace: the baseline alone, where every other
+            # tile's trace stands, so its foot is not empty and nothing is estimated (audit 22 Dec 2026, 7.8)
+            return m.group(0) + BASE
         n += 1
         return m.group(0) + spark(qs, q0, q1, top)
     s = re.sub(r'<a class="tg-tile" href="tags/([^"]+)\.html">', put, s)

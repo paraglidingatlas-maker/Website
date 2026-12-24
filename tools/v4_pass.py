@@ -252,10 +252,9 @@ def topic_page(rel, src):
     chap = sum(len(e.get("chapters") or []) for e in eps)
     series = len(set(e.get("series") for e in eps if e.get("series")))
     stats = ('<dl class="v4-stats">'
-             '<div><dt>Conversations</dt><dd>%d</dd></div>'
              '<div><dt>Listening</dt><dd>%dh %02dm</dd></div>'
              '<div><dt>Chapters</dt><dd>%d</dd></div>'
-             '<div><dt>Series</dt><dd>%d</dd></div></dl>') % (len(eps), mins // 60, mins % 60, chap, series)
+             '<div><dt>Series</dt><dd>%d</dd></div></dl>') % (mins // 60, mins % 60, chap, series)   # the count is the intro's (7.8)
     log = topic_log(name, eps, rel.split("/")[-1][:-5])
     src = src.replace('<header class="kit-hero is-sky v2-tg-hero">', '<header class="kit-hero is-sky v2-tg-hero v4-tg-top">', 1)
     src = re.sub(r'(<p class="kit-intro">.*?</p>)(\s*</div>)', lambda m: m.group(1) + "\n  " + stats + m.group(2) +
@@ -290,6 +289,43 @@ def topic_feat_art(src):
     new = re.sub(r'(<span class="v4-feat-art"><img src="https://i\.ytimg\.com/vi/[\w-]+/)mqdefault\.jpg" width="320" height="180"',
                  r'\1hqdefault.jpg" width="480" height="360"', row.group(0))
     return src[:row.start()] + new + src[row.end():]
+
+
+def topic_stats_trim(src):
+    """The topic's stats row without what the line above it already says or what it cannot know (audit 22 Dec 2026,
+    7.8): the count of conversations is the intro's first words ("30 conversations, 29 with a full transcript."),
+    so the row's "Conversations 30" went; a listening time of "0h 00m" or no chapters means the lengths and chapters
+    are not known (the films), not that there are none, so those go too. Idempotent."""
+    m = re.search(r'<dl class="v4-stats">(.*?)</dl>', src, re.S)
+    if not m:
+        return src
+    items = re.findall(r"<div><dt>[^<]*</dt><dd>[^<]*</dd></div>", m.group(1))
+    keep = [i for i in items if not re.search(r"<dt>Conversations</dt>|<dd>0h 00m</dd>|<dt>Chapters</dt><dd>0</dd>", i)]
+    if keep == items:
+        return src
+    dl = ('<dl class="v4-stats">%s</dl>' % "".join(keep)) if keep else ""
+    return src[:m.start()] + dl + src[m.end():]
+
+
+def topic_empty_desc(src):
+    """A card whose episode has no summary had an empty line under its title (audit 22 Dec 2026, 7.8: the Safety page's
+    Urs Haari answer): it takes the episode's chapter titles, or, with none, the first sentence the episode's own page
+    gives as its description. Nothing is written that the site does not already say. Idempotent."""
+    def fill(m):
+        slug = m.group(2)
+        e = meta().get(slug, {})
+        chap = [c.get("title", "").strip() for c in (e.get("chapters") or []) if c.get("title")]
+        if chap:
+            t = chap[:3]
+            text = "Chapters: " + (", ".join(t[:-1]) + " and " + t[-1] if len(t) > 1 else t[0]) + "."
+        else:
+            p = os.path.join(V4, "episodes", slug + ".html")
+            d = re.search(r'<meta name="description" content="([^"]*)"', open(p, encoding="utf-8").read()) if os.path.exists(p) else None
+            if not d or not d.group(1).strip():
+                return m.group(0)
+            text = re.split(r"(?<=[.!?])\s", d.group(1).strip(), maxsplit=1)[0]
+        return m.group(1) + '<p class="tg-ep-fb">%s</p>' % text
+    return re.sub(r'(<a class="tg-ep-link" href="\.\./episodes/([^".]+)\.html">(?:(?!</a>).)*?)<p></p>', fill, src, flags=re.S)
 
 
 def topic_feat_marks(src):
@@ -673,7 +709,7 @@ def main(args):
         if rel.startswith("destinations/"):
             out = trip_dials(trip_paths(out))
         if rel.startswith("tags/"):
-            t = topic_feat_art(topic_feat_marks(topic_page(rel, out)))
+            t = topic_empty_desc(topic_stats_trim(topic_feat_art(topic_feat_marks(topic_page(rel, out)))))
             n["topics"] += t != out
             out = t
         if rel.startswith("knowledge-base/"):

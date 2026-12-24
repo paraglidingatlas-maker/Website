@@ -2064,6 +2064,28 @@ html [data-v2="tg"] .v4-next-tg a.is-next{font-size:var(--fs-h2);order:-1;}
 html [data-v2="tg"] .v4-next-tg a.is-next::after{content:"\2192";color:var(--orange);margin-left:.6rem;}
 html [data-v2="tg"] .v4-next-tg a:hover{color:var(--orange);}
 @media (prefers-reduced-motion:reduce){ .v4-next-a i{transition:none;} }
+/* audit 22 Dec 2026, 7.8: the topics' closing links take the closing rule every other page's next step has (the orange
+   start, the fading line), at the content's edge, a step below the last card */
+html [data-v2="tg"] .v4-next-tg{position:relative;margin-top:var(--sp-5);}
+html [data-v2="tg"] .v4-next-tg::before{content:"";position:absolute;left:var(--edge-x);right:var(--edge-x);top:0;height:1px;
+  background:linear-gradient(90deg,var(--orange) 0 2.5rem,var(--edge-hi) 2.5rem,var(--line) 55%,transparent);pointer-events:none;}
+/* the topics index on a phone: its search box as wide as the page (the hero's words column was only as wide as its
+   own words, 281 of 342px) */
+@media (max-width:760px){
+  html body[data-v2="tg"] .v2-tg-hero:not(.v4-tg-top) .kit-hero-copy{flex:1 1 auto;min-width:0;}
+  html body[data-v2="tg"] .v4u-tgtools{max-width:none;}
+}
+/* a topic page's card on a phone, a compact row: the still beside the series, title and guest, the description
+   under them on two lines (it stood a full-width picture over five lines); grey until touched, as before */
+@container (max-width:30rem){
+  html body[data-v2="tg"] .tg-v2 .tg-ep-link{grid-template-columns:6.5rem minmax(0,1fr);grid-template-rows:none;column-gap:.9rem;align-items:start;}
+  html body[data-v2="tg"] .tg-v2 .tg-ep-link .tg-thumb{grid-column:1;grid-row:1 / span 3;margin:0;align-self:start;}
+  html body[data-v2="tg"] .tg-v2 .tg-ep-link > :is(.tg-ep-series,h2,.tg-ep-guest){grid-column:2;}
+  html body[data-v2="tg"] .tg-v2 .tg-ep-link h2{font-size:1rem;line-height:1.3;}
+  html body[data-v2="tg"] .tg-v2 .tg-ep-link .tg-ep-guest{margin-bottom:0;}
+  html body[data-v2="tg"] .tg-v2 .tg-ep p{grid-column:1 / -1;margin-top:.6rem;display:-webkit-box;-webkit-box-orient:vertical;
+    -webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:.95rem;line-height:1.55;}
+}
 
 /* mono only for numbers: the readout's labels, the log's words, the stats'
    labels stay in the site's type */
