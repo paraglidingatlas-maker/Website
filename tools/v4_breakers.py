@@ -34,10 +34,28 @@ def block(rel, src, w, h, alt, line, place, focus, page=""):
     own = ' id="%s"' % pid if ('id="%s"' % pid) not in page else ""
     # its title is the breaker's own line (data-t, read by v4-share.js), so no new words for the translations
     share = '<button type="button" class="v4br-share" data-share data-share-url="#%s"></button>' % pid
-    return ('%s<div class="v4br" data-share-box%s><picture><source srcset="%s%s.webp" type="image/webp">'
-            '<img src="%s%s.jpg" width="%d" height="%d" alt="%s" loading="lazy" decoding="async" style="object-position:%s"></picture>'
-            '<p class="v4br-l" data-t>%s</p><span class="v4br-p">%s</span>%s</div>%s\n'
-            % (MARK[0], own, up, src, up, src, w, h, alt, focus, line, place, share, MARK[1]))
+    # smaller copies where they are made (<photo>-640 and -1280, audit 3.10: the home's Himalaya): the picture fills the
+    # screen's width and the band's height (80vh, 70vh on a phone) by cover, so it is drawn at the larger of the two
+    sizes = ""
+    sets = {}
+    for ext in ("webp", "jpg"):
+        cand = [("%s%s-%d.%s" % (up, src, k, ext), k) for k in (640, 1280)
+                if os.path.exists(os.path.join(ROOT, "%s-%d.%s" % (src, k, ext)))]
+        sets[ext] = ", ".join(["%s %dw" % c for c in cand] + ["%s%s.%s %dw" % (up, src, ext, w)]) if cand else ""
+    if sets["webp"]:
+        r = w / h
+        sizes = ' sizes="(max-width:760px) max(100vw, %.1fvh), max(100vw, %.1fvh)"' % (70 * r, 80 * r)
+    # the photograph waits (data-v4-src, src/v4-ux-media.js) until the band is about 600px from the screen: a lazy
+    # image still came with the page's first screen on a laptop (the browser fetches lazy pictures up to 1250px
+    # away); without script the <noscript> copy shows
+    webp_set = sets["webp"] or "%s%s.webp" % (up, src)
+    source = '<source data-v4-srcset="%s"%s type="image/webp">' % (webp_set, sizes)
+    img_set = ' data-v4-srcset="%s"%s' % (sets["jpg"], sizes) if sets["jpg"] else ""
+    still = '<img src="%s%s.jpg" width="%d" height="%d" alt="%s" decoding="async" style="object-position:%s">' % (up, src, w, h, alt, focus)
+    return ('%s<div class="v4br" data-share-box%s><picture>%s'
+            '<img data-v4-src="%s%s.jpg"%s width="%d" height="%d" alt="%s" decoding="async" style="object-position:%s"></picture>'
+            '<noscript>%s</noscript><p class="v4br-l" data-t>%s</p><span class="v4br-p">%s</span>%s</div>%s\n'
+            % (MARK[0], own, source, up, src, img_set, w, h, alt, focus, still, line, place, share, MARK[1]))
 
 
 SHARE_MARK = ("<!--v4u-share-->", "<!--/v4u-share-->")

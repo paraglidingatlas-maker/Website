@@ -252,6 +252,15 @@ slides.forEach(function (s) { new MutationObserver(next).observe(s, { attributes
 var soon = function () { setTimeout(function () { wake(slides[1]); }, 4500); };
 if (d.readyState === "complete") soon(); else w.addEventListener("load", soon, { once: true });
 }
+var brs = [].slice.call(d.querySelectorAll(".v4br"));
+if (brs.length) {
+if ("IntersectionObserver" in w) {
+var bio = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { bio.unobserve(e.target); wake(e.target); } });
+}, { rootMargin: "600px 0px" });
+brs.forEach(function (b) { bio.observe(b); });
+} else brs.forEach(wake);
+}
 var fb = d.querySelector(".v2-fb-stage");
 if (fb && fb.querySelector("[data-v4-src]")) {
 var go = function () { w.removeEventListener("scroll", go); if (io) io.disconnect(); wake(fb); }, io = null;
@@ -837,7 +846,7 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
 })();</script>
 </section><!--/v4ke:sections-->
 
-<!--v4br--><div class="v4br" data-share-box><picture><source srcset="../../../assets/destinations/kenya/gallery/kerio-valley.webp" type="image/webp"><img src="../../../assets/destinations/kenya/gallery/kerio-valley.jpg" width="1152" height="768" alt="Paragliders over the green slopes of the Kerio Valley" loading="lazy" decoding="async" style="object-position:70% 50%"></picture><p class="v4br-l" data-t>Six Sites Down The Rift</p><span class="v4br-p">Kerio Valley, Kenya</span><button type="button" class="v4br-share" data-share data-share-url="#photo-kerio-valley"></button></div><!--/v4br-->
+<!--v4br--><div class="v4br" data-share-box><picture><source data-v4-srcset="../../../assets/destinations/kenya/gallery/kerio-valley.webp" type="image/webp"><img data-v4-src="../../../assets/destinations/kenya/gallery/kerio-valley.jpg" width="1152" height="768" alt="Paragliders over the green slopes of the Kerio Valley" decoding="async" style="object-position:70% 50%"></picture><noscript><img src="../../../assets/destinations/kenya/gallery/kerio-valley.jpg" width="1152" height="768" alt="Paragliders over the green slopes of the Kerio Valley" decoding="async" style="object-position:70% 50%"></noscript><p class="v4br-l" data-t>Six Sites Down The Rift</p><span class="v4br-p">Kerio Valley, Kenya</span><button type="button" class="v4br-share" data-share data-share-url="#photo-kerio-valley"></button></div><!--/v4br-->
 <section class="dst-sec is-loud kdates" id="dates">
   <div class="dst-head">
     <span class="kicker">Season Packages</span>

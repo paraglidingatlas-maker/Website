@@ -641,7 +641,7 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
 #listen .mp-co{font-family:var(--font-body);letter-spacing:.08em}
 #listen .mp-th{background:var(--card)}
 #listen .mp-th img{object-position:50% 22%;filter:grayscale(1) brightness(.6) contrast(1.06)}
-#listen .mp-th.lb-cropped img{inset:auto;left:calc(var(--x) / 480 * -100%);top:calc(var(--y) / 270 * -100%);width:266.667%;height:auto;max-width:none;object-fit:fill}
+#listen .mp-th.lb-cropped img{inset:auto;left:calc(var(--x) / 480 * -100%);top:calc(var(--y) / 270 * -100%);width:calc(var(--iw,1280) / 480 * 100%);height:auto;max-width:none;object-fit:fill}
 #listen .mp-th.lb-noart{display:none !important}
 #listen .mp-guest{color:var(--gray-light)}
 .lb-pn{display:none}
@@ -753,7 +753,7 @@ if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); el
 .lb-ep.is-on .lb-txt{margin-top:.35rem}
 .lb-pic,.lb-o-pic{position:absolute;inset:0;display:block;overflow:hidden}
 .lb-pic img,.lb-o-pic img{position:absolute;max-width:none;height:auto;object-fit:fill;
-  width:calc(1280 / var(--cw) * 100%);left:calc(var(--x) / var(--cw) * -100%);top:calc(var(--y) / var(--cw) * -177.778%);
+  width:calc(var(--iw,1280) / var(--cw) * 100%);left:calc(var(--x) / var(--cw) * -100%);top:calc(var(--y) / var(--cw) * -177.778%);
   filter:grayscale(1) brightness(.62) contrast(1.06);transition:filter .45s var(--ease-out)}
 .lb-ep:has(.lb-play:is(:hover,:focus-visible)) .lb-pic img,.lb-pic:hover img{filter:none}
 .lb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -1045,7 +1045,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
         <h3 class="lb-place" id="lbl-kenya">Kenya</h3>
         <p class="lb-dates">18 to 29 Jan, 1 to 12 Feb 2028</p>
         <div class="lb-ep" data-slug="pre-pwc-kenya-nikolay-yotov" data-vid="UVLF8l0qFlA" data-min="52">
-          <div class="lb-frame"><a class="lb-pic" href="../../episodes/pre-pwc-kenya-nikolay-yotov.html" tabindex="-1" aria-hidden="true" style="--x:700;--y:195;--cw:540" data-px="720" data-py="90"><img src="https://i.ytimg.com/vi/UVLF8l0qFlA/maxresdefault.jpg" alt="Nikolay Yotov" loading="lazy" decoding="async" width="1280" height="720"></a><a class="lb-play" href="../../episodes/pre-pwc-kenya-nikolay-yotov.html" aria-label="Play Pre PWC Kenya, with Nikolay Yotov"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
+          <div class="lb-frame"><a class="lb-pic" href="../../episodes/pre-pwc-kenya-nikolay-yotov.html" tabindex="-1" aria-hidden="true" style="--x:380;--y:195;--cw:540;--iw:960" data-px="400" data-py="90" data-iw="960"><img src="../../img/library/stills/w/pre-pwc-kenya-nikolay-yotov.webp" alt="Nikolay Yotov" loading="lazy" decoding="async" width="960" height="720"></a><a class="lb-play" href="../../episodes/pre-pwc-kenya-nikolay-yotov.html" aria-label="Play Pre PWC Kenya, with Nikolay Yotov"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
           <div class="lb-txt"><p class="lb-meta">Navigators, Episode 10</p>
             <p class="lb-title"><a href="../../episodes/pre-pwc-kenya-nikolay-yotov.html">Pre PWC Kenya</a></p>
             <p class="lb-guest">Nikolay Yotov</p></div>
@@ -1061,7 +1061,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
         <h3 class="lb-place" id="lbl-panchgani">Panchgani</h3>
         <p class="lb-dates">14 to 21 Feb 2028</p>
         <div class="lb-ep" data-slug="navigating-panchgani-vistasp-kharas" data-vid="0VPg7TZ9hK0" data-min="54">
-          <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-panchgani-vistasp-kharas.html" tabindex="-1" aria-hidden="true" style="--x:712;--y:95;--cw:530" data-px="710" data-py="70"><img src="https://i.ytimg.com/vi/0VPg7TZ9hK0/maxresdefault.jpg" alt="Vistasp Kharas" loading="lazy" decoding="async" width="1280" height="720"></a><a class="lb-play" href="../../episodes/navigating-panchgani-vistasp-kharas.html" aria-label="Play Navigating Panchgani, with Vistasp Kharas"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
+          <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-panchgani-vistasp-kharas.html" tabindex="-1" aria-hidden="true" style="--x:308;--y:95;--cw:530;--iw:876" data-px="306" data-py="70" data-iw="876"><img src="../../img/library/stills/w/navigating-panchgani-vistasp-kharas.webp" alt="Vistasp Kharas" loading="lazy" decoding="async" width="876" height="657"></a><a class="lb-play" href="../../episodes/navigating-panchgani-vistasp-kharas.html" aria-label="Play Navigating Panchgani, with Vistasp Kharas"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
           <div class="lb-txt"><p class="lb-meta">Navigators, Episode 9</p>
             <p class="lb-title"><a href="../../episodes/navigating-panchgani-vistasp-kharas.html">Navigating Panchgani</a></p>
             <p class="lb-guest">Vistasp Kharas</p></div>
@@ -1077,7 +1077,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
         <h3 class="lb-place" id="lbl-india">India</h3>
         <p class="lb-dates">15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov 2027</p>
         <div class="lb-ep" data-slug="navigating-india-eddie-colfox" data-vid="TO6gW69d7YE" data-min="52">
-          <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-india-eddie-colfox.html" tabindex="-1" aria-hidden="true" style="--x:712;--y:150;--cw:530" data-px="770" data-py="150"><img src="https://i.ytimg.com/vi/TO6gW69d7YE/maxresdefault.jpg" alt="Eddie Colfox" loading="lazy" decoding="async" width="1280" height="720"></a><a class="lb-play" href="../../episodes/navigating-india-eddie-colfox.html" aria-label="Play Navigating India, with Eddie Colfox"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
+          <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-india-eddie-colfox.html" tabindex="-1" aria-hidden="true" style="--x:100;--y:49;--cw:530;--iw:652" data-px="158" data-py="49" data-iw="652"><img src="../../img/library/stills/w/navigating-india-eddie-colfox.webp" alt="Eddie Colfox" loading="lazy" decoding="async" width="652" height="489"></a><a class="lb-play" href="../../episodes/navigating-india-eddie-colfox.html" aria-label="Play Navigating India, with Eddie Colfox"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
           <div class="lb-txt"><p class="lb-meta">Navigators, Episode 3</p>
             <p class="lb-title"><a href="../../episodes/navigating-india-eddie-colfox.html">Navigating India</a></p>
             <p class="lb-guest">Eddie Colfox</p></div>
@@ -1088,7 +1088,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
           <a class="lb-altline" href="../../episodes/navigating-india-eddie-colfox.html"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><span>Also from India</span><b>Eddie Colfox</b>Navigating India, Episode 3, 52 min</a>
         </div>
         <div class="lb-ep is-alt" data-slug="navigating-india-jigish-gohil" data-vid="_apo1PNabZI" data-min="36">
-          <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-india-jigish-gohil.html" tabindex="-1" aria-hidden="true" style="--x:712;--y:200;--cw:530" data-px="700" data-py="236"><img src="https://i.ytimg.com/vi/_apo1PNabZI/maxresdefault.jpg" alt="Jigish Gohil" loading="lazy" decoding="async" width="1280" height="720"></a><a class="lb-play" href="../../episodes/navigating-india-jigish-gohil.html" aria-label="Play Navigating India (Bonus Ep), with Jigish Gohil"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
+          <div class="lb-frame"><a class="lb-pic" href="../../episodes/navigating-india-jigish-gohil.html" tabindex="-1" aria-hidden="true" style="--x:392;--y:200;--cw:530;--iw:960" data-px="380" data-py="236" data-iw="960"><img src="../../img/library/stills/w/navigating-india-jigish-gohil.webp" alt="Jigish Gohil" loading="lazy" decoding="async" width="960" height="720"></a><a class="lb-play" href="../../episodes/navigating-india-jigish-gohil.html" aria-label="Play Navigating India (Bonus Ep), with Jigish Gohil"><svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg><svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></a></div>
           <div class="lb-txt"><p class="lb-meta">Navigators, Episode 4</p>
             <p class="lb-title"><a href="../../episodes/navigating-india-jigish-gohil.html">Navigating India (Bonus Ep)</a></p>
             <p class="lb-guest">Jigish Gohil</p></div>
@@ -1104,11 +1104,11 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
       <div class="lb-others" role="radiogroup" aria-label="Choose the trip to hear">
         <p class="lb-others-k" aria-hidden="true">Hear another trip</p>
         <input type="radio" class="lb-r" name="lb-lead" id="lbr-kenya" value="kenya" aria-label="Kenya" checked>
-        <label class="lb-o" for="lbr-kenya" data-dest="kenya"><span class="lb-o-pic" style="--x:700;--y:195;--cw:540"><img src="https://i.ytimg.com/vi/UVLF8l0qFlA/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Kenya</b><span class="lb-o-d">18 to 29 Jan, 1 to 12 Feb 2028</span></span><span class="lb-o-s"><span class="lb-o-t">Pre PWC Kenya, Nikolay Yotov</span><span class="lb-o-l">52 min</span></span></span></label>
+        <label class="lb-o" for="lbr-kenya" data-dest="kenya"><span class="lb-o-pic" style="--x:380;--y:195;--cw:540;--iw:960"><img src="../../img/library/stills/w/pre-pwc-kenya-nikolay-yotov.webp" alt="" loading="lazy" decoding="async" width="960" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Kenya</b><span class="lb-o-d">18 to 29 Jan, 1 to 12 Feb 2028</span></span><span class="lb-o-s"><span class="lb-o-t">Pre PWC Kenya, Nikolay Yotov</span><span class="lb-o-l">52 min</span></span></span></label>
         <input type="radio" class="lb-r" name="lb-lead" id="lbr-panchgani" value="panchgani" aria-label="Panchgani">
-        <label class="lb-o" for="lbr-panchgani" data-dest="panchgani"><span class="lb-o-pic" style="--x:712;--y:95;--cw:530"><img src="https://i.ytimg.com/vi/0VPg7TZ9hK0/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Panchgani</b><span class="lb-o-d">14 to 21 Feb 2028</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating Panchgani, Vistasp Kharas</span><span class="lb-o-l">54 min</span></span></span></label>
+        <label class="lb-o" for="lbr-panchgani" data-dest="panchgani"><span class="lb-o-pic" style="--x:308;--y:95;--cw:530;--iw:876"><img src="../../img/library/stills/w/navigating-panchgani-vistasp-kharas.webp" alt="" loading="lazy" decoding="async" width="876" height="657"></span><span class="lb-o-tx"><span class="lb-o-h"><b>Panchgani</b><span class="lb-o-d">14 to 21 Feb 2028</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating Panchgani, Vistasp Kharas</span><span class="lb-o-l">54 min</span></span></span></label>
         <input type="radio" class="lb-r" name="lb-lead" id="lbr-india" value="india" aria-label="India">
-        <label class="lb-o" for="lbr-india" data-dest="india"><span class="lb-o-pic" style="--x:712;--y:150;--cw:530"><img src="https://i.ytimg.com/vi/TO6gW69d7YE/maxresdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"></span><span class="lb-o-tx"><span class="lb-o-h"><b>India</b><span class="lb-o-d">15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov 2027</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating India, Eddie Colfox</span><span class="lb-o-l">52 min</span></span></span></label>
+        <label class="lb-o" for="lbr-india" data-dest="india"><span class="lb-o-pic" style="--x:100;--y:49;--cw:530;--iw:652"><img src="../../img/library/stills/w/navigating-india-eddie-colfox.webp" alt="" loading="lazy" decoding="async" width="652" height="489"></span><span class="lb-o-tx"><span class="lb-o-h"><b>India</b><span class="lb-o-d">15 to 24 Mar, 25 Mar to 3 Apr, 21 to 30 Oct, 3 to 12 Nov 2027</span></span><span class="lb-o-s"><span class="lb-o-t">Navigating India, Eddie Colfox</span><span class="lb-o-l">52 min</span></span></span></label>
       </div>
       </div>
       <div class="lb-globe" id="map">
@@ -1719,7 +1719,7 @@ html.lc-tilt .lb .ep-card:hover .lc-light{opacity:1}
         var ci = art.querySelector('img'), crop = art.dataset.px != null;
         th.classList.remove('lb-noart');
         th.classList.toggle('lb-cropped', crop);
-        if (crop) { th.style.setProperty('--x', art.dataset.px); th.style.setProperty('--y', art.dataset.py); }
+        if (crop) { th.style.setProperty('--x', art.dataset.px); th.style.setProperty('--y', art.dataset.py); th.style.setProperty('--iw', art.dataset.iw || 1280); }
         thImg.src = ci.currentSrc || ci.src;
         thImg.alt = ci.alt;
       } else {

@@ -6,7 +6,8 @@
       tools/v4_ux.py) is fetched only when it is about to be seen: a trip hero's
       slide just before the slideshow turns to it (or at once, when a tab or a
       swipe asks for it), the home page's four expedition photographs when the
-      fly-through comes near. The hero clips: on a phone held upright, the clip
+      fly-through comes near, a breaker's photograph (tools/v4_breakers.py)
+      when its band is about 600px away. The hero clips: on a phone held upright, the clip
       cut to what an upright screen shows (img/clips, tools/v4_phone_media.py,
       a third of the bytes); elsewhere the 1080p or the 720p file by the width
       the clip fills, not by the screen (23), changed over if the window grows. */
@@ -73,6 +74,16 @@
       // the slideshow first turns 6.5 s after load: the second photograph comes 2 s before that
       var soon = function () { setTimeout(function () { wake(slides[1]); }, 4500); };
       if (d.readyState === "complete") soon(); else w.addEventListener("load", soon, { once: true });
+    }
+    // a breaker's photograph (tools/v4_breakers.py): when its band comes within about 600px of the screen (audit 3.10)
+    var brs = [].slice.call(d.querySelectorAll(".v4br"));
+    if (brs.length) {
+      if ("IntersectionObserver" in w) {
+        var bio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { bio.unobserve(e.target); wake(e.target); } });
+        }, { rootMargin: "600px 0px" });
+        brs.forEach(function (b) { bio.observe(b); });
+      } else brs.forEach(wake);
     }
     // the home page's expedition photographs: on the visitor's first scroll, or when the fly-through shows
     var fb = d.querySelector(".v2-fb-stage");

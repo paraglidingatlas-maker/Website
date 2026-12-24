@@ -235,6 +235,50 @@ def hold_on_card(js):
         "  }\n") + anchor, 1)
 
 
+def next_only(js):
+    """The places' photographs load one place ahead (audit 3.10, sw-22, home-m2): on an idle moment once a place
+    shows, the next one in the season's order (its still and its WebGL textures); any other place loads when it is
+    asked for (a name pointed at, a swipe, a key), as it always could. It fetched all five places at once on the
+    first idle moment, about 1.2 MB the first screen never shows."""
+    swaps = (
+        ("if (reduce) { window.addEventListener('load', function () { idle(function () { ORDER.forEach(warm); }); }); return; }",
+         "if (reduce) { window.addEventListener('load', function () { idle(ahead); }); return; }"),
+        ("if (!g) { idle(function () { ORDER.forEach(warm); }); return; }", "if (!g) { idle(ahead); return; }"),
+        ("idle(function () { ORDER.forEach(function (k) { warm(k); g.load(k, function () {}); }); });", "idle(ahead);"),
+        ("if (!g.ok) { idle(function () { ORDER.forEach(warm); }); return; }", "if (!g.ok) { idle(ahead); return; }"),
+        ("    if (GL) GL.done(to);\n", "    if (GL) GL.done(to);\n    idle(ahead);\n"),
+    )
+    for a, b in swaps:
+        if js.count(a) != 1:
+            raise SystemExit("v4_home_opening: the places' warming moved (%r)" % a)
+        js = js.replace(a, b)
+    anchor = "  function warm(key) {\n"
+    if js.count(anchor) != 1:
+        raise SystemExit("v4_home_opening: warm() moved")
+    return js.replace(anchor, (
+        "  /* one place ahead: the next in the season's order, its still and its textures (any other loads when asked for) */\n"
+        "  function ahead() {\n"
+        "    var k = ORDER[(ORDER.indexOf(active) + 1) % ORDER.length];\n"
+        "    warm(k);\n"
+        "    if (GL) GL.load(k, function () {});\n"
+        "  }\n") + anchor, 1)
+
+
+def first_frame(css):
+    """The opening's first frame is already the mountain (audit 3.10): a 40px copy of India's photograph, blurred,
+    inline under it, in the same grade and place, until the photograph itself arrives."""
+    from PIL import Image, ImageFilter
+    import base64
+    import io
+    im = Image.open(os.path.join(IMG, "india-ground.webp")).convert("RGB")
+    small = im.resize((40, round(40 * im.height / im.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6))
+    buf = io.BytesIO()
+    small.save(buf, "WEBP", quality=50, method=6)
+    uri = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+    return css + ('#held .scene[data-dest="india"] .ground::before{content:"";position:absolute;inset:0;z-index:-1;'
+                  'background:url(%s) var(--gx) var(--gy)/cover no-repeat;filter:saturate(.95) brightness(var(--dim))}' % uri)
+
+
 def rename_html_classes(js):
     return re.sub(r"(classList\.(?:add|remove|toggle|contains)\(')(%s)(')" % "|".join(re.escape(c) for c in HTML_CLASSES),
                   r"\1op-\2\3", js)
@@ -266,6 +310,10 @@ def main():
     # the site styles every .kicker outside its heroes in grey; the opening's stays its own
     held = held.replace('class="kicker"', 'class="op-kicker"')
     held = quarter_months(held)
+    # a place not showing fetches nothing of its own until it is warmed (audit 3.10): Kenya's shadow copy of its wing
+    # was the one picture of a hidden place without loading="lazy", so it came with every visit
+    held = re.sub(r'(<div class="layer shadow" aria-hidden="true"><img (?![^>]*loading=)(?![^>]*fetchpriority)[^>]*?)(>)',
+                  lambda m: m.group(1) + ' loading="lazy"' + m.group(2) if 'india-' not in m.group(1) else m.group(0), held)
 
     # the styles, fenced to the opening; its tokens on #held so the site's own stay as they are
     tokens = "#held{%s}" % re.sub(r"\s*\n\s*", "", root.strip())
@@ -276,10 +324,10 @@ def main():
             "#held .btn-solid,#held .btn-solid:hover{transform:none;background:none}"
             # the site's header lies over the photograph, as in the sample (it pins as the page scrolls, as everywhere)
             ".page-wrap:has(>#v4-main>#held)>nav:not(.v2-nav-pinned){position:absolute;top:0;left:0;right:0;z-index:40}")
-    scoped = site_finish(site_buttons(site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker"))))
+    scoped = first_frame(site_finish(site_buttons(site_edge(tokens + base + scope_css(strip_comments(css)).replace("#held .kicker", "#held .op-kicker")))))
 
     # the script: photo paths under img/opening/, its classes on <html> renamed
-    js = hold_on_card(rename_html_classes(main_js))
+    js = next_only(hold_on_card(rename_html_classes(main_js)))
     if "(function () {\n  'use strict';" not in js:
         raise SystemExit("v4_home_opening: the script's start changed")
     # the folder from the page's own photo, whose src the switch-over rewrites (live: assets/v4/img/opening/);
@@ -307,7 +355,10 @@ def main():
         if not m:
             raise SystemExit("v4_home_opening: the home page's hero is not where it was")
         page = page[:m.start()] + block + page[m.end():]
-    headblock = (HEAD[0] + '<link rel="preload" as="image" href="img/opening/kenya-9492-ground.webp" type="image/webp">'
+    # the place that opens is India (since 14 Dec): its photograph and its wing are what the first screen waits for
+    # (the wing is the largest paint), so they are fetched first; Kenya's photograph was preloaded and not shown
+    headblock = (HEAD[0] + '<link rel="preload" as="image" href="img/opening/india-ground.webp" type="image/webp" fetchpriority="high">'
+                 '<link rel="preload" as="image" href="img/opening/india-wing.webp" type="image/webp" fetchpriority="high">'
                  "<script>" + head + "</script><style>" + scoped + "</style>" + HEAD[1])
     if HEAD[0] in page:
         page = re.sub(re.escape(HEAD[0]) + r".*?" + re.escape(HEAD[1]), lambda m: headblock, page, flags=re.S)

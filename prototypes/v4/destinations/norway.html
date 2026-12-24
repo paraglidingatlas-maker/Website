@@ -270,6 +270,15 @@ slides.forEach(function (s) { new MutationObserver(next).observe(s, { attributes
 var soon = function () { setTimeout(function () { wake(slides[1]); }, 4500); };
 if (d.readyState === "complete") soon(); else w.addEventListener("load", soon, { once: true });
 }
+var brs = [].slice.call(d.querySelectorAll(".v4br"));
+if (brs.length) {
+if ("IntersectionObserver" in w) {
+var bio = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { bio.unobserve(e.target); wake(e.target); } });
+}, { rootMargin: "600px 0px" });
+brs.forEach(function (b) { bio.observe(b); });
+} else brs.forEach(wake);
+}
 var fb = d.querySelector(".v2-fb-stage");
 if (fb && fb.querySelector("[data-v4-src]")) {
 var go = function () { w.removeEventListener("scroll", go); if (io) io.disconnect(); wake(fb); }, io = null;

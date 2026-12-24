@@ -219,8 +219,11 @@ SCRIPT = r"""<script>
   if (open) { if (first > t) open.querySelector('[data-days]').textContent = Math.round((first - t) / 864e5); else open.hidden = true; }
   s.classList.add('nx-js');
   var on = -1, back = 0;
+  /* a card's photograph waits until the card is about to show: the one shown, and all of them once the visitor points
+     at the chart (audit 3.10) */
+  function wake(c) { var im = c.querySelector('img[data-v4-src]'); if (im) { im.src = im.getAttribute('data-v4-src'); im.removeAttribute('data-v4-src'); } }
   function show(i) {
-    if (i === on) return; on = i;
+    if (i === on) return; on = i; wake(cards[i]);
     cards.forEach(function (c, k) {
       c.classList.toggle('is-on', k === i);
       if (k === i) { c.removeAttribute('aria-hidden'); c.removeAttribute('tabindex'); }
@@ -233,6 +236,9 @@ SCRIPT = r"""<script>
     r.addEventListener('focusin', function () { clearTimeout(back); show(i); });
   });
   var list = s.querySelector('.nx-rows');
+  function wakeAll() { cards.forEach(wake); }
+  list.addEventListener('pointerenter', wakeAll, { once: true });
+  list.addEventListener('focusin', wakeAll, { once: true });
   list.addEventListener('pointerleave', function () { if (!list.contains(document.activeElement)) back = setTimeout(function () { show(next); }, 600); });
   list.addEventListener('focusout', function (e) { if (!list.contains(e.relatedTarget)) show(next); });
   show(next);
@@ -273,7 +279,10 @@ def build(rows, call, call_script):
             % (r["dest"], a.isoformat(), b.isoformat(), r["href"], r["place"], tour, r["d"], k, l, w,
                r["len"], r["grp"], r["pr"], st))
         btn = "Register interest" if k == "soon" else "See the tour"
-        img = '<img src="../../img/opening/%s" alt="" decoding="async"%s>' % (PHOTO[r["dest"]], "" if i == 0 else ' loading="lazy"')
+        # only the first card's photograph comes with the page (it shows without script); the others wait until their card
+        # is about to show (the script below), so the page does not fetch every place's photograph for one card (audit 3.10)
+        img = ('<img src="../../img/opening/%s" alt="" decoding="async">' % PHOTO[r["dest"]] if i == 0 else
+               '<img data-v4-src="../../img/opening/%s" alt="" decoding="async">' % PHOTO[r["dest"]])
         cards.append(
             '      <a class="nx-card%s" href="%s"%s>%s<p class="nx-k"><span class="nx-next">Next departure</span><span class="nx-up">Coming up</span></p>'
             '<h3><b>%s</b>%s</h3><p class="nx-when">%s</p>'
