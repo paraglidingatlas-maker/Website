@@ -324,6 +324,19 @@ html.v4-calm .v4c-g-alt{display:block;margin-top:.35rem;font-size:var(--fs-small
   html.v4-calm .v4c-g.is-pin .v4c-g-f picture::after{background:linear-gradient(transparent 32%,var(--v4c-1) 41%,var(--v4c-2) 50%,var(--v4c-3) 59%,var(--v4c-4) 68%,var(--v4c-5) 80%,var(--v4c-6)),linear-gradient(90deg,var(--v4c-4),transparent 70%);}
 }
 
+/* ---- Kenya's and Panchgani's pinned frames (.gxa, v2-immersive.js part 14) on a phone held upright: each
+   photograph a 4:5 crop, cover, on the page's left edge, as tall as the room under the heading and its count
+   and over the marks allows; its title and Share under it (it was the whole photograph, letterboxed small in
+   the middle of the screen; audit 4.7) ---- */
+@media (max-width:760px) and (orientation:portrait){
+  html.v4-calm .gxa-f{justify-content:flex-start;padding-top:12.5rem;}
+  html.v4-calm .gxa-f picture{align-self:flex-start;margin-left:var(--edge-x);}
+  html.v4-calm .gxa-f img{width:min(calc(100vw - 2 * var(--edge-x)),calc((100svh - 29rem) * .8));max-height:none;aspect-ratio:4/5;object-fit:cover;}
+  html.v4-calm .gxa-f figcaption{margin-top:var(--sp-2);}
+  html.v4-calm .gxa-f figcaption b{font-size:var(--fs-h3);}
+  html.v4-calm .gxa-f .gxa-alt{font-size:var(--fs-small);line-height:1.45;}
+}
+
 /* ---- the departures: a hairline band on a faint wash of the season, each
    tour a line with its own dates under it; "Guaranteed to run" a status
    line like "6 places" beside it, its green only in the dot ---- */

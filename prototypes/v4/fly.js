@@ -455,9 +455,12 @@ import * as THREE from "./lib/three.module.min.js";
     Z.x = px - ratio * (px - Z.x); Z.y = py - ratio * (py - Z.y); Z.s = s1; if (Z.s <= 1.001) { Z.x = Z.y = 0; } lbClampPan(); lbApply();
   }
   function lbShow(im) {                                      // the photograph, its title, and where it sits in its set
-    var fig = im.closest && im.closest("figure"), cap = fig && fig.querySelector("figcaption b");
+    var fig = im.closest && im.closest("figure"), cap = fig && fig.querySelector("figcaption b"), fc = fig && fig.querySelector("figcaption"), long = "";
+    // the long caption too (the words after the title, not its place or its Share), as a phone's rail shows the title alone (audit 4.7)
+    if (fc) [].forEach.call(fc.childNodes, function (nd) { if (nd.nodeType === 3 || (nd.nodeType === 1 && !/^(B|BUTTON)$/.test(nd.tagName) && !nd.classList.contains("v4i-fl-where"))) long += nd.textContent; });
+    long = long.replace(/\s+/g, " ").trim();
     Z.s = 1; Z.x = Z.y = 0; lb.classList.remove("is-zoomed", "is-drag"); lbImg.src = im.src; lbImg.alt = im.alt || "";
-    if (lbCap) { lbCap.textContent = cap ? cap.textContent : ""; if (Z.set.length > 1) { var k = document.createElement("span"); k.className = "v4i-fl-lbi"; k.textContent = (Z.i + 1) + " / " + Z.set.length; lbCap.appendChild(k); } }
+    if (lbCap) { lbCap.textContent = cap ? cap.textContent : ""; if (long) { var lt = document.createElement("span"); lt.className = "v4i-fl-lbt"; lt.textContent = long; lbCap.appendChild(lt); } if (Z.set.length > 1) { var k = document.createElement("span"); k.className = "v4i-fl-lbi"; k.textContent = (Z.i + 1) + " / " + Z.set.length; lbCap.appendChild(k); } }
     if (lbPrev) lbPrev.hidden = Z.i <= 0; if (lbNext) lbNext.hidden = Z.i >= Z.set.length - 1;
     lbApply();
   }

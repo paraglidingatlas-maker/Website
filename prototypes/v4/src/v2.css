@@ -1499,6 +1499,14 @@ html .v4t-spec .dst-spec-more{margin:var(--sp-3) 0 0;color:var(--gray-light);fon
   .v4t-trust li:nth-child(3){border-left:0;}
   .v4t-trust li:nth-child(3) a{padding-left:0;}
 }
+/* under 480px one fact a row, each under a hairline: two across, their small words wrapped to three lines (audit 22 Dec
+   2026, 4.7) */
+@media (max-width:479px){
+  .v4t-trust ul{grid-template-columns:minmax(0,1fr);row-gap:0;}
+  .v4t-trust li + li{border-left:0;border-top:1px solid var(--line);}
+  .v4t-trust li + li a{padding-left:0;}
+  .v4t-trust a{padding:.5rem 0;}
+}
 
 /* ---- the fly-through: full screen, the facts over the photograph ---- */
 html .v4-trip .v4t-fly .kov-open{margin-bottom:var(--sp-4);}

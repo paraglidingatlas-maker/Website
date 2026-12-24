@@ -364,6 +364,17 @@ CSS = r"""
 .v4i-fl-row-g figcaption b{display:block;font-family:var(--font-display);font-weight:600;color:var(--white);font-size:var(--fs-body-s);margin-bottom:.1rem}
 @media (max-width:1024px){.v4i-fl-row-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.v4i-fl-row-g{gap:var(--sp-2)}.v4i-fl-row-g figcaption{font-size:var(--fs-micro)}}
+/* on a phone the row is a swipe rail, each photograph 78% of the screen, the next one showing at the edge; a photograph
+   keeps its title and its Share, and its long caption is read in the enlarged view (where the flight's script runs,
+   which opens it); the enlarged view's caption carries it on every screen (audit 22 Dec 2026, 4.7) */
+@media (max-width:700px){.v4i-fl-row-g{display:flex;gap:var(--sp-2);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  margin-inline:calc(-1 * var(--edge-x));padding-inline:var(--edge-x);scroll-padding-inline:var(--edge-x);scrollbar-width:none}
+  .v4i-fl-row-g::-webkit-scrollbar{display:none}
+  .v4i-fl-row-g figure{flex:0 0 78%;scroll-snap-align:start}
+  .v4i-fl-row-g figcaption b{font-size:var(--fs-body-s)}
+  body:has(#flight.is-live) .v4i-fl-row-g .v4i-fl-rc{display:none}}
+.v4i-fl-lbc{flex-wrap:wrap;row-gap:.3rem}
+.v4i-fl-lbc .v4i-fl-lbt{order:3;flex-basis:100%;font-family:var(--font-body);font-weight:400;color:var(--gray-light);line-height:1.45;max-width:44rem}
 """
 
 SCRIPT = '<script type="module" src="../fly.js"></script>'
@@ -504,7 +515,7 @@ def build():
         return html, len(pics)
     groups, lm_pics = [], 0
     for code, titles in by_code.items():
-        figs_html = "".join('<figure>%s<figcaption><b>%s</b>%s</figcaption></figure>' % (figs[t], esc(t), esc(photos[t]["caption"])) for t in titles)
+        figs_html = "".join('<figure>%s<figcaption><b>%s</b><span class="v4i-fl-rc">%s</span></figcaption></figure>' % (figs[t], esc(t), esc(photos[t]["caption"])) for t in titles)
         extra, npics = lm_html(code) if code in LM else ("", 0)
         lm_pics += npics
         groups.append('<div class="v4i-fl-dg" data-c="%s" data-t="%s" hidden>%s%s</div>' % (code, esc(LM[code]["title"] if code in LM else dict(PINS)[code]), figs_html, extra))
