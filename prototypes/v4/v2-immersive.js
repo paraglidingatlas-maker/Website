@@ -1371,3 +1371,14 @@ w.addEventListener("resize", queue, { passive: true });
 }
 if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", arm); else arm();
 })();
+(function () {
+var d = document;
+d.addEventListener("click", function (e) {
+var p = e.target.closest && e.target.closest(".ep-tile .md-play");
+if (!p || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+setTimeout(function () {
+var b = d.querySelector("#epModalOverlay.active button.kb-med");
+if (b) b.click();
+}, 0);
+}, true);
+})();

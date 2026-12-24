@@ -1645,3 +1645,19 @@
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", arm); else arm();
 })();
+
+/* 19. A LONE EPISODE'S PLAY BUTTON PLAYS (audit 22 Dec 2026, 8.7). A knowledge base page with a single episode shows
+   it as a feature, its still large under the site's video button (src/v2.css). The tile is the pop-up's link
+   (episode-modal.js opens it on any press); a press on the play button itself opens the pop-up with the film already
+   playing, by pressing the pop-up's own play once it is there. A modified press (a new tab) is left alone. */
+(function () {
+  var d = document;
+  d.addEventListener("click", function (e) {
+    var p = e.target.closest && e.target.closest(".ep-tile .md-play");
+    if (!p || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    setTimeout(function () {
+      var b = d.querySelector("#epModalOverlay.active button.kb-med");
+      if (b) b.click();
+    }, 0);
+  }, true);
+})();

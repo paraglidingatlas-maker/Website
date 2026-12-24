@@ -3600,6 +3600,174 @@ html .band-draw > svg.kbd-p[data-kbp="kb-flight-mechanics-brakes"]{max-width:400
   html body[data-v2="kb"] .band-draw .bd-caps:is(.c2,.c3){grid-template-columns:minmax(0,1fr);gap:1rem;}
 }
 
+/* 8.7 a page with a single item shows it as a feature, not a lone small card.
+   Weather Patterns' one episode: its still large on the left with the site's video button (the rounded rectangle,
+   .md-play's own: 16:11, dark see-through, YouTube red under the pointer), the words beside it (episode, length,
+   title, guest, what it covers, chapters) and its Share (the film's YouTube link). The tile is still the pop-up's
+   link; its play button opens the pop-up with the film already playing (src/v2-immersive.js part 19). The play
+   button, the summary and the Share only show while the tile is alone in its grid. */
+html body[data-v2="kb"] .ep-tile .md-play,html body[data-v2="kb"] .ep-tile .ep-desc,html body[data-v2="kb"] .ep-grid > .ep-share{display:none;}
+@media (min-width:981px){
+  html body[data-v2="kb"] .ep-grid:has(> .ep-tile:only-of-type){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto 1fr auto;gap:0;}
+  html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type{grid-column:1 / -1;grid-row:1 / -1;display:grid;
+    grid-template-columns:subgrid;grid-template-rows:subgrid;}
+  html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-th{grid-column:1;grid-row:1 / -1;align-self:stretch;min-width:0;height:auto;
+    aspect-ratio:16 / 9;border-radius:8px 0 0 8px;overflow:hidden;}
+  html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-stamp{grid-column:2;grid-row:1;justify-content:flex-start;gap:1.2rem;
+    min-height:0;padding:clamp(1.4rem,2.4vw,2.2rem) clamp(1.4rem,2.6vw,2.4rem) .9rem;font-size:.75rem;}
+  html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-tile-body{grid-column:2;grid-row:2;padding:0 clamp(1.4rem,2.6vw,2.4rem);}
+  html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-desc{grid-column:2;grid-row:3;padding:1rem clamp(1.4rem,2.6vw,2.4rem) 0;}
+  html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-foot{grid-column:2;grid-row:5;align-items:center;min-height:44px;
+    padding:clamp(.9rem,1.6vw,1.4rem) clamp(1.4rem,2.6vw,2.4rem);font-size:.8rem;}
+  html body[data-v2="kb"] .ep-grid:has(> .ep-tile:only-of-type) > .ep-share{grid-column:2;grid-row:5;margin:0 clamp(1rem,2.2vw,2rem) 0 0;}
+}
+/* up to a small laptop, the same feature stacked: the still across the card, the words under it */
+@media (max-width:980px){
+  html body[data-v2="kb"] #episodes .ep-grid:has(> .ep-tile:only-of-type){display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto auto auto;overflow:visible;margin:0;padding:0;gap:0;}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type{flex:none;display:grid;grid-column:1 / -1;grid-row:1 / -1;
+    grid-template-columns:subgrid;grid-template-rows:subgrid;padding:0;row-gap:0;}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-th{grid-column:1 / -1;grid-row:1;min-height:0;aspect-ratio:16 / 9;
+    border-radius:8px 8px 0 0;overflow:hidden;}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-stamp{grid-column:1 / -1;grid-row:2;justify-content:flex-start;gap:1rem;
+    min-height:0;padding:clamp(1rem,2.4vw,1.5rem) clamp(1.1rem,3vw,1.8rem) .45rem;}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-tile-body{grid-column:1 / -1;grid-row:3;padding:0 clamp(1.1rem,3vw,1.8rem);}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type .ep-tile-title{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible;
+    font-size:clamp(1.15rem,2.6vw,1.45rem);}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type .ep-tile-guest{white-space:normal;overflow:visible;}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-desc{grid-column:1 / -1;grid-row:4;padding:.75rem clamp(1.1rem,3vw,1.8rem) 0;}
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type > .ep-foot{grid-column:1;grid-row:5;min-height:44px;align-items:center;
+    padding:.6rem clamp(1.1rem,3vw,1.8rem) .7rem;border:0;}
+  html body[data-v2="kb"] #episodes .ep-grid:has(> .ep-tile:only-of-type) > .ep-share{grid-column:2;grid-row:5;margin:0 clamp(.7rem,2.4vw,1.5rem) 0 0;}
+}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .ep-tile-title{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible;
+  font-size:clamp(1.25rem,1.6vw,1.55rem);line-height:1.3;text-wrap:balance;}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .ep-tile-guest{display:block;margin-top:.55rem;font-size:var(--fs-body-s);white-space:normal;}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-desc{display:block;max-width:34rem;color:var(--gray-light);font-size:var(--fs-body-s);line-height:1.65;}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type > .ep-foot i{display:none;}
+html body[data-v2="kb"] .ep-grid:has(> .ep-tile:only-of-type) > .ep-share{display:inline-flex;align-self:center;justify-self:end;position:relative;z-index:2;
+  color:var(--gray-light);}
+html body[data-v2="kb"] .ep-grid:has(> .ep-tile:only-of-type) > .ep-share:hover{color:var(--orange);}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .md-play,html body .clb-strip > .clb-face:only-of-type > .md-play{display:grid;place-items:center;
+  width:82px;height:56px;border-radius:14px;background:rgba(20,21,25,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow .3s var(--ease);}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .md-play{position:absolute;left:50%;top:50%;z-index:2;margin:-28px 0 0 -41px;}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .md-play svg,html body .clb-strip > .clb-face:only-of-type > .md-play svg{display:block;width:20px;height:20px;
+  margin-left:2px;fill:currentColor;}
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .ep-th:hover .md-play,
+html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type:focus-visible .md-play,
+html body .clb-strip > .clb-face:only-of-type:is(:hover,:focus-visible) > .md-play{background:#f00;box-shadow:0 6px 26px rgba(255,0,0,.4);transform:scale(1.08);}
+@media (max-width:760px){
+  html body[data-v2="kb"] #episodes .ep-grid > .ep-tile:only-of-type .ep-tile-title{font-size:1.15rem;}
+  html body[data-v2="kb"] .ep-grid > .ep-tile:only-of-type .md-play{width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;}
+}
+/* the hub's level 03, one series and one episode: the episode as a feature, its still large with the video button
+   (here it is the way to the episode page, as every still on the hub is), its title, guest, length and chapters beside
+   it, and its Share. The still keeps the hub's grey until the pointer is on it. */
+html body .clb-face .md-play,html body .clb-face .clb-face-m,html body .clb-strip > .clb-share{display:none;}
+html body .clb-strip:has(> .clb-face:only-of-type){display:grid;grid-auto-flow:row;grid-auto-columns:auto;
+  grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(1.5rem,3vw,2.75rem);overflow:visible;
+  -webkit-mask-image:none;mask-image:none;}
+html body .clb-strip > .clb-face:only-of-type{grid-column:1 / -1;grid-row:1 / -1;display:grid;grid-template-columns:subgrid;
+  grid-template-rows:subgrid;align-items:start;}
+html body .clb-strip > .clb-face:only-of-type > img{grid-column:1;grid-row:1 / -1;width:100%;}
+html body .clb-strip > .clb-face:only-of-type > .md-play{grid-column:1;grid-row:1 / -1;align-self:center;justify-self:center;position:relative;z-index:1;}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-t{grid-column:2;grid-row:1;padding:.15rem 0 0;display:block;-webkit-line-clamp:unset;
+  overflow:visible;font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.25;color:var(--white);}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-m{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.1rem;grid-column:2;grid-row:2;
+  padding:.7rem 0 0;color:var(--gray-light);font-size:var(--fs-body-s);line-height:1.5;}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-m b{flex-basis:100%;font-weight:500;color:var(--white);font-size:var(--fs-body);}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-m i{font-style:normal;}
+html body .clb-strip > .clb-face:only-of-type > .clb-face-m i + i::before{content:"·";margin-right:1.1rem;color:var(--gray);}
+html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share{display:inline-flex;grid-column:2;grid-row:3;justify-self:start;align-self:start;
+  position:relative;z-index:1;margin:.6rem 0 0 -.2rem;color:var(--gray-light);}
+html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share:hover{color:var(--orange);}
+@media (max-width:899px){
+  html body .clb-strip:has(> .clb-face:only-of-type){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;}
+  html body .clb-strip > .clb-face:only-of-type > img{grid-column:1 / -1;grid-row:1;}
+  html body .clb-strip > .clb-face:only-of-type > .md-play{grid-column:1 / -1;grid-row:1;}
+  html body .clb-strip > .clb-face:only-of-type > .clb-face-t{grid-column:1 / -1;grid-row:2;padding-top:.8rem;}
+  html body .clb-strip > .clb-face:only-of-type > .clb-face-m{grid-column:1;grid-row:3;}
+  html body .clb-strip:has(> .clb-face:only-of-type) > .clb-share{grid-column:2;grid-row:3;align-self:end;margin:0;}
+}
+@media (max-width:760px){
+  html body .clb-strip > .clb-face:only-of-type > .md-play{width:68px;height:48px;border-radius:12px;}
+}
+/* Meteorology's one series, across the page in two columns: what it is on the left, on the right its four points,
+   each opening the section of Weather Patterns that covers it, that section's own title under it */
+html body[data-v2="kb"] .series-grid:has(> .series-feat){grid-template-columns:minmax(0,1fr);}
+html body[data-v2="kb"] .series-grid > .series-card.series-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto;
+  align-items:center;gap:var(--sp-3) clamp(2rem,5vw,4.5rem);padding:clamp(1.8rem,3vw,2.75rem);border-radius:8px;}
+html body[data-v2="kb"] .series-feat::before{border-top-left-radius:8px;}
+html body[data-v2="kb"] .series-feat::after{border-bottom-right-radius:8px;}
+html body[data-v2="kb"] .series-grid > .series-feat > .series-main{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;
+  text-decoration:none;color:inherit;}
+html body[data-v2="kb"] .series-feat > .series-main h3{font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.2;transition:color .25s var(--ease);}
+html body[data-v2="kb"] .series-feat > .series-main:is(:hover,:focus-visible) h3{color:var(--orange);}
+html body[data-v2="kb"] .series-feat > .series-main p:not(.series-q){font-size:var(--fs-body-s);max-width:30rem;}
+html body[data-v2="kb"] .series-feat > .series-main .series-arrow{margin-top:.2rem;}
+html body[data-v2="kb"] .series-grid > .series-feat > .series-points{grid-column:2;grid-row:1;align-self:center;width:100%;max-width:46rem;list-style:none;
+  margin:0;padding:0;}
+html body[data-v2="kb"] .series-feat .series-points li{padding:0;border-top:1px solid var(--line);font-size:inherit;}
+html body[data-v2="kb"] .series-feat .series-points li:first-child{border-top:0;}
+html body[data-v2="kb"] .series-feat .series-points li::before{content:none;}
+html body[data-v2="kb"] .series-feat .series-points a{position:relative;display:grid;grid-template-columns:2.4rem minmax(0,1fr) 1.2rem;align-items:baseline;
+  gap:.2rem .6rem;padding:1rem .2rem;text-decoration:none;}
+html body[data-v2="kb"] .series-feat .series-points b{grid-row:1 / span 2;font-family:var(--font-body);font-weight:500;font-size:.85rem;
+  font-variant-numeric:tabular-nums;color:var(--orange);}
+html body[data-v2="kb"] .series-feat .series-points span{font-family:var(--font-display);font-weight:600;font-size:1.02rem;line-height:1.35;color:var(--white);
+  transition:color .25s var(--ease);}
+html body[data-v2="kb"] .series-feat .series-points em{grid-column:2;font-style:normal;font-size:var(--fs-small);line-height:1.5;color:var(--gray-light);}
+html body[data-v2="kb"] .series-feat .series-points a::after{content:"\2192";grid-column:3;grid-row:1 / span 2;align-self:center;color:var(--orange);
+  opacity:.55;transition:transform .25s var(--ease),opacity .25s var(--ease);}
+html body[data-v2="kb"] .series-feat .series-points a:is(:hover,:focus-visible) span{color:var(--orange);}
+html body[data-v2="kb"] .series-feat .series-points a:is(:hover,:focus-visible)::after{opacity:1;transform:translateX(3px);}
+@media (max-width:820px){
+  html body[data-v2="kb"] .series-grid > .series-card.series-feat{grid-template-columns:minmax(0,1fr);}
+  html body[data-v2="kb"] .series-grid > .series-feat > .series-points{grid-column:1;grid-row:2;}
+}
+@media (prefers-reduced-motion:reduce){
+  html body :is(.ep-tile,.clb-face) .md-play,html body[data-v2="kb"] .series-feat :is(h3,span),html body[data-v2="kb"] .series-feat .series-points a::after{transition:none;}
+}
+/* the Next block: its large card carries the next page's drawing, faint, towards its lower right, under a veil of the
+   card's own colour that is solid where the words are and clears towards that corner; and the small cards have an
+   edge all round, not only a fading top line (they read as loose words) */
+html body[data-v2="kb"] .nx > a.nx-main{background:linear-gradient(135deg,rgba(255,117,23,.14) 0%,rgba(255,117,23,0) 60%),
+  radial-gradient(120% 110% at 88% 82%,rgba(32,33,39,.66) 0%,rgba(32,33,39,.84) 38%,var(--card) 68%),
+  var(--nx-art,none) right 3% bottom 8% / auto 82% no-repeat,var(--card)!important;}
+@media (max-width:600px){
+  html body[data-v2="kb"] .nx > a.nx-main{background:linear-gradient(135deg,rgba(255,117,23,.14) 0%,rgba(255,117,23,0) 60%),
+    radial-gradient(130% 120% at 92% 88%,rgba(32,33,39,.7) 0%,rgba(32,33,39,.86) 40%,var(--card) 70%),
+    var(--nx-art,none) right -12% bottom 6% / auto 70% no-repeat,var(--card)!important;}
+}
+html body[data-v2="kb"] .nx > a.nx-main[href$="core-series.html"]{--nx-art:url(img/kb/kb-core-series.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="competitions.html"]{--nx-art:url(img/kb/kb-competitions.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="meteorology.html"]{--nx-art:url(img/kb/kb-meteorology.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="industry.html"]{--nx-art:url(img/kb/kb-industry.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="technical.html"]{--nx-art:url(img/kb/kb-technical.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="weather-patterns.html"]{--nx-art:url(img/kb/kb-weather-patterns.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="flight-mechanics.html"]{--nx-art:url(img/kb/kb-flight-mechanics.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="risk-vs-reward.html"]{--nx-art:url(img/kb/kb-risk-vs-reward.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="sky-gods.html"]{--nx-art:url(img/kb/kb-sky-gods.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="navigators.html"]{--nx-art:url(img/kb/kb-navigators.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="storytellers.html"]{--nx-art:url(img/kb/kb-storytellers.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="living-the-dream.html"]{--nx-art:url(img/kb/kb-living-the-dream.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="world-cups.html"]{--nx-art:url(img/kb/kb-world-cups.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="resources-tools-tips.html"]{--nx-art:url(img/kb/kb-resources-tools-tips.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="know-your-equipment.html"]{--nx-art:url(img/kb/kb-know-your-equipment.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="new-technologies.html"]{--nx-art:url(img/kb/kb-new-technologies.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="brand-stories.html"]{--nx-art:url(img/kb/kb-brand-stories.svg);}
+html body[data-v2="kb"] .nx > a.nx-main[href$="the-dark-side.html"]{--nx-art:url(img/kb/kb-the-dark-side.svg);}
+/* above 1440 the block and the lone series keep the page's own edges (72px, ONE LEFT EDGE), like every other block on
+   these pages: the Next block sat in a 1300px column in the middle, starting at 310 on a 1920 screen */
+@media (min-width:1441px){
+  html body[data-v2="kb"] .k-next .nx,html body[data-v2="kb"] .series-grid:has(> .series-feat){max-width:none;}
+}
+html body[data-v2="kb"] .nx > a:not(.nx-main){border:1px solid var(--line);border-top-color:var(--edge);border-image:none;}
+html body[data-v2="kb"] .nx > a:not(.nx-main):hover{border-color:var(--live);}
+
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);
