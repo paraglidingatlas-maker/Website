@@ -1860,6 +1860,10 @@ html .v4-tg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr
 @media (prefers-reduced-motion:reduce){ .v4-feat-art img{transition:none;} .v4-feat:hover .v4-feat-art img{scale:none;} }
 @media (max-width:560px){
   .v4-stats{display:grid;grid-template-columns:1fr 1fr;}
+  /* a row of three (a topic's listening, chapters and series, audit 7.8 repair) in three columns, never two and a
+     lone one; each column as wide as its figure at least, so a long time never runs into the next. Two or four
+     (the library's) stay two by two. */
+  .v4-stats:has(> div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(max-content,1fr));column-gap:1.25rem;}
   .v4-feat-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--sp-2);margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) var(--sp-1);scrollbar-width:none;}
   .v4-feat-grid::-webkit-scrollbar{display:none;}
   .v4-feat-grid{scroll-padding-inline:var(--gutter);}

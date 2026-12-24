@@ -311,12 +311,16 @@ def topic_stats_trim(src):
     """The topic's stats row without what the line above it already says or what it cannot know (audit 22 Dec 2026,
     7.8): the count of conversations is the intro's first words ("30 conversations, 29 with a full transcript."),
     so the row's "Conversations 30" went; a listening time of "0h 00m" or no chapters means the lengths and chapters
-    are not known (the films), not that there are none, so those go too. Idempotent."""
+    are not known (the films), not that there are none, so those go too. A row left with one figure is no row (the
+    films' topics kept a lone "Series 1": Norway, Oslo, Pegalajar, Spain, Task Highlights; audit 7.8, repair), so
+    then the whole row goes. Idempotent."""
     m = re.search(r'<dl class="v4-stats">(.*?)</dl>', src, re.S)
     if not m:
         return src
     items = re.findall(r"<div><dt>[^<]*</dt><dd>[^<]*</dd></div>", m.group(1))
     keep = [i for i in items if not re.search(r"<dt>Conversations</dt>|<dd>0h 00m</dd>|<dt>Chapters</dt><dd>0</dd>", i)]
+    if len(keep) < 2:
+        keep = []
     if keep == items:
         return src
     dl = ('<dl class="v4-stats">%s</dl>' % "".join(keep)) if keep else ""
