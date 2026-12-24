@@ -53,16 +53,22 @@
 
 /* ---------------------------------------------------------------- the task line (sticky) */
 .gf-body{position:relative}
+/* solid (audit 22 Dec 2026, 5.2, media-4): at .96 the photos scrolling under it showed through, faces and "Next leg"
+   included; the ground's own colour under the grain, and once stuck a soft shadow on what passes beneath */
 .gf-line{position:sticky;top:0;z-index:30;
-  background:url("img/dither.webp") 0 0/128px 128px repeat,rgba(20,21,25,.96);
-  border-bottom:1px solid var(--line);transition:transform .38s var(--gf-ease)}
+  background:url("img/dither.webp") 0 0/128px 128px repeat,#141519;
+  border-bottom:1px solid var(--line);transition:transform .38s var(--gf-ease),box-shadow .3s var(--gf-ease)}
+.gf-line.is-stuck{box-shadow:0 8px 16px -8px rgba(0,0,0,.5)}
 html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
 .gf-line-in{position:relative;max-width:var(--measure);margin:0 auto;padding:0;overflow:hidden}
 @media (max-width:820px){.gf-line-in{margin:0 var(--gutter);overflow:visible}}   /* a phone: "Practice" is wider than its column; it may reach into the gutter, not be cut */
 .gf-glc{position:absolute;inset:0;overflow:hidden;pointer-events:none}   /* the glider's own strip is clipped, not the words */
-/* eight stops (the practice day and seven tasks) on a narrow phone: the words a little smaller, so they never touch */
-@media (max-width:389px){.gf[style*="--n:8"] .gf-tp b{font-size:11px}.gf[style*="--n:8"] .gf-tp-d{font-size:10px}}
-@media (max-width:349px){.gf[style*="--n:8"] .gf-tp b{font-size:9.5px}.gf[style*="--n:8"] .gf-tp-d{font-size:9px}}
+/* eight stops (the practice day and seven tasks) on a narrow phone: the words a little smaller, so "Practice" keeps 4px
+   or more from "Task 1" down to a 360px phone (measured; audit 22 Dec 2026, 5.3); below that it breaks with a hyphen */
+@media (max-width:414px){.gf[style*="--n:8"] .gf-tp b{font-size:10.5px}}
+@media (max-width:389px){.gf[style*="--n:8"] .gf-tp b{font-size:10px}.gf[style*="--n:8"] .gf-tp-d{font-size:10px}}
+@media (max-width:374px){.gf[style*="--n:8"] .gf-tp b{font-size:9.5px}}
+@media (max-width:349px){.gf[style*="--n:8"] .gf-tp b{font-size:9px}.gf[style*="--n:8"] .gf-tp-d{font-size:9px}}
 .gf-tps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .gf-tp a{position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 0 9px;min-height:44px;color:var(--gray);text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
 .gf-tp b{font-family:var(--font-body);font-weight:600;font-size:12px;line-height:1.2;color:var(--gray-light);white-space:nowrap;margin-top:9px}
@@ -103,6 +109,16 @@ html.v2-nav-up .gf-line.is-stuck{transform:translateY(var(--v2-nav-h,5rem))}
   .gf-tp[data-state=today] .gf-tp-s{color:var(--orange)}
   .gf-tp.is-open .gf-tp-s{color:var(--gray-light)}
 }
+/* a phone: a long stop name takes two even lines in its own column instead of running into its neighbour's ("Advance"
+   and "Woody Valley" on Coupe Icare, "Practice" and "Task 1" on Tapalpa; audit 22 Dec 2026, 5.3, media-5) */
+@media (max-width:480px){
+  .gf-tp b{white-space:normal;text-wrap:balance;font-size:11px;line-height:1.15;padding:0 2px;overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto}
+  /* the dates (or lengths) on one line under the names, however many lines a name takes */
+  .gf-tp{display:flex}
+  .gf-tp a{flex:1 1 auto}
+  .gf-tp-d{margin-top:auto;padding-top:2px}
+}
+@media (max-width:349px){.gf-tp b{font-size:10px}}
 
 /* ---------------------------------------------------------------- a day */
 .gf-days{max-width:var(--measure);margin:0 auto;padding:0}
