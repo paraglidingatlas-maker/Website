@@ -84,7 +84,8 @@ def speed_chart(d, x0, y0, w, h, compact=False):
     curve = [(X(tas(m)), Y(m)) for m in range(0, 9001, 150)]
     d.poly(curve, "detail")
     lx, ly = curve[-1]
-    d.text((lx + 8, ly + 4 if not compact else ly - 10), "thin air alone", "sub", "start" if not compact else "end")
+    # under the top gridline, not on it (audit 22 Dec 2026, 8.4)
+    d.text((lx + 8, ly + 17 if not compact else ly - 10), "thin air alone", "sub", "start" if not compact else "end")
     for m, v, _, _ in GIRARD:
         if abs(X(v) - X(tas(m))) > 3:
             d.line((X(tas(m)), Y(m)), (X(v), Y(m)), "accent")
@@ -102,8 +103,7 @@ def sky_speed():
         d.text((640, y + 22), "about %d km/h" % v, "val")
         d.text((640, y + 42), note, "sub")
         d.poly([(X(v) + 8, Y(m)), (620, Y(m)), (630, y - 4)], "hair")
-    d.text((1180, 388), "his figures, orange · the line: standard atmosphere, same wing", "tb", "end")
-    return d
+    return d     # its note (his figures in orange, the line from the standard atmosphere) is in the caption (8.4)
 
 
 def sky_speed_p():
@@ -124,7 +124,6 @@ def sky_speed_p():
         out.append(line)
         for k, ln in enumerate(out):
             d.text((36, y + 38 + 14 * k), ln, "sub")
-    d.text((344, 652), "the line: standard atmosphere", "tb", "end")
     return d
 
 
@@ -159,7 +158,7 @@ def millibars():
     d.text(((x0 + x1) / 2, 50), "every 100 millibars less is about 1,000 metres higher", "sub", "middle")
     rect(d, X(900), 272, X(700) - X(900), 6, "fa", .35)
     d.text(((X(900) + X(700)) / 2, 298), "the range most flying forecasts need", "sub", "middle")
-    d.text((1180, 322), "the slant: the standard atmosphere puts each pressure a little off the round number", "tb", "end")
+
     return d
 
 
@@ -216,7 +215,7 @@ def resolution():
     d.text((sx + 90, sy - 22), "as a correct forecast for the centre", "sub")
     d.line((1080, 300), (1080 + 10 * S, 300), "outline")
     d.text((1080 + 5 * S, 320), "10 km", "tb", "middle")
-    d.text((1180, 350), "his figures, as he gives them · one scale", "tb", "end")
+
     return d
 
 
@@ -238,7 +237,7 @@ def resolution_p():
     d.text((16, 470), "Rain anywhere inside the circle still", "sub")
     d.text((16, 486), "counts as a correct forecast for the centre.", "sub")
     d.line((16, 520), (16 + 10 * S, 520), "outline")
-    d.text((16 + 10 * S + 8, 524), "10 km · circles are km across", "tb")
+    d.text((16 + 10 * S + 8, 524), "10 km", "tb")
     return d
 
 
@@ -290,7 +289,7 @@ def airfoil():
     for k, s in enumerate(SECTIONS):
         section(d, 80 + 580 * k, 120, 460, *s, ty=236)
     d.arrow((565, 120), (620, 120), "hair", 8)
-    d.text((1180, 322), "four-digit profiles at the page's thicknesses · attachment points as the page gives them", "tb", "end")
+
     return d
 
 

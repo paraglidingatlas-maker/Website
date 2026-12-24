@@ -136,24 +136,35 @@ AOA = 6.0
 
 
 def brakes_drawing(phone=False):
-    W, H = (440, 980) if phone else (1200, 460)
-    d = K.Drawing(W, H, "xb-brakes" + ("-p" if phone else ""), "The same profile at three brake positions, with the airflow computed",
+    """The three brake positions. Wide (audit 22 Dec 2026, 8.4): three columns of 400, the same thirds the captions
+    under it take (their grid has no gap there, src/v2.css), each panel's airflow kept in its own column and fading
+    at its sides, one label per panel (its computed figures, at the column's left, where its caption starts below;
+    the panel's name is its caption's heading). The phone version is a stack (8.5)."""
+    if phone:
+        return brakes_phone()
+    W, H = 1200, 400
+    d = K.Drawing(W, H, "xb-brakes", "The same profile at three brake positions, with the airflow computed",
                   "Streamlines, the pressure on the surface and the point where the lift acts, computed for today's "
                   "profile hands up, with a little brake and with a lot of brake: a 2D inviscid panel method at an "
                   "illustrative 6 degrees. As the brake comes on, the lift grows and its centre moves back along the "
-                  "chord. A physics illustration, not a measurement.", inline_css=False, compact=phone)
-    d.backdrop(glow=(220, 480) if phone else (600, 200), glow_r=380, sheet=False)
+                  "chord. A physics illustration, not a measurement.", inline_css=False)
+    d.backdrop(glow=(600, 200), glow_r=380, sheet=False)
+    d.defs_extra += ('<linearGradient id="xb-fade"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+                     '<stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/>'
+                     '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
     a = math.radians(AOA)
     ca, sa = math.cos(-a), math.sin(-a)          # turn the frame so the air arrives level
     for k, (name, defl) in enumerate(BRAKES):
         r = panel_solve(*profile(defl), a)
-        ox, oy, sc = (56, 150 + 300 * k, 270.0) if phone else (70 + 400 * k, 215, 250.0)
-        ty = 300 * k if phone else 0                  # the panel's top, for its words
-        tx = 20 if phone else ox + 20
+        x0 = 400 * k
+        ox, oy, sc = x0 + 38, 196, 250.0          # the chord's middle at the column's middle
 
         def T(px, py):
             rx, ry = px * ca - py * sa, px * sa + py * ca
             return ox + (rx + .15) * sc, oy - ry * sc
+        d.defs_extra += ('<mask id="xb-m%d" maskUnits="userSpaceOnUse" x="%d" y="0" width="400" height="%d">'
+                         '<rect x="%d" y="0" width="400" height="%d" fill="url(#xb-fade)"/></mask>' % (k, x0, H, x0, H))
+        d.raw('<g mask="url(#xb-m%d)">' % k)
         # streamlines: seeded upstream, level; computed through the field
         for y0 in (-.42, -.28, -.16, -.07, .02, .11, .21, .33, .47):
             yy = y0 + math.tan(a) * -0.55
@@ -162,40 +173,79 @@ def brakes_drawing(phone=False):
             d.raw('<polyline class="d" points="%s" style="stroke-opacity:%s"/>' % (P(q), f(.34 if abs(y0) < .2 else .22)))
             d.raw('<polyline class="fl fl-slow" points="%s" fill="none" stroke="#f6f4f4" stroke-opacity=".45" stroke-width="1.2" '
                   'vector-effect="non-scaling-stroke"/>' % P(q))
-        # the surface pressure: suction (Cp < 0) drawn outward in orange, pressure inward in grey
-        cp, xc, yc, nx, ny = r["Cp"], r["xc"], r["yc"], r["nx"], r["ny"]
-        env = []
-        for i in range(0, len(cp)):
-            s = -cp[i] * .045                        # length on the page per unit Cp
-            s = max(-.05, min(s, .26))
-            env.append(T(xc[i] + nx[i] * s, yc[i] + ny[i] * s))
-            if i % 5 == 2:
-                p0, p1 = T(xc[i], yc[i]), T(xc[i] + nx[i] * s, yc[i] + ny[i] * s)
-                d.raw('<line class="%s" x1="%s" y1="%s" x2="%s" y2="%s"/>' % ("a" if cp[i] < 0 else "h", f(p0[0]), f(p0[1]), f(p1[0]), f(p1[1])))
-        up = env[len(env) // 2:]
-        d.raw('<polyline class="a" points="%s" style="stroke-opacity:.55"/>' % P(up))
-        # the profile itself
-        d.path("M" + " L".join("%s,%s" % (f(p[0]), f(p[1])) for p in (T(px, py) for px, py in zip(r["x"], r["y"]))) + " Z",
-               "outline", fill="card")
-        # where the lift acts: a dot on the chord and an arrow as long as the lift
-        cx = r["xcp"]
-        base = T(cx, np.interp(cx, r["x"][len(r["x"]) // 2:], r["y"][len(r["y"]) // 2:]))
-        d.dot(base, 4, True)
-        top = (base[0], base[1] - 18 * r["CL"])
-        d.arrow((base[0], base[1] - 6), top, "accent", 10)
-        d.text((tx, ty + (40 if phone else 58)), name, "lab")
-        d.text((tx, ty + (262 if phone else 400)), "lift acts at %d%% of the chord" % round(cx * 100), "val")
-        d.text((tx, ty + (282 if phone else 418)), "lift coefficient %.1f" % r["CL"], "sub")
-        if k and phone:
-            d.line((20, 300 * k), (W - 20, 300 * k), "hair")
-        elif k:
-            d.line((400 * k, 70), (400 * k, 430), "hair")
-    if phone:
-        d.text((20, 930), "2D inviscid panel method · illustrative 6°", "tb")
-        d.text((20, 948), "no separation: heavy-brake suction overstated", "tb")
-    else:
-        d.text((W - 20, 448), "2D inviscid panel method · illustrative 6° · no separation, so heavy-brake suction is overstated",
-               "tb", "end")
+        d.raw('</g>')
+        brakes_panel(d, r, T)
+        d.text((x0, 356), "lift acts at %d%% of the chord" % round(r["xcp"] * 100), "val")
+        d.text((x0, 374), "lift coefficient %.1f" % r["CL"], "sub")
+    return d
+
+
+def brakes_panel(d, r, T):
+    """One position's surface pressure, profile and lift (shared by the wide and the phone drawing)."""
+    # the surface pressure: suction (Cp < 0) drawn outward in orange, pressure inward in grey
+    cp, xc, yc, nx, ny = r["Cp"], r["xc"], r["yc"], r["nx"], r["ny"]
+    env = []
+    for i in range(0, len(cp)):
+        s = -cp[i] * .045                        # length on the page per unit Cp
+        s = max(-.05, min(s, .26))
+        env.append(T(xc[i] + nx[i] * s, yc[i] + ny[i] * s))
+        if i % 5 == 2:
+            p0, p1 = T(xc[i], yc[i]), T(xc[i] + nx[i] * s, yc[i] + ny[i] * s)
+            d.raw('<line class="%s" x1="%s" y1="%s" x2="%s" y2="%s"/>' % ("a" if cp[i] < 0 else "h", f(p0[0]), f(p0[1]), f(p1[0]), f(p1[1])))
+    up = env[len(env) // 2:]
+    d.raw('<polyline class="a" points="%s" style="stroke-opacity:.55"/>' % P(up))
+    # the profile itself
+    d.path("M" + " L".join("%s,%s" % (f(p[0]), f(p[1])) for p in (T(px, py) for px, py in zip(r["x"], r["y"]))) + " Z",
+           "outline", fill="card")
+    # where the lift acts: a dot on the chord and an arrow as long as the lift
+    cx = r["xcp"]
+    base = T(cx, np.interp(cx, r["x"][len(r["x"]) // 2:], r["y"][len(r["y"]) // 2:]))
+    d.dot(base, 4, True)
+    top = (base[0], base[1] - 18 * r["CL"])
+    d.arrow((base[0], base[1] - 6), top, "accent", 10)
+
+
+def brakes_phone():
+    """The phone version: the three positions stacked, each with its name and figures above its airflow, never on
+    it; drawn 340 wide so a 390 screen shows it at about its own size (labels 11px and up; audit 8.5)."""
+    W, H = 340, 1050
+    d = K.Drawing(W, H, "xb-brakes-p", "The same profile at three brake positions, with the airflow computed",
+                  "Streamlines, the pressure on the surface and the point where the lift acts, computed for today's "
+                  "profile hands up, with a little brake and with a lot of brake: a 2D inviscid panel method at an "
+                  "illustrative 6 degrees. As the brake comes on, the lift grows and its centre moves back along the "
+                  "chord. A physics illustration, not a measurement.", inline_css=False)
+    d.backdrop(glow=(170, 520), glow_r=320, sheet=False)
+    d.defs_extra += ('<linearGradient id="xbp-fade"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+                     '<stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/>'
+                     '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    a = math.radians(AOA)
+    ca, sa = math.cos(-a), math.sin(-a)
+    for k, (name, defl) in enumerate(BRAKES):
+        r = panel_solve(*profile(defl), a)
+        y0 = 350 * k                                 # the panel's top
+        ox, oy, sc = 10, y0 + 200, 220.0
+
+        def T(px, py):
+            rx, ry = px * ca - py * sa, px * sa + py * ca
+            return ox + (rx + .15) * sc, oy - ry * sc
+        if k:
+            d.line((0, y0), (W, y0), "hair")
+        d.text((0, y0 + 30), name, "lab")
+        d.text((0, y0 + 52), "lift acts at %d%% of the chord" % round(r["xcp"] * 100), "val")
+        d.text((0, y0 + 70), "lift coefficient %.1f" % r["CL"], "sub")
+        # the airflow below the words, kept in the panel's own band and fading at its sides
+        d.defs_extra += ('<mask id="xbp-m%d" maskUnits="userSpaceOnUse" x="0" y="%d" width="%d" height="260">'
+                         '<rect x="0" y="%d" width="%d" height="260" fill="url(#xbp-fade)"/></mask>' % (k, y0 + 84, W, y0 + 84, W))
+        d.raw('<g mask="url(#xbp-m%d)">' % k)
+        for s0 in (-.42, -.28, -.16, -.07, .02, .11, .21, .33, .47):
+            yy = s0 + math.tan(a) * -0.55
+            pts = streamline(r, -0.55, yy + .03)
+            q = [T(px, py) for px, py in pts]
+            d.raw('<polyline class="d" points="%s" style="stroke-opacity:%s"/>' % (P(q), f(.34 if abs(s0) < .2 else .22)))
+            d.raw('<polyline class="fl fl-slow" points="%s" fill="none" stroke="#f6f4f4" stroke-opacity=".45" stroke-width="1.2" '
+                  'vector-effect="non-scaling-stroke"/>' % P(q))
+        d.raw('</g>')
+        brakes_panel(d, r, T)
     return d
 
 
@@ -330,7 +380,7 @@ def map_drawing(phone=False):
             d.text((x + dx, y + dy), name, "lab", anchor)
             d.text((x + dx, y + dy + 15), country, "sub", anchor)
     if not phone:
-        d.text((W - 20, H - 16), "Equal Earth projection · graticule every 30° · places named in the conversations", "tb", "end")
+        d.text((W - 20, H - 16), "Equal Earth projection, graticule every 30°: places named in the conversations", "sub", "end")
     return d
 
 

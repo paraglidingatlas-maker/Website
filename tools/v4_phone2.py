@@ -266,7 +266,6 @@ def cameras_p():
         d.text((16, y), str(i + 1), "vn")
         d.text((36, y), a, "val")
         d.text((36, y + 17), b, "sub")
-    d.text((344, 494), "schematic", "tb", "end")
     return d
 
 
@@ -343,7 +342,7 @@ def alt_scale(d, x, top, bot, w):
     rect(d, x + 10, Y(3500), w, Y(3000) - Y(3500), "fa", .22)
     rect(d, x + 10, Y(6000), w, Y(3500) - Y(6000), "fa", .38)
     d.text((x + 20, Y(3250) + 4), "most pilots start to be affected", "tv")
-    d.text((x + 20, Y(4750) + 4), "impaired, and not aware of it", "tv")
+    d.text((x + 20, Y(4750) + 4), "impaired, and not aware of it", "tv nh")
     d.text((x + 20, Y(1500) + 4), "fine", "sub")
     d.line((x + 10, Y(2600)), (x + 10 + w, Y(2600)), "ghost")
     # the computed scale: oxygen per breath, share of sea level
@@ -598,7 +597,6 @@ def tubercles():
     d.text((880, 80), "central 60%", "val", "middle")
     d.text((880, 40), "Tubercles on the central 60%", "lab", "middle")
     d.text((880, 58), "the tips keep a plain leading edge", "sub", "middle")
-    d.text((1180, 270), "planforms, leading edge at the top", "tb", "end")
     return d
 
 
@@ -614,7 +612,6 @@ def tubercles_p():
     planform(d, 180, 350, 320, 64, .6, True)
     d.line((180 - 160 * .6, 270), (180 + 160 * .6, 270), "accent")
     d.text((180, 262), "central 60%", "val", "middle")
-    d.text((344, 412), "planforms, leading edge at the top", "tb", "end")
     return d
 
 
@@ -692,7 +689,6 @@ def rescue():
     d.text((780, 88), "reserve", "sub", "middle")
     d.text((1030, 72), "paraglider", "sub", "middle")
     d.text((912, 206), "one attachment point", "val")
-    d.text((1180, 350), "schematic", "tb", "end")
     return d
 
 
@@ -746,7 +742,6 @@ def thirds():
         d.dot((tx, 276), 4, True)
         d.text((tx, 300), lab, "sub", "middle")
     d.text((880, 262), "options, not a single hope", "val", "end")
-    d.text((1180, 316), "schematic, height above ground", "tb", "end")
     return d
 
 
@@ -759,7 +754,6 @@ def thirds_p():
     for i, (lab, sub) in enumerate(THIRDS):
         d.text((16, y), lab, "val" if i == 2 else "lab")
         y = lines(d, 16, y + 17, sub + ("; options, not a single hope" if i == 2 else ""), 48) + 12
-    d.text((344, 464), "schematic", "tb", "end")
     return d
 
 

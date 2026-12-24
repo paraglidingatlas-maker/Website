@@ -510,7 +510,6 @@ def ltd_section():
     d.text(T(2100, 216), "you barely fit through", "sub")
     d.text(T(2150, 640), "fresh snow from there,", "lab", "middle")
     d.text(T(2150, 664), "even taking the easy way down", "sub", "middle")
-    d.text(T(2330, 975), "schematic", "tb", "end")
     return d
 
 

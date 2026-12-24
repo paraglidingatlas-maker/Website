@@ -2153,6 +2153,8 @@ html body.v4-lib-log .v2-eps .ep-tile::after{display:block;content:attr(data-s);
 .dk .tb{fill:#8d8d8d;font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;}
 .dk .tt{fill:var(--white,#f6f4f4);font-family:var(--font-display,'Poppins',sans-serif);font-size:14px;font-weight:700;letter-spacing:0;}
 .dk .tv{fill:#b4b4b4;font-size:11px;}
+/* a unit inside a label set in capitals keeps its own case: "8,000 m", "km/h" (tools/v4_draw.py units; audit 8.4) */
+.dk .u{text-transform:none;}
 
 /* ---------------------------------------------------------------
    KNOWLEDGE BASE FIGURES, REDRAWN WITH THE KIT (tools/v4_kbsvg.py,
@@ -2221,7 +2223,7 @@ html .sm-ctrl button{min-width:44px;}
 /* 11. the drawings draw themselves (v2-immersive.js part 11); still when motion is reduced */
 .kr-on .kr-wipe .kbd.kd{clip-path:none;transition:none;}
 .kd .kd-h{stroke-opacity:0 !important;}
-.kd text{transition:opacity .8s var(--ease) .9s;}
+.kd text{transition:opacity .3s var(--ease) .2s;}     /* the words begin within .2s, over .3s (audit 8.4); they waited .9s */
 .kd:not(.kd-in) text{opacity:0;}
 .kd.kd-fade{opacity:0;transition:opacity 1.2s var(--ease);}
 .kd.kd-fade.kd-in{opacity:1;}
@@ -3560,6 +3562,30 @@ html .kb-cols h3 + .kb-lbl{margin-top:1.1rem;}
   html body[data-v2="kb"] .k-hero-media > svg.kbd{position:absolute;top:0;bottom:0;left:50%;right:auto;width:auto;height:100%;
     min-width:0;max-width:none;opacity:1;transform:translateX(-60%);translate:none;}
   html body[data-v2="kb"] .k-hero-media > svg.kbd-tv{left:0;right:0;width:100%;transform:none;}
+}
+
+/* 8.4 the drawings' words. Each label sits on a halo of the page's ground (the stroke painted under its letters),
+   so a line passing behind never runs through it; the few that sat on a line are also moved off it in their
+   drawing (tools/v4_painted.py, v4_computed.py) */
+svg.kbd text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;}
+/* a label drawn inside a filled bar or area (.nh) keeps its letters clean: there the halo would be a dark smudge */
+svg.kbd text.nh{stroke:none;}
+/* Sky Gods' volume chart: its small grey figures a step lighter, 4.5:1 and more wherever they fall */
+:is(svg[data-kb="kb-sky-gods-hours"],svg[data-kbp="kb-sky-gods-hours"]) :is(.sub,.tb){fill:#a6a6a6;}
+/* Flight Mechanics' three brake positions: the captions under the drawing take its thirds exactly (no gap), so each
+   caption starts where its panel's figures start (tools/v4_expert.py brakes_drawing) */
+html .band-draw:has(> svg[data-kb="kb-flight-mechanics-brakes"]) > .bd-caps.c3{column-gap:0;}
+/* its phone version, three stacked panels, at reading size and no larger on a tablet */
+html .band-draw > svg.kbd-p[data-kbp="kb-flight-mechanics-brakes"]{max-width:400px;}
+/* a band drawing with no phone version of its own (the encyclopedia's four) stays inside the page on a phone, whole,
+   its sides fading, instead of a 720px drawing scrolled sideways that showed its empty left part; and the captions
+   under a band drawing are one column there (the encyclopedia's own rule put them back in two narrow ones) */
+@media (max-width:760px){
+  html body[data-v2="kb"] .band-draw:not(:has(.kbd-p)){overflow:visible;}
+  html body[data-v2="kb"] .band-draw:not(:has(.kbd-p)) > :is(.kbd,picture){min-width:0;width:100%;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+  html body[data-v2="kb"] .band-draw:not(:has(.kbd-p)) picture img{width:100%;height:auto;}
+  html body[data-v2="kb"] .band-draw .bd-caps:is(.c2,.c3){grid-template-columns:minmax(0,1fr);gap:1rem;}
 }
 
 /* app:start */

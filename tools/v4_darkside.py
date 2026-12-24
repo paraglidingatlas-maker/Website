@@ -76,7 +76,7 @@ def opening():
     d.text((540, 364), "and several close calls", "tv")
     d.text((880, 346), "The only incident: a reserve throw,", "tv")
     d.text((880, 364), "no injury", "val")
-    d.text((1180, 420), "Bill Belcourt, Ep. 59, ch. 11 · schematic", "tb", "end")
+    d.text((1180, 420), "After Bill Belcourt, Episode 59, chapter 11. Schematic.", "sub", "end")     # sentence case (audit 8.4)
     return d
 
 
@@ -104,7 +104,6 @@ def money():
         d.path("M960,%d h170 v34 h-170 Z" % yy, "detail", fill="card")
         d.text((980, yy + 22), name, "tv")
     d.text((960, 364), "would change that", "val")
-    d.text((1180, 470), "Bill Hughes & Goran Dimiskovski, Ep. 60, ch. 5 · schematic", "tb", "end")
     return d
 
 
@@ -141,7 +140,6 @@ def brazil():
     d.text((300, y2 + 30), "two or three earlier events", "sub", "middle")
     d.arrow((440, y2), (590, y2), "accent", 9)
     d.text((604, y2 + 5), "official landings proven", "tv")
-    d.text((1120, 320), "Tilen Ceglar & Stan Radzikowski, Ep. 56, ch. 3 · their account · not to scale", "tb", "end")
     return d
 
 
@@ -176,7 +174,6 @@ def brazil_phone():
     d.text((x + 22, 422), "two or three earlier events", "sub")
     d.arrow((x, 446), (x, 486), "accent", 9)
     d.text((x + 22, 490), "official landings proven", "tv")
-    d.text((344, 514), "Ep. 56, ch. 3 · their account · not to scale", "tb", "end")
     return d
 
 

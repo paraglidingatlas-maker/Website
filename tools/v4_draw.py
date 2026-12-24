@@ -29,6 +29,7 @@ No scale bar without a real scale: a title block says "Not to scale".
 """
 import html
 import math
+import re
 
 WEIGHTS = {"outline": 2.0, "detail": 1.0, "hair": 0.75, "ghost": 0.75}
 CSS = """
@@ -54,6 +55,7 @@ CSS = """
 .{p} .tb{{fill:#8d8d8d;font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;}}
 .{p} .tt{{fill:var(--white,#f6f4f4);font-family:var(--font-display,'Poppins',sans-serif);font-size:14px;font-weight:700;letter-spacing:0;}}
 .{p} .tv{{fill:#b4b4b4;font-size:11px;}}
+.{p} .u{{text-transform:none;}}
 """
 
 
@@ -61,6 +63,18 @@ COMPACT = """
 .{p} .lab{{font-size:10px;letter-spacing:.1em;}}
 .{p} .sub{{font-size:10.5px;}}
 """
+
+
+# the label styles set in capitals (.lab, .vw, .tb): a unit inside one keeps its own case, "8,000 m" and "km/h", never
+# "8,000 M" (mega) or "KM/H" (audit 22 Dec 2026, 8.4: one unit style); .u is text-transform:none
+CAPS = {"lab", "vw", "tb"}
+UNIT = re.compile(r"(?<![\w/])(\d[\d,.]*(?:\s|\u00a0)?)(km/h|km|kg|mb|cm|m)(?![\w/])|(?<![\w/])(km/h|kg)(?![\w/])")
+
+
+def units(s):
+    """An escaped label with each unit in a <tspan class="u">, which the kit leaves in its own case."""
+    return UNIT.sub(lambda m: m.group(1) + '<tspan class="u">%s</tspan>' % m.group(2) if m.group(2)
+                    else '<tspan class="u">%s</tspan>' % m.group(3), s)
 
 
 def f(v):
@@ -171,9 +185,12 @@ class Drawing:
     def text(self, p, s, cls="", anchor="start", rotate=None, dy=None):
         tr = ' transform="rotate(%s %s %s)"' % (f(rotate), f(p[0]), f(p[1])) if rotate else ""
         dys = ' dy="%s"' % dy if dy else ""
+        body = html.escape(s)
+        if set(cls.split()) & CAPS:
+            body = units(body)
         self.el.append('<text x="%s" y="%s"%s%s%s%s>%s</text>' % (
             f(p[0]), f(p[1]), ' class="%s"' % cls if cls else "",
-            ' text-anchor="%s"' % anchor if anchor != "start" else "", dys, tr, html.escape(s)))
+            ' text-anchor="%s"' % anchor if anchor != "start" else "", dys, tr, body))
 
     # ---- drawing pieces -----------------------------------------------------
     def callout(self, target, at, label, sub=None, anchor=None, accent=False, elbow=True):

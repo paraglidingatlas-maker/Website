@@ -59,10 +59,10 @@ def weight():
     rect(d, X(65), 70, X(125) - X(65), 30, "fa", .22)
     d.line((X(65), 70), (X(65), 200), "ghost")
     d.line((X(125), 70), (X(125), 200), "ghost")
-    d.text(((X(65) + X(125)) / 2, 90), "about 20%", "val", "middle")
+    d.text(((X(65) + X(125)) / 2, 90), "about 20%", "val nh", "middle")
     d.text(((X(65) + X(125)) / 2, 58), "extra small against extra large", "sub", "middle")
     rect(d, X(100), 138, X(125) - X(100), 30, "fh", .3)
-    d.text(((X(100) + X(125)) / 2, 158), "about 5%", "lab", "middle")
+    d.text(((X(100) + X(125)) / 2, 158), "about 5%", "lab nh", "middle")
     d.text((X(100) - 10, 158), "what drag noodles can adjust", "sub", "end")
     d.text((140, 262), "Performance gap by pilot weight", "lab")
     d.text((140, 280), "Bruce Goldsmith's figures; MRT is aimed at the whole range, down to 40 kg pilots", "sub")
@@ -74,11 +74,11 @@ def weight_p():
     X = weight_axis(d, 24, 290, 200, 20)
     rect(d, X(65), 70, X(125) - X(65), 30, "fa", .22)
     d.text((X(65), 58), "extra small against extra large", "sub")
-    d.text((X(65) + 8, 90), "about 20%", "val")
+    d.text((X(65) + 8, 90), "about 20%", "val nh")
     rect(d, X(100), 138, X(125) - X(100), 30, "fh", .3)
     d.text((X(100) - 8, 150), "drag noodles", "sub", "end")
     d.text((X(100) - 8, 164), "can adjust", "sub", "end")
-    d.text((X(100) + 6, 158), "5%", "lab")
+    d.text((X(100) + 6, 158), "5%", "lab nh")
     d.text((16, 258), "Performance gap by pilot weight", "lab")
     lines(d, 16, 278, "Bruce Goldsmith's figures; MRT is aimed at the whole range, down to 40 kg pilots", 46)
     return d
@@ -164,7 +164,6 @@ def ds_speed():
     d.text((x0 + pace, 46), "pace of the lead gaggle", "val", "middle")
     d.text((x0, 200), "Today", "lab")
     d.text((x0, 218), "a slower top class, used most of the time", "sub")
-    d.text((1180, 290), "schematic: bar length is speed range from trim to full bar, not to scale", "tb", "end")
     return d
 
 
@@ -183,7 +182,6 @@ def ds_speed_p():
     d.line((16 + pace, 238), (16 + pace, 360), "accent")
     d.text((16 + pace, 378), "pace of the lead gaggle", "val", "middle")
     d.text((16, 404), "EN D and EN C: pinned at full bar", "sub")
-    d.text((16, 432), "schematic, not to scale", "tb")
     return d
 
 
@@ -269,7 +267,6 @@ def drag():
         rect(d, cx - 80, 206, n * 11, 8, "fa", .9)
         d.text((cx - 80, 244), lab, "lab")
         d.text((cx - 80, 262), val + " of drag", "val")
-    d.text((1180, 310), "Supair's drag figures for pilot and harness · drawings schematic", "tb", "end")
     return d
 
 
@@ -282,7 +279,6 @@ def drag_p():
         d.text((200, y - 2), val, "val")
         rect(d, 16, y + 42, 23 * 12, 8, "fh", .2)
         rect(d, 16, y + 42, n * 12, 8, "fa", .9)
-    d.text((16, 470), "Supair's figures · drawings schematic", "tb")
     return d
 
 
@@ -340,7 +336,6 @@ def jerk():
     top = min(jp, key=lambda p: p[1])
     d.poly([(top[0] + 6, top[1]), (top[0] + 60, top[1] - 8), (top[0] + 70, top[1] - 8)], "hair")
     d.text((top[0] + 76, top[1] - 4), "the corner that breaks vertebrae", "val")
-    d.text((1180, 350), "schematic curves · jerk worked out from each G curve", "tb", "end")
     return d
 
 
@@ -351,7 +346,6 @@ def jerk_p():
     top = min(jp, key=lambda p: p[1])
     d.text((top[0] + 10, top[1] + 4), "the corner that", "val")
     d.text((top[0] + 10, top[1] + 20), "breaks vertebrae", "val")
-    d.text((344, 612), "schematic · jerk worked out from G", "tb", "end")
     return d
 
 

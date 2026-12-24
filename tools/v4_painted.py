@@ -123,12 +123,13 @@ def sky_hero():
         ridge_layer(d, "pt-sg-r%d" % k, xs, ys, H, top, bot, opt, opb, rim)
     fade_left(d, 640, 240)
     # snow light on the near range: short strokes down the sunlit faces
-    # altitude scale
+    # altitude scale: inside the page's right edge (it ran to the screen's edge, past the column), its heights in one
+    # style, "8,000 m" (they were "8,000 M" in spaced capitals beside "8,400 m"); the climb's own two in orange (8.4)
     for m in (2000, 5000, 7600, 8000, 8400):
         acc = m in (7600, 8400)
-        d.line((1553, Y(m)), (1580, Y(m)), "accent" if acc else "hair")
-        d.text((1546, Y(m) + 4), "{:,} m".format(m), "val" if m == 8400 else ("tb" if not acc else "val"), "end")
-    d.line((1580, Y(2000)), (1580, Y(8600)), "hair")
+        d.line((1473, Y(m)), (1500, Y(m)), "accent" if acc else "hair")
+        d.text((1466, Y(m) + 4), "{:,} m".format(m), "val" if acc else "sub", "end")
+    d.line((1500, Y(2000)), (1500, Y(8600)), "hair")
     # the climb
     cx = 1630 * s
     pts = []
@@ -258,16 +259,16 @@ def sky_section():
     stroke_path(d, [(x * s, y * s) for x, y in trk], "#e9e7e7", 1.4, .85)
     for k, (px, py) in enumerate(((2020, 360), (1930, 410), (1840, 470))):
         d.circle((px * s, py * s), 9, "accent")
-        d.text((px * s + 12, py * s - 12), str(k + 1), "vn")
+        # each number up and to the left of its ring, square to the track, never on it (8.4)
+        d.text((px * s - 11, py * s - 13), str(k + 1), "vn", "end")
     back = [(1790, 500), (1860, 560), (1990, 610), (2120, 660), (2230, 700)]
     glow(d, "pt-sgs-b", 2230 * s, 700 * s, 90, "#ff7517", .3)
     stroke_path(d, [(x * s, y * s) for x, y in back], "#ff7517", 2, 1)
     d.head((2230 * s, 700 * s), (110, 40), 10, True)
     d.text((2230 * s, 740 * s), "turn away, land,", "val", "end")
     d.text((2230 * s, 758 * s), "try another day", "val", "end")
-    d.text((2060 * s, 290 * s), "three frontals", "val")
-    d.text((2380 * s, 985 * s), "schematic", "tb", "end")
-    return d
+    d.text((1985 * s, 284 * s), "three frontals", "val")     # clear of the track it names (8.4)
+    return d     # "schematic" is in the caption now (8.4)
 
 
 # ---------------------------------------------------------------- storytellers side: caught by the dusk
@@ -331,7 +332,6 @@ def story_section():
     d.line((lx * s + 9, ly - 3), (1760 * s, 800 * s - 4), "hair")
     d.text((1770 * s, 800 * s), "landed short, on a four-metre strip", "lab")
     d.text((1770 * s, 800 * s + 16), "above a gully, by a stone wall", "sub")
-    d.text((2380 * s, 985 * s), "schematic", "tb", "end")
     return d
 
 
@@ -381,7 +381,6 @@ def wp_section():
     d.text((1720 * s, 544 * s), "cool air, broken thermals from about 1 pm", "sub", "middle")
     d.arrow((2300 * s, 950 * s), (2300 * s, 880 * s), "detail", 8)
     d.text((2300 * s, 862 * s), "N", "sub", "middle")
-    d.text((2380 * s, 985 * s), "schematic", "tb", "end")
     return d
 
 
@@ -412,7 +411,7 @@ def nav_section():
     glow(d, "pt-nvs-lit", C[0] - 60, C[1] - 60, 180, "#f6f4f4", .08)
     for i, r in enumerate(rings):
         stroke_path(d, shape(r, i * .3) + [shape(r, i * .3)[0]], "#c9ccd3", 1 if i == 5 else .8, .5 if i == 5 else .3 - .03 * i)
-    d.text(C, "plateau", "sub", "middle")
+    d.text(C, "plateau", "sub nh", "middle")
     for ang, lab in ((-math.pi / 2, "north launch"), (0, "east launch"), (math.pi / 2, "south launch"), (math.pi, "west launch")):
         dx, dy = math.cos(ang), math.sin(ang)
         p = (C[0] + dx * 1.25 * 150 * s, C[1] + dy * .95 * 150 * s)
@@ -430,7 +429,6 @@ def nav_section():
             f(LP[0] + 20), f(LP[1] - 47 - k * 25), f((16 + k * 7) * s), .55 - .08 * k))
     d.text((LP[0] + 20, LP[1] - 200), "the climb is often out here,", "val", "middle")
     d.text((LP[0] + 20, LP[1] - 184), "not on the face of the hill", "val", "middle")
-    d.text((2380 * s, 975 * s), "schematic", "tb", "end")
     return d
 
 
@@ -503,7 +501,6 @@ def cauca():
     d.text((60 * s, 110 * s), "Pacific breeze, arriving from late morning", "val")
     d.text((640 * s, 250 * s), "a gusty backwind on this launch", "val")
     d.text((1330 * s, 520 * s), "a headwind on this one: fly on into the evening", "val")
-    d.text((W - 10, H - 8), "schematic: the two sites are about 100 km apart", "tb", "end")
     return d
 
 
@@ -524,7 +521,6 @@ def cauca_p():
         d.text((16, y), n_, "vn")
         d.text((36, y), a, "lab")
         y = lines(d, 36, y + 17, b, 44) + 16
-    d.text((16, y + 8), "Schematic: the two sites are about 100 km apart.", "tb")
     return d
 
 
@@ -581,14 +577,14 @@ def wp_hero():
     d.text((cx + 60, cy - 4), "lines within 3 to 4 degrees", "sub")
     kx, ky = Pt(5.3, 2550)
     d.circle((kx, ky), 8, "accent")
-    d.line((kx + 9, ky - 4), (kx + 80, ky - 47), "hair")
-    d.text((kx + 86, ky - 52), "the kink: climbs stop here", "val")
+    d.line((kx + 9, ky - 4), (kx + 80, ky - 26), "hair")
+    d.text((kx + 86, ky - 22), "the kink: climbs stop here", "val")     # between the 2,500 and 3,000 m lines (8.4)
     p = Pt(17, 1800)
     d.text(p, "midday: the more it leans,", "tv")
     d.text((p[0], p[1] + 15), "the better the thermals", "sub")
     p = Pt(10.3, 1000)
-    d.text((p[0] - 10, p[1] + 4), "dew point", "tv", "end")
-    d.text((X1, Y1 - 20), "schematic: after the Manilla forecast in the conversation", "tb", "end")
+    d.text((p[0] - 10, p[1] - 8), "dew point", "tv", "end")     # above the 1,000 m line, not on it (8.4)
+    d.text((X1, Y1 - 20), "Schematic, after the Manilla forecast in the conversation", "sub", "end")     # sentence case (8.4)
     return d
 
 

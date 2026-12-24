@@ -50,18 +50,24 @@ def registry():
     return reg
 
 
-# a figure's key, where the page's caption describes the drawing it replaces: {page: [(old, new)]}
+# a figure's key, where the page's caption describes the drawing it replaces: {page: [(old, new)]}. The notes a
+# drawing carried in small spaced capitals ("SCHEMATIC", "2D INVISCID...", "THE SLANT...") are in its caption now,
+# in sentence case, or were there already (audit 22 Dec 2026, 8.4); entries apply in order, so a later one may
+# carry on from an earlier one's words.
 LEGENDS = {
     "knowledge-base/sky-gods.html": [
         ("Rounded, as he gives them.",
          "Rounded, as he gives them. The grey line: what thinner air alone does to the same wing, from the standard "
          "atmosphere."),
+        ("Rounded, as he gives them. The grey line:", "Rounded, as he gives them; his figures are in orange. The grey line:"),
+        ("then a turn away to land.", "then a turn away to land. Schematic."),
     ],
     "knowledge-base/weather-patterns.html": [
         ("about 1,000 to 3,000 metres.",
          "about 1,000 to 3,000 metres. In the drawing, each pressure also lands where the standard atmosphere puts it."),
         ("Resolutions as he gives them.",
          "Resolutions as he gives them; each circle is that many kilometres across, all to one scale."),
+        ("a local effect that none of the models predict.", "a local effect that none of the models predict. Schematic."),
     ],
     "knowledge-base/know-your-equipment.html": [
         ("Schematic, not measured data.",
@@ -76,6 +82,36 @@ LEGENDS = {
         ("Orange: where the lift acts. Grey: drag.",
          "Orange: the suction along the upper surface and where the lift acts. Grey: the airflow. Computed with a "
          "2D panel method at an illustrative 6°; it does not model drag."),
+        ("Computed with a 2D panel method at an illustrative 6°; it does not model drag.",
+         "Computed with a 2D inviscid panel method at an illustrative 6°: it does not model drag or separation, so the "
+         "suction under heavy brake is overstated."),
+    ],
+    "knowledge-base/storytellers.html": [
+        ("and a landing short of the beach.", "and a landing short of the beach. Schematic."),
+    ],
+    "knowledge-base/navigators.html": [
+        ("rather than on the face.", "rather than on the face. Schematic."),
+        ("Episode 7, chapter 8</a>. Schematic.", "Episode 7, chapter 8</a>. Schematic; heights are above the ground."),
+    ],
+    "knowledge-base/living-the-dream.html": [
+        ("then the easy way down through fresh snow.", "then the easy way down through fresh snow. Schematic."),
+    ],
+    "knowledge-base/the-dark-side.html": [
+        ("The argument is over where one ends and the next begins.",
+         "The argument is over where one ends and the next begins. Drawing after Bill Hughes and Goran Dimiskovski, "
+         "Episode 60, chapter 5; schematic."),
+        ("Episode 56, chapter 5</a>. Schematic, not to scale.",
+         "Episode 56, chapter 5</a>. Schematic, not to scale: bar length is the speed range from trim to full bar."),
+    ],
+    "knowledge-base/brand-stories.html": [
+        ("Episode 51, chapter 8</a>. Schematic.", "Episode 51, chapter 8</a>. Schematic: planforms, leading edge at the top."),
+    ],
+    "knowledge-base/new-technologies.html": [
+        ("Episode 44, chapter 3</a>. Schematic, not a real wing.",
+         "Episode 44, chapter 3</a>. Schematic, not a real wing: four-digit profiles at the thicknesses and attachment "
+         "points given above."),
+        ("Episode 49, chapter 6</a>. Drawings schematic.",
+         "Episode 49, chapter 6</a>. Supair&#x27;s drag figures for pilot and harness; drawings schematic."),
     ],
 }
 
