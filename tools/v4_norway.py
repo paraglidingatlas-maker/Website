@@ -95,10 +95,12 @@ def sites_html():
 
 
 def films_html():
+    # each film's own 16:9 frame (the library's t still, the whole of its YouTube frame, so a title on it is never cut
+    # in half; audit 4.2), its alt from its title
     return "\n".join('''    <a class="nw-film" href="../episodes/%s.html">
-      <img src="../img/library/stills/s/%s.webp" width="640" height="640" loading="lazy" alt="">
+      <img src="../img/library/stills/t/%s.webp" width="416" height="234" loading="lazy" alt="%s">
       <span>%s</span>
-    </a>''' % (s, s, html.escape(t)) for s, t in FILMS)
+    </a>''' % (s, s, html.escape(t), html.escape(t)) for s, t in FILMS)
 
 
 BODY = '''<header class="khero nw-hero">
@@ -219,13 +221,19 @@ STYLE = '''<style>
 .nw-hero .nw-credit{position:absolute;right:var(--gutter);bottom:clamp(1rem,2.4vw,1.6rem);z-index:3;margin:0;
   font-size:var(--fs-small,.75rem);color:var(--gray-light);letter-spacing:.02em}
 .nw-hero .nw-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.nw-sites{margin-top:clamp(1.6rem,3vw,2.4rem)}
+/* the seven places (audit 4.2): four and three on a wide screen, two across on a tablet with Lofoten the width of
+   both, one column on a phone; each under a hairline of its own (these come before destinations.css, so .nw-ov
+   carries them past its .kov-quiet rules) */
+.nw-ov .nw-sites{margin-top:clamp(1.6rem,3vw,2.4rem);grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.2rem,2.6vw,2.4rem);border-top:0}
+.nw-ov .nw-sites .nw-site{padding:clamp(1.2rem,2.4vw,1.8rem) 0 clamp(1.4rem,2.6vw,2rem);border:0;border-top:1px solid var(--rule)}
+@media (max-width:1099px){.nw-ov .nw-sites{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-ov .nw-sites .nw-site:last-child{grid-column:1/-1}}
+@media (max-width:820px){.nw-ov .nw-sites{grid-template-columns:minmax(0,1fr)}}
 .nw-site .nw-n{display:block;font-family:var(--font-mono,ui-monospace,monospace);font-size:.8rem;color:var(--orange);margin-bottom:.3rem}
 .nw-note{margin:var(--sp-3) 0 0;color:var(--gray);font-size:.9rem}
 .nw-dates .kdates-grid{grid-template-columns:1fr}
 .nw-films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:clamp(.8rem,2vw,1.2rem)}
 .nw-film{display:flex;flex-direction:column;gap:.6rem;color:var(--white);text-decoration:none}
-.nw-film img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.nw-film img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
 .nw-film span{font-family:var(--font-display);font-weight:600;line-height:1.3}
 .nw-film:hover span{color:var(--orange)}
 /* each film: the site's play mark on its still (the YouTube-style rounded rectangle, never round) and its Share
@@ -239,6 +247,9 @@ STYLE = '''<style>
 .nw-film:hover .nw-play,.nw-film:focus-visible .nw-play{background:#f00;box-shadow:0 6px 26px rgba(255,0,0,.4);transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.nw-play{transition:none}.nw-film:hover .nw-play,.nw-film:focus-visible .nw-play{transform:none}}
 @media (max-width:640px){.nw-hero .nw-credit{left:var(--gutter);right:var(--gutter);top:6.4rem;bottom:auto}}
+/* on a phone the films two across (audit 4.2), the play mark scaled with them (still the rounded rectangle) */
+@media (max-width:640px){.nw-films{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) .9rem}.nw-film img{border-radius:10px}
+  .nw-film span{font-size:.95rem}.nw-play{width:48px;height:34px;margin:-17px 0 0 -24px;border-radius:10px}.nw-play svg{width:14px;height:14px}}
 </style>
 '''
 

@@ -76,13 +76,16 @@ setTimeout(show,500)})();
 .nw-hero .nw-credit{position:absolute;right:var(--gutter);bottom:clamp(1rem,2.4vw,1.6rem);z-index:3;margin:0;
 font-size:var(--fs-small,.75rem);color:var(--gray-light);letter-spacing:.02em}
 .nw-hero .nw-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.nw-sites{margin-top:clamp(1.6rem,3vw,2.4rem)}
+.nw-ov .nw-sites{margin-top:clamp(1.6rem,3vw,2.4rem);grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.2rem,2.6vw,2.4rem);border-top:0}
+.nw-ov .nw-sites .nw-site{padding:clamp(1.2rem,2.4vw,1.8rem) 0 clamp(1.4rem,2.6vw,2rem);border:0;border-top:1px solid var(--rule)}
+@media (max-width:1099px){.nw-ov .nw-sites{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-ov .nw-sites .nw-site:last-child{grid-column:1/-1}}
+@media (max-width:820px){.nw-ov .nw-sites{grid-template-columns:minmax(0,1fr)}}
 .nw-site .nw-n{display:block;font-family:var(--font-mono,ui-monospace,monospace);font-size:.8rem;color:var(--orange);margin-bottom:.3rem}
 .nw-note{margin:var(--sp-3) 0 0;color:var(--gray);font-size:.9rem}
 .nw-dates .kdates-grid{grid-template-columns:1fr}
 .nw-films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:clamp(.8rem,2vw,1.2rem)}
 .nw-film{display:flex;flex-direction:column;gap:.6rem;color:var(--white);text-decoration:none}
-.nw-film img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.nw-film img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
 .nw-film span{font-family:var(--font-display);font-weight:600;line-height:1.3}
 .nw-film:hover span{color:var(--orange)}
 .nw-film-w{display:flex;flex-direction:column}
@@ -94,6 +97,8 @@ transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow
 .nw-film:hover .nw-play,.nw-film:focus-visible .nw-play{background:#f00;box-shadow:0 6px 26px rgba(255,0,0,.4);transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.nw-play{transition:none}.nw-film:hover .nw-play,.nw-film:focus-visible .nw-play{transform:none}}
 @media (max-width:640px){.nw-hero .nw-credit{left:var(--gutter);right:var(--gutter);top:6.4rem;bottom:auto}}
+@media (max-width:640px){.nw-films{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) .9rem}.nw-film img{border-radius:10px}
+.nw-film span{font-size:.95rem}.nw-play{width:48px;height:34px;margin:-17px 0 0 -24px;border-radius:10px}.nw-play svg{width:14px;height:14px}}
 </style>
 <link rel="stylesheet" href="../../../destinations.css?v=993310a6"><!--v4c:calm-css--><link rel="stylesheet" href="../v4-calm.css?v=ee81cf3c"><!--/v4c:calm-css-->
 <!-- site-schema -->
@@ -593,19 +598,19 @@ draggable="false" fetchpriority="high" alt="Sharp peaks, fjords and a fishing vi
 </div>
 <div class="nw-films">
 <div class="nw-film-w"><a class="nw-film" href="../episodes/art-of-flight-in-norwegian-skies.html">
-<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/s/art-of-flight-in-norwegian-skies.webp" width="640" height="640" loading="lazy" alt=""></span>
+<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/t/art-of-flight-in-norwegian-skies.webp" width="416" height="234" loading="lazy" alt="Art Of Flight in Norwegian Skies"></span>
 <span>Art Of Flight in Norwegian Skies</span>
 </a><button type="button" class="v4sh-cap nw-share" data-share data-share-url="https://www.youtube.com/watch?v=l_iHET2H5E0" data-share-title="Art Of Flight in Norwegian Skies"></button></div>
 <div class="nw-film-w"><a class="nw-film" href="../episodes/just-another-day-in-paradise-oslo-paragliding-norway.html">
-<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/s/just-another-day-in-paradise-oslo-paragliding-norway.webp" width="640" height="640" loading="lazy" alt=""></span>
+<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/t/just-another-day-in-paradise-oslo-paragliding-norway.webp" width="416" height="234" loading="lazy" alt="Just Another Day in Paradise: Oslo"></span>
 <span>Just Another Day in Paradise: Oslo</span>
 </a><button type="button" class="v4sh-cap nw-share" data-share data-share-url="https://www.youtube.com/watch?v=XHIQS658G24" data-share-title="Just Another Day in Paradise: Oslo"></button></div>
 <div class="nw-film-w"><a class="nw-film" href="../episodes/birds-eye-view-of-oslo-stunning-nordic-cityscape.html">
-<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/s/birds-eye-view-of-oslo-stunning-nordic-cityscape.webp" width="640" height="640" loading="lazy" alt=""></span>
+<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/t/birds-eye-view-of-oslo-stunning-nordic-cityscape.webp" width="416" height="234" loading="lazy" alt="Bird’s-Eye View of Oslo"></span>
 <span>Bird’s-Eye View of Oslo</span>
 </a><button type="button" class="v4sh-cap nw-share" data-share data-share-url="https://www.youtube.com/watch?v=Hei3hWbkbwg" data-share-title="Bird’s-Eye View of Oslo"></button></div>
 <div class="nw-film-w"><a class="nw-film" href="../episodes/birds-eye-view-of-oslo-stunning-nordic-cityscape-part-2.html">
-<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/s/birds-eye-view-of-oslo-stunning-nordic-cityscape-part-2.webp" width="640" height="640" loading="lazy" alt=""></span>
+<span class="nw-film-pic"><span class="nw-play" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6c0 .5.5.8.9.5l5.9-3.8c.4-.2.4-.8 0-1L2.9.7C2.5.4 2 .7 2 1.2z"/></svg></span><img src="../img/library/stills/t/birds-eye-view-of-oslo-stunning-nordic-cityscape-part-2.webp" width="416" height="234" loading="lazy" alt="Bird’s-Eye View of Oslo: Part 2"></span>
 <span>Bird’s-Eye View of Oslo: Part 2</span>
 </a><button type="button" class="v4sh-cap nw-share" data-share data-share-url="https://www.youtube.com/watch?v=7ezjN2F247A" data-share-title="Bird’s-Eye View of Oslo: Part 2"></button></div>
 </div>
