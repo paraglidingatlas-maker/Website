@@ -3518,6 +3518,50 @@ html .page-wrap > nav .nav-cta{transform-origin:100% 0;}
   html .page-wrap > nav .v4-lang{display:none;}
   html body .page-wrap > nav .v4-lang ~ .nav-cta{margin-left:0;}
 }
+/* ===== THE KNOWLEDGE BASE, ROUND 8 (audit 22 Dec 2026, docs/v4-audit-plan-2026-12-22.md) =====
+   The topic pages' furniture (8.6). The sections' bands (8.1, 8.3) are with the folds, after V4 GRAMMAR. */
+/* a breadcrumb's links never break inside a name ("Meteorology & / Weather Analysis"); the page's own name, the
+   last item, may still wrap where a long question needs it */
+html body[data-v2="kb"] .breadcrumb a{white-space:nowrap;}
+/* the opening's figures on a phone: two by two in even columns (they ran three on a row and one under them) */
+@media (max-width:600px){
+  html body[data-v2="kb"] .k-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem;}
+  html body[data-v2="kb"] .k-stats > span{display:flex;flex-direction:column;gap:.2rem;}
+  html body[data-v2="kb"] .k-stats b{margin-right:0;}
+}
+/* a figure's source links ("Episode 50, chapters 3, 4 and 12"): on a touch screen the caption's lines open up and
+   each link takes the whole line's height, so a finger finds it; the targets of two lines never overlap */
+@media (pointer:coarse){
+  html body[data-v2="kb"] .bd-src{line-height:2.2;}
+  html body[data-v2="kb"] .bd-src a{padding-block:.45em;}
+}
+/* the episode pop-up (episode-modal.js) fits the screen whatever its height, its actions stay in reach at its foot
+   while the chapters scroll under them, and "// Inside" has room under the episode's title */
+html .kb-card{max-height:calc(100vh - 4rem);max-height:calc(100dvh - 4rem);}
+html .kb-row{position:sticky;bottom:0;z-index:4;margin:0 -1.35rem -1.35rem;padding:.9rem 1.35rem 1.1rem;
+  background:linear-gradient(180deg,rgba(32,33,39,0),var(--card) 1rem);}
+html .kb-cols h3 + .kb-lbl{margin-top:1.1rem;}
+/* on a phone and a tablet the opening's drawing stands above the title, whole and lit, with nothing behind the
+   words (it sat behind them at 60%, most of it past the screen's right edge); the breadcrumb stays first */
+@media (max-width:980px){
+  html body[data-v2="kb"] .k-hero{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;}
+  html body[data-v2="kb"] .k-hero::after{display:none;}
+  html body[data-v2="kb"] .k-hero-copy{display:contents;}
+  html body[data-v2="kb"] .k-hero-copy > *{margin-left:var(--edge-x);margin-right:var(--edge-x);}
+  html body[data-v2="kb"] .k-hero-copy > .breadcrumb{order:-2;margin-top:var(--sp-3);margin-bottom:0;}
+  html body[data-v2="kb"] .k-hero-copy > :last-child{margin-bottom:var(--sp-4);}
+  html body[data-v2="kb"] .k-hero-media{order:-1;position:relative;inset:auto;z-index:0;flex:none;height:clamp(190px,46vw,320px);
+    margin:var(--sp-2) var(--edge-x) var(--sp-3);overflow:hidden;transform:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    mask-composite:intersect;}
+  /* a wide drawing is drawn for the right of a desktop opening: its subject, about 60% across, at the middle */
+  html body[data-v2="kb"] .k-hero-media > svg.kbd{position:absolute;top:0;bottom:0;left:50%;right:auto;width:auto;height:100%;
+    min-width:0;max-width:none;opacity:1;transform:translateX(-60%);translate:none;}
+  html body[data-v2="kb"] .k-hero-media > svg.kbd-tv{left:0;right:0;width:100%;transform:none;}
+}
+
 /* app:start */
 /* ===== The app (tools/v4_pwa.py) ===== */
 .pwa-install{order:-1;background:none;border:1px solid var(--live);color:var(--white);

@@ -348,9 +348,18 @@ KB_CAT_CSS = (
     # the questions: more room, larger questions, a readable answer clear of the open question's orange edge
     "html body .faq-r summary{padding:1.35rem 0;font-size:clamp(1.08rem,1.5vw,1.3rem);line-height:1.35}"
     "html body .faq-r details[open]{padding-left:1.5rem;margin-left:-1.625rem}"
-    # the answer as large as its question (owner, 20 Oct 2026: small answers were hard to read), its colour,
-    # weight and face kept; the column wider to suit; the sources under it at the page's body size
-    "html body[data-v2] .faq .faq-r details p{font-size:clamp(1.08rem,1.5vw,1.3rem);line-height:1.7;max-width:46rem}"
+    # the answer larger than the page's body (owner, 20 Oct 2026: small answers were hard to read), its colour,
+    # weight and face kept; about 1.1rem, a step under its question (audit 22 Dec 2026, 8.6: at the question's
+    # size a long answer read as a second heading); the sources under it at the page's body size
+    "html body[data-v2] .faq .faq-r details p{font-size:clamp(1rem,.55vw + .8rem,1.1rem);line-height:1.7;max-width:46rem}"
+    # the rule between questions runs to 92% before it fades, and an open question shows its orange left edge:
+    # the faded rule was a border-image, which painted every side of the box, the left one grey (audit 8.6)
+    "html body .faq-r details{border-image:linear-gradient(90deg,var(--line),var(--line) 92%,transparent) 1}"
+    "html body .faq-r details[open]{border-image:none;border-top-color:transparent;border-left:2px solid var(--orange);"
+    "background:linear-gradient(90deg,var(--line),var(--line) 92%,transparent) border-box 0 0/100% 1px no-repeat}"
+    "html body .faq-r details[open]:last-child{border-bottom-color:transparent;"
+    "background:linear-gradient(90deg,var(--line),var(--line) 92%,transparent) border-box 0 0/100% 1px no-repeat,"
+    "linear-gradient(90deg,var(--line),var(--line) 92%,transparent) border-box 0 100%/100% 1px no-repeat}"
     "html body .faq-r details .src{font-size:var(--fs-body)}html body .faq-r details .src span{font-size:inherit}"
     "html body .faq-r details .src{display:inline-block;margin-bottom:1.3rem}"
     # the note under the questions' heading at the page's body size (owner, 20 Oct 2026: reading text, approved)

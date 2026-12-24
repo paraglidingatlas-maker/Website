@@ -187,11 +187,13 @@ def cut(src, marks):
 
 
 def ids(src, rel):
-    """Every FAQ answer on the page gets its anchor."""
+    """Every FAQ answer on the page gets its anchor. The open flag is the whole of group 1 (empty when the
+    answer is closed): group 2 alone wrote "None" into every closed answer's tag, <details id="..."None>,
+    which this also reads and drops (audit 22 Dec 2026, 8.6)."""
     def one(m):
         q = html.unescape(re.sub(r"<[^>]+>", "", m.group(3)))
-        return '<details id="%s"%s><summary><h3>%s</h3>' % (faq_id(q), m.group(2), m.group(3))
-    return re.sub(r'<details(?: id="q-[a-z0-9-]*")?((\s+open)?)><summary><h3>(.*?)</h3>', lambda m: one(m), src)
+        return '<details id="%s"%s><summary><h3>%s</h3>' % (faq_id(q), m.group(1), m.group(3))
+    return re.sub(r'<details(?: id="q-[a-z0-9-]*")?((\s+open)?)(?:None)?><summary><h3>(.*?)</h3>', lambda m: one(m), src)
 
 
 def band(cards):
