@@ -585,13 +585,25 @@ ABOUT_CSS = (
     ".ab2-tag{display:block;font-family:var(--font-display);font-weight:700;font-size:var(--fs-h4);color:var(--orange);margin-bottom:.45rem}"
     ".ab2-log p{color:var(--gray-light);font-size:1rem;line-height:1.65;margin:0;max-width:30rem}"
     "@media (max-width:600px){.ab2-log{grid-template-columns:1fr;gap:1.4rem}}"
-    # flown once when it comes into view: the line draws, each waypoint and its step arrive as the line reaches them
-    "html.v4-fly .ab2-line{stroke-dasharray:var(--L,none);stroke-dashoffset:0;transition:stroke-dashoffset 2.6s cubic-bezier(.45,0,.2,1) .2s}"
-    "html.v4-fly :is(.ab2-way,.ab2-wing,.ab2-future){transition:opacity .5s var(--ease)}"
-    "html.v4-fly .ab2-way{transition-delay:var(--d)}html.v4-fly :is(.ab2-wing,.ab2-future){transition-delay:2.6s}"
-    "html.v4-fly .ab2-log li{transition:opacity .7s var(--ease),transform .7s var(--ease)}"
-    "html.v4-fly .ab2-log li:nth-child(1){transition-delay:.3s}html.v4-fly .ab2-log li:nth-child(2){transition-delay:.95s}"
+    # flown once as it comes up the screen: the line draws in 1.4 s, each waypoint and its step arrive when the line
+    # reaches them (ABOUT_JS works the times out from the line itself; these are the same times, near enough, for
+    # before it has), the wing and the way ahead at its end (audit 22 Dec 2026, 9.5: 2.6 s, and the steps on a fixed
+    # clock, ahead of the line)
+    "html.v4-fly .ab2-line{stroke-dasharray:var(--L,none);stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.45,0,.2,1) .2s}"
+    "html.v4-fly :is(.ab2-way,.ab2-wing,.ab2-future){transition:opacity .45s var(--ease)}"
+    "html.v4-fly .ab2-way{transition-delay:var(--d)}html.v4-fly :is(.ab2-wing,.ab2-future){transition-delay:1.6s}"
+    "html.v4-fly .ab2-log li{transition:opacity .6s var(--ease),transform .6s var(--ease)}"
+    "html.v4-fly .ab2-log li:nth-child(1){transition-delay:.2s}html.v4-fly .ab2-log li:nth-child(2){transition-delay:.9s}"
     "html.v4-fly .ab2-log li:nth-child(3){transition-delay:1.6s}"
+    # each step under its waypoint: three equal columns with no gap between them put their middles at 1/6, 1/2 and
+    # 5/6 of the flight's width, where the diamonds are (x 200, 596 and 1000 of 1200); the words centred under the
+    # diamond, the rule's orange piece under it, the diamond's own dashed drop a little brighter
+    ".ab2-drop{stroke:var(--edge-hi)}"
+    "@media (min-width:601px){html body .ab2-log{column-gap:0}"
+    "html body .ab2-log li{position:relative;text-align:center;padding:1rem clamp(.75rem,2vw,1.75rem) 0;"
+    "border-image:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent) 1}"
+    "html body .ab2-log li::before{content:\"\";position:absolute;left:50%;top:-1px;width:2.5rem;height:1px;margin-left:-1.25rem;background:var(--orange)}"
+    "html body .ab2-log p{margin:0 auto}}"
     "html.v4-fly .ab2-flight:not(.in) .ab2-line{stroke-dashoffset:var(--L,0)}"
     "html.v4-fly .ab2-flight:not(.in) :is(.ab2-way,.ab2-wing,.ab2-future){opacity:0}"
     "html.v4-fly .ab2-flight:not(.in) .ab2-log li{opacity:0;transform:translateY(12px)}"
@@ -642,19 +654,41 @@ ABOUT_JS = r"""(function () {
       }
       requestAnimationFrame(step);
     });
-    /* the flight is flown once, when it first comes into view; its line is measured on screen so the drawing
-       ends exactly at the tip (the live page's way) */
+    /* the flight is flown once, as it comes up the screen (from 15% above its foot, so it has begun by the time it
+       is read; it waited until a third of it was in view): its line is measured on screen so the drawing ends exactly
+       at the tip (the live page's way), and each waypoint and its step appear at the moment the line reaches them,
+       worked out from where the line passes the diamond and the draw's own easing (audit 22 Dec 2026, 9.5) */
     var fl = document.querySelector('.ab2-flight');
     if (fl && window.IntersectionObserver) {
       var line = fl.querySelector('.ab2-line'), art = fl.querySelector('svg');
+      var ways = [].slice.call(fl.querySelectorAll('.ab2-way')), steps = [].slice.call(fl.querySelectorAll('.ab2-log li'));
+      var LEAD = 200, DRAW = 1400;          /* the line's transition: .2s delay, 1.4s, cubic-bezier(.45,0,.2,1) */
+      var when = function (f) {             /* the share of the 1.4s at which the eased draw has drawn f of the line */
+        var lo = 0, hi = 1, u = 0;
+        for (var k = 0; k < 30; k++) { u = (lo + hi) / 2; if (3 * u * u - 2 * u * u * u < f) lo = u; else hi = u; }
+        return 3 * (1 - u) * (1 - u) * u * 0.45 + 3 * (1 - u) * u * u * 0.2 + u * u * u;
+      };
       var measure = function () {
         if (!line.getTotalLength) return;
-        line.style.setProperty('--L', (Math.ceil(line.getTotalLength() * art.getBoundingClientRect().width / 1200) + 2) + 'px');
+        var total = line.getTotalLength();
+        line.style.setProperty('--L', (Math.ceil(total * art.getBoundingClientRect().width / 1200) + 2) + 'px');
+        ways.forEach(function (g, k) {
+          var r = g.querySelector('rect'); if (!r) return;
+          var cx = +r.getAttribute('x') + r.getAttribute('width') / 2, cy = +r.getAttribute('y') + r.getAttribute('height') / 2;
+          var at = 0, best = Infinity;
+          for (var l = 0; l <= total + 4; l += 4) {
+            var p = line.getPointAtLength(Math.min(l, total)), d = (p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy);
+            if (d < best) { best = d; at = Math.min(l, total); }
+          }
+          var t = Math.round(LEAD + when(at / total) * DRAW) + 'ms';
+          g.style.setProperty('--d', t);
+          if (steps[k]) steps[k].style.transitionDelay = t;
+        });
       };
       measure();
       var io = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) { measure(); fl.classList.add('in'); io.disconnect(); }
-      }, { threshold: 0.35 });
+      }, { rootMargin: '0px 0px -15% 0px' });
       io.observe(fl);
       window.addEventListener('beforeprint', function () { fl.classList.add('in'); });
     }
