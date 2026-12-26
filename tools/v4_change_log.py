@@ -207,7 +207,7 @@ def main():
                    help="shoot with motion allowed (for effects that are off under reduced motion; pair with a "
                         "page's hold mode, e.g. meteorology.html#air-hold#br-hold, so the still shows the effect)")
     a.add_argument("--zone", action="append", default=[],
-                   help="WIDTH:x,y,w,h an extra red frame (page pixels) on that width's shots, for a change too faint "
+                   help="[PAGE-SLUG@]WIDTH:x,y,w,h an extra red frame (page pixels) on that width's shots, for a change too faint "
                         "for the automatic frames; repeat as needed")
     a.add_argument("pages", nargs="+")
     o = a.parse_args()
@@ -225,7 +225,12 @@ def main():
             for w in widths:
                 k = mark_changes(os.path.join(tmp, "before-%s-%d.png" % (slug(pg), w)), os.path.join(tmp, "after-%s-%d.png" % (slug(pg), w)))
                 print("marked %s at %d: %d changed stretches" % (pg, w, k))
-                zs = [[int(v) for v in z.split(":", 1)[1].split(",")] for z in o.zone if int(z.split(":")[0]) == w]
+                zs = []
+                for z in o.zone:                      # [page-slug@]WIDTH:x,y,w,h
+                    who, _, spec = z.partition(":")
+                    pslug, _, zw = who.rpartition("@")
+                    if int(zw) == w and (not pslug or pslug == slug(pg)):
+                        zs.append([int(v) for v in spec.split(",")])
                 if zs:
                     mark_zones(os.path.join(tmp, "before-%s-%d.png" % (slug(pg), w)), os.path.join(tmp, "after-%s-%d.png" % (slug(pg), w)), zs)
         rows = []
