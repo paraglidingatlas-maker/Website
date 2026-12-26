@@ -129,5 +129,7 @@
     var boxes = d.querySelectorAll(SEL);
     for (var i = 0; i < boxes.length; i++) io.observe(boxes[i]);
   }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start); else start();
+  // after the page has loaded and its opening curtain has lifted, so a box already in view is seen moving
+  var go = function () { setTimeout(start, HOLD ? 0 : 900); };
+  if (d.readyState === "complete") go(); else w.addEventListener("load", go);
 })();
