@@ -87,6 +87,22 @@ def slug(page):
     return re.sub(r"[^a-z0-9]+", "-", page.lower().replace(".html", "")).strip("-")
 
 
+def mark_zones(a_path, b_path, zones):
+    """Extra red frames where a change is too faint or small for mark_changes to see (a few faint specks, a
+    softened edge): zones are [x, y, w, h] in page pixels, drawn on both images."""
+    from PIL import Image, ImageDraw
+    Image.MAX_IMAGE_PIXELS = None
+    for path in (a_path, b_path):
+        if not os.path.exists(path):
+            continue
+        im = Image.open(path).convert("RGB")
+        dr, t = ImageDraw.Draw(im), max(3, im.width // 360)
+        for x, y, w, h in zones:
+            dr.rectangle([x, y, min(im.width - 1, x + w), min(im.height - 1, y + h)], outline=(255, 0, 0), width=t)
+            dr.rectangle([0, y, t * 2, min(im.height - 1, y + h)], fill=(255, 0, 0))
+        im.save(path)
+
+
 def mark_changes(a_path, b_path):
     """Red frames round what changed between two full-page shots (owner, 24 Dec 2026). The pages are cut into
     rows, each row summed up as how much ink (anything brighter than the dark ground) each 12 px cell holds (so the
@@ -190,6 +206,9 @@ def main():
     a.add_argument("--motion", action="store_true",
                    help="shoot with motion allowed (for effects that are off under reduced motion; pair with a "
                         "page's hold mode, e.g. meteorology.html#air-hold#br-hold, so the still shows the effect)")
+    a.add_argument("--zone", action="append", default=[],
+                   help="WIDTH:x,y,w,h an extra red frame (page pixels) on that width's shots, for a change too faint "
+                        "for the automatic frames; repeat as needed")
     a.add_argument("pages", nargs="+")
     o = a.parse_args()
     pages, labels = [], {}
@@ -206,6 +225,9 @@ def main():
             for w in widths:
                 k = mark_changes(os.path.join(tmp, "before-%s-%d.png" % (slug(pg), w)), os.path.join(tmp, "after-%s-%d.png" % (slug(pg), w)))
                 print("marked %s at %d: %d changed stretches" % (pg, w, k))
+                zs = [[int(v) for v in z.split(":", 1)[1].split(",")] for z in o.zone if int(z.split(":")[0]) == w]
+                if zs:
+                    mark_zones(os.path.join(tmp, "before-%s-%d.png" % (slug(pg), w)), os.path.join(tmp, "after-%s-%d.png" % (slug(pg), w)), zs)
         rows = []
         for pg in pages:
             row = {"page": pg, "label": labels[pg], "shots": {}}

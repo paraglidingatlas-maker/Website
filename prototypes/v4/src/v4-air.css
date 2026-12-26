@@ -9,7 +9,7 @@
   html body .k-hero[data-air] .k-hero-media{background:none;
     -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);}
   html body .k-hero[data-air]::after{
-    background:linear-gradient(90deg,rgba(20,21,25,.6) 0%,rgba(20,21,25,.4) 30%,rgba(20,21,25,0) 46%);
+    background:linear-gradient(90deg,rgba(20,21,25,.95) 0%,rgba(20,21,25,.75) 30%,rgba(20,21,25,0) 46%);
     -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);}
 }
 /* Owner, 26 Dec: the grainy gradient behind the questions "hangs back", scrolling a little slower than the page.
