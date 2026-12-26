@@ -79,6 +79,7 @@ h = open(os.path.join(V4, PAGE), encoding="utf-8").read()
 h = re.sub(r'<script defer src="[^"]*pwa\.js[^"]*"></script>', "", h)
 h = re.sub(r'<link rel="manifest"[^>]*>', "", h)
 h = h.replace('<header class="k-hero"', '<header class="k-hero" data-air="%s"' % MATERIAL, 1)
+h = h.replace("</head>", '<link rel="stylesheet" href="%s">\n</head>' % os.path.relpath(os.path.join(V4, "src", "v4-air.css"), BASE), 1)
 h = h.replace("</body>", '<script src="%s"></script>\n</body>' % os.path.relpath(os.path.join(V4, "src", "v4-air.js"), BASE), 1)
 h = re.sub(r'\b(src|href|action|data-full|data-ep|data-still|poster)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), fix(m.group(2))), h)
 h = re.sub(r'\bsrcset="([^"]*)"', lambda m: 'srcset="%s"' % ", ".join(

@@ -15,7 +15,8 @@ artifact's manifest (changes.js); the chat then republishes the new images and c
   Optional label: index.html=Home.
 - Each ref is checked out into a temporary worktree (never touches your checkout) and served on a local port
   (8890-8899; never 8765). Pages are the committed built pages, so commit (and build) before taking "after".
-- Laptop 1440 wide and phone 390 wide, whole page, with motion reduced and the page scrolled through first so
+- Laptop 1440 wide and phone 390 wide, whole page, with motion reduced (--motion: allowed, for effects that only
+  run with motion; use with a page's hold mode in the address, such as index.html#br-hold) and the page scrolled through first so
   everything that fades in is shown. Saved small (JPEG) to <out>/img/<id>/.
 - Red marks (owner, 24 Dec 2026: "make a red line at the places where there is a change so it's easy for me to
   identify"): the two full-page shots are lined up row by row (a block that moved down still matches), and every
@@ -29,10 +30,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT_JS = r"""
 const {chromium} = require('playwright');
 (async () => {
-  const [base, jobs] = [process.argv[2], JSON.parse(process.argv[3])];
+  const [base, jobs, motion] = [process.argv[2], JSON.parse(process.argv[3]), process.argv[4] === 'motion'];
   const b = await chromium.launch();
   for (const j of jobs) {
-    const ctx = await b.newContext({viewport: {width: j.w, height: j.w < 600 ? 844 : 900}, reducedMotion: 'reduce',
+    const ctx = await b.newContext({viewport: {width: j.w, height: j.w < 600 ? 844 : 900}, reducedMotion: motion ? 'no-preference' : 'reduce',
                                     deviceScaleFactor: 1, isMobile: j.w < 600, hasTouch: j.w < 600});
     const p = await ctx.newPage();
     try {
@@ -42,6 +43,7 @@ const {chromium} = require('playwright');
         for (let y = 0; y < H() && y < 40000; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
         scrollTo(0, 0); await new Promise(r => setTimeout(r, 600));
       });
+      if (motion) await p.waitForTimeout(2500);
       await p.screenshot({path: j.out, fullPage: true, timeout: 60000});
       console.log('ok ' + j.out);
     } catch (e) { console.log('FAIL ' + j.page + ' ' + j.w + ': ' + e.message); }
@@ -60,7 +62,7 @@ def free_port():
     raise SystemExit("no free port in 8890-8899")
 
 
-def shoot(ref, pages, widths, tmp, tag):
+def shoot(ref, pages, widths, tmp, tag, motion=False):
     wt = os.path.join(tmp, "wt-" + tag)
     subprocess.run(["git", "worktree", "add", "-q", "--detach", wt, ref], cwd=ROOT, check=True)
     port = free_port()
@@ -72,7 +74,8 @@ def shoot(ref, pages, widths, tmp, tag):
                 for pg in pages for w in widths]
         js = os.path.join(tmp, "shot.js")
         open(js, "w").write(SHOT_JS)
-        r = subprocess.run(["node", js, "http://127.0.0.1:%d" % port, json.dumps(jobs)], capture_output=True, text=True)
+        r = subprocess.run(["node", js, "http://127.0.0.1:%d" % port, json.dumps(jobs)] + (["motion"] if motion else []),
+                           capture_output=True, text=True)
         sys.stdout.write(r.stdout + r.stderr)
     finally:
         srv.terminate()
@@ -184,6 +187,9 @@ def main():
     a.add_argument("--manifest", required=True)
     a.add_argument("--out", required=True)
     a.add_argument("--widths", default="1440,390")
+    a.add_argument("--motion", action="store_true",
+                   help="shoot with motion allowed (for effects that are off under reduced motion; pair with a "
+                        "page's hold mode, e.g. meteorology.html#air-hold#br-hold, so the still shows the effect)")
     a.add_argument("pages", nargs="+")
     o = a.parse_args()
     pages, labels = [], {}
@@ -194,8 +200,8 @@ def main():
     widths = [int(x) for x in o.widths.split(",")]
     tmp = tempfile.mkdtemp(prefix="ba-")
     try:
-        shoot(o.before, pages, widths, tmp, "before")
-        shoot(o.after, pages, widths, tmp, "after")
+        shoot(o.before, pages, widths, tmp, "before", o.motion)
+        shoot(o.after, pages, widths, tmp, "after", o.motion)
         for pg in pages:
             for w in widths:
                 k = mark_changes(os.path.join(tmp, "before-%s-%d.png" % (slug(pg), w)), os.path.join(tmp, "after-%s-%d.png" % (slug(pg), w)))

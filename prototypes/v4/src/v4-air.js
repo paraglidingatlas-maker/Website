@@ -15,12 +15,25 @@
    Owner, 24 Dec 2026 ("yes, but it should gradually fade away after the hero section and not go under any sort of
    text"): the air lives in the opening only; it thins out over the opening's last third and is gone at its edge;
    every line of text (headings, paragraphs, links, buttons, the nav) keeps a clear margin, and the specks fade
-   out as they drift towards it. */
+   out as they drift towards it.
+
+   Owner, 26 Dec 2026 ("go ahead"): seamless and on phones too. (1) The specks no longer stop at the opening's edge:
+   they carry on down the page and thin out to nothing just above the questions (the FAQ); the drawing stays in
+   the opening, and the specks still keep clear of every line of text and every card. (2) Phones and tablets get
+   the air as well: no cursor is needed (the specks drift on their own) and a finger on the screen parts them the
+   way the cursor does; fewer specks (about 26, fewer still on a slow or small device). (3) Everywhere it pauses
+   when its stretch of the page is off the screen and in a hidden tab. (4) The glow behind the questions hangs back,
+   moving at about five sixths of the page's speed (--air-fy, eased; src/v4-air.css). Under reduced motion none of
+   this runs and the page is still. */
 (function () {
   "use strict";
   var w = window, d = document;
   var mq = function (q) { return w.matchMedia && w.matchMedia(q).matches; };
-  if (mq("(prefers-reduced-motion: reduce)") || !mq("(hover: hover) and (pointer: fine)") || w.innerWidth < 760) return;
+  d.documentElement.classList.add("air-page");
+  if (mq("(prefers-reduced-motion: reduce)")) return;
+  var PHONE = !mq("(hover: hover) and (pointer: fine)") || w.innerWidth < 760;
+  var SLOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  var COUNT = PHONE ? (SLOW ? 16 : 26) : (SLOW ? 40 : 60);
 
   function isobars(host) {
     var svg = host.querySelector("svg.kbd-hero");
@@ -35,18 +48,22 @@
     d.body.appendChild(cv);
     var ctx = cv.getContext("2d");
     var specks = [];
-    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, sq = 1.2, heroTop = 0, heroEnd = 0, words = [];
-    var PAD = 22, SOFT = 34;                            // clear margin round text, then a soft edge
-    // every box of words in the opening and the nav, in page coordinates
+    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, sq = 1.2, heroTop = 0, heroEnd = 0, zoneEnd = 0, fadeFrom = 0, words = [];
+    var PAD = PHONE ? 14 : 22, SOFT = PHONE ? 22 : 34;  // clear margin round text, then a soft edge
+    // where the air ends: just above the questions (the FAQ), else at the opening's edge
+    var faq = d.querySelector("#questions .faq, #questions");
+    // every box of words (and every card) from the opening down to the questions, and the nav, in page coordinates
     function readWords() {
       words = [];
-      var els = d.querySelectorAll(".page-wrap>nav, nav.v2-nav-pinned, [data-air] :is(h1,h2,h3,p,a,button,li,dt,dd,figcaption,label,.kit-kicker,span)");
+      var els = d.querySelectorAll(".page-wrap>nav, nav.v2-nav-pinned, main :is(h1,h2,h3,h4,p,a,button,li,dt,dd,figcaption,label,.kit-kicker,.kicker,span,.series-card,.cardx,.kit-card)");
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
         if (el.closest("svg") || !el.textContent.trim()) continue;
         var r = el.getBoundingClientRect();
         if (!r.width || !r.height) continue;
-        words.push([r.left, r.top + w.scrollY, r.right, r.bottom + w.scrollY]);
+        var t = r.top + w.scrollY, b = r.bottom + w.scrollY;
+        if (b < heroTop - 120 || t > zoneEnd + 120) continue;   // outside the air's stretch: never in the way
+        words.push([r.left, t, r.right, b]);
       }
     }
     // 1 in the open, 0 inside a word's margin, a soft ramp between
@@ -75,13 +92,17 @@
       sq = Math.sqrt(Math.max(1, Math.min(2.2, b.width / b.height)));
       var hr = host.getBoundingClientRect();
       heroTop = hr.top + w.scrollY; heroEnd = hr.bottom + w.scrollY;
+      zoneEnd = heroEnd;
+      if (faq) { var fr = faq.getBoundingClientRect(); zoneEnd = Math.max(heroEnd, fr.top + w.scrollY - (PHONE ? 24 : 48)); }
+      // full strength through the opening and a little past it, then thinning to nothing at zoneEnd
+      fadeFrom = zoneEnd > heroEnd ? heroEnd + (zoneEnd - heroEnd) * 0.3 : heroEnd - (heroEnd - heroTop) / 3;
       readWords();
-      if (!specks.length) for (var i = 0; i < 60; i++) specks.push(spawn({}, true));
+      if (!specks.length) for (var i = 0; i < COUNT; i++) specks.push(spawn({}, true));
     }
     function spawn(s, fresh) {
-      // anywhere in the opening (the part of it in the window), in page coordinates; a new one fades in
-      var y0 = Math.max(heroTop, w.scrollY), y1 = Math.min(heroEnd, w.scrollY + H);
-      if (y1 <= y0) { y0 = heroTop; y1 = heroEnd; }
+      // anywhere in the air's stretch (the part of it in the window), in page coordinates; a new one fades in
+      var y0 = Math.max(heroTop, w.scrollY), y1 = Math.min(zoneEnd, w.scrollY + H);
+      if (y1 <= y0) { y0 = heroTop; y1 = zoneEnd; }
       s.x = Math.random() * W; s.y = y0 + Math.random() * (y1 - y0);
       s.z = Math.random();                              // depth: 0 far, 1 near
       s.size = 0.9 + s.z * 1.8;
@@ -93,11 +114,14 @@
     }
     return {
       measure: measure,
+      // is any of the air's stretch on the screen?
+      seen: function () { var top = w.scrollY; return zoneEnd > top && heroTop < top + H; },
+      clear: function () { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); },
       step: function (dt, mx, my, fade) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
         var top = w.scrollY;
-        if (heroEnd - top <= 0) return;                 // the opening is above the window: nothing to draw
+        if (zoneEnd - top <= 0) return;                 // the air's stretch is above the window: nothing to draw
         ctx.fillStyle = "#dfe3ea";                      // the isobars' own colour
         for (var k = 0; k < specks.length; k++) {
           var s = specks[k];
@@ -110,16 +134,17 @@
           var vx = s.x, vy = s.y - top;                 // where it is in the window
           if (vx < -20 || vy < -20 || vx > W + 20 || vy > H + 20) { spawn(s, false); continue; }
           s.life = Math.min(1, s.life + dt / 1.6);
-          // the cursor pushes within 120 px, and the push eases back over about a second
+          // the cursor (or a finger) pushes within 120 px (90 on a phone), and the push eases back over about a second
+          var R = PHONE ? 90 : 120;
           var px = 0, py = 0, ddx = vx - mx, ddy = vy - my, dist = Math.sqrt(ddx * ddx + ddy * ddy);
-          if (dist < 120 && dist > 0.1) { var f = (120 - dist) / 120 * 46 * (0.6 + s.z * 0.6); px = ddx / dist * f; py = ddy / dist * f; }
+          if (dist < R && dist > 0.1) { var f = (R - dist) / R * 46 * (0.6 + s.z * 0.6); px = ddx / dist * f; py = ddy / dist * f; }
           var ease = 1 - Math.exp(-dt / 0.45);
           s.dx += (px - s.dx) * ease; s.dy += (py - s.dy) * ease;
           vx += s.dx; vy += s.dy;
-          // only in the opening: full in its top two thirds, thinning to nothing at its bottom edge, and never on text
-          if (s.y > heroEnd || s.y < heroTop) { spawn(s, false); continue; }
-          var fadeFrom = heroEnd - (heroEnd - heroTop) / 3;
-          var zone = s.y < fadeFrom ? 1 : Math.max(0, (heroEnd - s.y) / (heroEnd - fadeFrom));
+          // from the opening down to just above the questions: full at first, thinning to nothing at zoneEnd; never on text
+          if (s.y > zoneEnd || s.y < heroTop) { spawn(s, false); continue; }
+          var zone = s.y < fadeFrom ? 1 : Math.max(0, (zoneEnd - s.y) / (zoneEnd - fadeFrom));
+          zone *= zone * (3 - 2 * zone);                // a soft, eased fade rather than a straight ramp
           zone *= clear(vx, vy + top);
           var a = s.alpha * s.life * zone * fade;
           if (a < 0.01) continue;
@@ -127,7 +152,25 @@
           ctx.beginPath(); ctx.arc(vx, vy, s.size, 0, Math.PI * 2); ctx.fill();
         }
       },
-      thin: function () { if (specks.length > 12) specks.length = Math.round(specks.length * 0.75); }
+      // for still screenshots (#air-hold or data-air-hold on <html>): one still frame of specks over the whole
+      // stretch, on a canvas laid over the page instead of fixed to the window
+      hold: function () {
+        var dh = Math.ceil(zoneEnd);
+        cv.style.cssText = "position:absolute;left:0;top:0;width:" + W + "px;height:" + dh + "px;pointer-events:none;z-index:-1";
+        cv.width = Math.round(W * dpr); cv.height = Math.round(dh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = "#dfe3ea";
+        var n = Math.round(COUNT * (zoneEnd - heroTop) / Math.max(1, H));
+        for (var i = 0; i < n; i++) {
+          var s = spawn({}, true); s.y = heroTop + Math.random() * (zoneEnd - heroTop);
+          var zone = s.y < fadeFrom ? 1 : Math.max(0, (zoneEnd - s.y) / (zoneEnd - fadeFrom));
+          zone *= zone * (3 - 2 * zone);
+          var a = s.alpha * zone * clear(s.x, s.y);
+          if (a < 0.01) continue;
+          ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+        }
+      },
+      thin: function () { if (specks.length > 10) specks.length = Math.round(specks.length * 0.75); }
     };
   }
 
@@ -139,16 +182,26 @@
     var air = make && make(host);
     if (!air) return;
     air.measure();
+    if (d.documentElement.hasAttribute("data-air-hold") || /air-hold/.test(location.hash)) {
+      setTimeout(function () { air.measure(); air.hold(); }, 600); return;
+    }
     var mx = -1e4, my = -1e4, raf = 0, last = 0, born = performance.now(), slow = 0;
+    // a mouse pushes while it moves; a finger pushes while it is on the screen, and lets go when it lifts
     w.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+    w.addEventListener("pointerdown", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+    var away = function (e) { if (!e || e.pointerType !== "mouse") mx = my = -1e4; };
+    w.addEventListener("pointerup", away, { passive: true });
+    w.addEventListener("pointercancel", away, { passive: true });
     d.addEventListener("pointerleave", function () { mx = my = -1e4; });
-    w.addEventListener("resize", function () { air.measure(); }, { passive: true });
+    w.addEventListener("resize", function () { air.measure(); hang(); }, { passive: true });   // the specks stay
     setTimeout(function () { air.measure(); }, 2500);   // fonts and images settled: read the words' boxes again
     d.addEventListener("visibilitychange", wake);
-    function wake() { if (!d.hidden && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
+    w.addEventListener("scroll", function () { wake(); hang(); }, { passive: true });
+    function wake() { if (!d.hidden && !raf && air.seen()) { last = 0; raf = requestAnimationFrame(frame); } }
     function frame(t) {
       raf = 0;
       if (d.hidden) return;                             // paused in a hidden tab
+      if (!air.seen()) { air.clear(); return; }         // paused while its stretch of the page is off the screen
       var dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
       if (last && t - last > 34) { if (++slow > 20) { air.thin(); slow = 0; } } else if (slow > 0) slow--;
       last = t;
@@ -156,6 +209,25 @@
       raf = requestAnimationFrame(frame);
     }
     wake();
+
+    // the glow behind the questions hangs back: it moves at about five sixths of the page's speed, eased so it
+    // glides rather than steps; at most 15% of the section either way (the layer is 18% taller at each end)
+    var sec = d.getElementById("questions"), fy = 0, fyTo = 0, fraf = 0;
+    function hang() {
+      if (!sec) return;
+      var r = sec.getBoundingClientRect(), vh = w.innerHeight;
+      if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return;
+      var lim = r.height * 0.15;
+      fyTo = Math.max(-lim, Math.min(lim, (vh / 2 - (r.top + r.height / 2)) * 0.16));
+      if (!fraf) fraf = requestAnimationFrame(glide);
+    }
+    function glide() {
+      fraf = 0;
+      fy += (fyTo - fy) * 0.12;
+      if (Math.abs(fyTo - fy) < 0.05) fy = fyTo; else fraf = requestAnimationFrame(glide);
+      sec.style.setProperty("--air-fy", fy.toFixed(2) + "px");
+    }
+    if (sec) { hang(); fy = fyTo; sec.style.setProperty("--air-fy", fy.toFixed(2) + "px"); }
   }
 
   if (d.readyState === "complete") start(); else w.addEventListener("load", start);

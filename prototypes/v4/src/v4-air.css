@@ -1,0 +1,24 @@
+/* AIR, the page around it (chat 39, 26 Dec 2026; a PREVIEW, not live until the owner says yes). Goes with
+   src/v4-air.js on a page whose opening carries data-air.
+   Owner, 26 Dec: "no line under the opening": on a laptop the opening had its own flat dark background and a dark
+   wash that both stopped at its bottom edge, while the page below shows the page's own gradient and grain, so a
+   faint step (about three shades) ran across the screen. Here the opening is see-through, so the page's gradient
+   and grain run straight through it, and the wash and the drawing fade out before the edge. On phones and tablets
+   (980px and under) the opening was already see-through (src/v2.css), so nothing changes there. */
+@media (min-width:981px){
+  html body .k-hero[data-air] .k-hero-media{background:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);}
+  html body .k-hero[data-air]::after{
+    background:linear-gradient(90deg,rgba(20,21,25,.6) 0%,rgba(20,21,25,.4) 30%,rgba(20,21,25,0) 46%);
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);}
+}
+/* Owner, 26 Dec: the grainy gradient behind the questions "hangs back", scrolling a little slower than the page.
+   The section's soft glow becomes a taller layer with the page's grain in it; the script moves it by --air-fy
+   (about a sixth of the scroll, eased), so it drifts against the words. Still under reduced motion. */
+html body .air-page #questions::before{content:"";position:absolute;left:0;right:0;top:-18%;bottom:-18%;pointer-events:none;
+  background:radial-gradient(ellipse 62% 46% at 30% 42%,rgba(255,154,82,.05) 0%,rgba(255,154,82,0) 70%),
+             radial-gradient(ellipse 70% 60% at 62% 58%,rgba(255,255,255,.03) 0%,rgba(255,255,255,0) 72%)!important;
+  transform:translate3d(0,var(--air-fy,0px),0);will-change:transform;}
+html body .air-page #questions::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);}
+@media (prefers-reduced-motion:reduce){html body .air-page #questions::before{transform:none;will-change:auto;}}
