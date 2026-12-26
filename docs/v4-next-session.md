@@ -4,6 +4,80 @@ Start here, then read `docs/v4-plan.md` (the brief and the owner's rules) and
 the progress table in `docs/v4-report.md` (rows 0 to 43). Everything below is
 the owner's current queue and what the last session learnt doing it.
 
+## Chat 39 starts here (26 Dec 2026, from chat 38)
+**Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
+has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
+map (https://claude.ai/artifact/CBTZTQhwDrP8AZswj5PFV5, collection "modules", boxes w-media and w-languages), open
+the next numbered chat yourself (create_session; next is 40) ON THE ENVIRONMENT "Paragliding Atlas website"
+(env_01LSZxa3bsy17uvWqiQ7GNMi) WITH source_url https://github.com/paraglidingatlas-maker/website, and give the owner
+its link. If create_session is refused, give the owner the prompt to paste.
+
+**Standing rule (copy it into every handover): before and after for every visual change, WITH RED FRAMES.** Laptop
+and phone shots, before and after, in "Site changes: before and after" (https://claude.ai/artifact/SZyM1DHu3df413MzzEFEYe),
+taken with tools/v4_change_log.py (red frames on every changed place). Steps: docs/before-after.md. Give the owner
+the link (#c=<id>) with each change. The Library's guest grid is random, so it always gets a frame.
+
+**Other rules unchanged:** nothing invented ([to supply]); one build at a time; no pushes 02:30-08:00 UTC unless the
+owner says so; a live link and the time taken after each push; no model names in commits; quick lane for small
+changes; never a stray server on 8765; never rebase or force-push; nothing to main without the owner's yes; show a
+preview first. The owner wants things elegant, subtle, immersive (rejected a "loud, square" card on 24 Dec).
+
+**BUILD LESSON from chat 38 (important):** when a change touches shared styles (styles.css, v2.css ...), the build
+REWRITES the live root pages (episodes/, tags/, about.html ...) and sitemap.xml with new ?v= hashes. Those are real
+changes, not date noise: commit every file the worktree build changed, then check `python3 tools/audit.py --drift`
+passes in a fresh worktree after ./build.sh + python3 tools/v4_build.py. Chat 38's first deploy failed on the drift
+gate because they were left out. Only files whose ONLY change is dateModified/lastmod are noise. Don't push in the
+minutes before 00:00 UTC (the drift gate's two builds can straddle midnight).
+
+**State:** audit rounds 1-10 LIVE since 25 Dec 00:05 UTC (owner's yes), in en/de/fr/es/zh. The Air effect for
+Meteorology (prototypes/v4/src/v4-air.js; preview tool tools/v4_air_preview.py; last preview
+https://claude.ai/artifact/WxxhStjFji3ZJJWZaesW3m) is NOT live and not wired into any page.
+
+**YOUR JOB (owner said "go ahead", 26 Dec). Build both as a PREVIEW first, with before/after shots in red frames, then ask:**
+1. Air on Meteorology (owner's screenshot: the opening of knowledge-base/meteorology.html with the air preview):
+   a. No visible horizontal line where the opening ends: its background must blend into the section below
+      ("The Series") with no distinct division (today the opening's background stops in a hard edge).
+   b. The specks ("flakes") continue below the opening and fade out just ABOVE the FAQ (the "questions below"
+      section). The isobars/front drawing stays in the opening. Specks still never go under any text.
+   c. The grainy gradient behind the FAQ scrolls a little slower than the page (gentle parallax: it "hangs
+      back"), elegant, never jumpy; static under prefers-reduced-motion.
+   d. PHONES TOO (owner: "can't the air effect be phones as well?", then "go ahead"): today v4-air.js returns
+      early without (hover:hover) and (pointer:fine) or under 760px. Phone version: no cursor needed (specks
+      drift on their own; optionally part around a touch), fewer specks, only in empty space, pauses
+      off-screen and in a hidden tab, fewer specks on slow devices, off under reduced motion.
+   Going live later needs a build step that adds data-air="isobars" to Meteorology's header plus the script.
+2. Orange corner brackets that move. Owner: "there are quite a few of these boxes which have these orange curved
+   bars on the corner, maybe these can go around the box in some immersive yet classy fashion upon scrolling or
+   some sort of a movement which matches the elegance of the site". Example: the home page's "Search The Whole
+   Episode Library" box (.ep-search-bar in index.html, orange corners top-left and bottom-right). The brackets
+   are in prototypes/v4/src/v2.css (.kit-card/.kit-panel ::before/::after near line 124, lit by --lit on hover;
+   also .ep2-portrait, .v2-person-pic; about 10 rules in all): find every box that carries them. An idea to
+   offer: as a box scrolls into view, the two corners travel along its border (the orange line draws from each
+   corner around the edge and settles back into the corners), once, slow and eased; static under reduced
+   motion. Consider asking the standing designers (designer-d/e/f) for 2-3 options, and show the owner a preview
+   before building it site-wide.
+
+Owner questions still open from the rounds (bring them up only if the owner asks what's open): conversations 92
+or 86; Norway photos and prices; who speaks on About; greyscale KB hub; gallery openers; one Media button style;
+footer contents; one heading style; giant hero word in de/fr; guest photos; Chinese "first 50" hours or km (kept
+hours). Bigger moves (chat 38 recommended the design system first): the owner has not chosen.
+
+## Chat 38 progress (24-25 Dec 2026), live
+- Merged claude/chat36 (rounds 1-10) with main; translated the new text (233 new pieces per language through the
+  full pipeline, 183 carried over where only spacing/quotes/capitals changed); full build and gates; before/after
+  entries round-2 ... round-10 (now marked live); side-by-side preview refreshed in paraglidingatlas-maker/misc
+  site-preview; owner said yes; live 25 Dec 00:05 UTC (first deploy failed on drift: see the build lesson above).
+
+## Chat 37 progress (23-24 Dec 2026), all live unless said
+- KB translation (18 articles, 54 topic pages, de/fr/es/zh) live 24 Dec 00:10; singular "series" (split_by_count) 12:06.
+- Language pill (v4-lang-hint.js + v4-i18n.css): browser language de/fr/es/zh on an English page with a
+  translation -> a quiet 7px-radius pill top right, right edge on the nav's last item, hides on scroll down, back on
+  scroll up; choice kept in localStorage pa-lang; picking English (menu, pill x, or the translated page's English
+  link) stops it. Live 24 Dec 15:35.
+- Library translated (live design), script phrases (config js), "Open menu" label site-wide; cookie policy lists
+  local storage keys; image texts ("Episode still: <title>") match their titles, one label per language. Live 20:36.
+- Red frames in tools/v4_change_log.py (mark_changes: ink-based row alignment, ignores slivers < 7 px).
+
 ## Chat 37 starts here (23 Dec 2026, from chat 36)
 **Standing rule (copy it into every handover):** website chats are numbered. When your job is done, or the chat
 has grown long, hand over without asking the owner: write the handover at the top of this file, update the owner's
